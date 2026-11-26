@@ -181,6 +181,20 @@
          "source" : "122-deep-hash-path-rebinding.pl",
          "stderr_base64" : "",
          "stdout_base64" : "aW5zaWRlOkhBU0g6YjpBUlJBWTo5CmFmdGVyOkFSUkFZOjEsMiwzOkFSUkFZOjkK"
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "39dda6c88f491d25a32464ddd76f247242f6dac0a1d9174a33a7fc2870b9884c",
+         "source" : "123-mixed-path-array-topology.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "aW5zaWRlOkhBU0g6YjpBUlJBWTo5CmFmdGVyOkFSUkFZOjEsMiwzOkFSUkFZOjkK"
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "7d6b2f63bb8c25b43ccd46dae5f8b12e1ea6206505305f134c59bb0e226df375",
+         "source" : "124-array-local-signed-shape.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "aW5zaWRlOmhlYWQsYSx0ZW1wLGMsdGFpbDpvbGQrOnRlbXAKYWZ0ZXI6aGVhZCxhLHRlbXAsb2xkKyx0YWlsOm9sZCs6dGVtcAplc2NhcGVkOmhlYWQsYSx0ZW1wKyxvbGQrLHRhaWwK"
       }
    ],
    "format" : 1,

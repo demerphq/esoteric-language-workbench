@@ -8,10 +8,10 @@ A package-stash-only model is insufficient.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 204 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 243 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 65 build jobs,
-26 live ordinary Perl 5.44.0 probes and sixteen executable model comparisons.
+are used. `make formal-test formal-oracle formal-review` passes: 77 build jobs,
+28 live ordinary Perl 5.44.0 probes and eighteen executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
 The scalar operational kernel covers dynamic binding, aliases, suspend/resume,
@@ -58,6 +58,28 @@ bridge, reproducing the build, 114-theorem audit, 21 probes and eleven model
 comparisons. She found no blockers and made no development edits.
 
 ## Next obligations
+
+`MixedPaths` now traverses tagged hash/array hops through current entry and
+array-shape radix views. The array provider stores dense lists of scalar-cell
+handles, with base/raw-view allocation bounds and no use of legacy Heap.arrays.
+Probe 123 localizes a hash target through an array then unshifts a new parent;
+captured-target restoration and new-path observations agree with Perl.
+
+`ArrayScopes` captures array ID, signed selector and prior scalar cell. Its
+entry allocates a fresh temporary; successful exit resolves the selector on
+current shape and preserves other positions/current core heap and supply.
+Saved array-frame/captured cells remain roots even if removed from the array.
+Probe 124 compares growth, old-reference writes, negative-index rebasing and a
+post-exit temporary-reference write. Its complete pipeline preserves bounds.
+See MIXED-ARRAYS for the fixed-base shape-override policy, list traversal costs
+and explicit exclusions: holes, extension, general splice/autovivification,
+peer-array pool invariants, heterogeneous unwind and efficient sequence storage.
+No array sparse-retention or future-base inheritance guarantee is claimed.
+Astra-high accepted the mixed and array checkpoints and independently
+reproduced all 243 audited proofs, 28 live probes, eighteen executable
+comparisons and offline HTML. She confirmed the documented linked-list costs,
+fixed-base retention and remaining unified-unwind/shared-pool obligations.
+No development work was delegated to the reviewer.
 
 `HashPaths` now resolves arbitrary-depth existing hash-reference parent paths
 through current heap/view accesses. Successful localization captures the final

@@ -6,6 +6,8 @@ import PerlLocal.AggregateViews
 import PerlLocal.HashScopeExamples
 import PerlLocal.AllocationExamples
 import PerlLocal.PathExamples
+import PerlLocal.MixedExamples
+import PerlLocal.ArrayScopeExamples
 
 open PerlLocal PerlLocal.Examples
 
@@ -89,3 +91,7 @@ def main : IO Unit := do
   IO.print AllocationExamples.observations
   IO.print "122-deep-hash-path-rebinding.pl\n"
   IO.print PathExamples.observations
+  IO.print "123-mixed-path-array-topology.pl\n"
+  IO.print MixedExamples.observations
+  IO.print "124-array-local-signed-shape.pl\n"
+  IO.print ArrayScopeExamples.observations
