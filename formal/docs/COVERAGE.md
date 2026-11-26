@@ -13,9 +13,10 @@ sequential behavior.
 | Initializer order and effects | 004 | Explicit elaboration agrees with observation; initializer evaluation/await is not modeled |
 | Any nested ordinary hash element through container aliases | 101, 113 | Canonical object+key model and one-local finite-edit refinement; general path evaluation not modeled |
 | Deletion, replacement and preexisting/absent keys | 101, 102 | Entry/tombstone and saved-binding refinement; no blanket promise for all version-sensitive absence cases |
-| Array element, shape change, negative indices | 103 | Observation only; actual reindex/length/restore rules need a provider, not merely renamed keys |
-| Whole array/hash and preexisting aggregate references | 104 | Observation only; container identity/version refinement remains open |
-| Array/hash slices and scalar/list RHS context | 109 | Observation only; member evaluation order, partial failure and batch cleanup remain open |
+| Existing array element after shift/growth; negative selector rebasing | 103, 114 | Generic in-range restore/other-position laws and checked examples; out-of-range extension/absence remains unsupported |
+| Whole array and preexisting array reference | 104 | Observation only; container identity/version refinement remains open |
+| Hash slice and scalar/list RHS context | 109 | Observation only; member evaluation order, partial failure and batch cleanup remain open |
+| Whole hashes and array slices | Public manual, not separately probed | No checked provider or observation claim for those subcases yet |
 | Conditional/symbolic lvalues and prohibited hard-ref forms | 110 plus public manual | Restrictions observed; no general lvalue evaluator |
 | Whole glob vs selected-slot aliasing | 105 | Place vocabulary only; symbol/slot identity and lookup-cache refinement remain open |
 | Magical special variables and magic retention/stripping | 106, 112 plus public manual | Observations only; each provider must preserve its own effects and rejection behavior |
@@ -27,10 +28,10 @@ sequential behavior.
 | Generator resume under another caller, close/drop | User requirement | Captured vs rebased dynamic parent and abandonment cleanup remain explicit open obligations |
 | Efficient selector and sparse views | Lean `Switching`, `Views`, `Materialization` | Checked RAM/path bounds and a materialization lower bound; no implementation benchmark |
 
-All 17 committed probes have exact source/executable digests, stdout/stderr
-bytes and status in `evidence/perl-5.44.0.json`. Cases 001-004 and 113 have
+All 18 committed probes have exact source/executable digests, stdout/stderr
+bytes and status in `evidence/perl-5.44.0.json`. Cases 001-004, 103, 113 and 114 have
 executable Lean observation comparisons; that number is deliberately not
-reported as seventeen formalized target classes.
+reported as eighteen formalized target classes.
 
 ## Scope comes from the language, not an arbitrary list of builtins
 

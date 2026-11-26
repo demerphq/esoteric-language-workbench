@@ -1,0 +1,48 @@
+# Evidence and verification boundary
+
+This independent study starts at workbench `main`
+`af8e3a35e199273d47252e1979bbada465e4922e` on branch
+`codex/perl-formal-semantics`. It adapts the framework for Codex without moving
+or modifying the paused ruperl implementation. The calculator and earlier
+workbench documents are retained as reference, not used as Perl semantics.
+
+The user selected ordinary pure Perl for this task. The canonical observations
+come from the installed mainline `perl-5.44.0`, not XPerl. The initial exploratory
+scalar probe was also run on XPerl before that clarification; it was rerun on
+ordinary Perl, and no XPerl capture serves as the formal study's evidence.
+
+Public installed POD for perlsub/perlfunc and the versioned public perltie and
+perlvar manuals informed the scope audit. No Perl compiler/runtime source,
+C headers, XS machinery or generated internal tables were read. Programs in
+`probes/` are independently authored. The evidence JSON records the resolved
+interpreter, SHA-256, version/configuration, each source SHA-256, separate
+base64 stdout/stderr and exit status. Capture requires an explicit interpreter
+and destination; check does not rewrite observations.
+
+Lean source, proofs, cost recurrences and executable example projections are
+independently authored. They begin at explicitly elaborated semantic commands
+and canonical places; no source parser or full-Perl refinement theorem is
+claimed. Examples are not generated from oracle outputs. The executable checks
+compare independently generated model observations with recorded Perl bytes.
+The exception comparison projects actual lookup, reference-register and phase
+fields. The hash example assumes the separately specified point-edit and
+cell-write elaboration; the array examples isolate selector/shape restoration.
+
+Lean is pinned to `leanprover/lean4:v4.36.0`; the native checker reports commit
+`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`. No Mathlib or downloaded proof
+dependency is used. `Audit.lean` is generated from all named theorem declarations.
+The actual `#print axioms` report is retained; the check accepts only standard
+`propext` and `Quot.sound`, rejecting extra axioms and admitted-proof escapes.
+These are kernel-checked proofs under Lean's usual foundational trust, not a
+claim of an axiom-free foundation or an independently verified Lean kernel.
+
+In the Codex filesystem sandbox, the elan launcher cannot update its home
+settings. Checking therefore uses `make ... LAKE=/absolute/toolchain/bin/lake`
+with the already installed native toolchain. Normal terminal use can run the
+pinned project with `lake`; no project-specific network access is needed.
+
+The RAM/path cost bounds are mathematical operation counts, not measured
+latency, GC or actual native allocation totals. Canonical-place encoding,
+provider behavior and inter-task sharing assumptions are listed separately in
+MODEL/COVERAGE. Neither an unproved provider parameter nor a passing probe is
+reported as a theorem about all programs using that feature.

@@ -42,6 +42,7 @@ name lookup in the package stash covers element localization.
 | `Allocation` | Binding/root allocation bounds; next-cell freshness relative to existing bindings; preservation on local entry | Not a complete heap type system or a proved invariant for all future Perl operations |
 | `Places` | Container aliases select the same localized entry; deletion tombstones; direct old-element references; restoration with current store contents | Place variants alone do not establish each provider's behavior |
 | `HashLocal` | One ordinary localized entry refines sequential entry updates/restoration for arbitrary finite edits, including delete/replacement and unrelated edits; path rebinding does not retarget restoration | No tied callbacks, array shape changes, nested-local proof or concurrent external rebinding |
+| `ArrayLocal` | Existing-element restoration uses a saved selector against current shape; updates preserve other positions; positive shift and negative growth examples | Out-of-range/extension cases return `none`; no claim that a hash-style fixed-index overlay suffices |
 | `Views` | Concrete persistent radix get/put, unaffected-key preservation and key-path bounds; total path construction for K localizations | Canonical-place interning and bounded collision-free keys are separate obligations |
 | `Switching` | Any finite selector-switch sequence preserves all retained views, code and cleanup roots and adds no provider events | Continuations are already heap-resident and retained; no final-owner teardown at switch |
 | `Materialization` | N independent differing singleton slots require at least N slot writes to install; replayed observable callbacks cannot be silent | A lower bound for that representation, not impossibility of async `local` |
@@ -88,6 +89,14 @@ only its saved entry while leaving unrelated hash edits intact. This is much
 weaker than proving that arbitrary container primitives or magic providers
 can all be replaced by a plain point update.
 
+The array model records another required distinction: an access position and
+an unwind selector need not remain the same. In the observed negative-index
+case, growing the array changes which position `-2` denotes on restoration.
+The old temporary entry can remain elsewhere. `ArrayLocal` checks this against
+Perl and proves in-range restoration/other-position laws. It rejects cases
+requiring extension instead of silently treating them as no-ops. Implementing
+array views still requires a sequence/shape provider, beyond the radix slot map.
+
 ## Cost accounting
 
 | Operation | Bound or status |
@@ -100,6 +109,11 @@ can all be replaced by a plain point update.
 | Aggregate traversal/reindexing, glob/cache work, environment materialization | Separate costs and compatibility obligations |
 | Arbitrary tie methods / destructors / IO | No general time bound on user computation |
 | GC, queue contention, OS scheduling | Outside the selector cost model; no wall-clock latency guarantee |
+
+The operational kernel's function-valued stores are a mathematical
+specification, not a proposed high-performance heap implementation. The
+efficient representation theorem concerns the separate concrete radix view
+and retained selector construction; it is not a benchmark of that interpreter.
 
 The cost recurrences count fixed-size node/selector operations and are checked
 against their recursive algorithms. They are not timings or native allocation
@@ -161,6 +175,12 @@ materialize-on-every-switch alternative. Ordinary scalar and one ordinary
 element-restoration family have executable checked models.
 
 It would be premature to claim full Perl compatibility from those results.
+
+Space cannot be independent of arbitrary genuinely different localizations:
+their new values and restoration information have to exist somewhere. The
+construction shares unchanged structure and charges new view paths to actual
+updates. It does not promise constant space for a million unrelated localized
+elements; it avoids paying for that million again at each switch.
 The next decisive work is target-specific refinement for structural aggregate
 operations and effectful magic, plus an explicit inter-task sharing/conflict
 contract. The model gives concrete proof obligations and counterexamples for

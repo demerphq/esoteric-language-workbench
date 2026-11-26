@@ -12,8 +12,8 @@ a generic view/cleanup-preserving selector, pure canonical-place alias laws,
 a persistent radix tree's path-copy/lookup bounds, and a lower bound against
 materializing N independently changed singleton slots. Closed examples include
 out-of-stack-order task resumption, cancellation delivery and shared-reference
-value interference. Seventeen original ordinary-Perl probes were captured from
-the installed mainline 5.44.0 executable; five explicitly elaborated Lean
+value interference. Eighteen original ordinary-Perl probes were captured from
+the installed mainline 5.44.0 executable; seven explicitly elaborated Lean
 observations match their recorded streams.
 
 The coverage/assumption documents now separate those results from full-scope
@@ -24,11 +24,27 @@ keys; K updates construct at most K(W+1) path nodes. Allocation bounds make
 next-cell freshness conditional on well-formed binding locations. Exception
 output uses actual model lookups, captured registers and termination phase.
 
-All 70 named theorems pass an actual checker/axiom audit: only standard
+All 79 named theorems pass an actual checker/axiom audit: only standard
 `propext`/`Quot.sound` dependencies, with no custom axioms or admitted proofs.
 `make formal-test formal-oracle formal-review` succeeds. The offline review
 is `build/perl-local-async.html`. Astra independently reproduced the first
-clean-archive build and its observations; expanded-bridge review follows.
+clean-archive build and accepted the 70-theorem hash refinement checkpoint.
+
+The next array increment now checks existing-entry restoration for arbitrary
+post-body lists when the saved selector resolves in range. It proves other
+positions are preserved and demonstrates positive-index restoration after
+shift and negative-index rebasing after growth. The two executable examples
+match ordinary 5.44 observations. Out-of-range extension returns `none` and
+is not claimed implemented. This is not yet an efficient persistent-sequence
+provider or a proof of all array localization cases.
+
+Astra-high accepted both expanded checkpoints. She reproduced the 79-theorem
+audit, all 18 live probes, seven executable observation comparisons and offline
+HTML. Her separate ordinary-Perl enumeration matched 1,296 dense, in-range
+array histories across positive/negative selectors and two successive
+shift/pop/unshift/push/splice edits; 104 out-of-range histories were explicitly
+excluded. No source changes were delegated to the reviewer. This does not
+expand the checked model to holes, extension, ties or concurrent array writes.
 
 Next refine structural arrays and effectful providers, while specifying the
 inter-task binding conflict and generator dynamic-parent rules. Generic

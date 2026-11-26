@@ -5,6 +5,13 @@ import PerlLocal
 #print axioms PerlLocal.next_is_fresh_for_bindings
 #print axioms PerlLocal.localization_keeps_all_old_resolved_values
 #print axioms PerlLocal.enter_local_preserves_binding_allocation
+#print axioms PerlLocal.ArrayLocal.resolved_index_is_in_range
+#print axioms PerlLocal.ArrayLocal.replace_keeps_length
+#print axioms PerlLocal.ArrayLocal.replace_selects_new_cell
+#print axioms PerlLocal.ArrayLocal.replace_preserves_other_position
+#print axioms PerlLocal.ArrayLocal.restoration_uses_current_selector
+#print axioms PerlLocal.ArrayLocal.positive_index_restore_after_shift
+#print axioms PerlLocal.ArrayLocal.negative_index_is_rebased_after_growth
 #print axioms PerlLocal.Examples.scalar_alias_observations
 #print axioms PerlLocal.Examples.dynamic_call_observations
 #print axioms PerlLocal.Examples.exception_restores_binding_and_keeps_effects
@@ -29,6 +36,8 @@ import PerlLocal
 #print axioms PerlLocal.resume_keeps_binding
 #print axioms PerlLocal.suspension_round_trip
 #print axioms PerlLocal.suspension_preserves_read
+#print axioms PerlLocal.dynamic_call_inherits_binding
+#print axioms PerlLocal.returning_call_restores_caller_binding
 #print axioms PerlLocal.local_selects_next_cell
 #print axioms PerlLocal.local_preserves_other_binding
 #print axioms PerlLocal.local_preserves_preexisting_reference

@@ -25,6 +25,14 @@ theorem suspension_preserves_read (base : Base) (memory : Memory) (task : Task)
     (name : Name) :
     observe base memory (resume (suspend task)) name = observe base memory task name := rfl
 
+theorem dynamic_call_inherits_binding (base : Base) (task : Task) (name : Name)
+    (body continuation : List Command) :
+    lookup base (enterCall task body continuation) name = lookup base task name := rfl
+
+theorem returning_call_restores_caller_binding (base : Base) (task : Task) (name : Name)
+    (body continuation : List Command) :
+    lookup base (leaveScope (enterCall task body continuation)) name = lookup base task name := rfl
+
 theorem local_selects_next_cell (base : Base) (memory : Memory) (task : Task)
     (name : Name) (value : Value) (body rest : List Command) :
     lookup base (enterLocal memory task name value body rest).2 name = memory.next := by

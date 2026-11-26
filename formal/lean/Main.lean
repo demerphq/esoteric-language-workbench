@@ -1,5 +1,6 @@
 import PerlLocal.Examples
 import PerlLocal.HashLocal
+import PerlLocal.ArrayLocal
 
 open PerlLocal PerlLocal.Examples
 
@@ -17,6 +18,9 @@ def capturedValue (system : System) (register : Register) : Value :=
   | none => .undef
   | some location => system.memory.store location
 
+def arrayLine (values : List Nat) : String :=
+  String.intercalate "," (values.map toString)
+
 def main : IO Unit := do
   IO.print "001-scalar-alias.pl\n"
   let values := (scalarAliases.tasks 0).observations
@@ -32,6 +36,15 @@ def main : IO Unit := do
   IO.print "004-initializer-order.pl\n"
   let values := (initializer.tasks 0).observations
   IO.print (line (values.take 1) ++ line ((values.drop 1).take 2) ++ line (values.drop 3))
+  IO.print "103-array-reindex.pl\n"
+  match ArrayLocal.enter (.fromStart 2) 20 [0, 1, 2, 3] with
+  | none => IO.print "out-of-model\n"
+  | some (array, saved) =>
+    let body := array.drop 1 ++ [4]
+    IO.println (arrayLine body)
+    match ArrayLocal.restore saved body with
+    | none => IO.print "out-of-model\n"
+    | some restored => IO.println (arrayLine restored ++ "|" ++ toString saved.previous)
   IO.print "113-nested-path-rebinding.pl\n"
   let active := HashLocal.flatten (HashLocal.viewEdits HashLocal.exampleView HashLocal.exampleEdits)
   let restored := (HashLocal.viewEdits HashLocal.exampleView HashLocal.exampleEdits).base
@@ -43,3 +56,12 @@ def main : IO Unit := do
     HashLocal.entryValue restored (.hashElement 7 "z"), HashLocal.childValue restored,
     HashLocal.capturedValue HashLocal.oldReference,
     HashLocal.capturedValue HashLocal.temporaryReference])
+  IO.print "114-negative-array-index.pl\n"
+  match ArrayLocal.enter (.fromEnd 2) 20 [0, 1, 2, 3] with
+  | none => IO.print "out-of-model\n"
+  | some (array, saved) =>
+    let body := array ++ [4]
+    IO.println (arrayLine body)
+    match ArrayLocal.restore saved body with
+    | none => IO.print "out-of-model\n"
+    | some restored => IO.println (arrayLine restored)

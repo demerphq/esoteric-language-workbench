@@ -118,6 +118,13 @@
          "source" : "113-nested-path-rebinding.pl",
          "stderr_base64" : "",
          "stdout_base64" : "MzB8OTkKMTF8YWJzZW50fDUwfDk5fDExfDIwCg=="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "2cb5a9ba20b78d35622c9a7bfdf92a285815f1ac5cdab5e82c7aa024dccc575a",
+         "source" : "114-negative-array-index.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "MCwxLDIwLDMsNAowLDEsMjAsMiw0Cg=="
       }
    ],
    "format" : 1,

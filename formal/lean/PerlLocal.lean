@@ -7,3 +7,4 @@ import PerlLocal.Examples
 import PerlLocal.Materialization
 import PerlLocal.Allocation
 import PerlLocal.HashLocal
+import PerlLocal.ArrayLocal
