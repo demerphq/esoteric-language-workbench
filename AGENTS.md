@@ -1,0 +1,38 @@
+# Codex: ordinary Perl, async and local
+
+This branch, `codex/perl-formal-semantics`, starts from workbench `main`.
+Its active project is `formal/`: a readable and Lean-checkable account of
+whether asynchronous suspension can preserve ordinary Perl's `local`.
+Ruperl development remains paused. Do not edit the sibling ruperl repo.
+
+Read `formal/README.md`, `formal/docs/MODEL.md` and `formal/docs/STATUS.md`
+when present. The old calculator, CLAUDE.md template and workbench experiment
+history are reference material, not this project's semantics or instructions.
+Do not install template hooks or import template model-tier approval stops.
+
+The user explicitly selected ordinary pure Perl, not XPerl, for this study.
+Use installed mainline perl-5.44.0 as the behavior oracle. Read public language
+manuals and independently authored Perl programs; do not inspect interpreter
+implementation internals or XS. Existing source/binary layouts and refcounts
+must not constrain the mathematical description.
+
+Separate observed Perl behavior, modeling assumptions, proved theorems and
+open obligations. A small kernel is not a full formalization of Perl. Keep
+state effects on exceptional exit; local restores bindings, not the heap.
+Prove structural task isolation separately from value isolation through shared
+references. Explicitly specify suspend/resume, unwind and cancellation delivery.
+Spawn inheritance, magical variables, aggregate elements and native effects
+need their own contracts before claiming support for them.
+
+Use Lean without sorry, admit or new axioms. Pin the toolchain and record an
+actual checker run before calling a theorem verified. Prefer standard Lean
+libraries over Mathlib for this kernel. Keep oracle observations independent
+of the model and retain executable/source identities and stream/status bytes.
+Tools should be Perl or Lean; do not add Python dependencies for this project.
+
+The primary agent implements. Astra-high provides the user's authorized
+planning and milestone oversight, not routine development. Stage new files
+immediately and commit coherent increments regularly. Compose messages with
+git-compose-commit --subject and body options; never git commit -m. Subjects
+fit 72 columns, have no final period and describe the outcome; wrap prose at
+72 columns. Do not publish or push unless requested.

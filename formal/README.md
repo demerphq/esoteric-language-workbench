@@ -1,0 +1,38 @@
+# Can ordinary Perl support efficient async `local`?
+
+This branch studies that question independently of the paused Rust compiler.
+The target is ordinary pure Perl, with Perl 5.44.0 observations. It does not
+assume XPerl behavior or copy interpreter internals.
+
+The checked result so far distinguishes two architectures. Installing each
+continuation's localizations into singleton global slots needs at least N slot
+writes when N independent places differ, and replayed tied callbacks can be
+observable. Retaining a continuation's own view and cleanup roots permits a
+constant-work selector switch in the stated handle/RAM model. A concrete
+persistent radix view copies only the changed key path, not the global heap.
+
+This is not yet a proof that every Perl localizer has a faithful implementation
+through that interface. Container aliases, array reindexing, deletion, typeglob
+aliasing and magical/tied effects are explicit coverage obligations. Read
+`docs/MODEL.md` for the distinction between proved facts and unmodeled behavior,
+`docs/COVERAGE.md` for the full-scope audit, and `docs/STATUS.md` for the handoff.
+
+## Run
+
+Lean is pinned in `lean/lean-toolchain`, with no Mathlib dependency:
+
+```sh
+cd formal/lean
+lake build
+cd ../..
+perl formal/tools/oracle.pl integrity --output formal/evidence/perl-5.44.0.json \
+  --model formal/lean/.lake/build/bin/localExamples
+perl formal/tools/oracle.pl check --output formal/evidence/perl-5.44.0.json \
+  --perl "$HOME/perl5/perlbrew/perls/perl-5.44.0/bin/perl"
+```
+
+The executable comparisons cover four explicit elaborations of sequential
+scalar examples. The remaining twelve probes document ordinary Perl behaviors
+outside that interpreter kernel. Async examples are Lean-checked constructions;
+ordinary Perl provides no built-in async/await oracle for them. No Lean result
+is generated from the Perl outputs.

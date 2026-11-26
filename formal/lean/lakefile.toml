@@ -1,0 +1,10 @@
+name = "perl_local_async"
+version = "0.1.0"
+defaultTargets = ["PerlLocal", "localExamples"]
+
+[[lean_lib]]
+name = "PerlLocal"
+
+[[lean_exe]]
+name = "localExamples"
+root = "Main"

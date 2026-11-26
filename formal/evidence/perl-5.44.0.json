@@ -1,0 +1,129 @@
+{
+   "cases" : [
+      {
+         "exit_status" : 0,
+         "sha256" : "8e253d75959fc41ba0dab446f8bf52a78f788ba0411e2a51753c58828795883c",
+         "source" : "001-scalar-alias.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "MjB8MTF8MjAKMTF8MTF8MjAK"
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "d4a2300ff19e3e39e302608930c522d0a453bb819b4054198fea082690e7d6f8",
+         "source" : "002-dynamic-call.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "MjAKMTAK"
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "659cc8a5df0ead9c13f987700ce0f17b75dace54d3dd4c6a8e1217140c619bab",
+         "source" : "003-exception-restore.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "MTF8MTF8MjAKdGhyb3duCg=="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "fe3f73a87470f7135416fce91e334b0ecc849f3ba21adfbbf5ecd3f2c84bea38",
+         "source" : "004-initializer-order.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "MTAKMjB8MTEKMTEK"
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "3b710f2cc4ac8e02447b9e33217801ab1b76f6fda8925eb1d6fbd8974d4093c6",
+         "source" : "101-hash-alias-delete.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "MjB8MTF8MjAKMTF8MTF8MjAK"
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "0ecd1e740c48f13e7c9bac01cfed60ca7020324a7d3d2d44f4a5425af84e8a83",
+         "source" : "102-delete-local-absent.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "MTB8MAoxMAozMAphYnNlbnQK"
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "1de540c43d33f9a943d5318465fd311fddddb78d1b97c585357c3bc5df76c21b",
+         "source" : "103-array-reindex.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "MSwyMCwzLDQKMSwyMCwyLDR8Mgo="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "8d134b685690cfe812b756251d9fa968bad526f0dd3acee0335d5480808d2d47",
+         "source" : "104-whole-aggregate.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "MjB8MTF8MjAKMTF8MTF8MjAK"
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "5f8223c191833972e23b019d7f0704fb68a8ac4fe4cd9f828507abd43af476d6",
+         "source" : "105-glob-alias.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "MjJ8MjJ8MjF8MTAKMTB8MjJ8MTF8MTAKMjJ8MTEK"
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "355b21e287be74d40c20904697ada6e11f468929840717ba9a82ed1d901f278c",
+         "source" : "106-special-input-separator.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "YToKYjpjCnJlc3RvcmVkCg=="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "16ca9a462ad11c4fe75bbf6c94a39e26039fba1cf64abaf123e2dc9b93092216",
+         "source" : "107-tied-hash-events.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "RXggRnggU3g9YiBib2R5IFN4PWEgfCBFeiBTej15IGJvZHkgRHogCg=="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "ab213d2599c8e648679818687c961cf02da14b0c05887a2088f432a94887d207",
+         "source" : "108-tied-scalar-events.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "RigxMCkgUyh1bmRlZikgUygyMCkgYm9keSBTKDEwKSAKRigxMCkgUyh1bmRlZikgUygzMCkgRigzMCkgMzAgUygzMCkgRigzMCkgMzAK"
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "239a6e4f535213d1ee61213adb6e679ec86c6608c634578ea8139f48c92c84ba",
+         "source" : "109-context-and-slices.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "bGlzdApzY2FsYXIKMjB8MjEKMTB8MTEK"
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "c67dcbf516a3acd4e5258fbc8f5fcb19f2120aa20e076a142ec19fdc5e41efb8",
+         "source" : "110-localizable-boundaries.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "aGFyZC1yZWYtcmVqZWN0ZWQKMjAKMTAKMjAKMTAK"
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "d3ea28b471e9dc89c5f9695e912e0f9d667257b1646d366983e453bb03fc595e",
+         "source" : "111-child-environment.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "aW5zaWRlCmFic2VudAo="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "37c22e9900b22a042310b1cfb652656e8b7e9e1fd4184293d7d211b9e68ab7ea",
+         "source" : "112-readonly-magic.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "cmVhZG9ubHktcmVqZWN0ZWQKb25lCg=="
+      }
+   ],
+   "format" : 1,
+   "oracle" : {
+      "config" : {
+         "archname" : "x86_64-linux",
+         "ivsize" : "8",
+         "nvsize" : "8",
+         "useithreads" : null,
+         "usemultiplicity" : null,
+         "version" : "v5.44.0"
+      },
+      "executable" : "/home/demerphq/perl5/perlbrew/perls/perl-5.44.0/bin/perl",
+      "sha256" : "dde37017c13c117316b345e22be5c4f552e86c4189eb9c45c89ecbad812177ef"
+   }
+}
