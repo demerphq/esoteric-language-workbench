@@ -94,12 +94,14 @@ Probe 124 compares growth, old-reference writes, negative-index rebasing and a
 post-exit temporary-reference write. Its complete pipeline preserves bounds.
 See MIXED-ARRAYS for the fixed-base shape-override policy, list traversal costs
 and explicit exclusions: holes, extension, general splice/autovivification,
-peer-array pool invariants, heterogeneous unwind and efficient sequence storage.
+peer-array pool invariants, effectful cleanup integration and efficient sequence storage.
 No array sparse-retention or future-base inheritance guarantee is claimed.
 Astra-high accepted the mixed and array checkpoints and independently
 reproduced all 243 audited proofs, 28 live probes, eighteen executable
 comparisons and offline HTML. She confirmed the documented linked-list costs,
-fixed-base retention and remaining unified-unwind/shared-pool obligations.
+fixed-base retention and the then-open unified-unwind/shared-pool obligations.
+The ordinary heterogeneous unwind obligation is now handled by UnifiedScopes;
+effectful callbacks and the full shared-pool invariant remain open.
 No development work was delegated to the reviewer.
 
 `HashPaths` now resolves arbitrary-depth existing hash-reference parent paths
