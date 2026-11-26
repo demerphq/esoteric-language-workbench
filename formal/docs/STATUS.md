@@ -52,3 +52,14 @@ place/provider interfaces do not prove every magical variable, arbitrary tie
 callback or native singleton virtualization. Cost bounds use a handle-based
 RAM model and exclude GC, provider callback work and OS scheduling. They are
 not wall-clock results. No complete full-Perl/async-local theorem is claimed.
+
+An effectful-callback increment is now built and under review. `Callbacks`
+keeps an active callback's resumption state and saved completion handlers;
+arbitrary administrative pause/resume schedules erase to the same runnable
+steps with identical full state/trace. `TiedHash` models the full-method
+EXISTS/FETCH/STORE/DELETE protocol, armed-before-install restoration, nested
+same-key cleanup, pre/post-mutation failures and last-cleanup-error behavior.
+See CALLBACKS for the exact boundaries. New probes 115-117 and the promoted
+107 case bring independent coverage to 21 ordinary-Perl probes and eleven
+executable comparisons. Cancellation delivery inside active callbacks and
+general reentrant provider refinement remain open.

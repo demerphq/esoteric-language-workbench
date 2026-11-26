@@ -125,6 +125,27 @@
          "source" : "114-negative-array-index.pl",
          "stderr_base64" : "",
          "stdout_base64" : "MCwxLDIwLDMsNAowLDEsMjAsMiw0Cg=="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "009b5d1e939c1088cff10a9c778b84969186124953a2ab1bd1faf9f214815dac",
+         "source" : "115-tied-prepare-install-failures.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "ZXhpc3RzOiBFeCBlbmQ9ZXhpc3RzIHg9YQpmZXRjaDogRXggRnggZW5kPWZldGNoIHg9YQppbnN0YWxsOiBFeCBGeCBTeD1iIFN4PWEgZW5kPWluc3RhbGwgeD1hCmFic2VudC1pbnN0YWxsOiBFeiBTej12IER6IGVuZD1pbnN0YWxsIHo9YWJzZW50CmV4aXN0aW5nLXVuZGVmOiBFeCBGeCBTeD1iIGJvZHkgU3g9dW5kZWYgZW5kPW5vcm1hbCB4PXVuZGVmCg=="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "2012dec6efa78963dae2c39f57bf02a3e12f688be94f7d40fbac6d5e93a40bac",
+         "source" : "116-tied-nested-cleanup-failures.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "Ym9keTogRXggRnggU3g9YiBFeiBTej12IEV5IEZ5IFN5PWQgYm9keSBTeT1jIER6IFN4PWEgZW5kPWJvZHkgeD1hIHk9YyB6PWFic2VudApiZWZvcmU6IEV4IEZ4IFN4PWIgRXogU3o9diBFeSBGeSBTeT1kIGJvZHkgU3k9YyBEeiBTeD1hIGVuZD1yZXN0b3JlLXggeD1iIHk9ZCB6PXYKYWZ0ZXI6IEV4IEZ4IFN4PWIgRXogU3o9diBFeSBGeSBTeT1kIGJvZHkgU3k9YyBEeiBTeD1hIGVuZD1yZXN0b3JlLXggeD1hIHk9YyB6PWFic2VudAo="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "38862d3f6682843c33f042d3c0529f4d14b11360763ba9c23cca775a719b2b78",
+         "source" : "117-tied-same-key-nesting.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "Ym9keTogRXggRnggU3g9YiBFeCBGeCBTeD1lIEV6IFN6PXYgRXkgRnkgU3k9ZCBib2R5IFN5PWMgRHogU3g9YiBTeD1hIGVuZD1ib2R5IHg9YSB5PWMgej1hYnNlbnQKYmVmb3JlOiBFeCBGeCBTeD1iIEV4IEZ4IFN4PWUgRXogU3o9diBFeSBGeSBTeT1kIGJvZHkgU3k9YyBEeiBTeD1iIFN4PWEgZW5kPXJlc3RvcmUteCB4PWIgeT1kIHo9dgppbnN0YWxsOiBFeCBGeCBTeD1iIEV4IEZ4IFN4PWUgU3g9YiBTeD1hIGVuZD1pbm5lci1pbnN0YWxsIHg9YSB5PWMgej1hYnNlbnQK"
       }
    ],
    "format" : 1,

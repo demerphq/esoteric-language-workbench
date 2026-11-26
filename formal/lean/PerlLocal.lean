@@ -8,3 +8,5 @@ import PerlLocal.Materialization
 import PerlLocal.Allocation
 import PerlLocal.HashLocal
 import PerlLocal.ArrayLocal
+import PerlLocal.Callbacks
+import PerlLocal.TiedHash

@@ -9,6 +9,16 @@
 'PerlLocal.ArrayLocal.restoration_uses_current_selector' depends on axioms: [propext, Quot.sound]
 'PerlLocal.ArrayLocal.positive_index_restore_after_shift' does not depend on any axioms
 'PerlLocal.ArrayLocal.negative_index_is_rebased_after_growth' does not depend on any axioms
+'PerlLocal.Callbacks.administrative_suspension_refines_uninterrupted_execution' depends on axioms: [propext]
+'PerlLocal.Callbacks.pause_keeps_active_callback' does not depend on any axioms
+'PerlLocal.Callbacks.paused_ticks_do_not_replay_effects' depends on axioms: [propext]
+'PerlLocal.Callbacks.effects_do_not_forge_starts' depends on axioms: [propext, Quot.sound]
+'PerlLocal.Callbacks.active_callback_step_does_not_redispatch' depends on axioms: [propext, Quot.sound]
+'PerlLocal.Callbacks.completed_callback_chooses_saved_success_continuation' depends on axioms: [propext]
+'PerlLocal.Callbacks.failed_callback_chooses_saved_failure_continuation' depends on axioms: [propext]
+'PerlLocal.Callbacks.advance_keeps_fresh_request_tickets' depends on axioms: [propext, Quot.sound]
+'PerlLocal.Callbacks.run_keeps_fresh_request_tickets' depends on axioms: [propext, Quot.sound]
+'PerlLocal.Callbacks.request_dispatch_is_at_most_once' depends on axioms: [propext, Quot.sound]
 'PerlLocal.Examples.scalar_alias_observations' does not depend on any axioms
 'PerlLocal.Examples.dynamic_call_observations' does not depend on any axioms
 'PerlLocal.Examples.exception_restores_binding_and_keeps_effects' does not depend on any axioms
@@ -71,6 +81,23 @@
 'PerlLocal.Switching.arbitrary_switches_preserve_continuations' does not depend on any axioms
 'PerlLocal.Switching.arbitrary_switches_run_no_callbacks' does not depend on any axioms
 'PerlLocal.Switching.switch_work_independent_of_view_size' depends on axioms: [propext]
+'PerlLocal.TiedHash.nested_cleanup_handlers_flatten_in_lifo_order' depends on axioms: [propext, Quot.sound]
+'PerlLocal.TiedHash.completed_cleanup_preserves_order_and_final_exception' depends on axioms: [propext]
+'PerlLocal.TiedHash.existing_entry_callback_order' depends on axioms: [propext]
+'PerlLocal.TiedHash.absent_entry_callback_order' depends on axioms: [propext]
+'PerlLocal.TiedHash.original_probe_matches_callback_order' depends on axioms: [propext]
+'PerlLocal.TiedHash.existing_undef_uses_store_not_delete' depends on axioms: [propext]
+'PerlLocal.TiedHash.exists_failure_never_arms_restore' depends on axioms: [propext]
+'PerlLocal.TiedHash.fetch_failure_never_arms_restore' depends on axioms: [propext]
+'PerlLocal.TiedHash.failed_install_still_restores_existing' depends on axioms: [propext]
+'PerlLocal.TiedHash.failed_install_after_mutation_still_deletes_absent' depends on axioms: [propext]
+'PerlLocal.TiedHash.nested_body_throw_restores_lifo' depends on axioms: [propext]
+'PerlLocal.TiedHash.cleanup_failures_continue_and_last_failure_wins' depends on axioms: [propext]
+'PerlLocal.TiedHash.cleanup_after_mutation_does_not_roll_back_effects' depends on axioms: [propext]
+'PerlLocal.TiedHash.pause_after_each_microstep_has_same_execution' depends on axioms: [propext, Quot.sound]
+'PerlLocal.TiedHash.effect_before_yield_then_throw_is_not_replayed' depends on axioms: [propext]
+'PerlLocal.TiedHash.nested_same_key_restores_each_saved_value' depends on axioms: [propext]
+'PerlLocal.TiedHash.inner_install_failure_restores_inner_and_outer_saved_values' depends on axioms: [propext]
 'PerlLocal.Views.get_put_here' depends on axioms: [propext]
 'PerlLocal.Views.get_put_elsewhere' depends on axioms: [propext]
 'PerlLocal.Views.put_only_copies_key_path' depends on axioms: [propext]

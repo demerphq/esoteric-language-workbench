@@ -1,6 +1,7 @@
 import PerlLocal.Examples
 import PerlLocal.HashLocal
 import PerlLocal.ArrayLocal
+import PerlLocal.TiedHash
 
 open PerlLocal PerlLocal.Examples
 
@@ -45,6 +46,8 @@ def main : IO Unit := do
     match ArrayLocal.restore saved body with
     | none => IO.print "out-of-model\n"
     | some restored => IO.println (arrayLine restored ++ "|" ++ toString saved.previous)
+  IO.print "107-tied-hash-events.pl\n"
+  IO.print (TiedHash.effects TiedHash.originalProbe)
   IO.print "113-nested-path-rebinding.pl\n"
   let active := HashLocal.flatten (HashLocal.viewEdits HashLocal.exampleView HashLocal.exampleEdits)
   let restored := (HashLocal.viewEdits HashLocal.exampleView HashLocal.exampleEdits).base
@@ -65,3 +68,9 @@ def main : IO Unit := do
     match ArrayLocal.restore saved body with
     | none => IO.print "out-of-model\n"
     | some restored => IO.println (arrayLine restored)
+  IO.print "115-tied-prepare-install-failures.pl\n"
+  IO.print TiedHash.preparationObservations
+  IO.print "116-tied-nested-cleanup-failures.pl\n"
+  IO.print TiedHash.cleanupObservations
+  IO.print "117-tied-same-key-nesting.pl\n"
+  IO.print TiedHash.sameKeyObservations
