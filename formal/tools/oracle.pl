@@ -38,7 +38,8 @@ sub run {
         if(time()>$deadline) {kill 'KILL',$pid; waitpid($pid,0); die "Timed out: $exe\n";}
         sleep .005;
     }
-    return {stdout=>bytes("$dir/out"),stderr=>bytes("$dir/err"),status=>$?};
+    my $status=$?;
+    return {stdout=>bytes("$dir/out"),stderr=>bytes("$dir/err"),status=>$status};
 }
 my @sources=sort glob "$root/probes/*.pl";
 my $evidence;
@@ -74,10 +75,10 @@ if($mode eq 'capture') {
 if(defined $model) {
     require MIME::Base64;
     my $expected=join '',map {$_->{source}."\n".MIME::Base64::decode_base64($_->{stdout_base64})}
-        grep {$_->{source}=~/\A00[1-4]-/} @{$evidence->{cases}};
+        grep {$_->{source}=~/\A(?:00[1-4]-|113-)/} @{$evidence->{cases}};
     my $exe=abs_path($model); die 'Missing Lean executable' unless $exe && -x $exe;
     my $actual=run($exe);
     die "Lean observation mismatch\n$actual->{stderr}" unless !$actual->{status} && !length($actual->{stderr}) && $actual->{stdout} eq $expected;
-    print "4 elaborated Lean examples match independently recorded Perl observations\n";
+    print "5 elaborated Lean examples match independently recorded Perl observations\n";
 }
 print scalar(@sources)," ordinary-Perl probes: $mode passed\n";

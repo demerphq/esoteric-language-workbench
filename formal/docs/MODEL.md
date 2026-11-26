@@ -1,0 +1,167 @@
+# What the model can establish
+
+The question is whether ordinary Perl's **full family of `local` operations**
+can coexist with frequent suspension, without scanning or copying a potentially
+huge global object graph on every switch. A plain task-local stash is insufficient:
+`local $root->{child}[3]{key}` can affect an object reached through many aliases.
+
+The current result is a checked architectural construction and a defined
+compatibility frontier. It is not a complete formal semantics of Perl, nor a
+proof that every target-specific localizer has already been implemented.
+
+## The distinction that makes a cheap switch possible
+
+Separate a **binding** from the **cell or object it selects**. A continuation
+holds its current binding view, control state and pending restoration actions.
+The shared store holds cell contents and object identities. Selecting another
+already-live continuation does not require installing its view into every
+global variable or container entry.
+
+A candidate runtime state is:
+
+```
+shared store + retained continuation pool + selected continuation + effect trace
+continuation = control + binding-view root + cleanup stack + other execution state
+place = package/glob slot OR (container identity, element selector) OR special provider
+```
+
+Canonical places are essential. Two aliases to the same hash must consult the
+same `(hash identity, key)` in the current view. An already captured reference
+to an element, however, identifies its old scalar cell directly. Rebinding the
+source path later does not retarget a pending restoration.
+
+The model keeps these access paths different. This avoids both wrong extremes:
+copying the entire reachable object graph and pretending that changing only
+name lookup in the package stash covers element localization.
+
+## Checked results
+
+| Module | What Lean checks | Important boundary |
+|---|---|---|
+| `Model`, `Laws` | Plain package-scalar operational steps; calls, aliases, suspend/resume, whole-task unwind, interleaving and write footprints | No source parser, catch handler or general lvalue evaluator |
+| `Allocation` | Binding/root allocation bounds; next-cell freshness relative to existing bindings; preservation on local entry | Not a complete heap type system or a proved invariant for all future Perl operations |
+| `Places` | Container aliases select the same localized entry; deletion tombstones; direct old-element references; restoration with current store contents | Place variants alone do not establish each provider's behavior |
+| `HashLocal` | One ordinary localized entry refines sequential entry updates/restoration for arbitrary finite edits, including delete/replacement and unrelated edits; path rebinding does not retarget restoration | No tied callbacks, array shape changes, nested-local proof or concurrent external rebinding |
+| `Views` | Concrete persistent radix get/put, unaffected-key preservation and key-path bounds; total path construction for K localizations | Canonical-place interning and bounded collision-free keys are separate obligations |
+| `Switching` | Any finite selector-switch sequence preserves all retained views, code and cleanup roots and adds no provider events | Continuations are already heap-resident and retained; no final-owner teardown at switch |
+| `Materialization` | N independent differing singleton slots require at least N slot writes to install; replayed observable callbacks cannot be silent | A lower bound for that representation, not impossibility of async `local` |
+| `Examples` | Two overlapping local scopes resume out of global-stack order; normal/exception/cancellation binding behavior; counterexamples | Async cases specify a candidate extension, not behavior observed in a built-in Perl async implementation |
+
+Scalar restoration selects the saved binding against the **current** store. It
+does not restore an old store snapshot. A pre-local reference can mutate the
+original scalar while another temporary scalar is selected. The mutation
+survives unwind, and a reference to the temporary can survive the scope too.
+
+Freshness requires an allocation invariant. A total name-to-location function
+alone does not guarantee that `memory.next` is unused. The scalar theorems
+therefore distinguish selecting the next location from its freshness relative
+to well-formed active/base/saved/captured binding locations. The fixed base in
+this kernel represents provided names; unknown-name creation and namespace
+rebinding are not implemented or inferred from that invariant.
+
+## A sparse representation of very different views
+
+Let M be the size of the reachable store, K the number of localization updates,
+and W the width of a canonical place key. `Views.lean` contains an actual
+immutable radix tree, not just an assumed constant-time dictionary. A get
+visits at most W+1 nodes; a put constructs a path of W+1 nodes and reuses
+untouched subtrees. Over K bounded-width updates, the path-construction count
+is at most K(W+1). M does not occur in those bounds.
+
+Two continuations can therefore select very different view roots without
+comparing their differences. Scope frames can retain old roots. This shares
+binding structure and cell/object identities; it does not claim to snapshot
+mutable cell contents. Retained old roots and escaped references still require
+real lifetime management.
+
+The tree accepts arbitrary bit-list keys. A fixed-width bound is **conditional**
+on a collision-free encoding for the finite set of live places. It is not an
+injection from all possible Perl strings and objects into a fixed finite key
+space. An interner/handle allocator must enforce uniqueness, lifetime and
+overflow rules; finding a container/selector and obtaining its key also costs
+work. These obligations are not hidden inside a lookup theorem.
+
+The pure point-update semantics is connected to the radix representation by
+`radix_put_implements_entry_redirection`, including queries at different keys.
+The hash bridge shows why removing one local view can agree with restoring
+only its saved entry while leaving unrelated hash edits intact. This is much
+weaker than proving that arbitrary container primitives or magic providers
+can all be replaced by a plain point update.
+
+## Cost accounting
+
+| Operation | Bound or status |
+|---|---|
+| Select another retained continuation | One selector write in the handle/RAM model; no view traversal or provider callbacks |
+| Pure view get / point update | At most W+1 visits / path constructions after key resolution |
+| K such updates | At most K(W+1) path constructions; independent of total store M |
+| Scope restoration / cancellation / generator close | Actual restoration and callback work must be charged; not claimed O(1) in number of localizers |
+| Slice localization | At least proportional to selected members and their effects |
+| Aggregate traversal/reindexing, glob/cache work, environment materialization | Separate costs and compatibility obligations |
+| Arbitrary tie methods / destructors / IO | No general time bound on user computation |
+| GC, queue contention, OS scheduling | Outside the selector cost model; no wall-clock latency guarantee |
+
+The cost recurrences count fixed-size node/selector operations and are checked
+against their recursive algorithms. They are not timings or native allocation
+measurements. Deferred reclamation must not secretly traverse the last-owned
+continuation during an alleged constant-cost switch.
+
+## Sharing is not the same as a dynamic binding
+
+Structural isolation says another task's steps cannot change this task's saved
+continuation or active binding view. Value isolation is stronger and false
+without a sharing rule: another task can deliberately hold a reference to a
+selected cell and write it. The checked value theorem requires that the other
+step's write footprint misses the observed location.
+
+There is another conflict at the binding level for containers. If task A saves
+`h{x}` and sleeps, and task B changes that base entry, restoring A's old entry
+and revealing B's new entry differ. Ordinary sequential Perl does not specify
+a winner for such async interleavings. The hash refinement excludes external
+changes to the saved base binding while the local view is active. A full runtime
+must define shared binding writes, versioned object views, or a conflict rule;
+this is not settled by a persistent-map theorem.
+
+## Where full `local` support still needs work
+
+See COVERAGE for the observed target classes. The core must route **every
+relevant access path** through the right view/provider: named access, aggregate
+references, element references where appropriate, glob aliases, iteration,
+builtins reading magic, and task-specific child-environment construction.
+Each provider needs an explicit save, install, access, mutate and restore
+contract, including existence/shape and failure effects. Localizing an arbitrary
+lvalue is not necessarily equivalent to substituting a scalar cell.
+
+Tie methods are especially useful adversarial tests because they are ordinary
+Perl code. A STORE can print, mutate a shared object or throw. Adding STORE
+calls at every context switch changes observable behavior. Keeping callbacks
+only at semantic entry/access/exit avoids that extra replay, but their state,
+aliases and effects still require a faithful provider model. Standard Perl
+itself documents qualifications for whole tied aggregates and version-sensitive
+element cases. This study records them instead of inventing a universal law.
+
+An unmediated external singleton cannot simultaneously expose two different
+values to independent observers. `%ENV`, signal delivery and handle-related
+state require a policy: contextual access/virtualization, explicit sharing or
+serialization at real operations. That is a boundary of the observation model,
+not a proof that ordinary dynamic bindings cannot coexist with suspension.
+
+Cancellation here is **delivery at a safepoint**, followed by whole-task unwind.
+Requesting cancellation does not instantly run cleanup. Catch/finally,
+destructors, callbacks that themselves suspend, and generator abandonment are
+unproved. A generator resumed by a different caller also needs an explicit
+dynamic-parent rule: preserve the captured parent or rebase fallback lookup.
+Its own active localizations must not be lost in either design.
+
+## What can presently be concluded
+
+Large differences between views do not by themselves force expensive context
+switches. Lean verifies a sparse-view construction and rules out a specific
+materialize-on-every-switch alternative. Ordinary scalar and one ordinary
+element-restoration family have executable checked models.
+
+It would be premature to claim full Perl compatibility from those results.
+The next decisive work is target-specific refinement for structural aggregate
+operations and effectful magic, plus an explicit inter-task sharing/conflict
+contract. The model gives concrete proof obligations and counterexamples for
+that work, rather than assuming `local` is impossible or already solved.

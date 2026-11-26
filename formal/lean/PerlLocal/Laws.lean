@@ -25,7 +25,7 @@ theorem suspension_preserves_read (base : Base) (memory : Memory) (task : Task)
     (name : Name) :
     observe base memory (resume (suspend task)) name = observe base memory task name := rfl
 
-theorem local_selects_fresh_cell (base : Base) (memory : Memory) (task : Task)
+theorem local_selects_next_cell (base : Base) (memory : Memory) (task : Task)
     (name : Name) (value : Value) (body rest : List Command) :
     lookup base (enterLocal memory task name value body rest).2 name = memory.next := by
   simp [lookup, enterLocal, resolve]

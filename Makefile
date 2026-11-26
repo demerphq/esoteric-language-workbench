@@ -81,3 +81,28 @@ clean:
 	rm -rf build
 
 .PHONY: test unit golden golden-clang sanitize checks models commits hooks check decisions clean
+
+# Independent ordinary-Perl/Lean study. The calculator remains a reference.
+LAKE ?= lake
+FORMAL_PERL ?= $(HOME)/perl5/perlbrew/perls/perl-5.44.0/bin/perl
+FORMAL_DOCS = formal/README.md formal/docs/MODEL.md formal/docs/COVERAGE.md formal/docs/STATUS.md
+
+.PHONY: formal-proof formal-audit formal-test formal-oracle formal-review
+formal-proof:
+	$(LAKE) -d formal/lean build
+
+formal-audit: formal-proof
+	perl formal/tools/audit.pl
+	mkdir -p build
+	$(LAKE) -d formal/lean env lean formal/lean/Audit.lean > build/formal-proof-audit.txt
+	perl formal/tools/audit.pl --report build/formal-proof-audit.txt
+
+formal-test: formal-audit
+	perl formal/tools/oracle.pl integrity --output formal/evidence/perl-5.44.0.json --model formal/lean/.lake/build/bin/localExamples
+
+formal-oracle:
+	perl formal/tools/oracle.pl check --output formal/evidence/perl-5.44.0.json --perl "$(FORMAL_PERL)"
+
+formal-review:
+	mkdir -p build
+	pandoc --standalone --embed-resources --toc --metadata title="Perl local and async — formal study" --metadata lang=en --css formal/docs/review.css $(FORMAL_DOCS) -o build/perl-local-async.html

@@ -32,7 +32,13 @@ perl formal/tools/oracle.pl check --output formal/evidence/perl-5.44.0.json \
 ```
 
 The executable comparisons cover four explicit elaborations of sequential
-scalar examples. The remaining twelve probes document ordinary Perl behaviors
-outside that interpreter kernel. Async examples are Lean-checked constructions;
+scalar examples and one nested hash-entry example. The remaining twelve probes
+document ordinary Perl behaviors outside those models. Async examples are Lean-checked constructions;
 ordinary Perl provides no built-in async/await oracle for them. No Lean result
 is generated from the Perl outputs.
+
+`make formal-test formal-oracle formal-review` runs the Lean build, all-theorem
+axiom audit, independent observation checks and an offline review document.
+Open `build/perl-local-async.html` for the combined readable view. The audit
+covers 70 named theorems and accepts only Lean's standard `propext` and
+`Quot.sound` dependencies; no custom axioms or admitted proofs are used.

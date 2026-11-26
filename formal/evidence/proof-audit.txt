@@ -1,0 +1,71 @@
+'PerlLocal.resolve_is_allocated' depends on axioms: [propext]
+'PerlLocal.next_is_fresh_for_bindings' depends on axioms: [propext]
+'PerlLocal.localization_keeps_all_old_resolved_values' depends on axioms: [propext]
+'PerlLocal.enter_local_preserves_binding_allocation' depends on axioms: [propext]
+'PerlLocal.Examples.scalar_alias_observations' does not depend on any axioms
+'PerlLocal.Examples.dynamic_call_observations' does not depend on any axioms
+'PerlLocal.Examples.exception_restores_binding_and_keeps_effects' does not depend on any axioms
+'PerlLocal.Examples.initializer_observations' does not depend on any axioms
+'PerlLocal.Examples.overlapping_local_scopes_resume_out_of_stack_order' depends on axioms: [propext]
+'PerlLocal.Examples.completing_first_does_not_unwind_second' depends on axioms: [propext]
+'PerlLocal.Examples.cancellation_unwinds_only_delivered_task' depends on axioms: [propext]
+'PerlLocal.Examples.naive_global_slot_selects_wrong_value_for_first_task' does not depend on any axioms
+'PerlLocal.Examples.binding_isolation_does_not_imply_shared_reference_value_isolation' does not depend on any axioms
+'PerlLocal.HashLocal.editing_view_matches_effective_entry_write' depends on axioms: [propext, Quot.sound]
+'PerlLocal.HashLocal.view_edits_refine_sequential_edits' depends on axioms: [propext, Quot.sound]
+'PerlLocal.HashLocal.view_edit_does_not_change_saved_target' depends on axioms: [propext]
+'PerlLocal.HashLocal.edits_preserve_target_identity' does not depend on any axioms
+'PerlLocal.HashLocal.edits_preserve_saved_binding' depends on axioms: [propext]
+'PerlLocal.HashLocal.dropping_view_matches_sequential_saved_binding_restoration' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.HashLocal.radix_put_implements_entry_redirection' depends on axioms: [propext]
+'PerlLocal.HashLocal.nested_path_rebinding_does_not_retarget_restoration' does not depend on any axioms
+'PerlLocal.HashLocal.hash_entry_observations' depends on axioms: [propext]
+'PerlLocal.write_here' depends on axioms: [propext]
+'PerlLocal.write_elsewhere' depends on axioms: [propext]
+'PerlLocal.suspend_keeps_binding' does not depend on any axioms
+'PerlLocal.resume_keeps_binding' depends on axioms: [propext]
+'PerlLocal.suspension_round_trip' depends on axioms: [propext]
+'PerlLocal.suspension_preserves_read' depends on axioms: [propext]
+'PerlLocal.local_selects_next_cell' depends on axioms: [propext]
+'PerlLocal.local_preserves_other_binding' depends on axioms: [propext]
+'PerlLocal.local_preserves_preexisting_reference' depends on axioms: [propext]
+'PerlLocal.normal_exit_restores_binding' does not depend on any axioms
+'PerlLocal.restored_scope_keeps_current_store' does not depend on any axioms
+'PerlLocal.exceptional_exit_restores_binding' does not depend on any axioms
+'PerlLocal.unwind_nested' does not depend on any axioms
+'PerlLocal.unwind_does_not_change_captured_references' does not depend on any axioms
+'PerlLocal.scheduling_preserves_other_task' depends on axioms: [propext]
+'PerlLocal.scheduling_preserves_base' depends on axioms: [propext]
+'PerlLocal.scheduling_preserves_other_binding' depends on axioms: [propext]
+'PerlLocal.waking_preserves_other_task' depends on axioms: [propext]
+'PerlLocal.cancellation_preserves_other_task' depends on axioms: [propext]
+'PerlLocal.cancellation_delivery_keeps_store' depends on axioms: [propext]
+'PerlLocal.other_interleavings_preserve_task' depends on axioms: [propext]
+'PerlLocal.step_outside_writes' depends on axioms: [propext, Quot.sound]
+'PerlLocal.other_read_unchanged_when_writes_miss' depends on axioms: [propext, Quot.sound]
+'PerlLocal.single_active_slot_obstruction' does not depend on any axioms
+'PerlLocal.Materialization.one_slot_write_changes_at_most_one' depends on axioms: [propext, Quot.sound]
+'PerlLocal.Materialization.installation_work_bound' depends on axioms: [propext, Quot.sound]
+'PerlLocal.Materialization.count_all_true' depends on axioms: [propext]
+'PerlLocal.Materialization.count_all_false' depends on axioms: [propext]
+'PerlLocal.Materialization.fully_different_views_require_linear_installation' depends on axioms: [propext, Quot.sound]
+'PerlLocal.Materialization.nonempty_callback_replay_is_not_silent' depends on axioms: [propext, Quot.sound]
+'PerlLocal.Places.all_aliases_to_container_see_local_element' depends on axioms: [propext]
+'PerlLocal.Places.unrelated_place_keeps_binding' depends on axioms: [propext]
+'PerlLocal.Places.local_deletion_is_visible_through_container_alias' depends on axioms: [propext]
+'PerlLocal.Places.old_element_reference_does_not_follow_redirection' depends on axioms: [propext]
+'PerlLocal.Places.restored_element_keeps_alias_write' depends on axioms: [propext]
+'PerlLocal.Switching.selection_keeps_all_views' does not depend on any axioms
+'PerlLocal.Switching.selection_keeps_pending_cleanups' does not depend on any axioms
+'PerlLocal.Switching.selection_runs_no_provider_callbacks' does not depend on any axioms
+'PerlLocal.Switching.arbitrary_switches_preserve_continuations' does not depend on any axioms
+'PerlLocal.Switching.arbitrary_switches_run_no_callbacks' does not depend on any axioms
+'PerlLocal.Switching.switch_work_independent_of_view_size' depends on axioms: [propext]
+'PerlLocal.Views.get_put_here' depends on axioms: [propext]
+'PerlLocal.Views.get_put_elsewhere' depends on axioms: [propext]
+'PerlLocal.Views.put_only_copies_key_path' depends on axioms: [propext]
+'PerlLocal.Views.lookup_visits_at_most_key_path' depends on axioms: [propext, Quot.sound]
+'PerlLocal.Views.bounded_update' depends on axioms: [propext, Quot.sound]
+'PerlLocal.Views.bounded_lookup' depends on axioms: [propext, Quot.sound]
+'PerlLocal.Views.total_sparse_view_growth' depends on axioms: [propext, Quot.sound]

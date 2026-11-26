@@ -1,0 +1,80 @@
+# Full-scope `local` audit
+
+The target is ordinary pure Perl. Public language manuals and independently
+run Perl 5.44.0 programs are evidence; no interpreter implementation was read.
+The runtime architecture is free to differ from existing C machinery. New
+async/generator sharing and cancellation rules are not inferred from Perl's
+sequential behavior.
+
+| Target or obligation | Independent evidence | Current checked coverage / remaining work |
+|---|---|---|
+| Package scalar, nesting, called subroutine visibility | 001, 002 | Scalar kernel and universal binding/call laws; no source elaborator |
+| Old scalar reference, escaped temporary, alias mutation | 001, 003 | Checked scalar steps and store-preserving restoration |
+| Initializer order and effects | 004 | Explicit elaboration agrees with observation; initializer evaluation/await is not modeled |
+| Any nested ordinary hash element through container aliases | 101, 113 | Canonical object+key model and one-local finite-edit refinement; general path evaluation not modeled |
+| Deletion, replacement and preexisting/absent keys | 101, 102 | Entry/tombstone and saved-binding refinement; no blanket promise for all version-sensitive absence cases |
+| Array element, shape change, negative indices | 103 | Observation only; actual reindex/length/restore rules need a provider, not merely renamed keys |
+| Whole array/hash and preexisting aggregate references | 104 | Observation only; container identity/version refinement remains open |
+| Array/hash slices and scalar/list RHS context | 109 | Observation only; member evaluation order, partial failure and batch cleanup remain open |
+| Conditional/symbolic lvalues and prohibited hard-ref forms | 110 plus public manual | Restrictions observed; no general lvalue evaluator |
+| Whole glob vs selected-slot aliasing | 105 | Place vocabulary only; symbol/slot identity and lookup-cache refinement remain open |
+| Magical special variables and magic retention/stripping | 106, 112 plus public manual | Observations only; each provider must preserve its own effects and rejection behavior |
+| Tied scalar/element callbacks | 107, 108 | Observable replay obstruction checked; full callback/access/save/restore semantics not modeled |
+| Whole tied aggregate caveats | Public perlsub/perltie warning | Not specified as a generic working localizer; investigate version/dialect before promising behavior |
+| Child process environment | 111 | Observation only; task-specific environment construction vs shared process environment needs a contract |
+| Await/yield/resume with retained locals | Lean examples | Checked candidate async semantics; ordinary Perl has no built-in async oracle here |
+| Exception/cancel restoration | 003 plus Lean | Normal/exception binding laws; cancellation delivers whole-task unwind only, not catch/finally/DESTROY |
+| Generator resume under another caller, close/drop | User requirement | Captured vs rebased dynamic parent and abandonment cleanup remain explicit open obligations |
+| Efficient selector and sparse views | Lean `Switching`, `Views`, `Materialization` | Checked RAM/path bounds and a materialization lower bound; no implementation benchmark |
+
+All 17 committed probes have exact source/executable digests, stdout/stderr
+bytes and status in `evidence/perl-5.44.0.json`. Cases 001-004 and 113 have
+executable Lean observation comparisons; that number is deliberately not
+reported as seventeen formalized target classes.
+
+## Scope comes from the language, not an arbitrary list of builtins
+
+The manual describes `local` as an lvalue modifier, not merely a declaration.
+Targets include package variables, aggregate elements and slices, certain
+conditional/symbolic lvalues, and symbol-table entries. Localizing an element
+restores the saved entry by its captured container/selector, which can recreate
+an element or extend an array after structural edits. Preserving scalar values
+alone is therefore insufficient.
+
+Special variables retain effects associated with their magic, with documented
+exceptions and read-only restrictions. User-defined ties can expose FETCH,
+STORE, EXISTS and DELETE calls. Replaying those on scheduler switches can add
+output or other effects that do not belong to the Perl computation.
+
+The recorded tied-scalar case also shows why a plain-cell law cannot be
+silently generalized: reading through a pre-local tied reference can affect
+which value the version restores. That is a versioned observation, not a
+universal rule chosen for the new core. Whole tied aggregates are explicitly
+qualified by the standard documentation.
+
+## Provider refinement checklist
+
+For each family, formalize:
+
+1. How lvalue evaluation captures a canonical target and supplies RHS context.
+2. What entry records: identity, existence, attributes/magic and restoration key.
+3. Which aliases follow the current view and which retain an old direct target.
+4. How assignment, deletion, resizing, iteration and parent rebinding interact.
+5. What callbacks/effects occur on entry, access, successful exit and failure.
+6. What may suspend, and which pending action survives suspension exactly once.
+7. What concurrent base changes are visible or conflict with restoration.
+8. What work is charged to lookup/localization/unwind rather than switching.
+
+A generic provider parameter is a useful interface, but its laws are proof
+obligations. Adding a `special` or `arrayElement` constructor is not evidence
+that the corresponding provider meets them.
+
+## Public sources
+
+- [Perl 5.44 perlsub: temporary values](https://perldoc.perl.org/5.44.0/perlsub#Temporary-Values-via-local())
+- [Perl 5.44 perlfunc: local](https://perldoc.perl.org/5.44.0/functions/local)
+- [Perl 5.44 perltie](https://perldoc.perl.org/5.44.0/perltie)
+- [Perl 5.44 perlvar](https://perldoc.perl.org/5.44.0/perlvar)
+
+The installed public POD for these versions was read as language documentation.
+It was not followed into runtime source or XS internals.

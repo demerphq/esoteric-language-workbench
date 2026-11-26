@@ -1,5 +1,13 @@
 # esoteric-language-workbench
 
+On branch `codex/perl-formal-semantics`, the active Codex project is
+[`formal/`](formal/README.md): ordinary Perl's `local`, asynchronous
+continuations, sparse state views and Lean-checked proof obligations.
+Start with [the model](formal/docs/MODEL.md) and
+[coverage](formal/docs/COVERAGE.md). `make formal-test formal-oracle
+formal-review` checks it and builds `build/perl-local-async.html`.
+The original workbench below remains reference material. Ruperl is paused.
+
 A template for building a programming language with an AI agent as the
 builder and a person as the designer. It captures the process that built
 [a64-slight](https://github.com/pmmc-labs/a64-slight): a Lisp on an actor

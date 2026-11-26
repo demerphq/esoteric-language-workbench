@@ -1,5 +1,9 @@
 # [name]
 
+> On `codex/perl-formal-semantics`, use `AGENTS.md` and `formal/README.md`.
+> The template below describes the original calculator and is retained as
+> reference; its approval/model-tier gates do not govern this Codex study.
+
 [One paragraph: what the language is, what it runs on, what the compiler
 is written in and what it should become. Two or three sentences.]
 

@@ -111,6 +111,13 @@
          "source" : "112-readonly-magic.pl",
          "stderr_base64" : "",
          "stdout_base64" : "cmVhZG9ubHktcmVqZWN0ZWQKb25lCg=="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "e469748ee5dc5502fee1f3bf4b78e6198d25a6999aa980c90c9b9733480133a3",
+         "source" : "113-nested-path-rebinding.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "MzB8OTkKMTF8YWJzZW50fDUwfDk5fDExfDIwCg=="
       }
    ],
    "format" : 1,

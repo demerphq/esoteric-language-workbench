@@ -43,6 +43,19 @@ theorem get_put_here (tree : Tree α) (key : List Bool) (value : α) :
   | cons bit rest ih =>
       cases bit <;> cases tree <;> simp [get, put, ih]
 
+theorem get_put_elsewhere (tree : Tree α) (key other : List Bool) (value : α)
+    (different : key ≠ other) : get (put tree key value) other = get tree other := by
+  induction key generalizing tree other with
+  | nil =>
+      cases other with
+      | nil => exact False.elim (different rfl)
+      | cons bit rest => cases bit <;> cases tree <;> simp [get, put]
+  | cons bit rest ih =>
+      cases other with
+      | nil => cases bit <;> cases tree <;> rfl
+      | cons otherBit otherRest =>
+          cases bit <;> cases otherBit <;> cases tree <;> simp_all [get, put]
+
 theorem put_only_copies_key_path (tree : Tree α) (key : List Bool) :
     newNodes tree key = key.length + 1 := by
   induction key generalizing tree with
@@ -71,5 +84,29 @@ theorem bounded_lookup (tree : Tree α) (key : List Bool) (width : Nat)
     (bounded : key.length ≤ width) : getCost tree key ≤ width + 1 := by
   have path := lookup_visits_at_most_key_path tree key
   omega
+
+def updateMany : Tree α → List (List Bool × α) → Tree α
+  | tree, [] => tree
+  | tree, (key, value) :: rest => updateMany (put tree key value) rest
+
+def totalNewNodes : Tree α → List (List Bool × α) → Nat
+  | _, [] => 0
+  | tree, (key, value) :: rest => newNodes tree key + totalNewNodes (put tree key value) rest
+
+/-- K bounded-width localizations construct at most K*(W+1) nodes,
+regardless of total store size or the size of unreachable/unmodified graphs. -/
+theorem total_sparse_view_growth (tree : Tree α) (updates : List (List Bool × α))
+    (width : Nat) (bounded : ∀ pair ∈ updates, pair.1.length ≤ width) :
+    totalNewNodes tree updates ≤ updates.length * (width + 1) := by
+  induction updates generalizing tree with
+  | nil => simp [totalNewNodes]
+  | cons pair rest ih =>
+      obtain ⟨key, value⟩ := pair
+      have here := bounded_update tree key width (bounded (key, value) (by simp))
+      have tail := ih (put tree key value) (by
+        intro pair member
+        exact bounded pair (List.mem_cons_of_mem (key, value) member))
+      simp only [totalNewNodes, List.length_cons, Nat.succ_mul]
+      omega
 
 end PerlLocal.Views
