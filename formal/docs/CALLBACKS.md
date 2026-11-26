@@ -58,6 +58,9 @@ Source probe 107 now has an executable model comparison; new probes 115-117
 cover preparation/install failures, several nested cleanup failures,
 before/after mutation, existing undef, and nesting the same key twice.
 Their output includes callback order, final exception and backend state.
+Probe 118 adds eight cases where both installation and restoration throw:
+present/absent keys crossed with before/after mutation at both stages. The
+model reproduces all eight outputs, including state changes that survive throws.
 
 `nested_cleanup_handlers_flatten_in_lifo_order` proves that nested cleanup
 handlers compose in reverse-localization order, including repeated keys.
@@ -87,6 +90,50 @@ records or arbitrary suffixes with preexisting history. The intermediate
 `Finishes` relation supports backward simulation; it is not a claim that an
 unfinished callback will in fact return. Arbitrary source-level Perl callback
 behavior and elaboration into this machine still need their own refinement.
+
+## Deriving restoration from localization
+
+`Localization.lean` removes the supplied-cleanup-list assumption for the
+explicit `localize` protocol. `localization_execution_builds_restoration`
+classifies every completed protocol history as one of:
+
+- Preparation rejected: EXISTS failed or returned an invalid typed reply,
+  or FETCH after reported presence failed or returned an invalid typed reply.
+  No installation, body or restoration belongs to this scope's history.
+- Preparation completed: absence records EXISTS false without FETCH; presence
+  records EXISTS true followed by the fetched saved value, including undef.
+  The remaining history satisfies `InstallationTrace`.
+
+`InstallationTrace` identifies installation at the first completion and this
+scope's saved-entry restoration at the last completion. If installation
+returns, the history between them is an execution of the arbitrary body. If
+installation throws, that middle history is empty and its outcome is the
+installation error. A restoration error overrides that outcome. Request
+payloads need not be unique: the body can issue the same STORE or nest another
+localization of the same key. The positional decomposition preserves these
+distinct occurrences.
+
+The characterization is exact at the protocol level: converse theorems build
+an `Executes` witness from any characterized history. Generic composition and
+decomposition laws for `after` split or join body and handler histories at the
+body's actual outcome. Thus an inner preparation failure or cleanup error can
+flow into an already armed outer handler; proving an inner early exit does not
+discard outer obligations.
+The converse does not promise that any particular provider can realize every
+classified history; the machine theorem concerns the history it actually ran.
+
+`suspended_localization_has_actual_restoration` combines this characterization
+with the machine bridge. Its input is an actual terminating run of `localize`,
+under any finite administrative schedule, rather than a supplied pending
+restoration sequence. The resulting preparation/body/restoration segments
+are segments of that run's completion history. Backend effects remain in the
+full machine trace and in the schedule-erasure theorem; the completion
+projection is not a separate proof of all callback effects.
+
+Typed invalid replies are interface errors of this model, not statements
+about Perl truthiness or scalar undef. These results establish composition of
+the independently written full-method protocol; they do not yet establish a
+parser/elaborator for arbitrary Perl source or reentrant provider internals.
 
 ## Boundaries that remain explicit
 

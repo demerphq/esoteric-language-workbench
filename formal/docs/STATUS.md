@@ -8,10 +8,10 @@ A package-stash-only model is insufficient.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 114 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 126 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 41 build jobs,
-21 live ordinary Perl 5.44.0 probes and eleven executable model comparisons.
+are used. `make formal-test formal-oracle formal-review` passes: 43 build jobs,
+22 live ordinary Perl 5.44.0 probes and twelve executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
 The scalar operational kernel covers dynamic binding, aliases, suspend/resume,
@@ -59,8 +59,23 @@ comparisons. She found no blockers and made no development edits.
 
 ## Next obligations
 
-Source-level creation of the pending cleanup sequence and general reentrant
-Perl callback elaboration still need refinement. Administrative suspension is
+The explicit protocol now derives restoration directly from `localize`.
+`Localization` proves an exact trace characterization in both directions:
+failed preparation arms no cleanup for this entry; successful preparation
+captures absence or the fetched value; installation failure skips the body
+but still restores; successful installation runs an arbitrary body followed
+by saved restoration. Generic `after` laws split/rejoin body and handler
+histories, allowing nested scopes and repeated request payloads. The public
+suspended-run theorem applies to the actual trace, not a supplied cleanup list.
+Independent probe 118 crosses present/absent entries with failures before/after
+both installation and restoration, matching all eight model outputs and
+retained-mutation states. The restoration error wins in all eight cases.
+Astra-high accepted this checkpoint, reproducing all 126 audited proofs,
+22 live probes and twelve model comparisons. Her independent recapture
+matched every stored evidence row. She made no development edits.
+
+Arbitrary Perl source elaboration and general reentrant provider execution
+still need refinement. Administrative suspension is
 modeled inside callbacks; cancellation delivery there needs an explicit policy
 and proof. The scalar whole-task cancellation rule cannot replace an active
 callback frame indiscriminately.

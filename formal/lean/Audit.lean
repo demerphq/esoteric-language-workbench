@@ -12,6 +12,8 @@ import PerlLocal
 #print axioms PerlLocal.ArrayLocal.restoration_uses_current_selector
 #print axioms PerlLocal.ArrayLocal.positive_index_restore_after_shift
 #print axioms PerlLocal.ArrayLocal.negative_index_is_rebased_after_growth
+#print axioms PerlLocal.Callbacks.execution_after_decomposes
+#print axioms PerlLocal.Callbacks.executions_compose_after
 #print axioms PerlLocal.Callbacks.administrative_suspension_refines_uninterrupted_execution
 #print axioms PerlLocal.Callbacks.pause_keeps_active_callback
 #print axioms PerlLocal.Callbacks.paused_ticks_do_not_replay_effects
@@ -72,6 +74,14 @@ import PerlLocal
 #print axioms PerlLocal.step_outside_writes
 #print axioms PerlLocal.other_read_unchanged_when_writes_miss
 #print axioms PerlLocal.single_active_slot_obstruction
+#print axioms PerlLocal.Localization.restoration_execution_is_single
+#print axioms PerlLocal.Localization.restoration_completion_executes
+#print axioms PerlLocal.Localization.installation_execution_has_armed_restoration
+#print axioms PerlLocal.Localization.installation_trace_executes
+#print axioms PerlLocal.Localization.localization_execution_builds_restoration
+#print axioms PerlLocal.Localization.localization_trace_executes
+#print axioms PerlLocal.Localization.failed_installation_has_only_restoration
+#print axioms PerlLocal.Localization.suspended_localization_has_actual_restoration
 #print axioms PerlLocal.Materialization.one_slot_write_changes_at_most_one
 #print axioms PerlLocal.Materialization.installation_work_bound
 #print axioms PerlLocal.Materialization.count_all_true
@@ -108,6 +118,8 @@ import PerlLocal
 #print axioms PerlLocal.TiedHash.effect_before_yield_then_throw_is_not_replayed
 #print axioms PerlLocal.TiedHash.nested_same_key_restores_each_saved_value
 #print axioms PerlLocal.TiedHash.inner_install_failure_restores_inner_and_outer_saved_values
+#print axioms PerlLocal.TiedHash.competing_install_and_restore_failures_skip_body
+#print axioms PerlLocal.TiedHash.competing_failures_preserve_completed_mutations
 #print axioms PerlLocal.Views.get_put_here
 #print axioms PerlLocal.Views.get_put_elsewhere
 #print axioms PerlLocal.Views.put_only_copies_key_path

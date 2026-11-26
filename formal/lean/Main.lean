@@ -74,3 +74,5 @@ def main : IO Unit := do
   IO.print TiedHash.cleanupObservations
   IO.print "117-tied-same-key-nesting.pl\n"
   IO.print TiedHash.sameKeyObservations
+  IO.print "118-tied-install-and-restore-fail.pl\n"
+  IO.print TiedHash.competingFailureObservations

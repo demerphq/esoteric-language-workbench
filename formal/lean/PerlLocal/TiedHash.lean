@@ -363,4 +363,39 @@ def sameKeyObservations : String :=
   cleanupLine "before" (sameKeyCase severalFailures) ++
   cleanupLine "install" (sameKeyCase [fault (.store "x" (.bytes "e")) .before "inner-install"])
 
+def competingFailures (present : Bool) (installPoint restorePoint : FailurePoint) : Work :=
+  let key := if present then "x" else "z"
+  let cleanup := if present then Request.store key (.bytes "a") else .delete key
+  run 48 provider (begin { standardState with failures := [
+    fault (.store key (.bytes "b")) installPoint "install",
+    fault cleanup restorePoint "restore"] } (localize key (.bytes "b") body))
+
+theorem competing_install_and_restore_failures_skip_body
+    (present : Bool) (installPoint restorePoint : FailurePoint) :
+    let work := competingFailures present installPoint restorePoint
+    effects work = (if present then "Ex Fx Sx=b Sx=a " else "Ez Sz=b Dz ") ∧
+      result work = some (.thrown "restore") := by
+  cases present <;> cases installPoint <;> cases restorePoint <;> decide
+
+theorem competing_failures_preserve_completed_mutations
+    (present : Bool) (installPoint restorePoint : FailurePoint) :
+    let original := if present then some (.bytes "a") else none
+    let work := competingFailures present installPoint restorePoint
+    work.state.entries (if present then "x" else "z") =
+      if restorePoint = .after then original
+      else if installPoint = .after then some (.bytes "b") else original := by
+  cases present <;> cases installPoint <;> cases restorePoint <;> decide
+
+def failurePointText : FailurePoint → String
+  | .before => "before"
+  | .after => "after"
+
+def competingFailureObservations : String := String.join <|
+  [true, false].flatMap fun present =>
+    [FailurePoint.before, .after].flatMap fun installPoint =>
+      [FailurePoint.before, .after].map fun restorePoint =>
+        let key := if present then "x" else "z"
+        preparationLine s!"{key}-{failurePointText installPoint}-{failurePointText restorePoint}"
+          key (competingFailures present installPoint restorePoint)
+
 end PerlLocal.TiedHash

@@ -20,7 +20,7 @@ sequential behavior.
 | Conditional/symbolic lvalues and prohibited hard-ref forms | 110 plus public manual | Restrictions observed; no general lvalue evaluator |
 | Whole glob vs selected-slot aliasing | 105 | Place vocabulary only; symbol/slot identity and lookup-cache refinement remain open |
 | Magical special variables and magic retention/stripping | 106, 112 plus public manual | Observations only; each provider must preserve its own effects and rejection behavior |
-| Full-method tied hash element callbacks | 107, 115-117 | Resumable save/install/restore protocol; nested failures and actual-trace cleanup adequacy across suspension; arbitrary Perl callback elaboration remains open |
+| Full-method tied hash element callbacks | 107, 115-118 | Exact explicit-protocol trace characterization; restoration derived from localize, nested failures and actual-trace adequacy across suspension; arbitrary Perl callback elaboration remains open |
 | Tied scalar callbacks and missing-method fallbacks | 108 plus public manual | Observable replay obstruction and versioned scalar evidence; no general scalar/fallback refinement |
 | Whole tied aggregate caveats | Public perlsub/perltie warning | Not specified as a generic working localizer; investigate version/dialect before promising behavior |
 | Child process environment | 111 | Observation only; task-specific environment construction vs shared process environment needs a contract |
@@ -29,10 +29,10 @@ sequential behavior.
 | Generator resume under another caller, close/drop | User requirement | Captured vs rebased dynamic parent and abandonment cleanup remain explicit open obligations |
 | Efficient selector and sparse views | Lean `Switching`, `Views`, `Materialization` | Checked RAM/path bounds and a materialization lower bound; no implementation benchmark |
 
-All 21 committed probes have exact source/executable digests, stdout/stderr
-bytes and status in `evidence/perl-5.44.0.json`. Cases 001-004, 103, 107, 113-117
-have eleven executable Lean observation comparisons; that number is deliberately
-not reported as twenty-one formalized target classes.
+All 22 committed probes have exact source/executable digests, stdout/stderr
+bytes and status in `evidence/perl-5.44.0.json`. Cases 001-004, 103, 107, 113-118
+have twelve executable Lean observation comparisons; that number is deliberately
+not reported as twenty-two formalized target classes.
 
 ## Scope comes from the language, not an arbitrary list of builtins
 

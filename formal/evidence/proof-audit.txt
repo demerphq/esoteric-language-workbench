@@ -9,6 +9,8 @@
 'PerlLocal.ArrayLocal.restoration_uses_current_selector' depends on axioms: [propext, Quot.sound]
 'PerlLocal.ArrayLocal.positive_index_restore_after_shift' does not depend on any axioms
 'PerlLocal.ArrayLocal.negative_index_is_rebased_after_growth' does not depend on any axioms
+'PerlLocal.Callbacks.execution_after_decomposes' depends on axioms: [propext]
+'PerlLocal.Callbacks.executions_compose_after' does not depend on any axioms
 'PerlLocal.Callbacks.administrative_suspension_refines_uninterrupted_execution' depends on axioms: [propext]
 'PerlLocal.Callbacks.pause_keeps_active_callback' does not depend on any axioms
 'PerlLocal.Callbacks.paused_ticks_do_not_replay_effects' depends on axioms: [propext]
@@ -70,6 +72,14 @@
 'PerlLocal.step_outside_writes' depends on axioms: [propext, Quot.sound]
 'PerlLocal.other_read_unchanged_when_writes_miss' depends on axioms: [propext, Quot.sound]
 'PerlLocal.single_active_slot_obstruction' does not depend on any axioms
+'PerlLocal.Localization.restoration_execution_is_single' does not depend on any axioms
+'PerlLocal.Localization.restoration_completion_executes' does not depend on any axioms
+'PerlLocal.Localization.installation_execution_has_armed_restoration' depends on axioms: [propext]
+'PerlLocal.Localization.installation_trace_executes' does not depend on any axioms
+'PerlLocal.Localization.localization_execution_builds_restoration' depends on axioms: [propext]
+'PerlLocal.Localization.localization_trace_executes' depends on axioms: [propext]
+'PerlLocal.Localization.failed_installation_has_only_restoration' does not depend on any axioms
+'PerlLocal.Localization.suspended_localization_has_actual_restoration' depends on axioms: [propext, Quot.sound]
 'PerlLocal.Materialization.one_slot_write_changes_at_most_one' depends on axioms: [propext, Quot.sound]
 'PerlLocal.Materialization.installation_work_bound' depends on axioms: [propext, Quot.sound]
 'PerlLocal.Materialization.count_all_true' depends on axioms: [propext]
@@ -106,6 +116,8 @@
 'PerlLocal.TiedHash.effect_before_yield_then_throw_is_not_replayed' depends on axioms: [propext]
 'PerlLocal.TiedHash.nested_same_key_restores_each_saved_value' depends on axioms: [propext]
 'PerlLocal.TiedHash.inner_install_failure_restores_inner_and_outer_saved_values' depends on axioms: [propext]
+'PerlLocal.TiedHash.competing_install_and_restore_failures_skip_body' depends on axioms: [propext]
+'PerlLocal.TiedHash.competing_failures_preserve_completed_mutations' depends on axioms: [propext]
 'PerlLocal.Views.get_put_here' depends on axioms: [propext]
 'PerlLocal.Views.get_put_elsewhere' depends on axioms: [propext]
 'PerlLocal.Views.put_only_copies_key_path' depends on axioms: [propext]

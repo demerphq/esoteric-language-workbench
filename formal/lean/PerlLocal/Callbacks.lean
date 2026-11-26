@@ -40,6 +40,51 @@ inductive Executes (Request Reply Error Event Outcome : Type) :
       Executes _ _ _ _ _ (failure error) history outcome →
       Executes _ _ _ _ _ (.call request success failure) ((request, .raised error) :: history) outcome
 
+/-- A completed composition splits its actual history at the body outcome.
+No arbitrary completion witness replaces either observed segment. -/
+theorem execution_after_decomposes
+    (program : Script Request Reply Error Event Outcome)
+    (continuation : Outcome → Script Request Reply Error Event Outcome)
+    (history : List (Request × Completion Reply Error)) (final : Outcome)
+    (execution : Executes Request Reply Error Event Outcome
+      (after program continuation) history final) :
+    ∃ beforeHistory afterHistory middle, history = beforeHistory ++ afterHistory ∧
+      Executes Request Reply Error Event Outcome program beforeHistory middle ∧
+      Executes Request Reply Error Event Outcome (continuation middle) afterHistory final := by
+  induction program generalizing history final with
+  | halt outcome => exact ⟨[], history, outcome, rfl, .halt outcome, execution⟩
+  | emit event next ih =>
+      cases execution with
+      | emit _ _ _ _ rest =>
+          obtain ⟨beforeHistory, afterHistory, middle, split, body, cleanup⟩ := ih _ _ rest
+          exact ⟨beforeHistory, afterHistory, middle, split, .emit _ _ _ _ body, cleanup⟩
+  | call request success failure successIH failureIH =>
+      cases execution with
+      | returned _ _ _ reply history final rest =>
+          obtain ⟨beforeHistory, afterHistory, middle, split, body, cleanup⟩ := successIH reply _ _ rest
+          exact ⟨(request, .returned reply) :: beforeHistory, afterHistory, middle,
+            by simp [split], .returned _ _ _ _ _ _ body, cleanup⟩
+      | raised _ _ _ error history final rest =>
+          obtain ⟨beforeHistory, afterHistory, middle, split, body, cleanup⟩ := failureIH error _ _ rest
+          exact ⟨(request, .raised error) :: beforeHistory, afterHistory, middle,
+            by simp [split], .raised _ _ _ _ _ _ body, cleanup⟩
+
+theorem executions_compose_after
+    (program : Script Request Reply Error Event Outcome)
+    (continuation : Outcome → Script Request Reply Error Event Outcome)
+    (beforeHistory afterHistory : List (Request × Completion Reply Error)) (middle final : Outcome)
+    (body : Executes Request Reply Error Event Outcome program beforeHistory middle)
+    (cleanup : Executes Request Reply Error Event Outcome (continuation middle) afterHistory final) :
+    Executes Request Reply Error Event Outcome (after program continuation)
+      (beforeHistory ++ afterHistory) final := by
+  induction body with
+  | halt => exact cleanup
+  | emit event next history outcome body ih => exact .emit _ _ _ _ (ih cleanup)
+  | returned request success failure reply history outcome body ih =>
+      exact .returned _ _ _ _ _ _ (ih cleanup)
+  | raised request success failure error history outcome body ih =>
+      exact .raised _ _ _ _ _ _ (ih cleanup)
+
 inductive Result (Code Reply Error : Type) where
   | more (code : Code)
   | returned (reply : Reply)

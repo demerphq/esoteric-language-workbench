@@ -48,6 +48,7 @@ name lookup in the package stash covers element localization.
 | `Materialization` | N independent differing singleton slots require at least N slot writes to install; replayed observable callbacks cannot be silent | A lower bound for that representation, not impossibility of async `local` |
 | `Callbacks` | Arbitrary finite administrative suspension preserves full machine state and effects; terminating actual traces satisfy the request/completion protocol | Deterministic explicit provider state/input; no arbitrary-source elaboration or cancellation delivery inside callbacks |
 | `TiedHash` | Full-method entry save/install/restore, nested cleanup composition; actual terminating cleanup traces preserve request order and final error across suspension | One provider family, not arbitrary magic or concurrent shared-state refinement; see CALLBACKS |
+| `Localization` | Exact preparation/install/body/restoration trace characterization of the explicit tied-hash protocol, lifted to actual suspended executions | Does not start with a supplied cleanup list; still not arbitrary Perl source elaboration or reentrant-provider refinement |
 | `Examples` | Two overlapping local scopes resume out of global-stack order; normal/exception/cancellation binding behavior; counterexamples | Async cases specify a candidate extension, not behavior observed in a built-in Perl async implementation |
 
 Scalar restoration selects the saved binding against the **current** store. It

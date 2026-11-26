@@ -146,6 +146,13 @@
          "source" : "117-tied-same-key-nesting.pl",
          "stderr_base64" : "",
          "stdout_base64" : "Ym9keTogRXggRnggU3g9YiBFeCBGeCBTeD1lIEV6IFN6PXYgRXkgRnkgU3k9ZCBib2R5IFN5PWMgRHogU3g9YiBTeD1hIGVuZD1ib2R5IHg9YSB5PWMgej1hYnNlbnQKYmVmb3JlOiBFeCBGeCBTeD1iIEV4IEZ4IFN4PWUgRXogU3o9diBFeSBGeSBTeT1kIGJvZHkgU3k9YyBEeiBTeD1iIFN4PWEgZW5kPXJlc3RvcmUteCB4PWIgeT1kIHo9dgppbnN0YWxsOiBFeCBGeCBTeD1iIEV4IEZ4IFN4PWUgU3g9YiBTeD1hIGVuZD1pbm5lci1pbnN0YWxsIHg9YSB5PWMgej1hYnNlbnQK"
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "b96fcdbc6caaf1c5f9ace83e45847b43e24418278c90df2104dc5f303179a550",
+         "source" : "118-tied-install-and-restore-fail.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "eC1iZWZvcmUtYmVmb3JlOiBFeCBGeCBTeD1iIFN4PWEgZW5kPXJlc3RvcmUgeD1hCngtYmVmb3JlLWFmdGVyOiBFeCBGeCBTeD1iIFN4PWEgZW5kPXJlc3RvcmUgeD1hCngtYWZ0ZXItYmVmb3JlOiBFeCBGeCBTeD1iIFN4PWEgZW5kPXJlc3RvcmUgeD1iCngtYWZ0ZXItYWZ0ZXI6IEV4IEZ4IFN4PWIgU3g9YSBlbmQ9cmVzdG9yZSB4PWEKei1iZWZvcmUtYmVmb3JlOiBFeiBTej1iIER6IGVuZD1yZXN0b3JlIHo9YWJzZW50CnotYmVmb3JlLWFmdGVyOiBFeiBTej1iIER6IGVuZD1yZXN0b3JlIHo9YWJzZW50CnotYWZ0ZXItYmVmb3JlOiBFeiBTej1iIER6IGVuZD1yZXN0b3JlIHo9Ygp6LWFmdGVyLWFmdGVyOiBFeiBTej1iIER6IGVuZD1yZXN0b3JlIHo9YWJzZW50Cg=="
       }
    ],
    "format" : 1,
