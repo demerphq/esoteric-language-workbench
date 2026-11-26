@@ -16,3 +16,5 @@ import PerlLocal.HashScopes
 import PerlLocal.HashScopeExamples
 import PerlLocal.HashAllocation
 import PerlLocal.AllocationExamples
+import PerlLocal.HashPaths
+import PerlLocal.PathExamples

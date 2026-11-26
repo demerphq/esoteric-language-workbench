@@ -93,6 +93,11 @@ import PerlLocal
 #print axioms PerlLocal.HashLocal.radix_put_implements_entry_redirection
 #print axioms PerlLocal.HashLocal.nested_path_rebinding_does_not_retarget_restoration
 #print axioms PerlLocal.HashLocal.hash_entry_observations
+#print axioms PerlLocal.HashPaths.aliases_resolve_same_target
+#print axioms PerlLocal.HashPaths.resolved_path_installs_captured_target
+#print axioms PerlLocal.HashPaths.resolved_path_localization_preserves_allocation
+#print axioms PerlLocal.HashPaths.resolved_path_restoration_does_not_rewalk_parents
+#print axioms PerlLocal.HashPaths.path_work_bounded_by_depth
 #print axioms PerlLocal.HashScopeExamples.nested_delete_and_reinsert_preserves_captured_cells
 #print axioms PerlLocal.HashScopeExamples.leaving_nested_scopes_keeps_mutations_and_unrelated_binding
 #print axioms PerlLocal.HashScopeExamples.later_assignment_uses_restored_cell
@@ -153,6 +158,9 @@ import PerlLocal
 #print axioms PerlLocal.Materialization.count_all_false
 #print axioms PerlLocal.Materialization.fully_different_views_require_linear_installation
 #print axioms PerlLocal.Materialization.nonempty_callback_replay_is_not_silent
+#print axioms PerlLocal.PathExamples.initial_path_heap_is_well_formed
+#print axioms PerlLocal.PathExamples.deep_localization_resolves_original_container
+#print axioms PerlLocal.PathExamples.parent_rebinding_does_not_retarget_real_path_scope
 #print axioms PerlLocal.Places.all_aliases_to_container_see_local_element
 #print axioms PerlLocal.Places.unrelated_place_keeps_binding
 #print axioms PerlLocal.Places.local_deletion_is_visible_through_container_alias

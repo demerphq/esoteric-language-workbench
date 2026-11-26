@@ -5,6 +5,7 @@ import PerlLocal.TiedHash
 import PerlLocal.AggregateViews
 import PerlLocal.HashScopeExamples
 import PerlLocal.AllocationExamples
+import PerlLocal.PathExamples
 
 open PerlLocal PerlLocal.Examples
 
@@ -86,3 +87,5 @@ def main : IO Unit := do
   IO.print HashScopeExamples.observations
   IO.print "121-hash-allocation-and-captured-cells.pl\n"
   IO.print AllocationExamples.observations
+  IO.print "122-deep-hash-path-rebinding.pl\n"
+  IO.print PathExamples.observations

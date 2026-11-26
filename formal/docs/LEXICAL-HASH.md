@@ -190,3 +190,44 @@ reference-taking autovivification for an absent entry. Delete here models
 void-context membership removal, not its returned value. `Entry.object` at an
 ordinary scalar entry is excluded by elaboration; assignment to that invalid
 representation is an explicit modeled no-op, not a Perl behavior promise.
+
+## Arbitrarily deep existing hash paths
+
+`HashPaths.lean` adds explicit lvalue resolution through a finite list of
+already-existing hash-reference parents. At each hop it reads the entry through
+the current radix view and requires a hash reference. A successful resolution
+captures the final container identity; the final key then identifies a canonical
+place. Localization allocates its fresh scalar and records that place in the
+restoration frame. Equal root identities resolve to the same target.
+
+The path-localization theorem preserves allocation bounds. Its restoration
+theorem allows arbitrary finite modeled body edits, including ancestor
+rebinding, and restores the originally captured place without walking the path
+again. This matters when the source expression would resolve to a completely
+different container by scope exit.
+
+The checked resolution-work bound is `D*(W+2)+1` for D parent hops and encoded
+keys bounded by W. It counts one dispatch and the radix lookup per hop, plus
+a final return, using the existing logical-handle RAM assumption. The bound
+does not involve total object-graph size. This work happens during lvalue
+evaluation; the frame and view remain retained across context switches.
+Collision-free encoding for all queried live places remains a separate
+semantic obligation from this conditional width bound.
+Final-key interning, fresh allocation, scope entry and unwind have their own
+costs; they are not included in this parent-resolution bound. The arbitrary
+body-edit restoration theorem uses `HashScopes.Edit`; it does not by itself
+prove source equivalence for every allocation-capable body operation.
+
+Probe 122 starts with a lexical root containing `branch->{leaf}->{bar}`.
+It localizes the final array reference to a hash reference, then replaces
+`branch` with a different subtree. The captured original final container sees
+the temporary hash and is later restored to the original array. The newly
+rebound path continues to see its new array throughout. The model resolves
+both paths from actual current heap/view fields and allocates the temporary
+cell dynamically; its initial allocation bounds are checked separately.
+
+This resolver deliberately excludes mixed array hops, autovivification,
+magical access and source-level RHS evaluation order. The RHS value is already
+computed at its interface. A failed hop returns `none`; it is not a claim about
+Perl's diagnostics or creation behavior. This is a general existing-hash-path
+result rather than full Perl lvalue elaboration.

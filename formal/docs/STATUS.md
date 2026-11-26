@@ -8,10 +8,10 @@ A package-stash-only model is insufficient.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 196 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 204 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 59 build jobs,
-25 live ordinary Perl 5.44.0 probes and fifteen executable model comparisons.
+are used. `make formal-test formal-oracle formal-review` passes: 65 build jobs,
+26 live ordinary Perl 5.44.0 probes and sixteen executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
 The scalar operational kernel covers dynamic binding, aliases, suspend/resume,
@@ -58,6 +58,21 @@ bridge, reproducing the build, 114-theorem audit, 21 probes and eleven model
 comparisons. She found no blockers and made no development edits.
 
 ## Next obligations
+
+`HashPaths` now resolves arbitrary-depth existing hash-reference parent paths
+through current heap/view accesses. Successful localization captures the final
+canonical target, preserves allocation bounds and restores that target after
+arbitrary modeled body edits without rewalking possibly rebound ancestors.
+The conditional traversal-work bound is D*(W+2)+1 for D parent hops and width W.
+Probe 122 compares a deep lexical path whose ancestor is rebound in scope;
+the old captured container is restored while the new path retains its array.
+The initial fixture has a separately checked allocation invariant. Mixed
+array hops, autovivification, magic and source RHS ordering are still open.
+Astra-high accepted this checkpoint, independently reproducing all 204 audited
+proofs, 26 probes and sixteen model comparisons. Her separate ordinary-Perl
+checks covered 64 paths across depths 1-32 and finite cyclic-graph traversals.
+The path-work bound excludes final-key interning, allocation and unwind; the
+generic body theorem is over HashScopes edits. She made no development edits.
 
 `HashAllocation` removes preallocated temporary cells and absent-assignment
 no-ops from the extended ordinary-entry kernel. It preserves bounds for base,
