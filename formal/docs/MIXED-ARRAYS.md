@@ -109,9 +109,11 @@ extension, deletion/existence distinctions, out-of-range shrink restoration,
 splice semantics and autovivification are not established by these laws.
 Unsupported resolution returns `none`, not an asserted Perl result.
 
-Hash and array frames are still separate stacks in these kernels. Arbitrary
-heterogeneous unwind order, exceptions/cancellation and magic callbacks need a
-unified integration proof. The earlier shared-supply pool proof covers hash
+The original hash and array kernels retain separate stacks as building blocks.
+`UnifiedScopes` now composes their ordinary-entry operations with one tagged
+stack and proves heterogeneous partial/complete restoration order across
+suspension; see UNWIND. Effectful callbacks and source handler/cancellation
+delivery still need integration. The earlier shared-supply pool proof covers hash
 roots; it has not yet been extended to every peer array view and saved array
 frame. The mixed/array allocation results are conditional on their explicitly
 modeled roots. Source evaluation order and a full Perl elaborator remain open.

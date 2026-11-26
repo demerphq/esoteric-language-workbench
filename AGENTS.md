@@ -24,6 +24,14 @@ references. Explicitly specify suspend/resume, unwind and cancellation delivery.
 Spawn inheritance, magical variables, aggregate elements and native effects
 need their own contracts before claiming support for them.
 
+When composing providers, keep one authoritative tagged restoration order.
+Prove laws about the actual completed trace and still-pending suffix; retain
+the failed frame when a case is outside the model. Distinguish an unsupported
+model boundary from a Perl exception. Include cells retained only by saved
+frames or escaped references in allocation bounds. Stable canonical encoding,
+trace instrumentation costs and source-level handler elaboration are separate
+obligations, not consequences of a successful unwind-order proof.
+
 Use Lean without sorry, admit or new axioms. Pin the toolchain and record an
 actual checker run before calling a theorem verified. Prefer standard Lean
 libraries over Mathlib for this kernel. Keep oracle observations independent

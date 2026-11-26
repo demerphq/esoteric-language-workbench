@@ -22,3 +22,5 @@ import PerlLocal.MixedPaths
 import PerlLocal.MixedExamples
 import PerlLocal.ArrayScopes
 import PerlLocal.ArrayScopeExamples
+import PerlLocal.UnifiedScopes
+import PerlLocal.UnifiedExamples

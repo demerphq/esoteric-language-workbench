@@ -8,6 +8,7 @@ import PerlLocal.AllocationExamples
 import PerlLocal.PathExamples
 import PerlLocal.MixedExamples
 import PerlLocal.ArrayScopeExamples
+import PerlLocal.UnifiedExamples
 
 open PerlLocal PerlLocal.Examples
 
@@ -95,3 +96,5 @@ def main : IO Unit := do
   IO.print MixedExamples.observations
   IO.print "124-array-local-signed-shape.pl\n"
   IO.print ArrayScopeExamples.observations
+  IO.print "125-unified-hash-array-unwind.pl\n"
+  IO.print UnifiedExamples.observations

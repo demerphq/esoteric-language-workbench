@@ -31,14 +31,15 @@ perl formal/tools/oracle.pl check --output formal/evidence/perl-5.44.0.json \
   --perl "$HOME/perl5/perlbrew/perls/perl-5.44.0/bin/perl"
 ```
 
-The eighteen executable comparisons cover four explicit elaborations of sequential
+The nineteen executable comparisons cover four explicit elaborations of sequential
 scalar examples, one nested hash-entry example, two structural-array examples
 and five tied-hash protocols, including nested cleanup failures, plus the lexical
 hash element changing from an array reference to a hash reference and a nested
 version with alias mutations, deletion/reinsertion and unrelated edits, plus
 fresh allocation with captured old/temporary/replacement cells and deep-path
 ancestor rebinding, mixed hash/array topology changes and signed array-element
-restoration with escaped references. The remaining
+restoration with escaped references, and alternating hash/array cleanup at a
+catch boundary. The remaining
 ten probes document ordinary Perl behaviors outside those models.
 Async examples are Lean-checked constructions;
 ordinary Perl provides no built-in async/await oracle for them. No Lean result
@@ -47,7 +48,7 @@ is generated from the Perl outputs.
 `make formal-test formal-oracle formal-review` runs the Lean build, all-theorem
 axiom audit, independent observation checks and an offline review document.
 Open `build/perl-local-async.html` for the combined readable view. The audit
-covers 243 named theorems and accepts only Lean's standard `propext` and
+covers 280 named theorems and accepts only Lean's standard `propext` and
 `Quot.sound` dependencies; no custom axioms or admitted proofs are used.
 
 Effectful callbacks retain their in-flight state across suspension. For every
@@ -76,3 +77,7 @@ Mixed paths now use a separate array shape view of scalar-cell handles.
 Array-element restoration re-evaluates its saved signed selector against
 current shape; it does not restore a whole snapshot or fixed old position.
 See `docs/MIXED-ARRAYS.md` for results and substantial remaining array bounds.
+The ordinary hash/array providers now compose through one authoritative tagged
+cleanup stack. Partial unwind preserves the actual completed prefix and pending
+suffix; finite pause/resume schedules preserve the entire work state. Read
+`docs/UNWIND.md` for depth-bounded catch examples and integration limits.

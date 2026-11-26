@@ -8,10 +8,10 @@ A package-stash-only model is insufficient.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 243 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 280 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 77 build jobs,
-28 live ordinary Perl 5.44.0 probes and eighteen executable model comparisons.
+are used. `make formal-test formal-oracle formal-review` passes: 83 build jobs,
+29 live ordinary Perl 5.44.0 probes and nineteen executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
 The scalar operational kernel covers dynamic binding, aliases, suspend/resume,
@@ -58,6 +58,27 @@ bridge, reproducing the build, 114-theorem audit, 21 probes and eleven model
 comparisons. She found no blockers and made no development edits.
 
 ## Next obligations
+
+`UnifiedScopes` now composes ordinary hash and array entry operations with one
+tagged pending stack. Its invariant requires the legacy hash stack to be empty.
+Actual successful restorations form a prefix of the original pending list;
+the remaining suffix retains a failed unsupported frame and all older frames.
+Blocked unwind ticks are absorbing. Successful depth-bounded unwind retains
+the exact outer suffix, enabling an explicitly elaborated catch boundary.
+The engine preserves current heap/supply, reason and allocation bounds across
+arbitrary finite administrative suspension. It does not integrate effectful
+callbacks or source-level catch/cancellation delivery.
+
+Probe 125 alternates hash/array/same-hash/second-array scopes, writes old
+references, throws into a catch retaining the outer scope, then exits normally.
+The complete example pipeline preserves root bounds; computed traces record
+the actual heterogeneous order and a blocked case retains a completed prefix.
+Astra-high accepted and independently reproduced all 280 audits, 29 live probes
+and nineteen model comparisons. No development work was delegated.
+See UNWIND for trace/list costs, stable encoding and semantic boundaries.
+The next composition gaps are effectful cleanup and a shared pool invariant
+covering every peer array view and unified frame, alongside array completeness
+and retention/sequence costs.
 
 `MixedPaths` now traverses tagged hash/array hops through current entry and
 array-shape radix views. The array provider stores dense lists of scalar-cell
