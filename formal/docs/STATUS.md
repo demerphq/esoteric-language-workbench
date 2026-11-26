@@ -8,10 +8,10 @@ A package-stash-only model is insufficient.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 133 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 158 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 47 build jobs,
-23 live ordinary Perl 5.44.0 probes and thirteen executable model comparisons.
+are used. `make formal-test formal-oracle formal-review` passes: 53 build jobs,
+24 live ordinary Perl 5.44.0 probes and fourteen executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
 The scalar operational kernel covers dynamic binding, aliases, suspend/resume,
@@ -58,6 +58,26 @@ bridge, reproducing the build, 114-theorem audit, 21 probes and eleven model
 comparisons. She found no blockers and made no development edits.
 
 ## Next obligations
+
+The current lexical-hash increment uses target-only restoration frames over
+the actual radix tree. Frames save the raw prior override, preserving the
+distinction between inheritance, deletion and explicit cells. `Views.erase`
+prunes newly empty nodes, with lookup and path-cost laws. `HashScopes` proves
+restoration after arbitrary finite modeled edits, preservation of unrelated
+current entries/current heap, nested same-key restoration and future-base
+lookup. A shared-heap runtime proves arbitrary peer operations retain this
+task's scope; shared referenced values are intentionally not isolated.
+Probe 120 and four closed examples cover old array mutation, escaped temporary
+cells across same-key deletion/reinsertion, unrelated edits/new insertion,
+nested unwinding and later assignment. A checked counterexample rejects
+restoring the whole old root, which would lose the unrelated insertion.
+The original focused example's old-root selection remains valid only for its
+unmodified view. See LEXICAL-HASH for the stronger current construction and
+explicit remaining command/allocation/encoding limits.
+Astra-high accepted the increment and reproduced all 158 audited proofs,
+24 live probes and fourteen comparisons, without development edits. The task
+pool update is a function-valued specification, not a proved constant-time
+lookup/dispatch implementation; selector/path costs remain separate.
 
 The user emphasized the lexical hash case: `my %foo=(bar=>[1,2,3]);`
 followed by `local $foo{bar}={a=>"b"}`. `AggregateViews` now represents the

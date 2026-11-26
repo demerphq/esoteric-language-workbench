@@ -3,6 +3,7 @@ import PerlLocal.HashLocal
 import PerlLocal.ArrayLocal
 import PerlLocal.TiedHash
 import PerlLocal.AggregateViews
+import PerlLocal.HashScopeExamples
 
 open PerlLocal PerlLocal.Examples
 
@@ -80,3 +81,5 @@ def main : IO Unit := do
   IO.print "119-lexical-hash-aggregate-local.pl\n"
   IO.print (AggregateViews.localLine AggregateViews.localized)
   IO.print AggregateViews.restoredLine
+  IO.print "120-lexical-hash-nested-mutations.pl\n"
+  IO.print HashScopeExamples.observations

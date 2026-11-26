@@ -87,3 +87,63 @@ and generator parentage still need explicit contracts.
 This case therefore has a concrete checked construction. Full Perl support
 requires extending its mediation and restoration laws to every relevant
 operation, rather than restricting localization to global names.
+
+## Nested scopes, edits and real restoration frames
+
+`HashScopes.lean` strengthens the initial construction. A frame records the
+captured canonical key and its **previous raw override**, which is one of:
+inherit from base (`none`), an explicit deletion (`some absent`), or an explicit
+entry. Exit restores only that key in the current tree. It never replaces the
+whole current root with an old root.
+
+This distinction matters in two ways. First, an unrelated new key inserted
+during the body must survive. `HashScopeExamples` includes a checked
+counterexample: selecting the old whole root loses that insertion, whereas
+point restoration preserves it. Second, a key that previously inherited from
+the base must inherit again after exit. Saving only its visible cell would
+install a stale override. `restored_lookup_tracks_future_base` proves that
+the restored lookup agrees with the previous view for any future base heap.
+It does not choose a policy for concurrent base-binding conflicts.
+
+Generic laws cover arbitrary finite sequences of the modeled binding edits,
+selected-cell writes, direct-cell writes and array pushes. They preserve frame
+identity. Exit restores the captured place, preserves all other current entry
+lookups, and retains the entire current heap. Nested localization of the same
+place restores the outer cell on the first exit and the original override on
+the second, even after deletion and replacement in the inner body.
+
+The runtime has one shared heap and a distinct scope record per task. Selection
+changes only the selected task ID. `arbitrary_peer_operations_keep_scope`
+proves that any finite sequence of other tasks entering, leaving or editing
+preserves this task's view and frames. This is deliberately weaker than value
+isolation: a peer can mutate a scalar or aggregate reached by a shared reference.
+Task-pool updates are function-valued overrides in this proof kernel. Their
+lookup/dispatch complexity is not proved constant-time; it is separate from
+the selector operation and radix path bounds.
+
+Radix removal prunes a node when it becomes empty. Its lookup laws preserve
+other keys and restore inheritance at the target. Erasing a temporary singleton
+path from an initially empty view returns exactly the empty tree, rather than
+retaining a chain of empty nodes. Either restoration mode visits or constructs
+at most key-length-plus-one path nodes; this excludes last-owner reclamation.
+There is no proved global retained-memory bound for arbitrary runtime histories.
+
+Probe 120 adds a nested lexical example. It captures references to the outer
+and inner temporary cells, deletes/reinserts the entry in both scopes, pushes
+onto the original array, edits an unrelated existing scalar, inserts an
+unrelated new key and assigns the restored entry later. All observations match
+the independently elaborated model. Its output is:
+
+```text
+inner:inner:b:9:1,2,3,4
+outer:replacement:B:changed
+after:ARRAY:1,2,3,4:B:changed:kept
+later:7:B
+```
+
+These scope operations are explicit commands, not a Perl source interpreter.
+Absent-entry assignment/autovivification is not modeled: structural insertion
+is an explicit binding edit. Cells are preallocated, the example encoding is
+distinct only for its queried places, and function-valued cell/array stores
+remain specifications. Exception delivery, magic callbacks, allocation and
+general lvalue evaluation still require integration with the other kernels.

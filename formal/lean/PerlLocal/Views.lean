@@ -24,6 +24,72 @@ def put : Tree α → List Bool → α → Tree α
   | .node here zero one, false :: rest, value => .node here (put zero rest value) one
   | .node here zero one, true :: rest, value => .node here zero (put one rest value)
 
+/-- Prune a node after point removal when it has neither a value nor children. -/
+def compact (value : Option α) (zero one : Tree α) : Tree α :=
+  match value, zero, one with
+  | none, .empty, .empty => .empty
+  | _, _, _ => .node value zero one
+
+def erase : Tree α → List Bool → Tree α
+  | .empty, _ => .empty
+  | .node _ zero one, [] => compact none zero one
+  | .node value zero one, false :: rest => compact value (erase zero rest) one
+  | .node value zero one, true :: rest => compact value zero (erase one rest)
+
+theorem compact_keeps_lookup (value : Option α) (zero one : Tree α) (key : List Bool) :
+    get (compact value zero one) key = get (.node value zero one) key := by
+  cases value <;> cases zero <;> cases one <;> cases key <;> simp [compact, get]
+
+theorem erased_key_falls_through (tree : Tree α) (key : List Bool) :
+    get (erase tree key) key = none := by
+  induction key generalizing tree with
+  | nil => cases tree <;> simp [erase, get, compact_keeps_lookup]
+  | cons bit rest ih =>
+      cases tree with
+      | empty => rfl
+      | node value zero one =>
+          cases bit <;> simp [erase, compact_keeps_lookup, get, ih]
+
+theorem erasing_keeps_other_lookup (tree : Tree α) (key other : List Bool)
+    (different : key ≠ other) : get (erase tree key) other = get tree other := by
+  induction key generalizing tree other with
+  | nil =>
+      cases other with
+      | nil => exact False.elim (different rfl)
+      | cons bit rest => cases bit <;> cases tree <;> simp [erase, compact_keeps_lookup, get]
+  | cons bit rest ih =>
+      cases other with
+      | nil => cases bit <;> cases tree <;> simp [erase, compact_keeps_lookup, get]
+      | cons otherBit otherRest =>
+          cases bit <;> cases otherBit <;> cases tree <;>
+            simp_all [erase, compact_keeps_lookup, get]
+
+/-- A temporary path in an empty view leaves no retained empty branch chain. -/
+theorem erasing_singleton_returns_empty (key : List Bool) (value : α) :
+    erase (put .empty key value) key = .empty := by
+  induction key with
+  | nil => rfl
+  | cons bit rest ih => cases bit <;> simp [put, erase, ih, compact]
+
+/-- Count visited key-path nodes; compaction inspects a fixed number of tags
+per visit. Reclamation and last-owner teardown remain separate costs. -/
+def eraseCost : Tree α → List Bool → Nat
+  | .empty, _ => 1
+  | .node _ _ _, [] => 1
+  | .node _ zero one, bit :: rest => 1 + eraseCost (if bit then one else zero) rest
+
+theorem erase_visits_at_most_key_path (tree : Tree α) (key : List Bool) :
+    eraseCost tree key ≤ key.length + 1 := by
+  induction key generalizing tree with
+  | nil => cases tree <;> simp [eraseCost]
+  | cons bit rest ih =>
+      cases tree with
+      | empty => simp [eraseCost]
+      | node value zero one =>
+          cases bit with
+          | false => simpa [eraseCost, Nat.add_comm] using Nat.add_le_add_left (ih zero) 1
+          | true => simpa [eraseCost, Nat.add_comm] using Nat.add_le_add_left (ih one) 1
+
 /-- One RAM node visit, not elapsed time or memory reclamation. -/
 def getCost : Tree α → List Bool → Nat
   | .empty, _ => 1

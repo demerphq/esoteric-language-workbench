@@ -50,6 +50,7 @@ name lookup in the package stash covers element localization.
 | `TiedHash` | Full-method entry save/install/restore, nested cleanup composition; actual terminating cleanup traces preserve request order and final error across suspension | One provider family, not arbitrary magic or concurrent shared-state refinement; see CALLBACKS |
 | `Localization` | Exact preparation/install/body/restoration trace characterization of the explicit tied-hash protocol, lifted to actual suspended executions | Does not start with a supplied cleanup list; still not arbitrary Perl source elaboration or reentrant-provider refinement |
 | `AggregateViews` | Lexical hash element changes array-ref to hash-ref through concrete radix views; arbitrary selector switching retains both incompatible views of the same hash, aliases and saved root | Explicitly elaborated typed-aggregate case; two-place example encoding, no general interner or full container primitive implementation; see LEXICAL-HASH |
+| `HashScopes`, `HashScopeExamples` | Concrete point restoration of raw overrides; arbitrary finite modeled edits, nested same-place scopes, unrelated-entry preservation, future-base lookup and peer scope isolation | Explicit preallocated cells/commands; no autovivification, exception integration or shared-value isolation; see LEXICAL-HASH |
 | `Examples` | Two overlapping local scopes resume out of global-stack order; normal/exception/cancellation binding behavior; counterexamples | Async cases specify a candidate extension, not behavior observed in a built-in Perl async implementation |
 
 Scalar restoration selects the saved binding against the **current** store. It
@@ -72,6 +73,10 @@ immutable radix tree, not just an assumed constant-time dictionary. A get
 visits at most W+1 nodes; a put constructs a path of W+1 nodes and reuses
 untouched subtrees. Over K bounded-width updates, the path-construction count
 is at most K(W+1). M does not occur in those bounds.
+Point removal visits at most W+1 nodes and prunes newly empty nodes along the
+path. Restoring an inherited binding removes its override rather than installing
+a stale cell. A singleton temporary path in an initially empty view leaves no
+empty branch chain after removal; no global memory bound follows from this alone.
 
 Two continuations can therefore select very different view roots without
 comparing their differences. Scope frames can retain old roots. This shares

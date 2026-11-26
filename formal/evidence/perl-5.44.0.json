@@ -160,6 +160,13 @@
          "source" : "119-lexical-hash-aggregate-local.pl",
          "stderr_base64" : "",
          "stdout_base64" : "SEFTSDpiOjEsMiwzCkFSUkFZOjEsMiwzCg=="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "c5ed78e177343ad468ff7f2b413cb5eb323855cc62cb4402ace095652c258d48",
+         "source" : "120-lexical-hash-nested-mutations.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "aW5uZXI6aW5uZXI6Yjo5OjEsMiwzLDQKb3V0ZXI6cmVwbGFjZW1lbnQ6QjpjaGFuZ2VkCmFmdGVyOkFSUkFZOjEsMiwzLDQ6QjpjaGFuZ2VkOmtlcHQKbGF0ZXI6NzpCCg=="
       }
    ],
    "format" : 1,

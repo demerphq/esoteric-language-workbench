@@ -12,3 +12,5 @@ import PerlLocal.Callbacks
 import PerlLocal.TiedHash
 import PerlLocal.Localization
 import PerlLocal.AggregateViews
+import PerlLocal.HashScopes
+import PerlLocal.HashScopeExamples
