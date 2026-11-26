@@ -48,7 +48,7 @@ is generated from the Perl outputs.
 `make formal-test formal-oracle formal-review` runs the Lean build, all-theorem
 axiom audit, independent observation checks and an offline review document.
 Open `build/perl-local-async.html` for the combined readable view. The audit
-covers 280 named theorems and accepts only Lean's standard `propext` and
+covers 313 named theorems and accepts only Lean's standard `propext` and
 `Quot.sound` dependencies; no custom axioms or admitted proofs are used.
 
 Effectful callbacks retain their in-flight state across suspension. For every
@@ -81,3 +81,7 @@ The ordinary hash/array providers now compose through one authoritative tagged
 cleanup stack. Partial unwind preserves the actual completed prefix and pending
 suffix; finite pause/resume schedules preserve the entire work state. Read
 `docs/UNWIND.md` for depth-bounded catch examples and integration limits.
+The unified pool now preserves every task's modeled roots under arbitrary
+command interleavings. Fresh allocation preserves all older cell contents,
+including a cell reachable only from a suspended peer's saved array frame.
+See `docs/POOL.md` for the shared-frontier proof and extension policies.

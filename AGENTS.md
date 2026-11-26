@@ -31,6 +31,10 @@ model boundary from a Perl exception. Include cells retained only by saved
 frames or escaped references in allocation bounds. Stable canonical encoding,
 trace instrumentation costs and source-level handler elaboration are separate
 obligations, not consequences of a successful unwind-order proof.
+For shared allocation, combine global root bounds with preservation of every
+older cell's contents; well-formedness alone does not exclude data clobbering.
+An exclusive saved-frame witness must allocate its cell after fixed bases are
+established, or those bases still provide another root.
 
 Use Lean without sorry, admit or new axioms. Pin the toolchain and record an
 actual checker run before calling a theorem verified. Prefer standard Lean

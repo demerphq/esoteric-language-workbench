@@ -24,3 +24,5 @@ import PerlLocal.ArrayScopes
 import PerlLocal.ArrayScopeExamples
 import PerlLocal.UnifiedScopes
 import PerlLocal.UnifiedExamples
+import PerlLocal.UnifiedPool
+import PerlLocal.UnifiedPoolExamples

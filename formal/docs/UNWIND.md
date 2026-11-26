@@ -94,8 +94,9 @@ That blocked example has no ordinary-Perl equivalence claim.
 
 These are pure ordinary hash entries and dense existing/in-range array entries.
 Effectful magic/tie callbacks still use the separate callback kernel. Linking
-that resumable kernel to the unified frames is an explicit next obligation,
-alongside a shared pool invariant including every peer array root/frame.
+that resumable kernel to the unified frames is an explicit next obligation.
+UnifiedPool now supplies the ordinary shared-pool invariant covering every
+peer array root/frame for its command set; see POOL for boundaries.
 Holes, extension, autovivification and arbitrary source evaluation order remain
 outside this result. Canonical encoding must remain stable across entry and
 restoration, with distinct keys for distinct simultaneously queried places.

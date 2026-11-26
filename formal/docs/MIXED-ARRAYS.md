@@ -113,7 +113,7 @@ The original hash and array kernels retain separate stacks as building blocks.
 `UnifiedScopes` now composes their ordinary-entry operations with one tagged
 stack and proves heterogeneous partial/complete restoration order across
 suspension; see UNWIND. Effectful callbacks and source handler/cancellation
-delivery still need integration. The earlier shared-supply pool proof covers hash
-roots; it has not yet been extended to every peer array view and saved array
-frame. The mixed/array allocation results are conditional on their explicitly
-modeled roots. Source evaluation order and a full Perl elaborator remain open.
+delivery still need integration. UnifiedPool now extends shared-supply safety
+to peer array views and unified saved frames for its ordinary command set;
+see POOL. Allocation results remain conditional on their explicitly modeled
+roots. Source evaluation order and a full Perl elaborator remain open.
