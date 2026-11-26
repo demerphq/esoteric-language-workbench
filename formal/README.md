@@ -31,15 +31,21 @@ perl formal/tools/oracle.pl check --output formal/evidence/perl-5.44.0.json \
   --perl "$HOME/perl5/perlbrew/perls/perl-5.44.0/bin/perl"
 ```
 
-The executable comparisons cover four explicit elaborations of sequential
-scalar examples, one nested hash-entry example and two structural-array examples.
-The remaining eleven probes
-document ordinary Perl behaviors outside those models. Async examples are Lean-checked constructions;
+The eleven executable comparisons cover four explicit elaborations of sequential
+scalar examples, one nested hash-entry example, two structural-array examples
+and four tied-hash protocols, including nested cleanup failures. The remaining
+ten probes document ordinary Perl behaviors outside those models.
+Async examples are Lean-checked constructions;
 ordinary Perl provides no built-in async/await oracle for them. No Lean result
 is generated from the Perl outputs.
 
 `make formal-test formal-oracle formal-review` runs the Lean build, all-theorem
 axiom audit, independent observation checks and an offline review document.
 Open `build/perl-local-async.html` for the combined readable view. The audit
-covers 79 named theorems and accepts only Lean's standard `propext` and
+covers 114 named theorems and accepts only Lean's standard `propext` and
 `Quot.sound` dependencies; no custom axioms or admitted proofs are used.
+
+Effectful callbacks retain their in-flight state across suspension. For every
+terminating callback-machine run, Lean connects the actual request/completion
+trace to the protocol proof, including cleanup order and the final exception.
+See `docs/CALLBACKS.md` for the theorem and its remaining boundaries.

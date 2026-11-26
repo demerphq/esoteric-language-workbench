@@ -22,6 +22,12 @@ import PerlLocal
 #print axioms PerlLocal.Callbacks.advance_keeps_fresh_request_tickets
 #print axioms PerlLocal.Callbacks.run_keeps_fresh_request_tickets
 #print axioms PerlLocal.Callbacks.request_dispatch_is_at_most_once
+#print axioms PerlLocal.Callbacks.advance_records_actual_completion
+#print axioms PerlLocal.Callbacks.run_records_actual_completions
+#print axioms PerlLocal.Callbacks.advance_reflects_protocol_completion
+#print axioms PerlLocal.Callbacks.run_reflects_protocol_completion
+#print axioms PerlLocal.Callbacks.terminal_run_has_actual_protocol_execution
+#print axioms PerlLocal.Callbacks.suspended_terminal_run_has_actual_protocol_execution
 #print axioms PerlLocal.Examples.scalar_alias_observations
 #print axioms PerlLocal.Examples.dynamic_call_observations
 #print axioms PerlLocal.Examples.exception_restores_binding_and_keeps_effects
@@ -85,6 +91,8 @@ import PerlLocal
 #print axioms PerlLocal.Switching.switch_work_independent_of_view_size
 #print axioms PerlLocal.TiedHash.nested_cleanup_handlers_flatten_in_lifo_order
 #print axioms PerlLocal.TiedHash.completed_cleanup_preserves_order_and_final_exception
+#print axioms PerlLocal.TiedHash.terminating_driver_restores_actual_pending_order
+#print axioms PerlLocal.TiedHash.suspended_driver_restores_actual_pending_order
 #print axioms PerlLocal.TiedHash.existing_entry_callback_order
 #print axioms PerlLocal.TiedHash.absent_entry_callback_order
 #print axioms PerlLocal.TiedHash.original_probe_matches_callback_order

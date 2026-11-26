@@ -51,23 +51,11 @@ theorem nested_cleanup_handlers_flatten_in_lifo_order
   | nil => rfl
   | cons request rest ih => simp [cleanupRequests, after, ih]
 
-inductive Completion where
-  | returned (reply : Reply)
-  | raised (error : String)
-  deriving DecidableEq, Repr
+abbrev Completion := Callbacks.Completion Reply String
 
 /-- Successful finite protocol execution. Callback effects remain in the
 provider state/trace; these labels record its supplied completion outcomes. -/
-inductive Executes : Program → List (Request × Completion) → Outcome → Prop where
-  | halt (outcome) : Executes (.halt outcome) [] outcome
-  | emit (event) (next) (history) (outcome) : Executes next history outcome →
-      Executes (.emit event next) history outcome
-  | returned (request) (success) (failure) (reply) (history) (outcome) :
-      Executes (success reply) history outcome →
-      Executes (.call request success failure) ((request, .returned reply) :: history) outcome
-  | raised (request) (success) (failure) (error) (history) (outcome) :
-      Executes (failure error) history outcome →
-      Executes (.call request success failure) ((request, .raised error) :: history) outcome
+abbrev Executes := Callbacks.Executes Request Reply String String Outcome
 
 def finalOutcome : List (Request × Completion) → Outcome → Outcome
   | [], outcome => outcome
@@ -92,6 +80,31 @@ theorem completed_cleanup_preserves_order_and_final_exception
       | raised _ _ _ error history final continuation =>
           obtain ⟨requests, outcome⟩ := ih (.thrown error) final history continuation
           simp [requests, outcome, finalOutcome]
+
+/-- Any terminating microstep cleanup execution has exactly the pending
+request order, with results taken from its actual trace. -/
+theorem terminating_driver_restores_actual_pending_order
+    {ProviderState CallbackCode : Type}
+    (driver : Provider ProviderState CallbackCode Request Reply String String)
+    (state : ProviderState) (pending : List Request) (initial final : Outcome) (fuel : Nat)
+    (terminal : (run fuel driver (begin state (cleanupRequests pending initial))).cursor =
+      .ready (.halt final)) :
+    let history := completionHistory (run fuel driver (begin state (cleanupRequests pending initial))).trace
+    history.map Prod.fst = pending ∧ final = finalOutcome history initial := by
+  exact completed_cleanup_preserves_order_and_final_exception pending initial final _
+    (terminal_run_has_actual_protocol_execution driver fuel state _ final terminal)
+
+theorem suspended_driver_restores_actual_pending_order
+    {ProviderState CallbackCode : Type}
+    (driver : Provider ProviderState CallbackCode Request Reply String String)
+    (state : ProviderState) (pending : List Request) (initial final : Outcome) (schedule : List Action)
+    (terminal : (actions schedule driver
+      { work := begin state (cleanupRequests pending initial) }).work.cursor = .ready (.halt final)) :
+    let history := completionHistory (actions schedule driver
+      { work := begin state (cleanupRequests pending initial) }).work.trace
+    history.map Prod.fst = pending ∧ final = finalOutcome history initial := by
+  exact completed_cleanup_preserves_order_and_final_exception pending initial final _
+    (suspended_terminal_run_has_actual_protocol_execution driver schedule state _ final terminal)
 
 /-- The saved entry is already captured before the install call is issued.
 Both install-success/body and install-failure paths run its restoration. -/

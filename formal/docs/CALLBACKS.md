@@ -67,13 +67,26 @@ do not skip older requests, and the result is the last supplied cleanup error
 or the original reason if no cleanup failed. It assumes those callbacks finish;
 an infinite callback need not reach an older cleanup.
 
-The protocol relation records supplied callback completions rather than their
-internal effects. The microstep driver separately proves how completion selects
-the saved handler, and proves schedule erasure over its entire state. Closed
-examples tie those layers to the concrete provider and Perl observations.
-There is not yet a universal end-to-end adequacy proof from every terminating
-microstep history to that protocol relation, or a proof of arbitrary source-level
-Perl callback behavior.
+The bridge now connects the protocol relation to actual microsteps.
+`terminal_run_has_actual_protocol_execution` proves that every terminating
+execution from `begin` satisfies the protocol relation with the completion
+history extracted from its actual trace. The active cursor retains the request
+and ticket, and completion records that request with its actual reply or error.
+The proof cannot choose a convenient hypothetical sequence of replies.
+
+`suspended_terminal_run_has_actual_protocol_execution` carries the result
+through arbitrary finite pause/resume/tick schedules. In `TiedHash`,
+`suspended_driver_restores_actual_pending_order` consequently proves that the
+actual terminating driver's cleanup completions have exactly the pending
+request order and the specified final exception, for any provider. A callback
+that never finishes can prevent termination; no fairness is assumed.
+
+This bridge starts with an empty trace and a ready program at `begin`. It does
+not assert the same whole-history property for arbitrary fabricated machine
+records or arbitrary suffixes with preexisting history. The intermediate
+`Finishes` relation supports backward simulation; it is not a claim that an
+unfinished callback will in fact return. Arbitrary source-level Perl callback
+behavior and elaboration into this machine still need their own refinement.
 
 ## Boundaries that remain explicit
 

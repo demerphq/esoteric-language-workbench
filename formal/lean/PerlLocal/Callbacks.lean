@@ -23,6 +23,23 @@ def after (script : Script Request Reply Error Event Outcome)
       (fun reply => after (success reply) continuation)
       (fun error => after (failure error) continuation)
 
+inductive Completion (Reply Error : Type) where
+  | returned (reply : Reply)
+  | raised (error : Error)
+  deriving DecidableEq, Repr
+
+inductive Executes (Request Reply Error Event Outcome : Type) :
+    Script Request Reply Error Event Outcome → List (Request × Completion Reply Error) → Outcome → Prop where
+  | halt (outcome) : Executes _ _ _ _ _ (.halt outcome) [] outcome
+  | emit (event) (next) (history) (outcome) : Executes _ _ _ _ _ next history outcome →
+      Executes _ _ _ _ _ (.emit event next) history outcome
+  | returned (request) (success) (failure) (reply) (history) (outcome) :
+      Executes _ _ _ _ _ (success reply) history outcome →
+      Executes _ _ _ _ _ (.call request success failure) ((request, .returned reply) :: history) outcome
+  | raised (request) (success) (failure) (error) (history) (outcome) :
+      Executes _ _ _ _ _ (failure error) history outcome →
+      Executes _ _ _ _ _ (.call request success failure) ((request, .raised error) :: history) outcome
+
 inductive Result (Code Reply Error : Type) where
   | more (code : Code)
   | returned (reply : Reply)
@@ -40,12 +57,12 @@ structure Provider (State Code Request Reply Error Event : Type) where
 inductive Trace (Request Reply Error Event : Type) where
   | started (ticket : Nat) (request : Request)
   | effect (event : Event)
-  | returned (ticket : Nat) (reply : Reply)
-  | raised (ticket : Nat) (error : Error)
+  | returned (ticket : Nat) (request : Request) (reply : Reply)
+  | raised (ticket : Nat) (request : Request) (error : Error)
 
 inductive Cursor (Code Request Reply Error Event Outcome : Type) where
   | ready (script : Script Request Reply Error Event Outcome)
-  | active (ticket : Nat) (code : Code)
+  | active (ticket : Nat) (request : Request) (code : Code)
       (success : Reply → Script Request Reply Error Event Outcome)
       (failure : Error → Script Request Reply Error Event Outcome)
 
@@ -70,24 +87,24 @@ def advance (provider : Provider State Code Request Reply Error Event)
         trace := machine.trace ++ [.effect event] }
   | .ready (.call request success failure) =>
       { machine with
-        cursor := .active machine.nextTicket (provider.start request machine.state) success failure
+        cursor := .active machine.nextTicket request (provider.start request machine.state) success failure
         nextTicket := machine.nextTicket + 1
         trace := machine.trace ++ [.started machine.nextTicket request] }
-  | .active ticket code success failure =>
+  | .active ticket request code success failure =>
       let result := provider.tick code machine.state
       let updated := { machine with
         state := result.state
         trace := machine.trace ++ result.events.map Trace.effect }
       match result.result with
-      | .more code => { updated with cursor := .active ticket code success failure }
+      | .more code => { updated with cursor := .active ticket request code success failure }
       | .returned reply =>
           { updated with
             cursor := .ready (success reply)
-            trace := updated.trace ++ [.returned ticket reply] }
+            trace := updated.trace ++ [.returned ticket request reply] }
       | .raised error =>
           { updated with
             cursor := .ready (failure error)
-            trace := updated.trace ++ [.raised ticket error] }
+            trace := updated.trace ++ [.raised ticket request error] }
 
 def run : Nat → Provider State Code Request Reply Error Event →
     Machine State Code Request Reply Error Event Outcome →
@@ -170,8 +187,8 @@ theorem effects_do_not_forge_starts (trace : List (Trace Request Reply Error Eve
 theorem active_callback_step_does_not_redispatch
     (provider : Provider State Code Request Reply Error Event)
     (machine : Machine State Code Request Reply Error Event Outcome)
-    (ticket : Nat) (code : Code) (success) (failure)
-    (active : machine.cursor = .active ticket code success failure) :
+    (ticket : Nat) (request : Request) (code : Code) (success) (failure)
+    (active : machine.cursor = .active ticket request code success failure) :
     startedTickets (advance provider machine).trace = startedTickets machine.trace ∧
       (advance provider machine).nextTicket = machine.nextTicket := by
   cases result : (provider.tick code machine.state).result <;>
@@ -181,8 +198,8 @@ theorem active_callback_step_does_not_redispatch
 theorem completed_callback_chooses_saved_success_continuation
     (provider : Provider State Code Request Reply Error Event)
     (machine : Machine State Code Request Reply Error Event Outcome)
-    (ticket : Nat) (code : Code) (success) (failure) (reply : Reply)
-    (active : machine.cursor = .active ticket code success failure)
+    (ticket : Nat) (request : Request) (code : Code) (success) (failure) (reply : Reply)
+    (active : machine.cursor = .active ticket request code success failure)
     (completed : (provider.tick code machine.state).result = .returned reply) :
     (advance provider machine).cursor = .ready (success reply) := by
   simp [advance, active, completed]
@@ -190,8 +207,8 @@ theorem completed_callback_chooses_saved_success_continuation
 theorem failed_callback_chooses_saved_failure_continuation
     (provider : Provider State Code Request Reply Error Event)
     (machine : Machine State Code Request Reply Error Event Outcome)
-    (ticket : Nat) (code : Code) (success) (failure) (error : Error)
-    (active : machine.cursor = .active ticket code success failure)
+    (ticket : Nat) (request : Request) (code : Code) (success) (failure) (error : Error)
+    (active : machine.cursor = .active ticket request code success failure)
     (completed : (provider.tick code machine.state).result = .raised error) :
     (advance provider machine).cursor = .ready (failure error) := by
   simp [advance, active, completed]
@@ -207,7 +224,7 @@ theorem advance_keeps_fresh_request_tickets
   | ready script =>
       cases script <;> simp [advance, cursor, startedTickets, List.filterMap_append,
         fresh, List.range_succ]
-  | active ticket code success failure =>
+  | active ticket request code success failure =>
       cases result : (provider.tick code machine.state).result <;>
         simp [advance, cursor, result, startedTickets, List.filterMap_append,
           List.filterMap_map, Function.comp_def, fresh]
@@ -241,5 +258,157 @@ theorem request_dispatch_is_at_most_once
         subst second
         exact Nat.ne_of_lt (List.mem_range.mp member)
   exact unique _
+
+def completionHistory (trace : List (Trace Request Reply Error Event)) :
+    List (Request × Completion Reply Error) :=
+  trace.filterMap fun event => match event with
+    | .returned _ request reply => some (request, .returned reply)
+    | .raised _ request error => some (request, .raised error)
+    | _ => none
+
+def completedAt (provider : Provider State Code Request Reply Error Event)
+    (machine : Machine State Code Request Reply Error Event Outcome) :
+    List (Request × Completion Reply Error) :=
+  match machine.cursor with
+  | .ready _ => []
+  | .active _ request code _ _ => match (provider.tick code machine.state).result with
+      | .more _ => []
+      | .returned reply => [(request, .returned reply)]
+      | .raised error => [(request, .raised error)]
+
+def runCompletions : Nat → Provider State Code Request Reply Error Event →
+    Machine State Code Request Reply Error Event Outcome → List (Request × Completion Reply Error)
+  | 0, _, _ => []
+  | fuel + 1, provider, machine =>
+      completedAt provider machine ++ runCompletions fuel provider (advance provider machine)
+
+theorem advance_records_actual_completion
+    (provider : Provider State Code Request Reply Error Event)
+    (machine : Machine State Code Request Reply Error Event Outcome) :
+    completionHistory (advance provider machine).trace =
+      completionHistory machine.trace ++ completedAt provider machine := by
+  cases cursor : machine.cursor with
+  | ready script => cases script <;>
+      simp [advance, cursor, completedAt, completionHistory, List.filterMap_append]
+  | active ticket request code success failure =>
+      cases result : (provider.tick code machine.state).result <;>
+        simp [advance, cursor, result, completedAt, completionHistory,
+          List.filterMap_append, List.filterMap_map, Function.comp_def, List.append_assoc]
+
+theorem run_records_actual_completions
+    (provider : Provider State Code Request Reply Error Event) (fuel : Nat)
+    (machine : Machine State Code Request Reply Error Event Outcome) :
+    completionHistory (run fuel provider machine).trace =
+      completionHistory machine.trace ++ runCompletions fuel provider machine := by
+  induction fuel generalizing machine with
+  | zero => simp [run, runCompletions]
+  | succ fuel ih =>
+      simp only [run, runCompletions]
+      rw [ih, advance_records_actual_completion, List.append_assoc]
+
+inductive Finishes (Code Request Reply Error Event Outcome : Type) :
+    Cursor Code Request Reply Error Event Outcome → List (Request × Completion Reply Error) → Outcome → Prop where
+  | ready {program history outcome} : Executes Request Reply Error Event Outcome program history outcome →
+      Finishes _ _ _ _ _ _ (.ready program) history outcome
+  | success {ticket request code success failure reply history outcome} :
+      Executes Request Reply Error Event Outcome (success reply) history outcome →
+      Finishes _ _ _ _ _ _ (.active ticket request code success failure)
+        ((request, .returned reply) :: history) outcome
+  | failure {ticket request code success failure error history outcome} :
+      Executes Request Reply Error Event Outcome (failure error) history outcome →
+      Finishes _ _ _ _ _ _ (.active ticket request code success failure)
+        ((request, .raised error) :: history) outcome
+
+theorem advance_reflects_protocol_completion
+    (provider : Provider State Code Request Reply Error Event)
+    (machine : Machine State Code Request Reply Error Event Outcome)
+    (history : List (Request × Completion Reply Error)) (outcome : Outcome)
+    (finished : Finishes Code Request Reply Error Event Outcome
+      (advance provider machine).cursor history outcome) :
+    Finishes Code Request Reply Error Event Outcome machine.cursor
+      (completedAt provider machine ++ history) outcome := by
+  cases cursor : machine.cursor with
+  | ready script =>
+      cases script with
+      | halt result => simpa [advance, cursor, completedAt] using finished
+      | emit event next =>
+          simp only [advance, cursor] at finished
+          cases finished with
+          | ready execution =>
+              simp only [completedAt, cursor, List.nil_append]
+              exact .ready (.emit _ _ _ _ execution)
+      | call request success failure =>
+          simp only [advance, cursor] at finished
+          simp only [completedAt, cursor, List.nil_append]
+          cases finished with
+          | success execution => exact .ready (.returned _ _ _ _ _ _ execution)
+          | failure execution => exact .ready (.raised _ _ _ _ _ _ execution)
+  | active ticket request code success failure =>
+      cases result : (provider.tick code machine.state).result with
+      | more next =>
+          simp only [advance, cursor, result] at finished
+          simp only [completedAt, cursor, result, List.nil_append]
+          cases finished with
+          | success execution => exact .success execution
+          | failure execution => exact .failure execution
+      | returned reply =>
+          simp only [advance, cursor, result] at finished
+          cases finished with
+          | ready execution =>
+              simp only [completedAt, cursor, result, List.singleton_append]
+              exact .success execution
+      | raised error =>
+          simp only [advance, cursor, result] at finished
+          cases finished with
+          | ready execution =>
+              simp only [completedAt, cursor, result, List.singleton_append]
+              exact .failure execution
+
+theorem run_reflects_protocol_completion
+    (provider : Provider State Code Request Reply Error Event) (fuel : Nat)
+    (machine : Machine State Code Request Reply Error Event Outcome)
+    (history : List (Request × Completion Reply Error)) (outcome : Outcome)
+    (finished : Finishes Code Request Reply Error Event Outcome
+      (run fuel provider machine).cursor history outcome) :
+    Finishes Code Request Reply Error Event Outcome machine.cursor
+      (runCompletions fuel provider machine ++ history) outcome := by
+  induction fuel generalizing machine with
+  | zero => simpa [run, runCompletions] using finished
+  | succ fuel ih =>
+      have remaining := ih (advance provider machine) finished
+      have previous := advance_reflects_protocol_completion provider machine _ outcome remaining
+      simpa [runCompletions, List.append_assoc] using previous
+
+/-- The history is extracted from the ACTUAL terminal machine trace, not
+an existential choice of replies that would make a protocol execute. -/
+theorem terminal_run_has_actual_protocol_execution
+    (provider : Provider State Code Request Reply Error Event) (fuel : Nat)
+    (state : State) (program : Script Request Reply Error Event Outcome) (outcome : Outcome)
+    (terminal : (run fuel provider (begin state program)).cursor = .ready (.halt outcome)) :
+    Executes Request Reply Error Event Outcome program
+      (completionHistory (run fuel provider (begin state program)).trace) outcome := by
+  have finished : Finishes Code Request Reply Error Event Outcome
+      (run fuel provider (begin state program)).cursor [] outcome := by
+    rw [terminal]
+    exact .ready (.halt outcome)
+  have reflected := run_reflects_protocol_completion provider fuel (begin state program) [] outcome finished
+  have execution : Executes Request Reply Error Event Outcome program
+      (runCompletions fuel provider (begin state program)) outcome := by
+    cases reflected with
+    | ready execution => simpa using execution
+  rw [run_records_actual_completions]
+  simpa [begin, completionHistory] using execution
+
+theorem suspended_terminal_run_has_actual_protocol_execution
+    (provider : Provider State Code Request Reply Error Event) (schedule : List Action)
+    (state : State) (program : Script Request Reply Error Event Outcome) (outcome : Outcome)
+    (terminal : (actions schedule provider { work := begin state program }).work.cursor =
+      .ready (.halt outcome)) :
+    Executes Request Reply Error Event Outcome program
+      (completionHistory (actions schedule provider { work := begin state program }).work.trace) outcome := by
+  have erased := administrative_suspension_refines_uninterrupted_execution provider schedule
+    { work := begin state program }
+  rw [erased] at terminal ⊢
+  exact terminal_run_has_actual_protocol_execution provider _ state program outcome terminal
 
 end PerlLocal.Callbacks

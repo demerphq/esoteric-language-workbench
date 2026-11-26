@@ -46,6 +46,8 @@ name lookup in the package stash covers element localization.
 | `Views` | Concrete persistent radix get/put, unaffected-key preservation and key-path bounds; total path construction for K localizations | Canonical-place interning and bounded collision-free keys are separate obligations |
 | `Switching` | Any finite selector-switch sequence preserves all retained views, code and cleanup roots and adds no provider events | Continuations are already heap-resident and retained; no final-owner teardown at switch |
 | `Materialization` | N independent differing singleton slots require at least N slot writes to install; replayed observable callbacks cannot be silent | A lower bound for that representation, not impossibility of async `local` |
+| `Callbacks` | Arbitrary finite administrative suspension preserves full machine state and effects; terminating actual traces satisfy the request/completion protocol | Deterministic explicit provider state/input; no arbitrary-source elaboration or cancellation delivery inside callbacks |
+| `TiedHash` | Full-method entry save/install/restore, nested cleanup composition; actual terminating cleanup traces preserve request order and final error across suspension | One provider family, not arbitrary magic or concurrent shared-state refinement; see CALLBACKS |
 | `Examples` | Two overlapping local scopes resume out of global-stack order; normal/exception/cancellation binding behavior; counterexamples | Async cases specify a candidate extension, not behavior observed in a built-in Perl async implementation |
 
 Scalar restoration selects the saved binding against the **current** store. It
@@ -162,8 +164,10 @@ not a proof that ordinary dynamic bindings cannot coexist with suspension.
 
 Cancellation here is **delivery at a safepoint**, followed by whole-task unwind.
 Requesting cancellation does not instantly run cleanup. Catch/finally,
-destructors, callbacks that themselves suspend, and generator abandonment are
-unproved. A generator resumed by a different caller also needs an explicit
+destructors and generator abandonment are unproved. The separate callback
+machine supports administrative suspension inside callbacks, including after
+mutation and before a pending throw; cancellation delivery inside those frames
+remains unspecified. A generator resumed by a different caller also needs an explicit
 dynamic-parent rule: preserve the captured parent or rebase fallback lookup.
 Its own active localizations must not be lost in either design.
 
