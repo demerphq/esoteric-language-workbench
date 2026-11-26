@@ -14,6 +14,7 @@ sequential behavior.
 | Any nested ordinary hash element through container aliases | 101, 113 | Canonical object+key model and one-local finite-edit refinement; general path evaluation not modeled |
 | Lexical hash element switches array-ref to hash-ref | 119 | Concrete radix views and typed aggregate identities; both task views survive arbitrary selector switching; full source elaboration remains open |
 | Nested lexical element, delete/reinsert and unrelated edits | 120 | Concrete raw-override restoration frames; nested same-place laws for arbitrary modeled edits; peer operations preserve suspended scope, not shared values; preallocated cells and explicit insertion commands |
+| Fresh local cells, absent assignment, present undef and escaped captures | 121 | Allocation/root bounds preserved by arbitrary finite commands and interleavings with shared supply; existing-cell capture only, void-context delete and explicit invalid-object-entry boundary |
 | Deletion, replacement and preexisting/absent keys | 101, 102 | Entry/tombstone and saved-binding refinement; no blanket promise for all version-sensitive absence cases |
 | Existing array element after shift/growth; negative selector rebasing | 103, 114 | Generic in-range restore/other-position laws and checked examples; out-of-range extension/absence remains unsupported |
 | Whole array and preexisting array reference | 104 | Observation only; container identity/version refinement remains open |
@@ -31,10 +32,10 @@ sequential behavior.
 | Generator resume under another caller, close/drop | User requirement | Captured vs rebased dynamic parent and abandonment cleanup remain explicit open obligations |
 | Efficient selector and sparse views | Lean `Switching`, `Views`, `Materialization` | Checked RAM/path bounds and a materialization lower bound; no implementation benchmark |
 
-All 24 committed probes have exact source/executable digests, stdout/stderr
-bytes and status in `evidence/perl-5.44.0.json`. Cases 001-004, 103, 107, 113-120
-have fourteen executable Lean observation comparisons; that number is deliberately
-not reported as twenty-four formalized target classes.
+All 25 committed probes have exact source/executable digests, stdout/stderr
+bytes and status in `evidence/perl-5.44.0.json`. Cases 001-004, 103, 107, 113-121
+have fifteen executable Lean observation comparisons; that number is deliberately
+not reported as twenty-five formalized target classes.
 
 ## Scope comes from the language, not an arbitrary list of builtins
 

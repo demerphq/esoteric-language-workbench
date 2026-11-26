@@ -147,3 +147,46 @@ is an explicit binding edit. Cells are preallocated, the example encoding is
 distinct only for its queried places, and function-valued cell/array stores
 remain specifications. Exception delivery, magic callbacks, allocation and
 general lvalue evaluation still require integration with the other kernels.
+
+## Fresh allocation and actual absent-entry assignment
+
+`HashAllocation.lean` now supplies fresh scalar cells to the ordinary scope
+model. A monotone `next` counter separates allocated IDs from arbitrary values
+returned by the mathematical total cell store. `WellFormed` bounds every base
+entry, raw radix entry, saved frame override and explicitly captured scalar
+root below `next`. Local entry initializes cell `next`, advances the supply and
+redirects the captured place to it. Every old cell below the old bound keeps
+its contents during allocation.
+
+Assignment to a present cell preserves identity and the supply, including
+when its previous value is undef. Assignment to an absent entry initializes
+one fresh cell and installs its binding. Deleting an entry never rewinds the
+supply. Reassignment therefore cannot retarget a reference to its removed
+cell. Scope exit restores bindings while leaving all escaped cells allocated
+and retaining their writes. Arbitrary finite modeled command sequences
+preserve well-formedness and a monotone supply.
+
+The pool uses one shared supply for all tasks. Each abstract atomic command
+updates the shared heap/supply and just the executing task's scope/captured
+roots. The global invariant is checked for every task after any finite
+interleaving. Consequently a fresh ID cannot alias another task's saved or
+captured scalar root. A computed two-task example localizes the same place
+twice with distinct fresh cells and unwinds the earlier task while the later
+task remains localized. Its escaped temporary can still be written after exit.
+
+Probe 121 compares dynamic allocation commands with Perl: an existing undef
+cell keeps its old reference after assignment; a replacement after deletion
+gets a distinct captured cell; writes through old and temporary references
+survive unwind. Localizing an absent key to undef makes it exist in scope,
+then disappear on exit, while its captured temporary remains writable.
+
+The allocator uses unbounded natural IDs without reuse. This is not a finite
+handle allocator, GC or a proof of parallel atomic implementation. Pool/cell
+maps remain function-valued specifications. Aggregate object allocation and
+arbitrary Perl heap reachability are separate obligations: the current Datum
+has aggregate references, not embedded scalar-reference roots. The raw capture
+command captures an existing selected cell only; it does not implement Perl's
+reference-taking autovivification for an absent entry. Delete here models
+void-context membership removal, not its returned value. `Entry.object` at an
+ordinary scalar entry is excluded by elaboration; assignment to that invalid
+representation is an explicit modeled no-op, not a Perl behavior promise.

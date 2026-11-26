@@ -8,10 +8,10 @@ A package-stash-only model is insufficient.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 158 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 196 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 53 build jobs,
-24 live ordinary Perl 5.44.0 probes and fourteen executable model comparisons.
+are used. `make formal-test formal-oracle formal-review` passes: 59 build jobs,
+25 live ordinary Perl 5.44.0 probes and fifteen executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
 The scalar operational kernel covers dynamic binding, aliases, suspend/resume,
@@ -58,6 +58,24 @@ bridge, reproducing the build, 114-theorem audit, 21 probes and eleven model
 comparisons. She found no blockers and made no development edits.
 
 ## Next obligations
+
+`HashAllocation` removes preallocated temporary cells and absent-assignment
+no-ops from the extended ordinary-entry kernel. It preserves bounds for base,
+raw radix entries, saved frames and explicit captured scalar roots across all
+modeled commands. Local entry/absent assignment allocate once; existing-cell
+assignment preserves identity, even for undef; delete/leave never reuse IDs.
+The shared-supply pool preserves every task's bounds under arbitrary finite
+interleavings. A computed example exits an earlier task while a later task is
+still localized and keeps their fresh temporary cells distinct. Probe 121
+independently compares existing undef, deletion/reinsertion, captured cells,
+absent-localized undef and escaped writes. See LEXICAL-HASH for exact scope.
+Existing-only capture, void delete, invalid Entry.object and abstract atomic
+command assumptions remain explicit. No finite-handle/GC or parallel allocator
+implementation is proved. General source/path elaboration remains open.
+Astra-high independently accepted this allocation checkpoint after reproducing
+all 196 audited proofs, 25 live probes and fifteen model comparisons. The
+checked intermediate two-task state confirms exit order 0 then 1, with task 1
+still localized after task 0 exits. No development work was delegated.
 
 The current lexical-hash increment uses target-only restoration frames over
 the actual radix tree. Frames save the raw prior override, preserving the

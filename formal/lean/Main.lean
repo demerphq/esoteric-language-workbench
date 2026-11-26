@@ -4,6 +4,7 @@ import PerlLocal.ArrayLocal
 import PerlLocal.TiedHash
 import PerlLocal.AggregateViews
 import PerlLocal.HashScopeExamples
+import PerlLocal.AllocationExamples
 
 open PerlLocal PerlLocal.Examples
 
@@ -83,3 +84,5 @@ def main : IO Unit := do
   IO.print AggregateViews.restoredLine
   IO.print "120-lexical-hash-nested-mutations.pl\n"
   IO.print HashScopeExamples.observations
+  IO.print "121-hash-allocation-and-captured-cells.pl\n"
+  IO.print AllocationExamples.observations

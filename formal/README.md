@@ -31,11 +31,12 @@ perl formal/tools/oracle.pl check --output formal/evidence/perl-5.44.0.json \
   --perl "$HOME/perl5/perlbrew/perls/perl-5.44.0/bin/perl"
 ```
 
-The fourteen executable comparisons cover four explicit elaborations of sequential
+The fifteen executable comparisons cover four explicit elaborations of sequential
 scalar examples, one nested hash-entry example, two structural-array examples
 and five tied-hash protocols, including nested cleanup failures, plus the lexical
 hash element changing from an array reference to a hash reference and a nested
-version with alias mutations, deletion/reinsertion and unrelated edits. The remaining
+version with alias mutations, deletion/reinsertion and unrelated edits, plus
+fresh allocation with captured old/temporary/replacement cells. The remaining
 ten probes document ordinary Perl behaviors outside those models.
 Async examples are Lean-checked constructions;
 ordinary Perl provides no built-in async/await oracle for them. No Lean result
@@ -44,7 +45,7 @@ is generated from the Perl outputs.
 `make formal-test formal-oracle formal-review` runs the Lean build, all-theorem
 axiom audit, independent observation checks and an offline review document.
 Open `build/perl-local-async.html` for the combined readable view. The audit
-covers 158 named theorems and accepts only Lean's standard `propext` and
+covers 196 named theorems and accepts only Lean's standard `propext` and
 `Quot.sound` dependencies; no custom axioms or admitted proofs are used.
 
 Effectful callbacks retain their in-flight state across suspension. For every
@@ -63,3 +64,6 @@ The nested extension restores one raw override in the current view, preserving
 unrelated edits and inheritance from the base. It proves that arbitrary peer
 operations preserve a suspended task's view and frames, while allowing shared
 reference values to change.
+The allocation extension uses a shared supply and proves freshness for all
+modeled task roots through arbitrary command interleavings. Ordinary absent
+hash-entry assignment now creates a fresh cell; existing undef keeps its cell.

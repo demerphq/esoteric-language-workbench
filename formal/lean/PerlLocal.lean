@@ -14,3 +14,5 @@ import PerlLocal.Localization
 import PerlLocal.AggregateViews
 import PerlLocal.HashScopes
 import PerlLocal.HashScopeExamples
+import PerlLocal.HashAllocation
+import PerlLocal.AllocationExamples

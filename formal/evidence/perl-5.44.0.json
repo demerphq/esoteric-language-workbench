@@ -167,6 +167,13 @@
          "source" : "120-lexical-hash-nested-mutations.pl",
          "stderr_base64" : "",
          "stdout_base64" : "aW5uZXI6aW5uZXI6Yjo5OjEsMiwzLDQKb3V0ZXI6cmVwbGFjZW1lbnQ6QjpjaGFuZ2VkCmFmdGVyOkFSUkFZOjEsMiwzLDQ6QjpjaGFuZ2VkOmtlcHQKbGF0ZXI6NzpCCg=="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "66a24a85cb87e397529c44fc2faac9a33b68ea1b591826155c9cc80029391301",
+         "source" : "121-hash-allocation-and-captured-cells.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "cHJlc2VudDpiYXNlCmluc2lkZTpyZXBsYWNlbWVudDpiYXNlKzp0ZW1wKwphZnRlcjpiYXNlKzpyZXBsYWNlbWVudDp0ZW1wKwphYnNlbnQtaW46cHJlc2VudDp1bmRlZgphYnNlbnQtb3V0OmFic2VudDplc2NhcGVkCg=="
       }
    ],
    "format" : 1,
