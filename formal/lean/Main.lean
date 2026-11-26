@@ -2,6 +2,7 @@ import PerlLocal.Examples
 import PerlLocal.HashLocal
 import PerlLocal.ArrayLocal
 import PerlLocal.TiedHash
+import PerlLocal.AggregateViews
 
 open PerlLocal PerlLocal.Examples
 
@@ -76,3 +77,6 @@ def main : IO Unit := do
   IO.print TiedHash.sameKeyObservations
   IO.print "118-tied-install-and-restore-fail.pl\n"
   IO.print TiedHash.competingFailureObservations
+  IO.print "119-lexical-hash-aggregate-local.pl\n"
+  IO.print (AggregateViews.localLine AggregateViews.localized)
+  IO.print AggregateViews.restoredLine

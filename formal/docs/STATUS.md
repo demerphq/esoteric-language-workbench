@@ -8,10 +8,10 @@ A package-stash-only model is insufficient.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 126 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 133 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 43 build jobs,
-22 live ordinary Perl 5.44.0 probes and twelve executable model comparisons.
+are used. `make formal-test formal-oracle formal-review` passes: 47 build jobs,
+23 live ordinary Perl 5.44.0 probes and thirteen executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
 The scalar operational kernel covers dynamic binding, aliases, suspend/resume,
@@ -58,6 +58,21 @@ bridge, reproducing the build, 114-theorem audit, 21 probes and eleven model
 comparisons. She found no blockers and made no development edits.
 
 ## Next obligations
+
+The user emphasized the lexical hash case: `my %foo=(bar=>[1,2,3]);`
+followed by `local $foo{bar}={a=>"b"}`. `AggregateViews` now represents the
+hash identity, scalar entry cell and typed referent identities separately.
+The actual radix lookup/point update and retained selector keep array-ref
+and hash-ref views of the same hash alive across arbitrary selector sequences.
+The nested `a` access and old array reference remain valid; restoring the saved
+view reads arbitrary current array contents. Probe 119 independently matches
+the sequential model projections. See LEXICAL-HASH for costs and limitations,
+including the deliberately two-place encoding and preinitialized cells.
+Astra-high accepted the focused feasibility construction and reproduced the
+133-theorem audit, 23 live probes and thirteen model comparisons. Her renderer
+review led to deriving the saved array identity from the pre-localization
+lookup and the restored view from the continuation's cleanup root. No dev
+work was delegated to the reviewer.
 
 The explicit protocol now derives restoration directly from `localize`.
 `Localization` proves an exact trace characterization in both directions:

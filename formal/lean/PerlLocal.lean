@@ -11,3 +11,4 @@ import PerlLocal.ArrayLocal
 import PerlLocal.Callbacks
 import PerlLocal.TiedHash
 import PerlLocal.Localization
+import PerlLocal.AggregateViews

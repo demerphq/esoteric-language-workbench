@@ -153,6 +153,13 @@
          "source" : "118-tied-install-and-restore-fail.pl",
          "stderr_base64" : "",
          "stdout_base64" : "eC1iZWZvcmUtYmVmb3JlOiBFeCBGeCBTeD1iIFN4PWEgZW5kPXJlc3RvcmUgeD1hCngtYmVmb3JlLWFmdGVyOiBFeCBGeCBTeD1iIFN4PWEgZW5kPXJlc3RvcmUgeD1hCngtYWZ0ZXItYmVmb3JlOiBFeCBGeCBTeD1iIFN4PWEgZW5kPXJlc3RvcmUgeD1iCngtYWZ0ZXItYWZ0ZXI6IEV4IEZ4IFN4PWIgU3g9YSBlbmQ9cmVzdG9yZSB4PWEKei1iZWZvcmUtYmVmb3JlOiBFeiBTej1iIER6IGVuZD1yZXN0b3JlIHo9YWJzZW50CnotYmVmb3JlLWFmdGVyOiBFeiBTej1iIER6IGVuZD1yZXN0b3JlIHo9YWJzZW50CnotYWZ0ZXItYmVmb3JlOiBFeiBTej1iIER6IGVuZD1yZXN0b3JlIHo9Ygp6LWFmdGVyLWFmdGVyOiBFeiBTej1iIER6IGVuZD1yZXN0b3JlIHo9YWJzZW50Cg=="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "efe7e87a892956b14464b8ca594910ed1a416a91bdc5bffa0ff33acb3a873160",
+         "source" : "119-lexical-hash-aggregate-local.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "SEFTSDpiOjEsMiwzCkFSUkFZOjEsMiwzCg=="
       }
    ],
    "format" : 1,
