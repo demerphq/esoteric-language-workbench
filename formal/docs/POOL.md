@@ -104,6 +104,7 @@ Task/cell maps are function-valued specifications, so native lookup/dispatch
 latency is not inferred from this result. The shape provider retains its dense
 list traversal and explicit-override retention limits.
 
-This closes the ordinary shared-pool root-composition gap. It does not yet
-connect effectful tied/magic callback frames to the unified stack or prove all
-Perl operations and source evaluation paths use these providers correctly.
+This closes the ordinary shared-pool root-composition gap. EffectfulUnwind now
+checks a prepared ordinary/callback stack; its active code/request/backend
+roots are not yet integrated into this pool invariant. Neither result proves
+all Perl operations and source paths use these providers correctly.

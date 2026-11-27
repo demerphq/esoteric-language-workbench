@@ -9,6 +9,7 @@ import PerlLocal.PathExamples
 import PerlLocal.MixedExamples
 import PerlLocal.ArrayScopeExamples
 import PerlLocal.UnifiedExamples
+import PerlLocal.EffectfulExamples
 
 open PerlLocal PerlLocal.Examples
 
@@ -98,3 +99,5 @@ def main : IO Unit := do
   IO.print ArrayScopeExamples.observations
   IO.print "125-unified-hash-array-unwind.pl\n"
   IO.print UnifiedExamples.observations
+  IO.print "126-effectful-unified-cleanup.pl\n"
+  IO.print EffectfulExamples.observations

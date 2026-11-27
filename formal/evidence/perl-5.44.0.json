@@ -202,6 +202,13 @@
          "source" : "125-unified-hash-array-unwind.pl",
          "stderr_base64" : "",
          "stdout_base64" : "Ym9keTpkZWVwfG1pZHxpbm5lcgpjYXVnaHQ6dW53aW5kfG91dGVyfG91dGVyMSt8aW5uZXIwKwphZnRlcjpvbGQwK3xvdXRlcjErfGlubmVyMCt8ZGVlcHxtaWR8aW5uZXJ8b3V0ZXIK"
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "57bb908483e657a4025804582f3ded3554e187c7449f9d3f5aef6a5ef7689455",
+         "source" : "126-effectful-unified-cleanup.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "Ym9keSBEeiBzZWVuLWRlbGV0ZTpvdXRlcjptaWQgU3g9b2xkIHNlZW4tc3RvcmU6b3V0ZXItd3JpdHRlbjphcnIgZW5kPXN0b3JlLWVycm9yIG9yZGluYXJ5PWJhc2UgYXJyYXk9YXJyIGVzY2FwZWQ9b3V0ZXItd3JpdHRlbiBiYWNrZW5kPW9sZCB6PWFic2VudAo="
       }
    ],
    "format" : 1,

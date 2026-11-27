@@ -11,16 +11,17 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 313 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 338 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 87 build jobs,
-29 live mainline Perl 5.44.0 probes and nineteen executable model comparisons.
+are used. `make formal-test formal-oracle formal-review` passes: 93 build jobs,
+30 live mainline Perl 5.44.0 probes and twenty executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
-Astra-high independently reproduced this checkpoint, accepted its proofs and
-checked additional blocked-peer and root-preservation examples in scratch Lean.
-She made no development edits. No new Perl probe was added in this increment:
-its new interleavings are candidate async semantics, not built-in Perl behavior.
+Astra-high independently reproduced this checkpoint and accepted its proofs.
+She also checked a callback failure followed by an unsupported ordinary
+restoration in scratch Lean. No development work was delegated. Probe 126
+compares the new dynamic unwind suffix; its prepared entry/body phase is not
+claimed to be source-elaborated by the mixed effectful engine.
 
 ## Current construction
 
@@ -52,12 +53,28 @@ after the empty array bases, removes it from all other current roots, lets a pee
 allocate/unwind and then restores it intact. Other branches check genuinely
 out-of-order scope exit, intentional shared-cell writes and task-local blocking.
 
-The earlier effectful callback kernel remains separate. It retains in-flight
-callback code and handlers, proves full-state suspension erasure, and derives
-protocol execution from actual completed machine traces. Its full-method tied
-hash protocol has exact preparation/install/body/restoration characterization,
-nested failure laws and independent Perl comparisons. It has not yet been
-composed with the unified ordinary stack and shared pool.
+`EffectfulUnwind` now composes ordinary restoration with resumable provider
+ticks on a single prepared mixed stack. An active cursor retains the current
+request, code, ticket/occurrence and older frames; effective pending includes
+that in-flight head. Ordinary cleanup consumes the actual post-callback
+context, including effects before a throw. Starts equal completed callback
+occurrences plus at most the active one, with positional multiplicity for
+identical requests. Actual full-frame order, last callback error and full-state
+administrative suspension laws are checked. A separate legacy-hygiene contract
+is instantiated for the concrete provider; it does not imply allocation safety.
+
+Probe 126 alternates ordinary and tied cleanup. DELETE sees the outer temporary
+hash cell and still-localized array, writes that hash cell and throws. Older
+STORE sees the write and restored array, then throws the final error. The
+escaped ordinary reference retains the write after outer restoration. Tests
+also check the pending-throw code, repeated requests and a model-only shortened
+array injected between mutation and throw, which blocks older restoration
+without losing the callback's write/error.
+
+The prior full-method tied-hash preparation/install/body/restoration protocol
+proof is still a separate component. Its save/install logic does not yet arm
+these mixed frames. Reentrant locals, active-code/backend root bounds and
+effectful integration into the shared pool remain open.
 
 ## Costs and contracts
 
@@ -83,9 +100,10 @@ Blocking denotes unsupported model behavior, not a Perl exception promise.
 
 ## Next proof obligations
 
-1. Compose effectful/magical cleanup callbacks with the unified stack/pool,
-   including failure propagation and suspension inside restoration. Specify
-   cancellation delivery before proving interruption of active callbacks.
+1. Bridge source save/install to exactly one armed mixed callback frame, and
+   integrate reentrant localizations and code/request/backend root bounds into
+   the shared pool. Prepared-frame order is now checked, not those contracts.
+   Specify cancellation delivery before proving interruption of callbacks.
 2. Complete array providers: holes, extension, shrink/out-of-range restoration,
    deletion/existence, splice and autovivification; refine efficient persistent
    sequence storage and shape-override retention.
@@ -94,5 +112,6 @@ Blocking denotes unsupported model behavior, not a Perl exception promise.
    generator parentage/abandonment and external singleton/sharing contracts.
 
 See MODEL/COVERAGE for the complete distinction between observed behavior,
-assumptions, checked laws and exclusions. POOL and UNWIND describe the current
-integration boundaries. No complete full-Perl/async-local theorem is claimed.
+assumptions, checked laws and exclusions. POOL, UNWIND and EFFECTFUL-UNWIND
+describe the current integration boundaries. No complete full-Perl/async-local
+theorem is claimed.

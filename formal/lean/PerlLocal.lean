@@ -26,3 +26,5 @@ import PerlLocal.UnifiedScopes
 import PerlLocal.UnifiedExamples
 import PerlLocal.UnifiedPool
 import PerlLocal.UnifiedPoolExamples
+import PerlLocal.EffectfulUnwind
+import PerlLocal.EffectfulExamples

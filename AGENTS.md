@@ -35,6 +35,11 @@ For shared allocation, combine global root bounds with preservation of every
 older cell's contents; well-formedness alone does not exclude data clobbering.
 An exclusive saved-frame witness must allocate its cell after fixed bases are
 established, or those bases still provide another root.
+For effectful cleanup, pass post-tick context to older restorations and relate
+dispatches to completed frame positions plus the current active occurrence;
+fresh ticket IDs alone do not exclude replay. Prepared callback frames do not
+prove source arming, reentrant-local semantics or allocation safety of callback
+code/backend roots. Do not schedule both old restore handlers and new frames.
 
 Use Lean without sorry, admit or new axioms. Pin the toolchain and record an
 actual checker run before calling a theorem verified. Prefer standard Lean

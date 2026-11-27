@@ -93,8 +93,10 @@ That blocked example has no ordinary-Perl equivalence claim.
 ## Limits and performance
 
 These are pure ordinary hash entries and dense existing/in-range array entries.
-Effectful magic/tie callbacks still use the separate callback kernel. Linking
-that resumable kernel to the unified frames is an explicit next obligation.
+EffectfulUnwind now composes those restorations with resumable callbacks in one
+prepared stack. Source arming, reentrant locals and callback-root safety remain
+open; see EFFECTFUL-UNWIND. This ordinary kernel's proofs do not imply those
+additional properties.
 UnifiedPool now supplies the ordinary shared-pool invariant covering every
 peer array root/frame for its command set; see POOL for boundaries.
 Holes, extension, autovivification and arbitrary source evaluation order remain

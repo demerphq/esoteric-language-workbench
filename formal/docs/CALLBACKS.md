@@ -159,3 +159,8 @@ The result strengthens the feasibility argument: effectful restoration can
 retain exactly where it is across suspension, rather than emulating suspension
 by repeatedly exiting and re-entering dynamic scopes. It does not complete the
 full `local` compatibility proof.
+
+The later EffectfulUnwind increment composes ordinary hash/array restoration
+with these resumable provider ticks on a prepared mixed stack. It checks actual
+state handoff and occurrence accounting; EFFECTFUL-UNWIND records the still-open
+source preparation, reentrancy and active-code root/pool obligations.
