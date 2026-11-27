@@ -95,9 +95,9 @@ or general memory safety.
 
 This increment does **not** yet establish:
 
-- The bridge from Perl save/install evaluation to exactly one armed callback
-  frame in this mixed engine, including partial preparation/installation failure.
-  The prior tied-hash protocol proof remains a separate component.
+- General Perl source preparation. TiedEntry now proves one explicit full-method
+  save/arm/install bridge, including preparation and installation failure;
+  arbitrary lvalue/RHS evaluation and nested local declarations remain open.
 - Reentrant localizations or nested callbacks that push cleanup while an outer
   callback is active. The provider cannot mutate this outer cursor/stack.
 - Bounds for scalar roots retained by arbitrary callback code, request or
@@ -106,8 +106,9 @@ This increment does **not** yet establish:
   complete source-level catch/initializer semantics.
 
 The prepared stack, current-context handoff and suspension laws are a concrete
-composition step. A provider/root contract and source preparation bridge remain
-necessary before claiming end-to-end full Perl support.
+composition step. TiedEntry now supplies the explicit full-method tied-hash
+save/arm/install bridge; see ENTRY. General source preparation and a provider/root
+contract remain necessary before claiming end-to-end full Perl support.
 
 Trace construction and provider computation have their own costs; list appends
 can traverse history. Full-state equality is a semantic theorem, not a native

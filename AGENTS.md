@@ -40,6 +40,10 @@ dispatches to completed frame positions plus the current active occurrence;
 fresh ticket IDs alone do not exclude replay. Prepared callback frames do not
 prove source arming, reentrant-local semantics or allocation safety of callback
 code/backend roots. Do not schedule both old restore handlers and new frames.
+Arming needs an operational prefix law before installation dispatch, not just
+a completion relation that may erase internal events. Compare a scope through
+its first restoration and derive that attribution from actual stack/history;
+an identical older request or label can legitimately produce a later error.
 
 Use Lean without sorry, admit or new axioms. Pin the toolchain and record an
 actual checker run before calling a theorem verified. Prefer standard Lean

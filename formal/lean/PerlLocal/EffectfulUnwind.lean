@@ -51,6 +51,15 @@ def pendingFrames : Cursor Request Code → List (Frame Request)
 def completedFrames (completed : List (Frame Request × Completion Reply)) : List (Frame Request) :=
   completed.map Prod.fst
 
+def CompatibleCompletion : Frame Request × Completion Reply → Prop
+  | (.ordinary _, .ordinary) => True
+  | (.callback _ _, .returned _) => True
+  | (.callback _ _, .raised _) => True
+  | _ => False
+
+def CompletionKinds (completed : List (Frame Request × Completion Reply)) : Prop :=
+  ∀ event ∈ completed, CompatibleCompletion event
+
 def step (encoding : MixedPaths.Encoding) (driver : Driver Backend Request Reply Code Event)
     (state : State Backend Request Reply Code Event) : State Backend Request Reply Code Event :=
   if state.blocked then state else
@@ -88,6 +97,51 @@ def run : Nat → MixedPaths.Encoding → Driver Backend Request Reply Code Even
     State Backend Request Reply Code Event → State Backend Request Reply Code Event
   | 0, _, _, state => state
   | fuel + 1, encoding, driver, state => run fuel encoding driver (step encoding driver state)
+
+theorem append_compatible_completion (completed : List (Frame Request × Completion Reply)) (event : Frame Request × Completion Reply)
+    (valid : CompletionKinds completed) (compatible : CompatibleCompletion event) : CompletionKinds (completed ++ [event]) := by
+  intro entry member
+  rcases List.mem_append.mp member with member | member
+  · exact valid entry member
+  · simp only [List.mem_singleton] at member
+    subst entry
+    exact compatible
+
+theorem step_preserves_completion_kinds (encoding : MixedPaths.Encoding)
+    (driver : Driver Backend Request Reply Code Event) (state : State Backend Request Reply Code Event)
+    (valid : CompletionKinds state.completed) : CompletionKinds (step encoding driver state).completed := by
+  cases blocked : state.blocked with
+  | true => simpa [step, blocked] using valid
+  | false =>
+      cases cursor : state.cursor with
+      | ready pending =>
+          cases pending with
+          | nil => simpa [step, blocked, cursor] using valid
+          | cons frame rest =>
+              cases frame with
+              | callback occurrence request => simpa [step, blocked, cursor] using valid
+              | ordinary frame =>
+                  cases restored : UnifiedScopes.restoreFrame encoding frame state.context.machine with
+                  | none => simpa [step, blocked, cursor, restored] using valid
+                  | some machine =>
+                      simpa [step, blocked, cursor, restored] using
+                        append_compatible_completion state.completed (.ordinary frame, .ordinary) valid True.intro
+      | active ticket occurrence request code older =>
+          cases result : (driver.tick code state.context).result with
+          | more next => simpa [step, blocked, cursor, result] using valid
+          | returned reply =>
+              simpa [step, blocked, cursor, result] using
+                append_compatible_completion state.completed (.callback occurrence request, .returned reply) valid True.intro
+          | raised error =>
+              simpa [step, blocked, cursor, result] using
+                append_compatible_completion state.completed (.callback occurrence request, .raised error) valid True.intro
+
+theorem run_preserves_completion_kinds (encoding : MixedPaths.Encoding)
+    (driver : Driver Backend Request Reply Code Event) (fuel : Nat) (state : State Backend Request Reply Code Event)
+    (valid : CompletionKinds state.completed) : CompletionKinds (run fuel encoding driver state).completed := by
+  induction fuel generalizing state with
+  | zero => exact valid
+  | succ fuel ih => exact ih _ (step_preserves_completion_kinds encoding driver state valid)
 
 theorem step_preserves_completed_prefix_and_pending_suffix (encoding : MixedPaths.Encoding)
     (driver : Driver Backend Request Reply Code Event) (state : State Backend Request Reply Code Event) :

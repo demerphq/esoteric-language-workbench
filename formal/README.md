@@ -31,7 +31,7 @@ perl formal/tools/oracle.pl check --output formal/evidence/perl-5.44.0.json \
   --perl "$HOME/perl5/perlbrew/perls/perl-5.44.0/bin/perl"
 ```
 
-The twenty executable comparisons cover four explicit elaborations of sequential
+The twenty-one executable comparisons cover four explicit elaborations of sequential
 scalar examples, one nested hash-entry example, two structural-array examples
 and five tied-hash protocols, including nested cleanup failures, plus the lexical
 hash element changing from an array reference to a hash reference and a nested
@@ -39,7 +39,8 @@ version with alias mutations, deletion/reinsertion and unrelated edits, plus
 fresh allocation with captured old/temporary/replacement cells and deep-path
 ancestor rebinding, mixed hash/array topology changes and signed array-element
 restoration with escaped references, and alternating hash/array cleanup at a
-catch boundary, and effectful cleanup observing/mutating ordinary scopes. The remaining
+catch boundary, effectful cleanup observing/mutating ordinary scopes, and tied
+entry/installation failure with an identical older cleanup. The remaining
 ten probes document ordinary Perl behaviors outside those models.
 Async examples are Lean-checked constructions;
 ordinary Perl provides no built-in async/await oracle for them. No Lean result
@@ -48,7 +49,7 @@ is generated from the Perl outputs.
 `make formal-test formal-oracle formal-review` runs the Lean build, all-theorem
 axiom audit, independent observation checks and an offline review document.
 Open `build/perl-local-async.html` for the combined readable view. The audit
-covers 338 named theorems and accepts only Lean's standard `propext` and
+covers 374 named theorems and accepts only Lean's standard `propext` and
 `Quot.sound` dependencies; no custom axioms or admitted proofs are used.
 
 Effectful callbacks retain their in-flight state across suspension. For every
@@ -89,4 +90,8 @@ A prepared mixed stack now runs resumable cleanup callbacks alongside ordinary
 restoration. Older cleanup consumes the callback's actual post-state, including
 mutations before a throw. Dispatch/completion correspondence and full-state
 suspension laws are checked; see `docs/EFFECTFUL-UNWIND.md` for the source
-preparation, reentrancy and callback-root bounds that remain open.
+general preparation, reentrancy and callback-root bounds that remain open.
+The explicit full-method tied-hash entry now saves and atomically arms its own
+frame before installation starts. Its actual first cleanup completion refines
+the earlier one-scope protocol even when older requests/labels are identical.
+See `docs/ENTRY.md` for the scope and remaining source/reentrancy contracts.

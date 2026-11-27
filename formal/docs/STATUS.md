@@ -11,17 +11,17 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 338 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 374 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 93 build jobs,
-30 live mainline Perl 5.44.0 probes and twenty executable model comparisons.
+are used. `make formal-test formal-oracle formal-review` passes: 100 build jobs,
+31 live mainline Perl 5.44.0 probes and twenty-one executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
-Astra-high independently reproduced this checkpoint and accepted its proofs.
-She also checked a callback failure followed by an unsupported ordinary
-restoration in scratch Lean. No development work was delegated. Probe 126
-compares the new dynamic unwind suffix; its prepared entry/body phase is not
-claimed to be source-elaborated by the mixed effectful engine.
+Astra-high independently reproduced this checkpoint and accepted its proofs,
+including the strengthened attribution of the first actual scope completion.
+She separately checked absent-key arming with a body string resembling an arm.
+No development work was delegated. Probe 127 compares the new explicit inner
+entry/body/cleanup pipeline with an identical preexisting older restoration.
 
 ## Current construction
 
@@ -71,10 +71,23 @@ also check the pending-throw code, repeated requests and a model-only shortened
 array injected between mutation and throw, which blocks older restoration
 without losing the callback's write/error.
 
-The prior full-method tied-hash preparation/install/body/restoration protocol
-proof is still a separate component. Its save/install logic does not yet arm
-these mixed frames. Reentrant locals, active-code/backend root bounds and
-effectful integration into the shared pool remain open.
+`TiedEntry` now saves through actual callbacks and issues one internal atomic
+arm operation before installation dispatch. The body/provider cannot access
+that primitive or mutate the pending stack. Request/code alignment and actual
+completion history establish pending-frame updates. Failed preparation leaves
+the older tail untouched; failed installation retains its frame/post-state and
+skips the body. Handoff passes actual context, stack and reason to mixed unwind.
+
+The public actual-run corollary derives this scope's first restoration from a
+nonempty real cleanup log, even with identical older requests and cookies. It
+refines the earlier one-scope protocol through that completion and identifies
+the intermediate reason; older cleanup may supersede the error afterward.
+This is completion-trace refinement, not a general fixed-provider heap/effect
+equivalence or a Perl parser. Probe 127 exercises EXISTS/FETCH failure, install
+failure before/after mutation and body throw, plus a pause after arm before STORE.
+The existing outer scope is caller-prepared. See ENTRY for scope and contracts.
+Reentrant locals, active-code/backend root bounds and effectful integration into
+the shared pool remain open.
 
 ## Costs and contracts
 
@@ -100,10 +113,11 @@ Blocking denotes unsupported model behavior, not a Perl exception promise.
 
 ## Next proof obligations
 
-1. Bridge source save/install to exactly one armed mixed callback frame, and
-   integrate reentrant localizations and code/request/backend root bounds into
-   the shared pool. Prepared-frame order is now checked, not those contracts.
-   Specify cancellation delivery before proving interruption of callbacks.
+1. Extend the explicit tied-entry bridge to general lvalue/RHS/source evaluation,
+   and integrate reentrant localizations and code/request/backend root bounds
+   into the shared pool. The one-scope save/arm/install and first-cleanup bridge
+   is now checked. Specify cancellation delivery before proving interruption
+   of callbacks.
 2. Complete array providers: holes, extension, shrink/out-of-range restoration,
    deletion/existence, splice and autovivification; refine efficient persistent
    sequence storage and shape-override retention.

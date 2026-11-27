@@ -28,3 +28,5 @@ import PerlLocal.UnifiedPool
 import PerlLocal.UnifiedPoolExamples
 import PerlLocal.EffectfulUnwind
 import PerlLocal.EffectfulExamples
+import PerlLocal.TiedEntry
+import PerlLocal.TiedEntryExamples

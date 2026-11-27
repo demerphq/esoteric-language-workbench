@@ -163,4 +163,6 @@ full `local` compatibility proof.
 The later EffectfulUnwind increment composes ordinary hash/array restoration
 with these resumable provider ticks on a prepared mixed stack. It checks actual
 state handoff and occurrence accounting; EFFECTFUL-UNWIND records the still-open
-source preparation, reentrancy and active-code root/pool obligations.
+general source preparation, reentrancy and active-code root/pool obligations.
+TiedEntry now bridges this explicit full-method tied-hash entry to one armed
+mixed callback frame and infers this scope's first actual cleanup result; see ENTRY.

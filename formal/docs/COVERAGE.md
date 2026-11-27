@@ -21,6 +21,7 @@ sequential behavior.
 | Alternating hash/array unwind and catch retaining outer scope | 125 | One tagged stack with actual successful prefix/pending suffix; depth operation, pause/resume and bounds; source catch elaboration and effectful callbacks remain open |
 | Shared allocation with suspended hash/array frames | Lean async constructions | Global root bound and old-cell value preservation under arbitrary modeled interleavings; exclusive saved-array-frame witness and out-of-order task exit; not a built-in Perl async oracle |
 | Effectful callbacks interleaved with ordinary cleanup | 126 | Actual context handoff/observations, failed callback mutations, older cleanup and last error; prepared mixed frames, no source arming/reentrancy or active-root pool proof |
+| Save/arm/install and identical older restoration | 127 | Atomic protected arm before installation, rejected prep/no frame, failed install/body skip, actual handoff and inferred first scope completion; older outcome may differ; general source/reentrancy/root bounds remain open |
 | Deletion, replacement and preexisting/absent keys | 101, 102 | Entry/tombstone and saved-binding refinement; no blanket promise for all version-sensitive absence cases |
 | Existing array element after shift/growth; negative selector rebasing | 103, 114 | Generic in-range restore/other-position laws and checked examples; out-of-range extension/absence remains unsupported |
 | Whole array and preexisting array reference | 104 | Observation only; container identity/version refinement remains open |
@@ -38,10 +39,10 @@ sequential behavior.
 | Generator resume under another caller, close/drop | User requirement | Captured vs rebased dynamic parent and abandonment cleanup remain explicit open obligations |
 | Efficient selector and sparse views | Lean `Switching`, `Views`, `Materialization` | Checked RAM/path bounds and a materialization lower bound; no implementation benchmark |
 
-All 30 committed probes have exact source/executable digests, stdout/stderr
-bytes and status in `evidence/perl-5.44.0.json`. Cases 001-004, 103, 107, 113-126
-have twenty executable Lean observation comparisons; that number is deliberately
-not reported as thirty formalized target classes.
+All 31 committed probes have exact source/executable digests, stdout/stderr
+bytes and status in `evidence/perl-5.44.0.json`. Cases 001-004, 103, 107, 113-127
+have twenty-one executable Lean observation comparisons; that number is deliberately
+not reported as thirty-one formalized target classes.
 
 ## Scope comes from the language, not an arbitrary list of builtins
 

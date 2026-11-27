@@ -209,6 +209,13 @@
          "source" : "126-effectful-unified-cleanup.pl",
          "stderr_base64" : "",
          "stdout_base64" : "Ym9keSBEeiBzZWVuLWRlbGV0ZTpvdXRlcjptaWQgU3g9b2xkIHNlZW4tc3RvcmU6b3V0ZXItd3JpdHRlbjphcnIgZW5kPXN0b3JlLWVycm9yIG9yZGluYXJ5PWJhc2UgYXJyYXk9YXJyIGVzY2FwZWQ9b3V0ZXItd3JpdHRlbiBiYWNrZW5kPW9sZCB6PWFic2VudAo="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "f059e4a12359e80295ff64d45c05470582368db22df36942a2afe865bb1ba9ac",
+         "source" : "127-tied-entry-arm-and-older-cleanup.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "ZXhpc3RzOiBFeCBTeD1vbGQgZW5kPXJlc3RvcmUtZmlyc3QgYmFja2VuZD1vbGQgcmVzdG9yZXM9MQpmZXRjaDogRXggRnggU3g9b2xkIGVuZD1yZXN0b3JlLWZpcnN0IGJhY2tlbmQ9b2xkIHJlc3RvcmVzPTEKYmVmb3JlOiBFeCBGeCBTeD10ZW1wIFN4PW9sZCBTeD1vbGQgZW5kPXJlc3RvcmUtb2xkZXIgYmFja2VuZD1vbGQgcmVzdG9yZXM9MgphZnRlcjogRXggRnggU3g9dGVtcCBTeD1vbGQgU3g9b2xkIGVuZD1yZXN0b3JlLW9sZGVyIGJhY2tlbmQ9b2xkIHJlc3RvcmVzPTIKYm9keTogRXggRnggU3g9dGVtcCBib2R5IFN4PW9sZCBTeD1vbGQgZW5kPXJlc3RvcmUtb2xkZXIgYmFja2VuZD1vbGQgcmVzdG9yZXM9Mgo="
       }
    ],
    "format" : 1,

@@ -10,6 +10,7 @@ import PerlLocal.MixedExamples
 import PerlLocal.ArrayScopeExamples
 import PerlLocal.UnifiedExamples
 import PerlLocal.EffectfulExamples
+import PerlLocal.TiedEntryExamples
 
 open PerlLocal PerlLocal.Examples
 
@@ -101,3 +102,5 @@ def main : IO Unit := do
   IO.print UnifiedExamples.observations
   IO.print "126-effectful-unified-cleanup.pl\n"
   IO.print EffectfulExamples.observations
+  IO.print "127-tied-entry-arm-and-older-cleanup.pl\n"
+  IO.print TiedEntryExamples.observations
