@@ -61,8 +61,15 @@ first-order return environment retaining the only reference to a cell. Every
 resume uses the current heap and frontier; replaying a suspension-time snapshot
 can erase peer allocations. General reentrant closures still need complete
 capture descriptors and provider contracts; see CALLBACK-ROOTS.
-The proofs do not select refcounting, tracing GC or a hybrid. Observable
-reclamation/destructor timing and bounded suspension latency remain decisions.
+Perl-compatible deterministic destruction is required. Refcount-compatible
+logical strong ownership is the baseline; weak references do not add owners.
+A checked bounded ledger transfers saved local ownership, counts escaped value
+aliases and records destruction after binding restoration. Weak references remain
+visible inside the observed nonresurrecting destructor and clear afterward.
+See LIFETIME for the direct-owner model and its integration limits. Backing
+storage counts need not equal logical ownership, and deferred reclamation must
+preserve observable destruction timing. General destructor execution, object
+graphs, cycles, resurrection and concurrent last-owner release remain open.
 
 ## Async semantics still to choose
 
@@ -80,11 +87,20 @@ turn a claimed constant-work switch into an unbounded traversal.
 
 ## Next useful decisions
 
-Finish the reentrant tied-local save/arm/install boundary and instantiate
-provider root contracts for its code, backend and return environments. Then
+Connect explicit reentrant capture environments to logical ownership and
+provider root contracts, then finish the reentrant tied-local save/arm/install
+boundary. Then
 assess a small integrated runtime experiment for task
 switching, array representation and memory retention. That experiment should
 measure costs and complexity against this blueprint; adding theorem counts
 alone will not settle those engineering questions. Keep the remaining Perl
 coverage audit visible, and formalize further cases when they challenge an
 architectural choice or a required compatibility claim.
+
+Persistent-view sharing must preserve logical owner transitions without treating
+every backing pointer as another Perl reference. Efficient ownership accounting
+for view snapshots and last-owner teardown is still a design/proof obligation;
+radix path bounds do not discharge it. Merely switching an already retained task
+changes no ownership. Saved weak values need invalidation even while hidden in
+local frames, as probe 131 shows. Destructor calls also need their own error
+boundary rather than blindly adopting ordinary tied-callback error propagation.

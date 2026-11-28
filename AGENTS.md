@@ -72,3 +72,16 @@ bindings. Root-bound contracts do not establish root completeness for opaque
 closures or GC safety. Separate allocation-only old-value preservation from
 intentional shared writes, and require an explicit write footprint when
 claiming old-cell preservation for provider ticks.
+
+Preserve ordinary Perl deterministic destruction semantics and weak references.
+Refcount-compatible logical strong ownership is the baseline; a tracing scan
+must not arbitrarily delay observable DESTROY. Distinguish retained cell handles,
+strong object-reference value occurrences, weak references and physical COW
+backing ownership. Ghost history adds no logical owners. Do not equate a root
+set with ownership multiplicity or host Arc counts. Check destruction ordering
+against pure-Perl probes; weak refs in the nonresurrecting fixtures stay visible
+inside DESTROY and clear afterward. General destructor code/resurrection,
+cycles and global/concurrent teardown remain explicit obligations.
+Saved weak-valued local state must remain weak and can be invalidated while
+buried; probe 131 is observation-only evidence, not covered by the strong saved
+value ledger. Destructor error handling is distinct from ordinary tied cleanup.

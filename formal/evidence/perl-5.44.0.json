@@ -223,6 +223,27 @@
          "source" : "128-reentrant-callback-locals.pl",
          "stderr_base64" : "",
          "stdout_base64" : "aW5uZXI9bmVzdGVkLXdyaXR0ZW46bmVzdGVkLWFycmF5IGNhdWdodD1jYWxsYmFjazphcnIgb2xkZXI9b3V0ZXI6YXJyIGVuZD1vayBlc2NhcGVkPW5lc3RlZC13cml0dGVuIGZpbmFsPWJhc2U6YXJyCmlubmVyPW5lc3RlZC13cml0dGVuOm5lc3RlZC1hcnJheSBjYXVnaHQ9Y2FsbGJhY2s6YXJyIG9sZGVyPW91dGVyOmFyciBlbmQ9b3V0ZXItZXJyb3IgZXNjYXBlZD1uZXN0ZWQtd3JpdHRlbiBmaW5hbD1iYXNlOmFycgo="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "d3e58183cba5555e41da042938ed1a0a80264a7cd332f14f5a47d9bd22cb0793",
+         "source" : "129-local-destruction-owners.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "YWxpYXNlcz0wIGZhaWw9MCBib2R5IGRlc3Ryb3k9dGVtcC9zbG90PWJhc2Ugbm9ybWFsIGFmdGVyCmFsaWFzZXM9MCBmYWlsPTEgYm9keSBkZXN0cm95PXRlbXAvc2xvdD1iYXNlIGNhdWdodCBhZnRlcgphbGlhc2VzPTEgZmFpbD0wIGJvZHkgbm9ybWFsIGRlc3Ryb3k9dGVtcC9zbG90PWJhc2UgZHJvcD0xIGFmdGVyCmFsaWFzZXM9MSBmYWlsPTEgYm9keSBjYXVnaHQgZGVzdHJveT10ZW1wL3Nsb3Q9YmFzZSBkcm9wPTEgYWZ0ZXIKYWxpYXNlcz0yIGZhaWw9MCBib2R5IG5vcm1hbCBkcm9wPTEgZGVzdHJveT10ZW1wL3Nsb3Q9YmFzZSBkcm9wPTIgYWZ0ZXIKYWxpYXNlcz0yIGZhaWw9MSBib2R5IGNhdWdodCBkcm9wPTEgZGVzdHJveT10ZW1wL3Nsb3Q9YmFzZSBkcm9wPTIgYWZ0ZXIKc2F2ZWQtb3duZXIgYm9keSBkZXN0cm95PXRlbXAvc2xvdD1zYXZlZCByZXN0b3JlZCBkZXN0cm95PXNhdmVkL3Nsb3Q9YmFzZSBhZnRlcgo="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "486b74077548c9ddd928e0b23c53ad8bc0537798926475499202eb4b85927d2d",
+         "source" : "130-weakref-local-destruction.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "d2Vhay1vbmx5IGJvZHkgZGVzdHJveS9zbG90PWJhc2Ugd2Vhaz1saXZlIHNjb3BlIHdlYWs9Y2xlYXJlZCBhZnRlciB3ZWFrPWNsZWFyZWQKc3Ryb25nLWNvcHkgYm9keSBzY29wZSB3ZWFrPWxpdmUgZGVzdHJveS9zbG90PWJhc2Ugd2Vhaz1saXZlIGFmdGVyIHdlYWs9Y2xlYXJlZAp3ZWFrZW4tbGFzdCBib2R5IHNjb3BlIHdlYWs9bGl2ZSBkZXN0cm95L3Nsb3Q9YmFzZSB3ZWFrPWxpdmUgYWZ0ZXIgd2Vhaz1jbGVhcmVkCg=="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "006c9b9a4ba4625433fd684cbf8462c55861137d2aa7d3494d99ae947a520001",
+         "source" : "131-local-weak-slot.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "ZHJvcD0wIGJvZHkvdmlzaWJsZT10ZW1wIGVuZC1ib2R5IHJlc3RvcmVkPW9iamVjdCB3ZWFrPTEgZGVzdHJveS92aXNpYmxlPW9iamVjdCBhZnRlcj11bmRlZgpkcm9wPTEgYm9keS92aXNpYmxlPXRlbXAgZGVzdHJveS92aXNpYmxlPXRlbXAgZW5kLWJvZHkgcmVzdG9yZWQ9dW5kZWYgd2Vhaz0wIGFmdGVyPXVuZGVmCg=="
       }
    ],
    "format" : 1,

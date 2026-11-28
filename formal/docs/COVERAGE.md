@@ -39,12 +39,14 @@ sequential behavior.
 | Exception/cancel restoration | 003 plus Lean | Normal/exception binding laws; cancellation delivers whole-task unwind only, not catch/finally/DESTROY |
 | Generator resume under another caller, close/drop | User requirement | Captured vs rebased dynamic parent and abandonment cleanup remain explicit open obligations |
 | Callback-only captures across shared allocation | Lean `CallbackPool` | Declared-root contracts, first-order return environment as sole root, current-heap resume and stale-snapshot counterexample; general reentrant descriptors and GC remain open |
+| Deterministic local destruction and weak references | 129-130 | Bounded direct-reference owner ledger and exact fixture comparisons; saved ownership, alias multiplicity, destruction after restoration, weak visibility/clearing; no arbitrary destructor execution or callback/cell ownership integration |
+| Localization of a weak-valued scalar | 131 | Observation only: saved weakness survives restoration, and a buried weak value may lose its referent and restore undefined; not implemented by the strong saved-value ledger |
 | Efficient selector and sparse views | Lean `Switching`, `Views`, `Materialization` | Checked RAM/path bounds and a materialization lower bound; no implementation benchmark |
 
-All 32 committed probes have exact source/executable digests, stdout/stderr
-bytes and status in `evidence/perl-5.44.0.json`. Cases 001-004, 103, 107, 113-128
-have twenty-two executable Lean observation comparisons; that number is deliberately
-not reported as thirty-two formalized target classes.
+All 35 committed probes have exact source/executable digests, stdout/stderr
+bytes and status in `evidence/perl-5.44.0.json`. Cases 001-004, 103, 107, 113-130
+have twenty-four executable Lean observation comparisons; that number is deliberately
+not reported as thirty-five formalized target classes.
 
 ## Scope comes from the language, not an arbitrary list of builtins
 

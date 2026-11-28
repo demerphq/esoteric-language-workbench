@@ -12,6 +12,7 @@ import PerlLocal.UnifiedExamples
 import PerlLocal.EffectfulExamples
 import PerlLocal.TiedEntryExamples
 import PerlLocal.ReentrantExamples
+import PerlLocal.LifetimeExamples
 
 open PerlLocal PerlLocal.Examples
 
@@ -107,3 +108,7 @@ def main : IO Unit := do
   IO.print TiedEntryExamples.observations
   IO.print "128-reentrant-callback-locals.pl\n"
   IO.print ReentrantExamples.observations
+  IO.print "129-local-destruction-owners.pl\n"
+  IO.print LifetimeExamples.observations
+  IO.print "130-weakref-local-destruction.pl\n"
+  IO.print LifetimeExamples.weakObservations

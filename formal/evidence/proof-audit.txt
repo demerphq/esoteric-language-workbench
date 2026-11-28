@@ -231,6 +231,41 @@
 'PerlLocal.step_outside_writes' depends on axioms: [propext, Quot.sound]
 'PerlLocal.other_read_unchanged_when_writes_miss' depends on axioms: [propext, Quot.sound]
 'PerlLocal.single_active_slot_obstruction' does not depend on any axioms
+'PerlLocal.Lifetime.count_append' depends on axioms: [propext]
+'PerlLocal.Lifetime.release_preserves_owner_values' does not depend on any axioms
+'PerlLocal.Lifetime.release_preserves_strong_counts' depends on axioms: [propext]
+'PerlLocal.Lifetime.local_entry_adds_only_the_new_value_owner' depends on axioms: [propext]
+'PerlLocal.Lifetime.local_entry_never_invokes_destruction' does not depend on any axioms
+'PerlLocal.Lifetime.local_exit_removes_only_the_temporary_owner' depends on axioms: [propext]
+'PerlLocal.Lifetime.local_exit_restores_before_destroy' depends on axioms: [propext]
+'PerlLocal.Lifetime.surviving_alias_postpones_local_destruction' depends on axioms: [propext]
+'PerlLocal.Lifetime.value_capture_adds_one_owner' depends on axioms: [propext]
+'PerlLocal.Lifetime.repeated_aliases_are_distinct_owners' does not depend on any axioms
+'PerlLocal.Lifetime.last_owner_overwrite_invokes_destroy_in_new_context' depends on axioms: [propext]
+'PerlLocal.Lifetime.last_escaped_owner_release_invokes_destroy' depends on axioms: [propext]
+'PerlLocal.Lifetime.suspension_and_migration_preserve_owners_and_events' does not depend on any axioms
+'PerlLocal.Lifetime.weak_slots_do_not_own_objects' does not depend on any axioms
+'PerlLocal.Lifetime.copying_a_live_weak_value_adds_a_strong_owner' depends on axioms: [propext, Quot.sound]
+'PerlLocal.Lifetime.weakening_last_owner_invokes_destroy_before_weak_clear' depends on axioms: [propext]
+'PerlLocal.Lifetime.last_release_clears_all_weak_slots' depends on axioms: [propext]
+'PerlLocal.Lifetime.release_restores_weak_validity' depends on axioms: [propext]
+'PerlLocal.Lifetime.nonmatching_value_owns_zero' depends on axioms: [propext]
+'PerlLocal.Lifetime.owner_removal_limits_weak_invalidation' depends on axioms: [propext]
+'PerlLocal.Lifetime.local_entry_preserves_weak_validity' depends on axioms: [propext]
+'PerlLocal.Lifetime.value_capture_preserves_weak_validity' depends on axioms: [propext]
+'PerlLocal.Lifetime.assignment_preserves_weak_validity' depends on axioms: [propext, Quot.sound]
+'PerlLocal.Lifetime.local_exit_preserves_weak_validity' depends on axioms: [propext, Quot.sound]
+'PerlLocal.Lifetime.dropping_value_preserves_weak_validity' depends on axioms: [propext, Quot.sound]
+'PerlLocal.Lifetime.weakening_value_preserves_weak_validity' depends on axioms: [propext, Quot.sound]
+'PerlLocal.Lifetime.stable_weak_copy_targets_a_live_object' does not depend on any axioms
+'PerlLocal.Lifetime.weak_copy_preserves_weak_validity' depends on axioms: [propext, Quot.sound]
+'PerlLocal.Lifetime.output_preserves_weak_validity' does not depend on any axioms
+'PerlLocal.LifetimeExamples.alias_multiplicity_and_exception_cases_finish_without_owners' depends on axioms: [propext]
+'PerlLocal.LifetimeExamples.saved_object_survives_entry_and_is_released_after_restoration' does not depend on any axioms
+'PerlLocal.LifetimeExamples.weak_capture_does_not_add_a_strong_owner' depends on axioms: [propext]
+'PerlLocal.LifetimeExamples.weak_refs_remain_visible_in_destroy_then_clear' depends on axioms: [propext]
+'PerlLocal.LifetimeExamples.each_local_fixture_destroys_the_temporary_exactly_once' depends on axioms: [propext]
+'PerlLocal.LifetimeExamples.each_weak_fixture_destroys_exactly_once' depends on axioms: [propext]
 'PerlLocal.Localization.restoration_execution_is_single' does not depend on any axioms
 'PerlLocal.Localization.restoration_completion_executes' does not depend on any axioms
 'PerlLocal.Localization.installation_execution_has_armed_restoration' depends on axioms: [propext]

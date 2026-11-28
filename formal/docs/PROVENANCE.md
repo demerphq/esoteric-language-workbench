@@ -58,3 +58,11 @@ are independently authored Lean constructions. They introduce no Perl async
 oracle claim and do not change the 32 recorded Perl probes. Provider descriptors
 and write footprints are explicit hypotheses; the closed first-order witness
 instantiates them without enumerating opaque host-language closures.
+
+Probes 129-130 compare deterministic destruction and weak-reference observations
+with an independently written bounded direct-owner ledger. Their exception
+cases explicitly elaborate cleanup followed by a caught marker. Probe 131 is
+observation-only evidence about localization of a weak-valued scalar. The
+installed Perl 5.44 perlobj/perlref POD documents supplied the public contracts;
+no implementation source was read. No arbitrary DESTROY interpreter, object
+allocation/refcount implementation or full async ownership proof is claimed.

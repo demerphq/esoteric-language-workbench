@@ -89,7 +89,10 @@ additional capture/read contract. Provider calls must use current shared state
 on resume and obey write footprints; a root-bound theorem alone cannot enforce
 that behavior.
 
-No GC algorithm is selected here. The frontier uses unbounded natural IDs,
+Perl-compatible deterministic destruction and weak references constrain lifetime
+management; the later LIFETIME chapter establishes a bounded direct-owner
+ledger. This allocation-safety model does not discharge those requirements.
+The frontier uses unbounded natural IDs,
 provider ticks are atomic model steps, task maps are function-valued and array
 shapes are dense lists. Native concurrency, finite-ID reuse, collector barriers,
 destructor timing, cancellation and end-to-end performance remain open.

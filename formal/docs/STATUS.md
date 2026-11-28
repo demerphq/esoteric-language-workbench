@@ -11,18 +11,17 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 426 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 461 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 110 build jobs,
-32 live mainline Perl 5.44.0 probes and twenty-two executable model comparisons.
+are used. `make formal-test formal-oracle formal-review` passes: 116 build jobs,
+35 live mainline Perl 5.44.0 probes and twenty-four executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
-Astra-high accepted the shared callback-pool architecture, actual saved-frame
-projection, continuation-only witness and stale-snapshot counterexample. She
-independently reproduced the 425-theorem checkpoint. A final all-root peer
-exclusion theorem and the complete 426-theorem suite were checked locally.
-No development work was delegated. The 32 Perl probes and 22 comparisons are
-unchanged; new shared-allocation examples are Lean constructions.
+Astra-high independently reproduced and accepted the bounded lifetime model,
+including StableWeak preservation, all 461 audits and 35 live Perl probes.
+No development work was delegated. Probes 129-130 compare the ledger; probe 131
+is observation-only evidence about saved weak-valued locals. General callback
+ownership integration remains open.
 
 ## Current construction
 
@@ -104,6 +103,14 @@ safety. See CALLBACK-ROOTS for the descriptor, read-mediation and GC limits.
 Tied-local declarations inside callbacks and the general reentrant interpreter's
 root-contract instantiation remain open.
 
+`Lifetime` adds a bounded direct reference-value owner ledger. Local entry
+transfers the saved owner; exit restores before releasing the temporary.
+Strong copies count multiplicity; weak slots do not contribute. The last release
+records a destructor observation before weak clearing. Probes 129-130 compare
+normal/exceptional local cleanup, escaped aliases, saved objects, weak copies
+and last-owner weakening. Arbitrary destructor execution, object allocation and
+cell/callback ownership integration remain open; see LIFETIME.
+
 ## Costs and contracts
 
 Selecting retained continuation handles does not walk their views or replay
@@ -128,15 +135,18 @@ Blocking denotes unsupported model behavior, not a Perl exception promise.
 
 ## Next proof obligations
 
-1. Extend the explicit tied-entry bridge to general lvalue/RHS/source evaluation,
+1. Connect logical strong/weak ownership to scalar cells, saved local frames
+   and reentrant callback environments. Preserve destruction timing; specify
+   destructor calls, resurrection and concurrent last-owner release.
+2. Extend the explicit tied-entry bridge to general lvalue/RHS/source evaluation,
    and instantiate complete reentrant code/request/backend root descriptors
-   and provider contracts against the shared callback pool. The one-scope save/arm/install and first-cleanup bridge
-   is now checked. Specify cancellation delivery before proving interruption
-   of callbacks.
-2. Complete array providers: holes, extension, shrink/out-of-range restoration,
+   and provider contracts against the shared callback pool. The one-scope
+   save/arm/install and first-cleanup bridge is checked. Specify cancellation
+   delivery before proving interruption of callbacks.
+3. Complete array providers: holes, extension, shrink/out-of-range restoration,
    deletion/existence, splice and autovivification; refine efficient persistent
    sequence storage and shape-override retention.
-3. Extend source access mediation, RHS/lvalue evaluation order, globs/special
+4. Extend source access mediation, RHS/lvalue evaluation order, globs/special
    providers and general heap reachability. Specify spawn/fork inheritance,
    generator parentage/abandonment and external singleton/sharing contracts.
 
