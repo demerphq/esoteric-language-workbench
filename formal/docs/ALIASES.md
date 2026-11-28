@@ -12,7 +12,7 @@ proof for every construct below.
 | Traditional `@_` elements | Argument positions alias caller cells, including repeated arguments sharing one cell | Probe 133: two positions alias one caller; localizing one position leaves the other on the caller; saved/temporary references remain distinct |
 | Assignment to whole `@_` | Replaces argument slots and breaks their aliases, without assigning to caller arguments | Probe 133; public `perlsub` contract |
 | Captured scalar/element references | Retain the original scalar-cell identity rather than following later binding redirection | Earlier 001/113/119-124 models and probes; 132-134 extend observations |
-| A reference to a scalar before `local` | Can edit the saved scalar while its dynamic name is rebound | Probe 134: editing the original weak scalar through a reference changes what restores; a copied saved value cannot represent this alias |
+| A reference to a scalar before `local` | Can edit the saved scalar while its dynamic name is rebound | Probe 134 now has a bounded stable-cell comparison; captured writes restore current cell contents, not a copied value |
 | Aliases to an aggregate object | Reach the same object identity through the current task's binding/shape view | Existing hash/array constructions; traversal, iteration and all source access paths remain incomplete |
 | Whole globs and individual glob slots | Whole-symbol aliasing and selected scalar/array/hash/code slots are different operations | Probe 105 observes the distinction; complete providers/cache mediation remain open |
 | Array/hash elements and slices used as argument/iteration lvalues | Must preserve selected cell identity, evaluation order and absence behavior; aggregate aliases and already captured element aliases differ | Public contracts and existing selected-element probes; full slice/list elaboration and delayed creation remain open |
@@ -21,9 +21,10 @@ proof for every construct below.
 | Sort comparator `$a`/`$b` and other implicit aliases | Need an explicit binding/access contract for their execution context | Coverage obligation; no sort-comparator alias model yet |
 | Read-only arguments, signature parameters and ordinary list/value copies | Write restrictions or value-copy semantics differ from writable argument aliases | Public `perlsub` distinguishes traditional `@_` aliases from signature copies; broader cases not yet modeled |
 
-Probes 132-134 are observations only. They are not new formal refinements of
-topic, argument or saved-cell aliasing. The prior models establish selected
-cell/binding laws, rather than source-to-runtime elaboration for these constructs.
+Probes 132-133 remain observations for topic and argument constructs. Probe 134
+now compares the bounded CellOwners execution through actual captured-cell
+accesses. These are selected cell/binding laws and explicit fixture elaborations,
+not a general source-to-runtime alias theorem.
 The installed public Perl 5.44 `perlsub` and `perlsyn` POD were consulted; no
 implementation internals were inspected.
 
@@ -40,8 +41,8 @@ A saved weak scalar makes this distinction observable. Probe 134 captures a
 reference to the original scalar, localizes its dynamic name, writes a new text
 value through the captured reference and drops the object's last strong owner.
 The destructor sees the temporary binding. Exit restores the edited original
-cell as text. A raw saved-value snapshot, including the current bounded weak-slot
-model, does not establish that behavior.
+cell as text. A raw saved-value snapshot cannot establish that behavior. The later CellOwners
+layer now preserves it using stable saved-cell IDs and tagged cell contents.
 
 Task-relative views must mediate operations that resolve a place dynamically,
 while an already established direct cell alias must retain its identity.
@@ -51,7 +52,8 @@ individual elaborations and write-permission checks. Suspension must retain
 those handles and ownership roles without copying their scalar values or
 recreating the aliases on resume.
 
-The next integration milestone is stable saved scalar cells with tagged strong
-and weak contents, plus explicit callback capture environments. The weak-registry
-result in WEAK-SLOTS handles death without walking saved frames; it does not
-supply these missing alias/cell ownership transitions.
+CELL-OWNERS now supplies the bounded stable-cell layer with tagged strong/weak
+contents and a two-way holder invariant. The next integration milestone is its
+composition with task-private aggregate views and explicit callback capture
+environments. The weak-registry result in WEAK-SLOTS supplies the separate
+shared-liveness observation rule.

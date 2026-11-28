@@ -14,6 +14,7 @@ import PerlLocal.TiedEntryExamples
 import PerlLocal.ReentrantExamples
 import PerlLocal.LifetimeExamples
 import PerlLocal.WeakSlotExamples
+import PerlLocal.CellOwnerExamples
 
 open PerlLocal PerlLocal.Examples
 
@@ -115,5 +116,9 @@ def main : IO Unit := do
   IO.print LifetimeExamples.weakObservations
   IO.print "131-local-weak-slot.pl\n"
   IO.print WeakSlotExamples.observations
+  IO.print "134-saved-weak-cell-alias.pl\n"
+  IO.print CellOwnerExamples.savedAliasObservations
   IO.print "135-saved-weak-same-target.pl\n"
   IO.print WeakSlotExamples.sameObservations
+  IO.print "136-cell-alias-vs-value-owner.pl\n"
+  IO.print CellOwnerExamples.observations

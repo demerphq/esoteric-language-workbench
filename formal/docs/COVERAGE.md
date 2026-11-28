@@ -41,13 +41,14 @@ sequential behavior.
 | Callback-only captures across shared allocation | Lean `CallbackPool` | Declared-root contracts, first-order return environment as sole root, current-heap resume and stale-snapshot counterexample; general reentrant descriptors and GC remain open |
 | Deterministic local destruction and weak references | 129-130 | Bounded direct-reference owner ledger and exact fixture comparisons; saved ownership, alias multiplicity, destruction after restoration, weak visibility/clearing; no arbitrary destructor execution or callback/cell ownership integration |
 | Localization of a weak-valued scalar | 131, 135 | Tagged saved values remain weak; retirement observations refine eager clearing; same-target destructor sees restored weak then expired value; unaliased value slice, no writable saved-cell refinement |
-| Topic, argument and hidden scalar-cell aliases | 132-134 | Observation only: loop/map/grep topics, repeated caller aliases, local argument redirection, whole-array alias breaking and edits through prelocal scalar reference; see ALIASES |
+| Topic and argument aliases | 132-133 | Observation only: loop/map/grep topics, repeated caller aliases, local argument redirection and whole-array alias breaking; see ALIASES |
+| Writable saved cells and scalar aliases versus value copies | 134, 136 | Stable-cell contents, actual captured accesses, two-way holder/occupancy invariant, owner-count laws and compared final-state coherence; no full source/task/callback graph refinement |
 | Efficient selector and sparse views | Lean `Switching`, `Views`, `Materialization` | Checked RAM/path bounds and a materialization lower bound; no implementation benchmark |
 
-All 39 committed probes have exact source/executable digests, stdout/stderr
-bytes and status in `evidence/perl-5.44.0.json`. Cases 001-004, 103, 107, 113-131 and 135
-have twenty-six executable Lean observation comparisons; that number is deliberately
-not reported as thirty-nine formalized target classes.
+All 40 committed probes have exact source/executable digests, stdout/stderr
+bytes and status in `evidence/perl-5.44.0.json`. Cases 001-004, 103, 107, 113-131 and 134-136
+have twenty-eight executable Lean observation comparisons; that number is deliberately
+not reported as forty formalized target classes.
 
 ## Scope comes from the language, not an arbitrary list of builtins
 

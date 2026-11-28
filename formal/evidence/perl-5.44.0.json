@@ -272,6 +272,13 @@
          "source" : "135-saved-weak-same-target.pl",
          "stderr_base64" : "",
          "stdout_base64" : "aW5zaWRlPW9iamVjdCB3ZWFrPTAgZGVzdHJveS92aXNpYmxlPW9iamVjdCB3ZWFrPTEgYWZ0ZXI9dW5kZWYgd2Vhaz0wCg=="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "9a2b3e3cee6121a03f48b79d12087957dbe0d534af1dcb87b8947912c4ca8df1",
+         "source" : "136-cell-alias-vs-value-owner.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "bW9kZT1kcm9wIHJlc3RvcmVkPWJhc2UgZHJvcC1hIGRyb3AtY29weSBkZXN0cm95L3Zpc2libGU9YmFzZSBkcm9wLWIgYWZ0ZXIKbW9kZT13cml0ZSByZXN0b3JlZD1iYXNlIGRyb3AtY29weSBkZXN0cm95L3Zpc2libGU9YmFzZSBlZGl0ZWQ9ZWRpdGVkOmVkaXRlZCBkcm9wLWEgZHJvcC1iIGFmdGVyCg=="
       }
    ],
    "format" : 1,

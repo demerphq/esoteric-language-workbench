@@ -117,6 +117,17 @@ Topic and argument aliases must preserve scalar-cell identity as well as
 reference-value ownership. Probe 133 shows localizing one of two argument aliases
 leaves the other on the caller cell; assigning whole @_ then breaks those
 aliases. Probe 134 shows a prelocal scalar reference can edit the saved weak
-cell. The value-only weak frame cannot represent that edit; stable saved cell
-identity plus tagged contents is the next integration boundary. ALIASES records
+cell. The value-only weak frame cannot represent that edit. CellOwners now preserves
+it in a bounded stable-cell layer with tagged contents. Integration with task
+views and callback ownership remains the next boundary. ALIASES records
 the broader audit without claiming all families implemented.
+
+Cell ownership and referent ownership now have a checked two-level scalar slice.
+Saved frames and captured aliases hold cell IDs; each occupied cell contributes
+its reference value once, while independent value copies contribute separately.
+The invariant excludes both dangling handles and orphan strong-valued cells.
+This avoids two distinct errors: premature destruction when an alias survives,
+and delayed destruction caused by unreachable occupied cells. The next runtime
+representation must maintain those counts incrementally and compose them with
+task-relative views; the current list-backed specification does not prove those
+costs or the combined async lifetime invariant.

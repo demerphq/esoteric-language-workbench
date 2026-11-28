@@ -73,3 +73,11 @@ The weak-registry path bounds concern its concrete radix algorithm, conditional
 on encoding. Fresh generation selection and finding the last strong owner are
 not inferred from those bounds. Public installed perlsub/perlsyn POD supplied
 the argument/topic alias contracts; no interpreter internals were consulted.
+
+Probe 134 now compares an explicit stable-cell execution that resolves its
+write and saved read through a real captured register. Probe 136 separately
+checks duplicate scalar aliases and an independent object-reference value copy,
+including writes through one alias observed through the other. Final compared
+states satisfy the generic cell holder/occupancy invariant. These are selected
+nongraph elaborations with atomic destruction observations, not general source,
+object allocation or task/callback lifetime proofs.

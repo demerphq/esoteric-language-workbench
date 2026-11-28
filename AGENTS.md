@@ -83,11 +83,19 @@ against pure-Perl probes; weak refs in the nonresurrecting fixtures stay visible
 inside DESTROY and clear afterward. General destructor code/resurrection,
 cycles and global/concurrent teardown remain explicit obligations.
 Saved weak-valued local state must remain weak and can be invalidated while
-buried; WeakSlots compares 131/135 for unaliased values. Probe 134 exposes
-writable saved scalar cells, which remain outside that value slice. Destructor error handling is distinct from ordinary tied cleanup.
+buried; WeakSlots compares 131/135 for unaliased values. CellOwners now compares the selected writable saved scalar-cell case in 134.
+General source/task/callback composition remains open. Destructor error
+handling is distinct from ordinary tied cleanup.
 
 Track topic, argument and other alias families explicitly; see ALIASES. Saved
 scalar-cell identity differs from copied saved values. Weak observation must
 consult current shared liveness. Generation-registry bounds do not prove fresh
 generation allocation or efficient last-owner detection; publication of a
 retired generation can revive a stale handle if freshness is not enforced.
+
+For scalar-cell ownership, prove both directions: every holder resolves and
+every occupied cell has a holder. Count strong referent ownership once per
+occupied cell, separately from duplicate cell aliases and independent value
+copies. Comparison fixtures must write/read via actual captures, not literal
+cell IDs that could mask bad alias selection. Cell topology does not establish
+object-generation validity or efficient reference-count maintenance.

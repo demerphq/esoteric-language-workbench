@@ -11,18 +11,18 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 491 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 539 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 124 build jobs,
-39 live mainline Perl 5.44.0 probes and twenty-six executable model comparisons.
+are used. `make formal-test formal-oracle formal-review` passes: 130 build jobs,
+40 live mainline Perl 5.44.0 probes and twenty-eight executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
-Astra-high independently reproduced and accepted the weak-slot and radix
-registry milestone: 124 build jobs, 491 audits, 39 live probes and 26 model
-comparisons. Probes 131 and 135 now compare saved weak values; probes 132-134
-record topic, argument and writable saved-cell aliases without claiming formal
-elaboration. No development work was delegated. General callback/cell
-ownership integration remains open.
+Astra-high reviewed the two-level scalar-cell ownership model and actual
+capture-register fixture accesses. The cell-topology invariant excludes both
+dangling handles and orphan cells. Probe 134 now compares saved-cell alias edits;
+probe 136 compares duplicate scalar aliases with independent value copies.
+No development work was delegated. Complete task/callback ownership integration
+remains open.
 
 ## Current construction
 
@@ -123,6 +123,16 @@ last-owner detection and concurrent retirement remain separate obligations.
 Probes 131 and 135 compare survival, hidden death and same-target destruction
 ordering. Writable saved scalar cells remain outside this value slice; see
 WEAK-SLOTS and the ALIASES audit.
+
+`CellOwners` now stores tagged contents in stable occupied cells and records
+cell IDs in binding/saved/capture holders. Each occupied cell contributes its
+content's object ownership once; duplicate handles add none. All modeled
+operations and successful finite sequences preserve both directions of the
+cell-topology invariant. Generic exit restores current saved-cell contents and
+keeps escaped temporary cells. Probes 134/136 read and write through actual
+capture lookups, and their final compared states are proved coherent. Object
+allocation/strong-generation validity, recursive graphs, arbitrary destructors
+and efficient counters remain separate; see CELL-OWNERS.
 
 ## Costs and contracts
 

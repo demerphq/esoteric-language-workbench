@@ -78,11 +78,11 @@ weak; a referent that dies while saved restores as undef. Probe 135 compares the
 same-target strong-temporary/weak-saved destruction ordering. Earlier lifetime
 probes remain unchanged and passing.
 
-Probes 132-134 record topic, argument and writable saved-cell aliases. They are
-observation-only and expose the next boundary: saving a raw value is insufficient
-when a preexisting reference can edit the hidden scalar cell. This construction
-covers the unaliased saved-value slice. It has not been composed with scalar-cell
-ownership, the general reentrant interpreter or the shared callback pool.
+Probes 132-133 remain observations for topic and argument aliases. Probe 134
+exposes the saved-cell boundary: a raw value is insufficient when a preexisting
+reference can edit the hidden scalar. The original construction here covers the
+unaliased saved-value slice; CELL-OWNERS now extends it to that selected writable
+cell case. General reentrant and shared-callback-pool ownership remain open.
 
 Raw strong handles supplied by callers must designate live objects; the model
 does not validate a complete object allocator or rule out fabricated dead strong
@@ -90,3 +90,9 @@ IDs. Weak generation metadata does not by itself prove object reachability,
 resurrection, cycle behavior, destructor exception rules or global/concurrent
 teardown. Read ALIASES for the broader alias audit and LIFETIME for ownership
 requirements.
+
+The subsequent CELL-OWNERS layer now extends tagged contents to stable cells
+and compares the writable saved-cell case in 134. Its holder/occupancy invariant
+and count laws distinguish retained scalar aliases from copied reference values.
+It reuses these weak observations but still does not compose the complete
+callback pool, aggregate views and lifetime model into one theorem.

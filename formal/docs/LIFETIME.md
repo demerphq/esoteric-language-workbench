@@ -139,3 +139,9 @@ local cases in 131 and the same-target case in 135, with a count-only bridge to
 this strong ledger and a concrete generation registry. Probe 134 separately
 shows that a captured reference can mutate the hidden saved scalar cell; that
 case remains outside both value-only models. See ALIASES for that distinction.
+
+CELL-OWNERS now supplies the selected stable-cell alias/ownership composition
+for 134 and the new 136 comparison. It distinguishes cell holders from the
+reference values inside occupied cells and proves actual final-state topology
+consistency. Arbitrary object graph ownership and task/callback composition
+remain separate from this bounded extension.
