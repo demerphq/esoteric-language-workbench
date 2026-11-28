@@ -232,6 +232,20 @@
 'PerlLocal.Places.local_deletion_is_visible_through_container_alias' depends on axioms: [propext]
 'PerlLocal.Places.old_element_reference_does_not_follow_redirection' depends on axioms: [propext]
 'PerlLocal.Places.restored_element_keeps_alias_write' depends on axioms: [propext]
+'PerlLocal.Reentrant.initial_callback_is_balanced' does not depend on any axioms
+'PerlLocal.Reentrant.step_preserves_local_obligations' depends on axioms: [propext]
+'PerlLocal.Reentrant.callback_completion_requires_empty_stack' depends on axioms: [propext]
+'PerlLocal.Reentrant.finishing_local_restores_before_return_boundary' depends on axioms: [propext]
+'PerlLocal.Reentrant.step_preserves_actual_stack_history' depends on axioms: [propext]
+'PerlLocal.Reentrant.actual_runs_retain_exact_stack_and_obligation_count' depends on axioms: [propext]
+'PerlLocal.Reentrant.outer_step_preserves_nested_obligations' depends on axioms: [propext]
+'PerlLocal.Reentrant.actual_outer_run_preserves_nested_obligations' depends on axioms: [propext]
+'PerlLocal.Reentrant.completing_callback_has_restored_every_armed_local' depends on axioms: [propext]
+'PerlLocal.ReentrantExamples.nested_return_and_throw_match_observed_restoration' depends on axioms: [propext]
+'PerlLocal.ReentrantExamples.mutation_prefix_retains_nested_throw_and_all_older_work' depends on axioms: [propext]
+'PerlLocal.ReentrantExamples.paused_nested_throw_resumes_without_replay' depends on axioms: [propext]
+'PerlLocal.ReentrantExamples.older_outer_cleanup_waits_for_nested_catch_and_unwind' depends on axioms: [propext]
+'PerlLocal.ReentrantExamples.unsupported_inner_restoration_retains_outer_occurrence' depends on axioms: [propext]
 'PerlLocal.Switching.selection_keeps_all_views' does not depend on any axioms
 'PerlLocal.Switching.selection_keeps_pending_cleanups' does not depend on any axioms
 'PerlLocal.Switching.selection_runs_no_provider_callbacks' does not depend on any axioms

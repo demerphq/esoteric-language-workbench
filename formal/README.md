@@ -31,7 +31,7 @@ perl formal/tools/oracle.pl check --output formal/evidence/perl-5.44.0.json \
   --perl "$HOME/perl5/perlbrew/perls/perl-5.44.0/bin/perl"
 ```
 
-The twenty-one executable comparisons cover four explicit elaborations of sequential
+The twenty-two executable comparisons cover four explicit elaborations of sequential
 scalar examples, one nested hash-entry example, two structural-array examples
 and five tied-hash protocols, including nested cleanup failures, plus the lexical
 hash element changing from an array reference to a hash reference and a nested
@@ -40,7 +40,8 @@ fresh allocation with captured old/temporary/replacement cells and deep-path
 ancestor rebinding, mixed hash/array topology changes and signed array-element
 restoration with escaped references, and alternating hash/array cleanup at a
 catch boundary, effectful cleanup observing/mutating ordinary scopes, and tied
-entry/installation failure with an identical older cleanup. The remaining
+entry/installation failure with an identical older cleanup, and reentrant
+callback ordinary locals with nested catch and rethrow. The remaining
 ten probes document ordinary Perl behaviors outside those models.
 Async examples are Lean-checked constructions;
 ordinary Perl provides no built-in async/await oracle for them. No Lean result
@@ -49,7 +50,7 @@ is generated from the Perl outputs.
 `make formal-test formal-oracle formal-review` runs the Lean build, all-theorem
 axiom audit, independent observation checks and an offline review document.
 Open `build/perl-local-async.html` for the combined readable view. The audit
-covers 374 named theorems and accepts only Lean's standard `propext` and
+covers 388 named theorems and accepts only Lean's standard `propext` and
 `Quot.sound` dependencies; no custom axioms or admitted proofs are used.
 
 Effectful callbacks retain their in-flight state across suspension. For every
@@ -95,3 +96,10 @@ The explicit full-method tied-hash entry now saves and atomically arms its own
 frame before installation starts. Its actual first cleanup completion refines
 the earlier one-scope protocol even when older requests/labels are identical.
 See `docs/ENTRY.md` for the scope and remaining source/reentrancy contracts.
+
+Reentrant callback bodies now create ordinary hash/array locals and invoke nested
+callbacks through an interpreter adapter. Exact frame history and restoration
+obligations are preserved by the actual outer cleanup engine. Read
+`docs/REENTRANCY.md` for the nested-throw/suspension witness and limitations.
+`docs/CORE-DESIGN.md` translates the study into a candidate VM/heap/scheduler
+architecture and identifies the remaining decisions before a runtime experiment.

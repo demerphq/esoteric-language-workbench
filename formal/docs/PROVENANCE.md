@@ -46,3 +46,9 @@ latency, GC or actual native allocation totals. Canonical-place encoding,
 provider behavior and inter-task sharing assumptions are listed separately in
 MODEL/COVERAGE. Neither an unproved provider parameter nor a passing probe is
 reported as a theorem about all programs using that feature.
+
+Probe 128 uses independently authored pure-Perl tie methods. Its Lean comparison
+begins with the outer cleanup stack prepared and elaborates the nested callback
+bodies and their ordinary local declarations. The comparison observes output,
+escaped scalar contents and final ordinary bindings; it is not a full tied
+backend refinement. The shortened-array suspension perturbation is model-only.

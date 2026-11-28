@@ -11,17 +11,17 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 374 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 388 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 100 build jobs,
-31 live mainline Perl 5.44.0 probes and twenty-one executable model comparisons.
+are used. `make formal-test formal-oracle formal-review` passes: 106 build jobs,
+32 live mainline Perl 5.44.0 probes and twenty-two executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
-Astra-high independently reproduced this checkpoint and accepted its proofs,
-including the strengthened attribution of the first actual scope completion.
-She separately checked absent-key arming with a body string resembling an arm.
-No development work was delegated. Probe 127 compares the new explicit inner
-entry/body/cleanup pipeline with an identical preexisting older restoration.
+Astra-high independently reproduced this checkpoint and accepted the nested
+stack ownership, outer-engine integration and architecture blueprint. Her
+review strengthened the example to reject unexpected inner errors explicitly.
+No development work was delegated. Probe 128 exercises ordinary local
+declarations inside reentrant callbacks, followed by older cleanup.
 
 ## Current construction
 
@@ -86,8 +86,14 @@ This is completion-trace refinement, not a general fixed-provider heap/effect
 equivalence or a Perl parser. Probe 127 exercises EXISTS/FETCH failure, install
 failure before/after mutation and body throw, plus a pause after arm before STORE.
 The existing outer scope is caller-prepared. See ENTRY for scope and contracts.
-Reentrant locals, active-code/backend root bounds and effectful integration into
-the shared pool remain open.
+Reentrant callback bodies now create ordinary hash/array locals and invoke
+nested calls through an explicit interpreter adapter. Actual push/pop history,
+local obligation counts and outer-engine preservation are checked. Probe 128
+compares nested catch/rethrow with older cleanup; suspension after mutation and
+unsupported inner array restoration are separate checked witnesses. See
+REENTRANCY for its callback-boundary extent and prepared outer-scope limits.
+Tied-local declarations inside callbacks, active-code/backend root bounds and
+effectful integration into the shared pool remain open.
 
 ## Costs and contracts
 
@@ -114,7 +120,7 @@ Blocking denotes unsupported model behavior, not a Perl exception promise.
 ## Next proof obligations
 
 1. Extend the explicit tied-entry bridge to general lvalue/RHS/source evaluation,
-   and integrate reentrant localizations and code/request/backend root bounds
+   and integrate reentrant tied-local declarations and code/request/backend root bounds
    into the shared pool. The one-scope save/arm/install and first-cleanup bridge
    is now checked. Specify cancellation delivery before proving interruption
    of callbacks.

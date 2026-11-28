@@ -11,6 +11,7 @@ import PerlLocal.ArrayScopeExamples
 import PerlLocal.UnifiedExamples
 import PerlLocal.EffectfulExamples
 import PerlLocal.TiedEntryExamples
+import PerlLocal.ReentrantExamples
 
 open PerlLocal PerlLocal.Examples
 
@@ -104,3 +105,5 @@ def main : IO Unit := do
   IO.print EffectfulExamples.observations
   IO.print "127-tied-entry-arm-and-older-cleanup.pl\n"
   IO.print TiedEntryExamples.observations
+  IO.print "128-reentrant-callback-locals.pl\n"
+  IO.print ReentrantExamples.observations

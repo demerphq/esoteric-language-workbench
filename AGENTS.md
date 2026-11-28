@@ -57,3 +57,11 @@ immediately and commit coherent increments regularly. Compose messages with
 git-compose-commit --subject and body options; never git commit -m. Subjects
 fit 72 columns, have no final period and describe the outcome; wrap prose at
 72 columns. Do not publish or push unless requested.
+
+Translate proof milestones into concrete core-design consequences; keep
+`formal/docs/CORE-DESIGN.md` current. Favor composed execution witnesses and
+explicit contracts over theorem-count growth. For reentrant scopes, track
+identity-sensitive actual push/pop history across call boundaries. State the
+extent of modeled lexical scopes and distinguish a stalled nested adapter from
+an outer cleanup engine's unsupported flag. Callback closures can retain roots;
+stack-order proofs alone do not establish their memory safety.

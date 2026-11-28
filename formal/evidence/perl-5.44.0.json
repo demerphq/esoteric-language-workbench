@@ -216,6 +216,13 @@
          "source" : "127-tied-entry-arm-and-older-cleanup.pl",
          "stderr_base64" : "",
          "stdout_base64" : "ZXhpc3RzOiBFeCBTeD1vbGQgZW5kPXJlc3RvcmUtZmlyc3QgYmFja2VuZD1vbGQgcmVzdG9yZXM9MQpmZXRjaDogRXggRnggU3g9b2xkIGVuZD1yZXN0b3JlLWZpcnN0IGJhY2tlbmQ9b2xkIHJlc3RvcmVzPTEKYmVmb3JlOiBFeCBGeCBTeD10ZW1wIFN4PW9sZCBTeD1vbGQgZW5kPXJlc3RvcmUtb2xkZXIgYmFja2VuZD1vbGQgcmVzdG9yZXM9MgphZnRlcjogRXggRnggU3g9dGVtcCBTeD1vbGQgU3g9b2xkIGVuZD1yZXN0b3JlLW9sZGVyIGJhY2tlbmQ9b2xkIHJlc3RvcmVzPTIKYm9keTogRXggRnggU3g9dGVtcCBib2R5IFN4PW9sZCBTeD1vbGQgZW5kPXJlc3RvcmUtb2xkZXIgYmFja2VuZD1vbGQgcmVzdG9yZXM9Mgo="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "98dda026fab9943e5cc15e8acc9ee0b943c7c72bf690f50183aea1472a7196d9",
+         "source" : "128-reentrant-callback-locals.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "aW5uZXI9bmVzdGVkLXdyaXR0ZW46bmVzdGVkLWFycmF5IGNhdWdodD1jYWxsYmFjazphcnIgb2xkZXI9b3V0ZXI6YXJyIGVuZD1vayBlc2NhcGVkPW5lc3RlZC13cml0dGVuIGZpbmFsPWJhc2U6YXJyCmlubmVyPW5lc3RlZC13cml0dGVuOm5lc3RlZC1hcnJheSBjYXVnaHQ9Y2FsbGJhY2s6YXJyIG9sZGVyPW91dGVyOmFyciBlbmQ9b3V0ZXItZXJyb3IgZXNjYXBlZD1uZXN0ZWQtd3JpdHRlbiBmaW5hbD1iYXNlOmFycgo="
       }
    ],
    "format" : 1,

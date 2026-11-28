@@ -114,3 +114,9 @@ Trace construction and provider computation have their own costs; list appends
 can traverse history. Full-state equality is a semantic theorem, not a native
 throughput, allocation or reclamation bound. A production VM would retain
 resumption handles and need not keep these audit traces.
+
+The later `Reentrant` adapter adds a bounded callback language with actual
+ordinary local declarations and nested call continuations. It retains local
+frames inside active callback control and composes with this outer engine.
+Read REENTRANCY for its exact stack-history laws and remaining tied-local,
+lexical-block and root-safety boundaries.

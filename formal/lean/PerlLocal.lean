@@ -30,3 +30,6 @@ import PerlLocal.EffectfulUnwind
 import PerlLocal.EffectfulExamples
 import PerlLocal.TiedEntry
 import PerlLocal.TiedEntryExamples
+
+import PerlLocal.Reentrant
+import PerlLocal.ReentrantExamples

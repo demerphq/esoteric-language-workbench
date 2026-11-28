@@ -1,0 +1,85 @@
+# What the formal study tells us to build
+
+The study is producing an architecture for a Perl core with cheap suspension
+and expressive `local`. This document translates checked results into candidate
+implementation decisions. It is a design blueprint, not authorization to resume
+the paused Rust project, and not a claim of complete Perl compatibility.
+
+## Runtime shape
+
+A shared heap contains scalar cells and aggregate objects with stable logical
+identities. A task contains the current binding/shape view roots, VM control,
+call boundaries, restoration frames and in-flight provider state. Suspending a
+task retains that bundle. Resuming selects its existing handles.
+
+Package slots alone are insufficient. Aggregate operations must resolve a
+canonical place from object identity and selector, then consult the current
+task's view. An alias to a hash uses the same object identity. A captured
+reference to an element identifies its scalar cell directly. Keeping these
+identities separate preserves useful Perl reference semantics without taking a
+snapshot of all reachable values.
+
+Persistent radix binding views are a checked candidate representation. Updates
+share unaffected branches; switching does not compare two views. This supports
+many different local bindings without a heap-wide scan per switch. Actual
+handle encoding, interning, allocation and reclamation still need engineering
+and cost validation.
+
+## VM execution and scope exit
+
+Local entry saves a binding restoration obligation, then installs a temporary
+binding. For tied entry, the checked protocol arms cleanup before installation
+can dispatch a callback; installation failure still leaves cleanup pending.
+Restoration uses current state. It must not roll back unrelated mutations or
+replace the heap with an entry-time snapshot.
+
+The VM needs explicit call-return boundaries and restoration frames. A callback
+can create ordinary locals, call another callback, suspend, and catch its error
+after its locals restore. An older outer cleanup cannot run until that callback
+has finished. Ordinary restoration and effectful providers must share one
+logical dynamic order, including nested call-owned scopes. The current adapter
+represents the inner order inside callback control; a production layout may
+flatten it or use linked segments if it preserves those boundaries.
+
+Exception handling and cancellation must operate on this retained control
+state. Reissuing callbacks after suspension is observable and incorrect.
+Restoration can itself suspend, mutate state or fail. The final failure can
+come from an older cleanup, while earlier mutations remain observable.
+
+## Container APIs and memory lifetime
+
+Hash binding access and captured-cell access are distinct operations. Array
+restoration additionally needs the saved array identity and signed selector;
+a negative selector may refer to a different position after growth. A single
+fixed-index overlay cannot implement all observed array behavior.
+
+Every root in a suspended task matters, including saved frames, captured
+references and active callback code. The shared allocation model already
+protects ordinary task roots and older cell contents. Callback closures and
+providers need the same explicit root discipline before joining that pool.
+The proofs do not select refcounting, tracing GC or a hybrid. Observable
+reclamation/destructor timing and bounded suspension latency remain decisions.
+
+## Async semantics still to choose
+
+The current candidate isolates structural binding/shape views between tasks
+while permitting shared scalar contents through references. That policy is an
+extension proposal; sequential Perl cannot determine the answer to concurrent
+structural edits. Task spawn/inheritance, mutable ownership transfer, generator
+parentage, cancellation and external effects need explicit contracts.
+
+The cheap-switch result concerns selection of already retained task roots.
+Real restoration work is charged at scope exit. Allocation, persistent arrays,
+reclamation, task-table lookup and native parallel synchronization require
+separate bounds and measurements. Dropping the last owner must not secretly
+turn a claimed constant-work switch into an unbounded traversal.
+
+## Next useful decisions
+
+Finish the reentrant tied-local save/arm/install boundary and define provider
+root contracts. Then assess a small integrated runtime experiment for task
+switching, array representation and memory retention. That experiment should
+measure costs and complexity against this blueprint; adding theorem counts
+alone will not settle those engineering questions. Keep the remaining Perl
+coverage audit visible, and formalize further cases when they challenge an
+architectural choice or a required compatibility claim.

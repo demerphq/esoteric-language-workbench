@@ -111,3 +111,7 @@ values, body continuations and backend-held roots are not yet included in the
 shared pool's allocation invariant. Legacy-stack hygiene alone cannot establish
 those properties. No native performance or full-Perl theorem follows from this
 completion-level bridge.
+
+The subsequent REENTRANCY chapter covers callback bodies that declare ordinary
+hash/array locals and invoke nested callbacks. It does not yet add tied-local
+declarations to those bodies or establish their code/backend root bounds.
