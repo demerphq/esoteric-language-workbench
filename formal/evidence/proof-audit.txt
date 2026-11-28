@@ -462,3 +462,33 @@
 'PerlLocal.Views.bounded_update' depends on axioms: [propext, Quot.sound]
 'PerlLocal.Views.bounded_lookup' depends on axioms: [propext, Quot.sound]
 'PerlLocal.Views.total_sparse_view_growth' depends on axioms: [propext, Quot.sound]
+'PerlLocal.WeakRegistry.retirement_implements_abstract_registry' depends on axioms: [propext, Quot.sound]
+'PerlLocal.WeakRegistry.registry_retirement_refines_eager_slot_clear' depends on axioms: [propext, Quot.sound]
+'PerlLocal.WeakRegistry.delayed_old_retirement_keeps_replacement' depends on axioms: [propext]
+'PerlLocal.WeakRegistry.occupied_index_rejects_publication' depends on axioms: [propext]
+'PerlLocal.WeakRegistry.publishing_new_generation_does_not_revive_old' depends on axioms: [propext]
+'PerlLocal.WeakRegistry.retirement_visits_at_most_two_key_paths' depends on axioms: [propext, Quot.sound]
+'PerlLocal.WeakRegistry.weak_lookup_visits_at_most_one_key_path' depends on axioms: [propext, Quot.sound]
+'PerlLocal.WeakSlotExamples.saved_weak_lives_without_becoming_a_strong_owner' depends on axioms: [propext]
+'PerlLocal.WeakSlotExamples.referent_can_die_while_saved_without_a_frame_walk' depends on axioms: [propext]
+'PerlLocal.WeakSlotExamples.survival_restores_weak_but_death_restores_undefined_observation' depends on axioms: [propext]
+'PerlLocal.WeakSlotExamples.same_target_is_weak_at_destruction_but_expired_afterward' depends on axioms: [propext]
+'PerlLocal.WeakSlotExamples.arbitrary_suspended_tasks_need_no_weak_frame_update' depends on axioms: [propext]
+'PerlLocal.WeakSlotExamples.reused_physical_index_does_not_resurrect_saved_weak' does not depend on any axioms
+'PerlLocal.WeakSlots.retirement_observation_refines_eager_clear' depends on axioms: [propext]
+'PerlLocal.WeakSlots.retirement_refines_clearing_arbitrarily_many_slots' depends on axioms: [propext]
+'PerlLocal.WeakSlots.unrelated_generation_is_unchanged' depends on axioms: [propext]
+'PerlLocal.WeakSlots.publishing_a_new_generation_cannot_revive_old_weak' depends on axioms: [propext]
+'PerlLocal.WeakSlots.reusing_index_with_different_generation_is_distinct' does not depend on any axioms
+'PerlLocal.WeakSlots.copying_live_weak_creates_strong_value' depends on axioms: [propext]
+'PerlLocal.WeakSlots.copying_expired_weak_creates_undef' depends on axioms: [propext]
+'PerlLocal.WeakSlots.saved_weak_value_is_transferred_without_strengthening' does not depend on any axioms
+'PerlLocal.WeakSlots.saved_weak_owner_contribution_is_zero' depends on axioms: [propext]
+'PerlLocal.WeakSlots.entry_preserves_existing_weak_tag' does not depend on any axioms
+'PerlLocal.WeakSlots.exit_observes_live_saved_weak_before_last_release' depends on axioms: [propext]
+'PerlLocal.WeakSlots.release_keeps_raw_frames_and_slots' depends on axioms: [propext]
+'PerlLocal.WeakSlots.retirement_keeps_every_task_frame' does not depend on any axioms
+'PerlLocal.WeakSlots.retirement_changes_only_observation_of_dead_weaks' depends on axioms: [propext]
+'PerlLocal.WeakSlots.selection_changes_no_weak_liveness_or_raw_frame' does not depend on any axioms
+'PerlLocal.WeakSlots.embedded_value_keeps_its_owner_count' depends on axioms: [propext]
+'PerlLocal.WeakSlots.embedded_owner_list_preserves_multiplicity' depends on axioms: [propext]

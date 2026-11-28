@@ -66,3 +66,10 @@ observation-only evidence about localization of a weak-valued scalar. The
 installed Perl 5.44 perlobj/perlref POD documents supplied the public contracts;
 no implementation source was read. No arbitrary DESTROY interpreter, object
 allocation/refcount implementation or full async ownership proof is claimed.
+
+Probes 131 and 135 now compare independently elaborated tagged weak-value
+operations; 132-134 are observation-only topic/argument/saved-cell alias evidence.
+The weak-registry path bounds concern its concrete radix algorithm, conditional
+on encoding. Fresh generation selection and finding the last strong owner are
+not inferred from those bounds. Public installed perlsub/perlsyn POD supplied
+the argument/topic alias contracts; no interpreter internals were consulted.

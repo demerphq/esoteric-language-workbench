@@ -37,3 +37,6 @@ import PerlLocal.CallbackPool
 import PerlLocal.CallbackPoolExamples
 import PerlLocal.Lifetime
 import PerlLocal.LifetimeExamples
+import PerlLocal.WeakSlots
+import PerlLocal.WeakSlotExamples
+import PerlLocal.WeakRegistry

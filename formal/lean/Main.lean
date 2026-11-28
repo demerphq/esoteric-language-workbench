@@ -13,6 +13,7 @@ import PerlLocal.EffectfulExamples
 import PerlLocal.TiedEntryExamples
 import PerlLocal.ReentrantExamples
 import PerlLocal.LifetimeExamples
+import PerlLocal.WeakSlotExamples
 
 open PerlLocal PerlLocal.Examples
 
@@ -112,3 +113,7 @@ def main : IO Unit := do
   IO.print LifetimeExamples.observations
   IO.print "130-weakref-local-destruction.pl\n"
   IO.print LifetimeExamples.weakObservations
+  IO.print "131-local-weak-slot.pl\n"
+  IO.print WeakSlotExamples.observations
+  IO.print "135-saved-weak-same-target.pl\n"
+  IO.print WeakSlotExamples.sameObservations

@@ -31,7 +31,7 @@ perl formal/tools/oracle.pl check --output formal/evidence/perl-5.44.0.json \
   --perl "$HOME/perl5/perlbrew/perls/perl-5.44.0/bin/perl"
 ```
 
-The twenty-four executable comparisons cover four explicit elaborations of sequential
+The twenty-six executable comparisons cover four explicit elaborations of sequential
 scalar examples, one nested hash-entry example, two structural-array examples
 and five tied-hash protocols, including nested cleanup failures, plus the lexical
 hash element changing from an array reference to a hash reference and a nested
@@ -42,8 +42,9 @@ restoration with escaped references, and alternating hash/array cleanup at a
 catch boundary, effectful cleanup observing/mutating ordinary scopes, and tied
 entry/installation failure with an identical older cleanup, and reentrant
 callback ordinary locals with nested catch and rethrow, deterministic
-local destruction with escaped value aliases, and weak-reference lifetime. The remaining
-eleven probes document ordinary Perl behaviors outside those models.
+local destruction with escaped value aliases, and weak-reference lifetime, plus saved weak-valued locals and same-target
+weak/strong restoration. The remaining
+thirteen probes document ordinary Perl behaviors outside those models.
 Async examples are Lean-checked constructions;
 ordinary Perl provides no built-in async/await oracle for them. No Lean result
 is generated from the Perl outputs.
@@ -51,7 +52,7 @@ is generated from the Perl outputs.
 `make formal-test formal-oracle formal-review` runs the Lean build, all-theorem
 axiom audit, independent observation checks and an offline review document.
 Open `build/perl-local-async.html` for the combined readable view. The audit
-covers 461 named theorems and accepts only Lean's standard `propext` and
+covers 491 named theorems and accepts only Lean's standard `propext` and
 `Quot.sound` dependencies; no custom axioms or admitted proofs are used.
 
 Effectful callbacks retain their in-flight state across suspension. For every
@@ -116,3 +117,9 @@ A bounded direct-owner ledger now checks saved-owner transfer, alias multiplicit
 and destruction observations before weak clearing, with independent Perl probes.
 Read `docs/LIFETIME.md` for the distinction between allocation roots, logical
 strong owners and physical backing storage, and the remaining integration work.
+
+Saved weak values now have a generation-tagged representation and executable
+comparisons. A concrete radix registry refines eager clearing without visiting
+saved frames; read `docs/WEAK-SLOTS.md` for its costs and generation assumptions.
+`docs/ALIASES.md` tracks topic, argument, captured-cell and other alias families.
+Their new probes remain observations where a source/cell refinement is missing.

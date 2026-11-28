@@ -104,3 +104,19 @@ radix path bounds do not discharge it. Merely switching an already retained task
 changes no ownership. Saved weak values need invalidation even while hidden in
 local frames, as probe 131 shows. Destructor calls also need their own error
 boundary rather than blindly adopting ordinary tied-callback error propagation.
+
+The saved-value weak slice now resolves generation-tagged handles against a
+shared current registry. Its concrete radix-table retirement refines eager weak
+clearing for arbitrarily many saved slots while visiting at most two index-key
+paths. Saved weak payloads need not be rewritten on object death. Publication
+requires fresh generation selection, and weak reads must not use private stale
+registry snapshots. Last-owner detection and native synchronization remain
+separate from that registry bound; see WEAK-SLOTS.
+
+Topic and argument aliases must preserve scalar-cell identity as well as
+reference-value ownership. Probe 133 shows localizing one of two argument aliases
+leaves the other on the caller cell; assigning whole @_ then breaks those
+aliases. Probe 134 shows a prelocal scalar reference can edit the saved weak
+cell. The value-only weak frame cannot represent that edit; stable saved cell
+identity plus tagged contents is the next integration boundary. ALIASES records
+the broader audit without claiming all families implemented.

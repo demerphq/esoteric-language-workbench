@@ -83,5 +83,11 @@ against pure-Perl probes; weak refs in the nonresurrecting fixtures stay visible
 inside DESTROY and clear afterward. General destructor code/resurrection,
 cycles and global/concurrent teardown remain explicit obligations.
 Saved weak-valued local state must remain weak and can be invalidated while
-buried; probe 131 is observation-only evidence, not covered by the strong saved
-value ledger. Destructor error handling is distinct from ordinary tied cleanup.
+buried; WeakSlots compares 131/135 for unaliased values. Probe 134 exposes
+writable saved scalar cells, which remain outside that value slice. Destructor error handling is distinct from ordinary tied cleanup.
+
+Track topic, argument and other alias families explicitly; see ALIASES. Saved
+scalar-cell identity differs from copied saved values. Weak observation must
+consult current shared liveness. Generation-registry bounds do not prove fresh
+generation allocation or efficient last-owner detection; publication of a
+retired generation can revive a stale handle if freshness is not enforced.

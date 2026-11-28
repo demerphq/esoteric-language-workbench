@@ -11,16 +11,17 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 461 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 491 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 116 build jobs,
-35 live mainline Perl 5.44.0 probes and twenty-four executable model comparisons.
+are used. `make formal-test formal-oracle formal-review` passes: 124 build jobs,
+39 live mainline Perl 5.44.0 probes and twenty-six executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
-Astra-high independently reproduced and accepted the bounded lifetime model,
-including StableWeak preservation, all 461 audits and 35 live Perl probes.
-No development work was delegated. Probes 129-130 compare the ledger; probe 131
-is observation-only evidence about saved weak-valued locals. General callback
+Astra-high independently reproduced and accepted the weak-slot and radix
+registry milestone: 124 build jobs, 491 audits, 39 live probes and 26 model
+comparisons. Probes 131 and 135 now compare saved weak values; probes 132-134
+record topic, argument and writable saved-cell aliases without claiming formal
+elaboration. No development work was delegated. General callback/cell
 ownership integration remains open.
 
 ## Current construction
@@ -111,6 +112,18 @@ normal/exceptional local cleanup, escaped aliases, saved objects, weak copies
 and last-owner weakening. Arbitrary destructor execution, object allocation and
 cell/callback ownership integration remain open; see LIFETIME.
 
+`WeakSlots` now saves tagged strong/weak/undef values without strengthening
+saved weaks. Retirement changes a shared generation registry rather than walking
+frames. Generic observation after retirement equals eager weak clearing across
+arbitrary saved lists and tasks. A count-only embedding preserves the preceding
+ledger's strong-owner multiplicities. `WeakRegistry` refines retirement through
+an injectively keyed radix table, guards against delayed old-generation erasure
+and bounds lookup/retirement to one/two key paths. Fresh generation selection,
+last-owner detection and concurrent retirement remain separate obligations.
+Probes 131 and 135 compare survival, hidden death and same-target destruction
+ordering. Writable saved scalar cells remain outside this value slice; see
+WEAK-SLOTS and the ALIASES audit.
+
 ## Costs and contracts
 
 Selecting retained continuation handles does not walk their views or replay
@@ -135,8 +148,9 @@ Blocking denotes unsupported model behavior, not a Perl exception promise.
 
 ## Next proof obligations
 
-1. Connect logical strong/weak ownership to scalar cells, saved local frames
-   and reentrant callback environments. Preserve destruction timing; specify
+1. Connect logical strong/weak ownership to stable scalar cells, writable
+   saved local frames and reentrant callback environments. Elaborate topic,
+   argument and other aliases without copying their cells. Preserve destruction timing; specify
    destructor calls, resurrection and concurrent last-owner release.
 2. Extend the explicit tied-entry bridge to general lvalue/RHS/source evaluation,
    and instantiate complete reentrant code/request/backend root descriptors

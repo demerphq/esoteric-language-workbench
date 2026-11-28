@@ -133,3 +133,9 @@ as cleanup warnings while continuing the surrounding computation. Reusing the
 ordinary callback engine's last-error propagation without a destructor-specific
 boundary would not establish that behavior. This rule is documented here and
 is not yet an executable proof about arbitrary destructor code.
+
+The subsequent WEAK-SLOTS construction now covers the unaliased weak-valued
+local cases in 131 and the same-target case in 135, with a count-only bridge to
+this strong ledger and a concrete generation registry. Probe 134 separately
+shows that a captured reference can mutate the hidden saved scalar cell; that
+case remains outside both value-only models. See ALIASES for that distinction.

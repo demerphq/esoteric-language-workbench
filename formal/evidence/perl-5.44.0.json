@@ -244,6 +244,34 @@
          "source" : "131-local-weak-slot.pl",
          "stderr_base64" : "",
          "stdout_base64" : "ZHJvcD0wIGJvZHkvdmlzaWJsZT10ZW1wIGVuZC1ib2R5IHJlc3RvcmVkPW9iamVjdCB3ZWFrPTEgZGVzdHJveS92aXNpYmxlPW9iamVjdCBhZnRlcj11bmRlZgpkcm9wPTEgYm9keS92aXNpYmxlPXRlbXAgZGVzdHJveS92aXNpYmxlPXRlbXAgZW5kLWJvZHkgcmVzdG9yZWQ9dW5kZWYgd2Vhaz0wIGFmdGVyPXVuZGVmCg=="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "2e207f9bd6830b4516bd8b614c0b63058ff647ed7331a44499620189432fe4c9",
+         "source" : "132-topic-alias-local.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "bG9jYWw9MTAwIGl0ZW1zPTExIDIgc2F2ZWQ9MTEKcmVzdG9yZWQ9MTEgaXRlbXM9MTEgMgpsb2NhbD0xMDAgaXRlbXM9MTEgMTIgc2F2ZWQ9MTIKcmVzdG9yZWQ9MTIgaXRlbXM9MTEgMTIKYWZ0ZXI9dG9waWMtYmFzZSBpdGVtcz0xMSAxMiBjYXB0dXJlZD0xMSwxMgptYXA9MjIgMjQgZ3JlcD0yNSBpdGVtcz0yMyAyNSB0b3BpYz10b3BpYy1iYXNlCg=="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "b0f3eb5dd4dcab30799de30029e35876557872f4daaf516f6db6c1d0c7984869",
+         "source" : "133-argument-alias-local.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "ZW50cnk9MTEgMTEgY2FsbGVyPTExCmxvY2FsPTk5IDEzIGNhbGxlcj0xMyBvbGQ9MTMKcmVzdG9yZWQ9MTMgMTMgY2FsbGVyPTEzIG9sZD0xMyB0ZW1wb3Jhcnk9OTkKcmVwbGFjZWQ9NDMgNTAgY2FsbGVyPTEzIG9sZD0xMwplc2NhcGVkIGNhbGxlcj0xNiBvbGQ9MTYgdGVtcG9yYXJ5PTEwMwo="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "dea649b9efd80129e717970c6a2dfc2c5208118968f0191294707d3c8a274be1",
+         "source" : "134-saved-weak-cell-alias.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "ZGVzdHJveS92aXNpYmxlPXRlbXAgaW5zaWRlPXRlbXAgc2F2ZWQ9ZWRpdGVkLXNhdmVkIHJlc3RvcmVkPWVkaXRlZC1zYXZlZCB3ZWFrPTAK"
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "945808b5c42f906890a1c5bc8c9e0a7be230eb88419643bcaaaabc557ecc72e4",
+         "source" : "135-saved-weak-same-target.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "aW5zaWRlPW9iamVjdCB3ZWFrPTAgZGVzdHJveS92aXNpYmxlPW9iamVjdCB3ZWFrPTEgYWZ0ZXI9dW5kZWYgd2Vhaz0wCg=="
       }
    ],
    "format" : 1,
