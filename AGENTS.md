@@ -106,3 +106,11 @@ value occurrences per real finite task. Cell topology alone does not establish
 referent liveness; require the separate remaining-global-owner property. State
 cross-task destructor context as an async policy. Peer folds are specification
 costs, not evidence of efficient counters or native atomic release.
+
+CounterRelease now refines capture/value drop through concrete radix tables.
+Keep reference scans outside the actual fast path, derive counter deltas from
+real source operations, and prove full state projection plus cache preservation.
+Release-only refinement does not cover entry/write/acquisition or aggregate
+backing ownership. Option failure records no prefix trace or reason; it does not
+prove rollback of effects. Key-path bounds do not bound list cell/event costs,
+encoding, integer arithmetic or native concurrency. See COUNTERS.

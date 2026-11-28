@@ -11,16 +11,16 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 582 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 635 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 134 build jobs,
+are used. `make formal-test formal-oracle formal-review` passes: 140 build jobs,
 40 live mainline Perl 5.44.0 probes and twenty-eight executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
-Astra-high independently reproduced the checks and reviewed the shared ownership snapshots and two-task release
-examples. Read-only peer summaries influence lifetime decisions without becoming
-local registers. The cell topology invariant and positive-global-owner liveness
-law are separate checked properties. No development work was delegated.
+Astra-high independently reproduced the checks and accepted the counter-driven
+release refinement, including arbitrary finite schedules and both release orders.
+The actual release path uses radix counts without peer enumeration. The earlier
+shared snapshots remain the reference semantics. No development work was delegated.
 Aggregate-view and general callback ownership composition remain open.
 
 ## Current construction
@@ -146,6 +146,18 @@ pass topology while retiring too early; the negative control is also proved
 coherent. Context choice is a candidate async policy. Summaries and counts are
 list-backed specification folds, not efficient incremental counters; see CELL-POOL.
 
+`OwnershipCounters` and `CounterRelease` now supply actual radix bookkeeping
+for dropping scalar captures and independent copied values. Zero release fails;
+last release erases the entry. Bootstrap counts actual holders and value owners
+once. Public operation proofs derive count deltas from actual source pops, then
+prove complete reference projection and preservation of exact tables. Arbitrary
+finite supported schedules preserve coherence and match reference success/failure.
+Selection keeps both counter roots. Reversed release order exercises last-cell
+and last-object release in one action; duplicates and invalid zero counters have
+separate controls. Acquisition, writes and local entry/exit are still reference
+preparation. Key-path bounds exclude cell lists, task maps, registry/event costs,
+encoding, arithmetic and native races; see COUNTERS.
+
 ## Costs and contracts
 
 Selecting retained continuation handles does not walk their views or replay
@@ -172,7 +184,8 @@ Blocking denotes unsupported model behavior, not a Perl exception promise.
 
 1. Compose the shared scalar-cell ownership pool with task-relative aggregate
    views and explicit reentrant callback environments. Refine holder/object
-   counts to an incremental representation with checked costs. Elaborate topic,
+   counts through acquisition, writes and local entry/exit; release-only radix
+   refinement and its key-path bounds are checked. Elaborate topic,
    argument and other aliases without copying their cells. Preserve destruction timing; specify
    destructor calls, resurrection and concurrent last-owner release.
 2. Extend the explicit tied-entry bridge to general lvalue/RHS/source evaluation,

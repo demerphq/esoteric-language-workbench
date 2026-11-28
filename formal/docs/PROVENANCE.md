@@ -89,3 +89,10 @@ sequential Perl does not prescribe it. The global owner-count theorem and peer
 summaries are separate from cell topology and from native counter costs. A
 negative control proves that omitted peer values can preserve topology while
 retiring a still-owned referent.
+
+The radix ownership counters and their capture/value release refinement are
+independently authored Lean constructions. The generic finite-run theorem and
+closed tests use the earlier CellPool model as reference semantics, not as a
+runtime release subroutine. Both release orders and invalid-counter controls
+are model-only. They add no Perl probes or sequential comparisons. Their cost
+theorems count key-path operations, not measured native latency or memory use.

@@ -145,5 +145,19 @@ that performs it, with that task's current binding view; migration must not turn
 this into worker-local context. Two task choices and the peer's subsequent weak
 observation are checked as atomic constructions, not a complete destructor
 interpreter. Selection itself performs no ownership changes. Peer summary folds
-are specification costs; incremental ownership counters and native race handling
-still require their own implementation/refinement. See CELL-POOL.
+are specification costs. See CELL-POOL for that reference semantics.
+
+Capture and independent-value release now have an incremental radix refinement.
+The runtime release path consults separate holder/object tables, with no peer
+fold. Last-cell release removes the cell's content owner exactly once; last-value
+release observes destruction in the executing task and retires weak liveness.
+Both release orders and arbitrary finite supported schedules agree with the
+reference model. Selection reuses both tables unchanged. This is evidence that
+retained aliases need not force a global owner scan at every release.
+
+The next lifetime step is to maintain the same invariant through acquisition,
+writes and local entry/exit, then compose with aggregate views and callback
+captures. Radix-node bounds alone do not bound list-backed cell access, event
+history, task lookup, registry updates, encoding, arithmetic or native races.
+Logical ownership also needs a separate accounting rule for shared persistent
+view backing. See COUNTERS for the algorithm and explicit scope.

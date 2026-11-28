@@ -1,0 +1,127 @@
+# Counter-driven scalar release
+
+The shared scalar model now has an executable release path that decides cell
+and object death from maintained radix counters. It does not enumerate tasks,
+cell holders or object owners during release. Lean proves that any finite
+sequence of its two supported operations agrees with the earlier scanning
+reference model, including failure, while keeping both counter tables exact.
+
+This removes one particular source of global scans from the candidate core.
+It is a bounded ownership refinement, not yet a complete lifetime mechanism
+for task-relative aggregates, callbacks or arbitrary Perl object graphs.
+
+## Two different counters
+
+The holder table counts binding, saved-frame and captured cell handles across
+the fixed finite task pool. The object table counts strong reference values:
+one contribution per occupied scalar cell, plus every task's independent
+copied value occurrence. Weak values contribute none. Two aliases of one cell
+therefore increment the holder count without duplicating its content's object
+ownership. Copying its reference value increments the object count instead.
+
+`OwnershipCounters` implements lookup, acquisition and checked release over
+`Views.Tree Nat`, with separate injective key encodings for cells and objects.
+Release at zero fails. Release at one erases that entry and reports `last`;
+larger counts decrement and report that an owner remains. The generic laws
+prove the exact decrement, unchanged counts for every other key, and that
+`last` is true precisely for an input count of one.
+
+`CounterRelease.bootstrap` scans a supplied reference state once to construct
+both tables. Its theorem counts each actual occurrence, including duplicate
+holders and independent copied values. This is preparation work; it is not
+part of selection or the counter-driven release path. The closed examples
+prepare local entry, sharing, value copying and scope exit with the reference
+executor before bootstrapping. Those operations have no optimized refinement
+in this checkpoint.
+
+## Actual release operations
+
+`dropCapture` pops one actual capture from the executing task's private
+registers. It decrements that cell's holder counter. If holders remain,
+neither the cell contents nor object counter changes. On the last holder,
+it reads the cell's old contents, tombstones the cell, then releases that
+one content value. A strong content decrements its object's counter and
+triggers destruction only on its last owner.
+
+`dropValue` pops one actual independent value occurrence and releases it.
+Nonobject and weak values require no object-counter change. Empty registers
+fail. Counter underflow fails rather than inventing a release.
+
+The runtime call graph is `run` / `step`, `localContext`, `CellPool.commit`,
+`releaseCell`, `releaseValue`, the radix counter primitives and `destroy`.
+It does not call `CellPool.snapshot`, peer summaries, owner-count folds or
+the scanning executor. The scan functions remain specification measures and
+proof comparison targets. `localContext` reconstructs only the current task's
+private payload over current shared cells and liveness.
+
+Destruction retains the preceding model's atomic observation: observe the
+releasing task's current binding, record the event and retire shared weak
+liveness. This models the selected nonresurrecting fixtures. It does not run
+arbitrary destructor code. The logical task performing final release supplies
+the dynamic context; this remains a proposed async policy.
+
+## What the refinement establishes
+
+`Counted` requires the two concrete tables to equal the reference state's
+holder and strong-value multiplicities at every key. Cell coherence separately
+requires every retained holder to resolve and every occupied cell to have a
+holder. Neither condition asserts that every supplied strong object handle
+was allocated with a valid live generation.
+
+The public action proofs start from these ordinary invariants. They derive
+the intermediate count discrepancy by popping an actual source occurrence;
+the caller does not supply a desired counter delta. The cell proof also
+derives that tombstoning removes exactly the cell's one content contribution.
+Each successful result has exact counters, and its complete pool projection
+equals the reference result: cells, task payloads, selection, event log and
+shared weak liveness. Failure is reflected as well.
+
+`finite_release_run_refines_reference_and_keeps_exact_counters` lifts those
+laws to arbitrary finite task schedules of the two supported operations. Both
+runners select the requested logical task before each step. Every returned
+state has exact counters and coherent cell topology. Task selection itself
+keeps both counter roots unchanged.
+
+The closed two-task construction checks both possible value owners and both
+release orders. Alias-first release kills the cell while its copied value
+keeps the object alive. Value-first release leaves the cell as the last object
+owner; the final alias drop then erases both counters, tombstones the cell,
+records destruction in task B's context and expires the peer's weak read.
+A duplicate-capture example checks that dropping one of two aliases leaves
+the object count unchanged. Negative controls reject an absent holder count
+and an absent object count reached through the last-cell path.
+
+These failure results describe a pure `Option` computation: an invalid path
+publishes no returned state. They do not prove native transactional rollback,
+atomic publication or race freedom. A failed multi-action run retains neither
+its earlier event trace nor a failure reason in its return value. Agreement on
+failure does not undo previously executed destructors or establish identical
+diagnostics. Every successful prefix separately has exact state/event agreement.
+
+## Costs and remaining work
+
+One counter acquisition or release uses at most two key paths, each bounded
+by encoded key length plus one. A capture drop touches one holder count and,
+on last-cell strong release, one object count. It therefore performs no
+owner-enumeration work proportional to the number of suspended peers.
+
+These bounds concern radix-node operations only. Cell lookup/tombstoning is
+still list-backed, task maps are functions, event append may traverse history,
+and weak retirement uses the preceding model's registry representation.
+Encoding, arbitrary-precision integer arithmetic, allocation and native
+synchronization have no end-to-end bound here. The examples use simple unary
+keys to make their injectivity proof transparent; they are not a production
+key-encoding recommendation.
+
+`Counted` is pointwise observable exactness. It does not prove canonical table
+shape, absence of stored zero/unreachable keys, memory retention bounds or
+finite-counter overflow safety. Erasing a last-owner key is checked as an
+operation, not a global storage theorem for every admissible input table.
+
+Next, maintain these counters through acquisition, writes and local entry/exit,
+and compose ownership with actual aggregate views and reentrant callback
+environments. Persistent backing-node ownership must remain distinct from
+logical Perl value ownership. Fresh generation allocation, general destructors,
+resurrection, cyclic graphs and parallel final-owner/weak-read races remain
+separate obligations. No new Perl oracle claim is introduced: the evidence
+stays at 40 observations and 28 sequential executable comparisons.

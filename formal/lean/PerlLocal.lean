@@ -44,3 +44,6 @@ import PerlLocal.CellOwners
 import PerlLocal.CellOwnerExamples
 import PerlLocal.CellPool
 import PerlLocal.CellPoolExamples
+import PerlLocal.OwnershipCounters
+import PerlLocal.CounterRelease
+import PerlLocal.CounterReleaseExamples
