@@ -54,9 +54,13 @@ a negative selector may refer to a different position after growth. A single
 fixed-index overlay cannot implement all observed array behavior.
 
 Every root in a suspended task matters, including saved frames, captured
-references and active callback code. The shared allocation model already
-protects ordinary task roots and older cell contents. Callback closures and
-providers need the same explicit root discipline before joining that pool.
+references and active callback code. The shared allocation model
+protects ordinary task roots and older cell contents. Effectful cleanup now
+joins a shared pool under explicit provider contracts, with a checked
+first-order return environment retaining the only reference to a cell. Every
+resume uses the current heap and frontier; replaying a suspension-time snapshot
+can erase peer allocations. General reentrant closures still need complete
+capture descriptors and provider contracts; see CALLBACK-ROOTS.
 The proofs do not select refcounting, tracing GC or a hybrid. Observable
 reclamation/destructor timing and bounded suspension latency remain decisions.
 
@@ -76,8 +80,9 @@ turn a claimed constant-work switch into an unbounded traversal.
 
 ## Next useful decisions
 
-Finish the reentrant tied-local save/arm/install boundary and define provider
-root contracts. Then assess a small integrated runtime experiment for task
+Finish the reentrant tied-local save/arm/install boundary and instantiate
+provider root contracts for its code, backend and return environments. Then
+assess a small integrated runtime experiment for task
 switching, array representation and memory retention. That experiment should
 measure costs and complexity against this blueprint; adding theorem counts
 alone will not settle those engineering questions. Keep the remaining Perl

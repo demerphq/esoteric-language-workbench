@@ -38,6 +38,7 @@ sequential behavior.
 | Await/yield/resume with retained locals | Lean examples | Checked candidate async semantics; ordinary Perl has no built-in async oracle here |
 | Exception/cancel restoration | 003 plus Lean | Normal/exception binding laws; cancellation delivers whole-task unwind only, not catch/finally/DESTROY |
 | Generator resume under another caller, close/drop | User requirement | Captured vs rebased dynamic parent and abandonment cleanup remain explicit open obligations |
+| Callback-only captures across shared allocation | Lean `CallbackPool` | Declared-root contracts, first-order return environment as sole root, current-heap resume and stale-snapshot counterexample; general reentrant descriptors and GC remain open |
 | Efficient selector and sparse views | Lean `Switching`, `Views`, `Materialization` | Checked RAM/path bounds and a materialization lower bound; no implementation benchmark |
 
 All 32 committed probes have exact source/executable digests, stdout/stderr

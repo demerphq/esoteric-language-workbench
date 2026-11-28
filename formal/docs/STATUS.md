@@ -11,17 +11,18 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 388 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 426 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 106 build jobs,
+are used. `make formal-test formal-oracle formal-review` passes: 110 build jobs,
 32 live mainline Perl 5.44.0 probes and twenty-two executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
-Astra-high independently reproduced this checkpoint and accepted the nested
-stack ownership, outer-engine integration and architecture blueprint. Her
-review strengthened the example to reject unexpected inner errors explicitly.
-No development work was delegated. Probe 128 exercises ordinary local
-declarations inside reentrant callbacks, followed by older cleanup.
+Astra-high accepted the shared callback-pool architecture, actual saved-frame
+projection, continuation-only witness and stale-snapshot counterexample. She
+independently reproduced the 425-theorem checkpoint. A final all-root peer
+exclusion theorem and the complete 426-theorem suite were checked locally.
+No development work was delegated. The 32 Perl probes and 22 comparisons are
+unchanged; new shared-allocation examples are Lean constructions.
 
 ## Current construction
 
@@ -92,8 +93,16 @@ local obligation counts and outer-engine preservation are checked. Probe 128
 compares nested catch/rethrow with older cleanup; suspension after mutation and
 unsupported inner array restoration are separate checked witnesses. See
 REENTRANCY for its callback-boundary extent and prepared outer-scope limits.
-Tied-local declarations inside callbacks, active-code/backend root bounds and
-effectful integration into the shared pool remain open.
+Effectful cleanup now joins `CallbackPool` under explicit backend/request/code
+root contracts, fixed bases, monotone frontier and old-cell write footprints.
+Actual callback ticks and finite interleavings preserve every declared task
+root. A first-order return environment is the only root of a cell after its
+array binding is cleared; a peer allocates and resume reads the saved identity
+without losing peer data or the frontier. Ordinary-root exclusion includes
+actual saved cleanup frames. Stale snapshot commit demonstrably violates root
+safety. See CALLBACK-ROOTS for the descriptor, read-mediation and GC limits.
+Tied-local declarations inside callbacks and the general reentrant interpreter's
+root-contract instantiation remain open.
 
 ## Costs and contracts
 
@@ -120,8 +129,8 @@ Blocking denotes unsupported model behavior, not a Perl exception promise.
 ## Next proof obligations
 
 1. Extend the explicit tied-entry bridge to general lvalue/RHS/source evaluation,
-   and integrate reentrant tied-local declarations and code/request/backend root bounds
-   into the shared pool. The one-scope save/arm/install and first-cleanup bridge
+   and instantiate complete reentrant code/request/backend root descriptors
+   and provider contracts against the shared callback pool. The one-scope save/arm/install and first-cleanup bridge
    is now checked. Specify cancellation delivery before proving interruption
    of callbacks.
 2. Complete array providers: holes, extension, shrink/out-of-range restoration,

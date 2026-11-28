@@ -71,3 +71,7 @@ been integrated with the shared task pool, cancellation delivery, destructor
 execution or general source lvalue evaluation. Existing dense-array limits
 remain. No complete Perl reentrancy theorem or native performance result is
 claimed.
+
+The later CALLBACK-ROOTS chapter adds a shared effectful pool with explicit
+provider contracts and a closed first-order continuation witness. It does not
+yet instantiate these contracts for this higher-order reentrant interpreter.

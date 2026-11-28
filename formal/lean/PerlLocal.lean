@@ -33,3 +33,5 @@ import PerlLocal.TiedEntryExamples
 
 import PerlLocal.Reentrant
 import PerlLocal.ReentrantExamples
+import PerlLocal.CallbackPool
+import PerlLocal.CallbackPoolExamples

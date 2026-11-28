@@ -52,3 +52,9 @@ begins with the outer cleanup stack prepared and elaborates the nested callback
 bodies and their ordinary local declarations. The comparison observes output,
 escaped scalar contents and final ordinary bindings; it is not a full tied
 backend refinement. The shortened-array suspension perturbation is model-only.
+
+The callback-pool continuation-only, stale-snapshot and current-content examples
+are independently authored Lean constructions. They introduce no Perl async
+oracle claim and do not change the 32 recorded Perl probes. Provider descriptors
+and write footprints are explicit hypotheses; the closed first-order witness
+instantiates them without enumerating opaque host-language closures.

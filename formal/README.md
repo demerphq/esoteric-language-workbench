@@ -50,7 +50,7 @@ is generated from the Perl outputs.
 `make formal-test formal-oracle formal-review` runs the Lean build, all-theorem
 axiom audit, independent observation checks and an offline review document.
 Open `build/perl-local-async.html` for the combined readable view. The audit
-covers 388 named theorems and accepts only Lean's standard `propext` and
+covers 426 named theorems and accepts only Lean's standard `propext` and
 `Quot.sound` dependencies; no custom axioms or admitted proofs are used.
 
 Effectful callbacks retain their in-flight state across suspension. For every
@@ -103,3 +103,9 @@ obligations are preserved by the actual outer cleanup engine. Read
 `docs/REENTRANCY.md` for the nested-throw/suspension witness and limitations.
 `docs/CORE-DESIGN.md` translates the study into a candidate VM/heap/scheduler
 architecture and identifies the remaining decisions before a runtime experiment.
+
+Effectful cleanup now has a shared-pool construction with explicit provider
+root and write-footprint contracts. A closed first-order return continuation is
+the sole root of a cell across peer allocation and actual resumed dereference;
+a stale-snapshot counterexample fails root safety. See `docs/CALLBACK-ROOTS.md`
+for the checked results and the general-closure/GC boundary.

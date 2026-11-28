@@ -108,3 +108,10 @@ This closes the ordinary shared-pool root-composition gap. EffectfulUnwind now
 checks a prepared ordinary/callback stack; its active code/request/backend
 roots are not yet integrated into this pool invariant. Neither result proves
 all Perl operations and source paths use these providers correctly.
+
+CALLBACK-ROOTS extends the study to effectful cleanup tasks with explicit
+backend/request/code descriptors. Its first-order return environment retains a
+cell after every ordinary binding and saved frame has stopped naming it. Peer
+allocation and actual resume preserve that cell and the advanced shared heap.
+The general reentrant callback interpreter still needs a complete descriptor
+and an instantiation of the provider contract.

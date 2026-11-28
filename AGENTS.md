@@ -65,3 +65,10 @@ identity-sensitive actual push/pop history across call boundaries. State the
 extent of modeled lexical scopes and distinguish a stalled nested adapter from
 an outer cleanup engine's unsupported flag. Callback closures can retain roots;
 stack-order proofs alone do not establish their memory safety.
+
+Callback pool milestones must use the current shared heap/frontier on resume.
+Prove exclusivity against actual saved restoration frames as well as ordinary
+bindings. Root-bound contracts do not establish root completeness for opaque
+closures or GC safety. Separate allocation-only old-value preservation from
+intentional shared writes, and require an explicit write footprint when
+claiming old-cell preservation for provider ticks.
