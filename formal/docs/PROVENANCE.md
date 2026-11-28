@@ -81,3 +81,11 @@ including writes through one alias observed through the other. Final compared
 states satisfy the generic cell holder/occupancy invariant. These are selected
 nongraph elaborations with atomic destruction observations, not general source,
 object allocation or task/callback lifetime proofs.
+
+The shared scalar ownership examples are Lean-only async constructions. They
+leave the 40 ordinary Perl probes and 28 sequential comparisons unchanged.
+Destruction in the final releasing task's context is a proposed async policy;
+sequential Perl does not prescribe it. The global owner-count theorem and peer
+summaries are separate from cell topology and from native counter costs. A
+negative control proves that omitted peer values can preserve topology while
+retiring a still-owned referent.

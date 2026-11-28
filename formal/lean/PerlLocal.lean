@@ -42,3 +42,5 @@ import PerlLocal.WeakSlotExamples
 import PerlLocal.WeakRegistry
 import PerlLocal.CellOwners
 import PerlLocal.CellOwnerExamples
+import PerlLocal.CellPool
+import PerlLocal.CellPoolExamples

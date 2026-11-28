@@ -43,6 +43,7 @@ sequential behavior.
 | Localization of a weak-valued scalar | 131, 135 | Tagged saved values remain weak; retirement observations refine eager clearing; same-target destructor sees restored weak then expired value; unaliased value slice, no writable saved-cell refinement |
 | Topic and argument aliases | 132-133 | Observation only: loop/map/grep topics, repeated caller aliases, local argument redirection and whole-array alias breaking; see ALIASES |
 | Writable saved cells and scalar aliases versus value copies | 134, 136 | Stable-cell contents, actual captured accesses, two-way holder/occupancy invariant, owner-count laws and compared final-state coherence; no full source/task/callback graph refinement |
+| Shared scalar-cell and value ownership | Lean `CellPool` constructions | Current shared cells/registry, exact global snapshot counts, read-only peer summaries, global topology and remaining-owner liveness; no native parallel counters or aggregate/callback ownership composition |
 | Efficient selector and sparse views | Lean `Switching`, `Views`, `Materialization` | Checked RAM/path bounds and a materialization lower bound; no implementation benchmark |
 
 All 40 committed probes have exact source/executable digests, stdout/stderr

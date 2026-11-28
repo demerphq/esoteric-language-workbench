@@ -53,7 +53,7 @@ is generated from the Perl outputs.
 `make formal-test formal-oracle formal-review` runs the Lean build, all-theorem
 axiom audit, independent observation checks and an offline review document.
 Open `build/perl-local-async.html` for the combined readable view. The audit
-covers 539 named theorems and accepts only Lean's standard `propext` and
+covers 582 named theorems and accepts only Lean's standard `propext` and
 `Quot.sound` dependencies; no custom axioms or admitted proofs are used.
 
 Effectful callbacks retain their in-flight state across suspension. For every
@@ -130,3 +130,9 @@ strong/weak contents. Duplicate cell handles and copied object-reference values
 have distinct ownership effects, checked against probes 134 and 136. Read
 `docs/CELL-OWNERS.md` for the topology invariant, actual captured access paths
 and the remaining task/callback integration and performance obligations.
+
+Scalar ownership now composes across a fixed finite task pool using current
+shared cells/liveness and read-only peer summaries. Checked interleavings keep
+peer-held cells and values alive; a separate law prevents retirement while a
+global owner remains. Read `docs/CELL-POOL.md` for the two-task examples, proposed
+async destructor context and the distinction between selection and release costs.

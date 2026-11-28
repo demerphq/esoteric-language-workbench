@@ -21,12 +21,14 @@ structure State where
   saved : List Loc := []
   captured : List Loc := []
   external : List Value := []
+  ambient : List Loc := []
+  ambientValues : List Value := []
   registry : Registry
   events : List Event := []
 
 def lookup (cells : Cells) (location : Loc) : Option Value := cells[location]?.join
 
-def holders (state : State) : List Loc := state.slot :: (state.saved ++ state.captured)
+def holders (state : State) : List Loc := state.slot :: (state.saved ++ state.captured ++ state.ambient)
 
 def Coherent (state : State) : Prop :=
   ∀ location, (∃ value, lookup state.cells location = some value) ↔ location ∈ holders state
@@ -43,7 +45,7 @@ def cellCount (handle : Handle) : Cells → Nat
   | some value :: rest => owns handle value + cellCount handle rest
 
 def strongCount (state : State) (handle : Handle) : Nat :=
-  cellCount handle state.cells + WeakSlots.count handle state.external
+  cellCount handle state.cells + WeakSlots.count handle state.external + WeakSlots.count handle state.ambientValues
 
 def observeCell (state : State) (location : Loc) : Observed :=
   observe state.registry ((lookup state.cells location).getD .undef)
@@ -205,7 +207,7 @@ theorem dropping_capture_preserves_cell_ownership (state result : State) (cohere
       apply releasing_last_cell_holder_restores_coherence
       apply pending_release_from_holder_change state { state with captured := rest } location coherent rfl
       intro current
-      simp [holders, captured, or_comm, or_left_comm, or_assoc]
+      simp [holders, captured, or_comm, or_left_comm]
 
 theorem capture_preserves_cell_ownership (state result : State) (location : Loc) (coherent : Coherent state)
     (captured : captureCell location state = some result) : Coherent result := by
@@ -486,5 +488,140 @@ theorem local_exit_keeps_an_escaped_temporary (state result : State) (saved : Lo
     simp [holders, captured]
   rw [captured_cell_survives_another_holder_release _ _ retained]
   exact ⟨rfl, rfl⟩
+
+/-- Peer summaries influence lifetime decisions but are never local registers. -/
+def AmbientSame (before after : State) : Prop :=
+  after.ambient = before.ambient ∧ after.ambientValues = before.ambientValues
+
+theorem releasing_value_keeps_peer_summaries (old : Value) (state : State) : AmbientSame state (releaseValue old state) := by
+  cases old with
+  | undef => exact ⟨rfl, rfl⟩
+  | text value => exact ⟨rfl, rfl⟩
+  | weak handle => exact ⟨rfl, rfl⟩
+  | strong handle => simp only [releaseValue]; split <;> exact ⟨rfl, rfl⟩
+
+theorem releasing_cell_keeps_peer_summaries (location : Loc) (state : State) : AmbientSame state (releaseCell location state) := by
+  unfold releaseCell
+  split
+  · exact ⟨rfl, rfl⟩
+  · cases selected : lookup state.cells location with
+    | none => exact ⟨rfl, rfl⟩
+    | some old => exact releasing_value_keeps_peer_summaries old _
+
+theorem actual_operation_keeps_peer_summaries (action : Action) (state result : State)
+    (executed : execute action state = some result) : AmbientSame state result := by
+  cases action with
+  | enter value => cases executed; exact ⟨rfl, rfl⟩
+  | output value => cases executed; exact ⟨rfl, rfl⟩
+  | leave =>
+      cases saved : state.saved with
+      | nil => simp only [execute, leaveLocal, saved] at executed; cases executed
+      | cons old rest =>
+          simp only [execute, leaveLocal, saved, Option.some.injEq] at executed
+          subst result
+          exact releasing_cell_keeps_peer_summaries _ _
+  | dropCapture =>
+      cases captured : state.captured with
+      | nil => simp only [execute, dropCapture, captured] at executed; cases executed
+      | cons location rest =>
+          simp only [execute, dropCapture, captured, Option.some.injEq] at executed
+          subst result
+          exact releasing_cell_keeps_peer_summaries _ _
+  | dropExternal =>
+      cases external : state.external with
+      | nil => simp only [execute, dropExternal, external] at executed; cases executed
+      | cons old rest =>
+          simp only [execute, dropExternal, external, Option.some.injEq] at executed
+          subst result
+          exact releasing_value_keeps_peer_summaries _ _
+  | capture location =>
+      cases selected : lookup state.cells location with
+      | none => simp only [execute, captureCell, selected] at executed; cases executed
+      | some old => simp only [execute, captureCell, selected, Option.some.injEq] at executed; subst result; exact ⟨rfl, rfl⟩
+  | copyValue location =>
+      cases selected : lookup state.cells location with
+      | none => simp only [execute, copyCellValue, selected] at executed; cases executed
+      | some old => simp only [execute, copyCellValue, selected, Option.some.injEq] at executed; subst result; exact ⟨rfl, rfl⟩
+  | write location value =>
+      cases selected : lookup state.cells location with
+      | none => simp only [execute, writeCell, selected] at executed; cases executed
+      | some old =>
+          simp only [execute, writeCell, selected, Option.some.injEq] at executed
+          subst result
+          exact releasing_value_keeps_peer_summaries old _
+
+theorem releasing_value_preserves_liveness_of_remaining_owners (old : Value) (state : State) (handle : Handle)
+    (remaining : 0 < strongCount (releaseValue old state) handle) :
+    (releaseValue old state).registry handle = state.registry handle := by
+  have positive : 0 < strongCount state handle := by
+    simpa only [release_value_preserves_remaining_strong_count] using remaining
+  cases old with
+  | undef => rfl
+  | text value => rfl
+  | weak target => rfl
+  | strong target =>
+      by_cases zero : strongCount state target = 0
+      · have different : handle ≠ target := by
+          intro same
+          subst handle
+          rw [zero] at positive
+          exact Nat.lt_irrefl 0 positive
+        simp only [releaseValue, zero, ↓reduceIte, retire, ite_eq_right different]
+      · simp only [releaseValue, ite_eq_right zero]
+
+theorem releasing_cell_preserves_liveness_of_remaining_owners (location : Loc) (state : State) (handle : Handle)
+    (remaining : 0 < strongCount (releaseCell location state) handle) :
+    (releaseCell location state).registry handle = state.registry handle := by
+  by_cases held : (holders state).contains location = true
+  · simp only [releaseCell, ite_eq_left held]
+  · simp only [releaseCell, ite_eq_right held] at remaining ⊢
+    cases occupied : lookup state.cells location with
+    | none => rfl
+    | some old =>
+        simp only [occupied] at remaining
+        exact releasing_value_preserves_liveness_of_remaining_owners old _ handle remaining
+
+theorem actual_operation_preserves_liveness_of_remaining_owners (action : Action) (state result : State)
+    (handle : Handle) (executed : execute action state = some result) (remaining : 0 < strongCount result handle) :
+    result.registry handle = state.registry handle := by
+  cases action with
+  | enter value => cases executed; rfl
+  | output value => cases executed; rfl
+  | leave =>
+      cases saved : state.saved with
+      | nil => simp only [execute, leaveLocal, saved] at executed; cases executed
+      | cons old rest =>
+          simp only [execute, leaveLocal, saved, Option.some.injEq] at executed
+          subst result
+          exact releasing_cell_preserves_liveness_of_remaining_owners _ _ handle remaining
+  | dropCapture =>
+      cases captured : state.captured with
+      | nil => simp only [execute, dropCapture, captured] at executed; cases executed
+      | cons location rest =>
+          simp only [execute, dropCapture, captured, Option.some.injEq] at executed
+          subst result
+          exact releasing_cell_preserves_liveness_of_remaining_owners _ _ handle remaining
+  | dropExternal =>
+      cases external : state.external with
+      | nil => simp only [execute, dropExternal, external] at executed; cases executed
+      | cons old rest =>
+          simp only [execute, dropExternal, external, Option.some.injEq] at executed
+          subst result
+          exact releasing_value_preserves_liveness_of_remaining_owners _ _ handle remaining
+  | capture location =>
+      cases selected : lookup state.cells location with
+      | none => simp only [execute, captureCell, selected] at executed; cases executed
+      | some old => simp only [execute, captureCell, selected, Option.some.injEq] at executed; subst result; rfl
+  | copyValue location =>
+      cases selected : lookup state.cells location with
+      | none => simp only [execute, copyCellValue, selected] at executed; cases executed
+      | some old => simp only [execute, copyCellValue, selected, Option.some.injEq] at executed; subst result; rfl
+  | write location value =>
+      cases selected : lookup state.cells location with
+      | none => simp only [execute, writeCell, selected] at executed; cases executed
+      | some old =>
+          simp only [execute, writeCell, selected, Option.some.injEq] at executed
+          subst result
+          exact releasing_value_preserves_liveness_of_remaining_owners old _ handle remaining
 
 end PerlLocal.CellOwners

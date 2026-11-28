@@ -131,3 +131,19 @@ and delayed destruction caused by unreachable occupied cells. The next runtime
 representation must maintain those counts incrementally and compose them with
 task-relative views; the current list-backed specification does not prove those
 costs or the combined async lifetime invariant.
+
+The scalar-cell ownership layer now has a fixed finite shared task-pool
+construction. Each snapshot uses current shared cells and weak liveness, private
+control roots and read-only peer holder/value summaries. It counts cell contents
+once globally and independent values separately; a positive remaining global
+owner count prevents retirement. A topology-only negative control still destroys
+prematurely when peer value owners are omitted, so cell root safety alone is
+insufficient.
+
+The candidate async destructor policy runs final release in the logical task
+that performs it, with that task's current binding view; migration must not turn
+this into worker-local context. Two task choices and the peer's subsequent weak
+observation are checked as atomic constructions, not a complete destructor
+interpreter. Selection itself performs no ownership changes. Peer summary folds
+are specification costs; incremental ownership counters and native race handling
+still require their own implementation/refinement. See CELL-POOL.

@@ -16,13 +16,13 @@ def weakBase : State := { base with cells := [some (.weak object)], external := 
 
 theorem initial_is_coherent (state : State) (contents : Value)
     (cells : state.cells = [some contents]) (slot : state.slot = 0)
-    (saved : state.saved = []) (captured : state.captured = []) : Coherent state := by
+    (saved : state.saved = []) (captured : state.captured = []) (ambient : state.ambient = []) : Coherent state := by
   intro location
-  cases location <;> simp [lookup, holders, cells, slot, saved, captured]
+  cases location <;> simp [lookup, holders, cells, slot, saved, captured, ambient]
 
-theorem base_is_coherent : Coherent base := initial_is_coherent base (.text "base") rfl rfl rfl rfl
+theorem base_is_coherent : Coherent base := initial_is_coherent base (.text "base") rfl rfl rfl rfl rfl
 
-theorem weak_base_is_coherent : Coherent weakBase := initial_is_coherent weakBase (.weak object) rfl rfl rfl rfl
+theorem weak_base_is_coherent : Coherent weakBase := initial_is_coherent weakBase (.weak object) rfl rfl rfl rfl rfl
 
 def visible : Observed → String
   | .undef => "undef"

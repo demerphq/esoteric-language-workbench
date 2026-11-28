@@ -11,18 +11,17 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 539 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 582 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 130 build jobs,
+are used. `make formal-test formal-oracle formal-review` passes: 134 build jobs,
 40 live mainline Perl 5.44.0 probes and twenty-eight executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
-Astra-high reviewed the two-level scalar-cell ownership model and actual
-capture-register fixture accesses. The cell-topology invariant excludes both
-dangling handles and orphan cells. Probe 134 now compares saved-cell alias edits;
-probe 136 compares duplicate scalar aliases with independent value copies.
-No development work was delegated. Complete task/callback ownership integration
-remains open.
+Astra-high independently reproduced the checks and reviewed the shared ownership snapshots and two-task release
+examples. Read-only peer summaries influence lifetime decisions without becoming
+local registers. The cell topology invariant and positive-global-owner liveness
+law are separate checked properties. No development work was delegated.
+Aggregate-view and general callback ownership composition remain open.
 
 ## Current construction
 
@@ -134,6 +133,19 @@ capture lookups, and their final compared states are proved coherent. Object
 allocation/strong-generation validity, recursive graphs, arbitrary destructors
 and efficient counters remain separate; see CELL-OWNERS.
 
+`CellPool` now composes scalar ownership across a fixed finite task set over
+current shared cells/registry. Snapshots count shared cell contents once and
+all task-local independent value copies. Peer cell holders and peer values
+are read-only ambient summaries; empty local registers cannot consume them.
+Actual steps and arbitrary successful finite interleavings preserve global
+cell coherence, and a step leaving a positive global strong count preserves
+that referent's input liveness bit. Selection changes no snapshots/counts/events.
+Two-task branches check surviving peer aliases, cell death before value death,
+last-release context and a peer's resumed weak read. Omitting peer values can
+pass topology while retiring too early; the negative control is also proved
+coherent. Context choice is a candidate async policy. Summaries and counts are
+list-backed specification folds, not efficient incremental counters; see CELL-POOL.
+
 ## Costs and contracts
 
 Selecting retained continuation handles does not walk their views or replay
@@ -158,8 +170,9 @@ Blocking denotes unsupported model behavior, not a Perl exception promise.
 
 ## Next proof obligations
 
-1. Connect logical strong/weak ownership to stable scalar cells, writable
-   saved local frames and reentrant callback environments. Elaborate topic,
+1. Compose the shared scalar-cell ownership pool with task-relative aggregate
+   views and explicit reentrant callback environments. Refine holder/object
+   counts to an incremental representation with checked costs. Elaborate topic,
    argument and other aliases without copying their cells. Preserve destruction timing; specify
    destructor calls, resurrection and concurrent last-owner release.
 2. Extend the explicit tied-entry bridge to general lvalue/RHS/source evaluation,

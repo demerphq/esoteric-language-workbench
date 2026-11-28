@@ -104,3 +104,11 @@ General cell-to-cell references, recursive object graphs, weak references to
 scalar cells, cycles, resurrection, destructors that execute Perl, and concurrent
 last-holder release remain open. ALIASES records the remaining topic/argument,
 glob, slice and projection-lvalue coverage.
+
+The subsequent CELL-POOL composition now supplies read-only ambient peer cell
+holders and peer value owners to this kernel. These are excluded from local
+capture/value registers, and the pool proves they enumerate actual other tasks.
+The empty-ambient case retains the earlier single-context behavior. The combined
+scalar-cell pool preserves global topology and prevents retirement of a referent
+with remaining global owners; aggregate/callback composition and efficient
+counters remain open.

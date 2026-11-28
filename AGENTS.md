@@ -99,3 +99,10 @@ occupied cell, separately from duplicate cell aliases and independent value
 copies. Comparison fixtures must write/read via actual captures, not literal
 cell IDs that could mask bad alias selection. Cell topology does not establish
 object-generation validity or efficient reference-count maintenance.
+
+For shared scalar ownership, keep peer holdings read-only and outside local
+capture/value registers. Count shared occupied cells once plus independent
+value occurrences per real finite task. Cell topology alone does not establish
+referent liveness; require the separate remaining-global-owner property. State
+cross-task destructor context as an async policy. Peer folds are specification
+costs, not evidence of efficient counters or native atomic release.
