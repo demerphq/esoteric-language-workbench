@@ -110,7 +110,7 @@ holders and peer value owners to this kernel. These are excluded from local
 capture/value registers, and the pool proves they enumerate actual other tasks.
 The empty-ambient case retains the earlier single-context behavior. The combined
 scalar-cell pool preserves global topology and prevents retirement of a referent
-with remaining global owners; aggregate/callback composition and efficient
-accounting for its full command set remain open. COUNTERS now refines capture,
-value copying and both release paths using concrete radix counts, including
-arbitrary finite mixed schedules, without global owner scans on those paths.
+with remaining global owners. COUNTERS now refines this full bounded command
+set using concrete radix counts, including arbitrary finite mixed schedules
+with writes and local entry/exit, without global owner enumeration on those
+paths. Aggregate/callback ownership and native cost refinement remain open.

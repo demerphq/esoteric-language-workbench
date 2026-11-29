@@ -53,7 +53,7 @@ is generated from the Perl outputs.
 `make formal-test formal-oracle formal-review` runs the Lean build, all-theorem
 axiom audit, independent observation checks and an offline review document.
 Open `build/perl-local-async.html` for the combined readable view. The audit
-covers 651 named theorems and accepts only Lean's standard `propext` and
+covers 678 named theorems and accepts only Lean's standard `propext` and
 `Quot.sound` dependencies; no custom axioms or admitted proofs are used.
 
 Effectful callbacks retain their in-flight state across suspension. For every
@@ -137,9 +137,10 @@ peer-held cells and values alive; a separate law prevents retirement while a
 global owner remains. Read `docs/CELL-POOL.md` for the two-task examples, proposed
 async destructor context and the distinction between selection and release costs.
 
-Capture, value copying and both drop paths now maintain concrete radix
-counters without enumerating peer holdings. Any finite supported mixed schedule
-refines the scanning model and keeps both tables exact. Read `docs/COUNTERS.md`
-for both release orders, weak copying before/after retirement and the limits
-of the radix-path bounds. Writes, general local entry/exit, cross-task sharing
-and aggregate/callback ownership remain separate work.
+The entire bounded scalar command language now maintains concrete radix
+counters without enumerating peer holdings. Any finite mixed schedule of
+capture/copy, release, write, local entry/exit and output refines the scanning
+model and keeps both tables exact. Read `docs/COUNTERS.md` for self-assignment,
+restored weak bindings, peer-retained temporaries and the limits of the path
+bounds. Aggregate views, callbacks, source access authority, general object
+graphs and native synchronization remain separate work.

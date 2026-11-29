@@ -11,16 +11,16 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 651 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 678 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 144 build jobs,
+are used. `make formal-test formal-oracle formal-review` passes: 148 build jobs,
 40 live mainline Perl 5.44.0 probes and twenty-eight executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
-Astra-high independently reproduced the checks and accepted the counter-driven
-capture/copy and release refinements, including mixed finite schedules and both
-weak-copy/retirement orderings. These paths use radix counts without peer
-enumeration. The earlier shared snapshots remain the reference semantics.
+Astra-high independently reproduced the checks and accepted all eight bounded
+scalar commands, including writes, restoration-before-release and arbitrary
+mixed schedules. These paths use radix counts without owner enumeration.
+The earlier shared snapshots remain the reference semantics.
 No development work was delegated.
 Aggregate-view and general callback ownership composition remain open.
 
@@ -169,6 +169,19 @@ cell after retirement pushes `undef` without revival or a second destruction.
 Missing cells fail while occupied undef succeeds. No native atomic weak upgrade
 or global strong-generation validity is inferred.
 
+`CounterScopes` now completes the incremental implementation of all eight
+bounded scalar commands: entry/exit, raw writes, capture/copy, both releases
+and output. Entry moves the old holder to saved state and adds one fresh cell;
+write installs/acquires before old release; exit restores before releasing the
+temporary. Source-derived deltas compose with the earlier release proofs.
+Arbitrary finite scalar schedules project to exact reference success/failure
+and retain exact tables/coherence. Fresh entry cannot collide with an existing
+holder; any positive remaining object counter prevents retirement. Single-
+bootstrap fixtures check self-assignment, restored weak destruction, surviving
+peer temporaries and same-cell restoration multiplicity. This does not join
+aggregate/callback ownership or implement arbitrary destructors. List-backed
+cell length/append and event history remain outside radix bookkeeping bounds.
+
 ## Costs and contracts
 
 Selecting retained continuation handles does not walk their views or replay
@@ -193,10 +206,12 @@ Blocking denotes unsupported model behavior, not a Perl exception promise.
 
 ## Next proof obligations
 
-1. Compose the shared scalar-cell ownership pool with task-relative aggregate
-   views and explicit reentrant callback environments. Refine holder/object
-   counts through writes, cross-task sharing and local entry/exit; capture/copy
-   and release radix refinements are checked. Elaborate topic,
+1. Join one ordinary task-relative hash entry to the scalar ownership model.
+   Distinguish fixed-base, saved-entry and live-override obligations from shared
+   physical radix nodes. Check old scalar aliases, peer views, unrelated edits
+   and escaped temporaries across exit and final destruction. Then extend to
+   the other aggregate operations and explicit reentrant callback environments.
+   The full bounded scalar command set has an incremental refinement. Elaborate topic,
    argument and other aliases without copying their cells. Preserve destruction timing; specify
    destructor calls, resurrection and concurrent last-owner release.
 2. Extend the explicit tied-entry bridge to general lvalue/RHS/source evaluation,

@@ -161,9 +161,18 @@ shared liveness: live weak contents strengthen, expired contents yield undef
 without reviving the referent. This is a serial atomic-step model, not a native
 weak-upgrade synchronization protocol. Capturing a cell adds no content owner.
 
-The next lifetime step is to maintain the same invariant through writes,
-cross-task sharing and local entry/exit, then compose with aggregate views and callback
-captures. Radix-node bounds alone do not bound list-backed cell access, event
+Writes and local entry/exit now maintain the same counters. Replacement
+acquires the new content before releasing the old, avoiding transient death
+on self-assignment. Entry transfers the old current holder into saved state
+without duplicating value ownership; exit restores the saved identity before
+releasing the temporary. Peer-held temporaries survive that release, and a
+restored weak binding is still weak inside the final destruction observation.
+All finite schedules in the bounded scalar command language refine the
+reference model with exact counters. A positive remaining counter prevents
+retirement; source access authority and strong-generation validity are separate.
+
+The next lifetime boundary is composition with aggregate views and callback
+captures. Radix-node bounds alone do not bound list-backed cell length/append/access, event
 history, task lookup, registry updates, encoding, arithmetic or native races.
 Logical ownership also needs a separate accounting rule for shared persistent
 view backing. See COUNTERS for the algorithm and explicit scope.

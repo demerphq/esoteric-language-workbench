@@ -49,3 +49,5 @@ import PerlLocal.CounterRelease
 import PerlLocal.CounterReleaseExamples
 import PerlLocal.CounterAcquire
 import PerlLocal.CounterAcquireExamples
+import PerlLocal.CounterScopes
+import PerlLocal.CounterScopeExamples

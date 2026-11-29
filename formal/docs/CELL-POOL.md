@@ -89,10 +89,10 @@ Peer folds and list operations are executable specifications and may scan tasks,
 holders and values during a step. The no-work selection law does not establish
 efficient release accounting or end-to-end context-switch latency. A production
 representation needs independently maintained holder/object counters and a
-refinement/cost argument. COUNTERS now supplies that refinement for capture,
-value copying and both release paths, with bounds on radix bookkeeping only. This chapter's
-executor remains the scanning reference; other operations still need an
-incremental implementation. The earlier radix registry bounds concern weak lookup
+refinement/cost argument. COUNTERS now supplies that refinement for every
+bounded scalar command, including writes and local entry/exit, with bounds on
+radix bookkeeping only. This chapter's executor remains the scanning reference.
+The earlier radix registry bounds concern weak lookup
 and justified retirement, not global owner-count computation.
 
 `shareCurrent` explicitly admits sharing the sender's current scalar identity.

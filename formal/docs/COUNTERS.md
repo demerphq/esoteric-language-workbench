@@ -1,10 +1,11 @@
 # Counter-driven scalar ownership
 
-The shared scalar model now has executable capture, copy and release paths
-that maintain radix counters and use them to decide cell and object death.
-They do not enumerate tasks, cell holders or object owners. Lean proves that
-any finite sequence of the four supported operations agrees with the earlier
-scanning reference model, including failure, while keeping both tables exact.
+The shared scalar model now has an executable counter-driven implementation
+of all eight commands in its bounded `CellOwners.Action` language: local
+entry/exit, capture/copy, their releases, raw cell replacement and output.
+It does not enumerate tasks, cell holders or object owners. Lean proves that
+any finite command schedule agrees with the earlier scanning reference model,
+including failure, while keeping both tables exact.
 
 This removes one particular source of global scans from the candidate core.
 It is a bounded ownership refinement, not yet a complete lifetime mechanism
@@ -32,8 +33,11 @@ holders and independent copied values. This is preparation work; it is not
 part of selection or the counter-driven acquisition/release paths. The earlier
 release-only examples prepare local entry, sharing, value copying and scope
 exit with the reference executor before bootstrapping. The new acquisition
-examples bootstrap before their tested captures and copies. Local entry/exit,
-writes and cross-task sharing still require incremental refinements.
+examples bootstrap before their tested captures and copies. `CounterScopes`
+now bootstraps once before local entry, mutation and exit as well. Its fixtures
+use the counter executor for all setup after that point. Admitted cross-task
+cell sharing can use capture of the sender's current identity; source authority,
+task spawning and ownership-transfer messages remain separate contracts.
 
 ## Actual acquisition operations
 
@@ -67,13 +71,45 @@ triggers destruction only on its last owner.
 Nonobject and weak values require no object-counter change. Empty registers
 fail. Counter underflow fails rather than inventing a release.
 
-The runtime call graph is the two modules' `run` / `step`, `localContext`, `CellPool.commit`,
+The runtime call graph is the three modules' `run` / `step`, `localContext`, `CellPool.commit`,
 `releaseCell`, `releaseValue`, the radix counter primitives and `destroy`.
 It does not call `CellPool.snapshot`, peer summaries, owner-count folds or
 the scanning executor. Acquisition also calls `WeakSlots.copyValue` and the
 counter acquisition primitive. The scan functions remain specification measures and
 proof comparison targets. `localContext` reconstructs only the current task's
 private payload over current shared cells and liveness.
+
+## Writes and local scope transitions
+
+`CounterScopes` handles writes by first checking the target cell exists. It
+installs the admitted replacement and acquires the new value's strong count
+before releasing the displaced value. The pointwise balance equation is
+`old count + owns(new) = post-write scan count + owns(old)`. The proof derives
+it from replacement of that actual occupied cell, then reuses verified value
+release. Assigning the sole strong reference back to itself never exposes a
+zero count. A destructor observes the already installed replacement when its
+destination is the current binding.
+
+Local entry appends a fresh occupied scalar and selects it, while moving the
+old binding identity into the saved stack. That transfer adds no holder to
+the old cell: one current holder becomes one saved holder. The fresh cell
+gets one holder and contributes its content's strong owner, if any. The
+entry-delta proof counts these actual occurrences; a separate theorem derives
+zero prior holders at the allocation index from coherence and cell bounds.
+Appending preserves older cell contents and never reuses tombstoned IDs.
+
+Local exit first restores the saved cell identity and pops its frame. It then
+releases the outgoing current holder through the existing counter path. A
+peer-held temporary therefore survives exit. If it loses its final holder,
+its contents are released only after restoration, so the destructor observes
+the restored binding. The delta removes one holder occurrence even when an
+admissible noncanonical saved stack restores the same current cell; it does
+not mistakenly tombstone a still-held scalar. Empty saved stacks fail.
+
+Write/entry inputs here are already evaluated, admitted raw tags. Installing
+`.weak H` preserves that weak tag; ordinary copying from a weak source must
+use `copyValue`. This is not a Perl assignment evaluator, a weaken builtin,
+an object allocator or a proof of strong-generation validity.
 
 Destruction retains the preceding model's atomic observation: observe the
 releasing task's current binding, record the event and retire shared weak
@@ -107,6 +143,14 @@ runners select the requested logical task before each step. Every returned
 state has exact counters and coherent cell topology. Task selection itself
 keeps both counter roots unchanged.
 
+`CounterScopes.finite_scalar_run_refines_reference_and_keeps_exact_counters`
+now covers every finite schedule of the bounded scalar command language,
+including arbitrary interleaved writes and scope transitions. No scan-based
+preparation is required for those commands after the initial bootstrap. The
+separate positive-counter theorem derives that any successful scalar step
+leaving an object counter positive preserves that object's input liveness
+bit. It does not claim that the bit was true initially.
+
 The closed two-task construction checks both possible value owners and both
 release orders. Alias-first release kills the cell while its copied value
 keeps the object alive. Value-first release leaves the cell as the last object
@@ -125,6 +169,15 @@ Dropping those respective copies either destroys once in task B's context or
 leaves task A's earlier single destruction unchanged. Captured sources are
 resolved from actual registers at execution, not substituted numeric cell IDs.
 
+The scope fixtures begin before localization with one bootstrap. They check
+sole-owner self-assignment, replacement-before-destruction, a saved weak cell
+restored before its temporary strong owner dies, and a temporary retained by
+a peer capture after exit. Writing through the peer's actual capture then
+destroys in the peer task's current binding context, independently of the
+destination cell. Dropping the resulting text-valued cell causes no second
+destructor. Another control restores the same cell from a repeated saved
+identity and verifies that only one holder disappears.
+
 These failure results describe a pure `Option` computation: an invalid path
 publishes no returned state. They do not prove native transactional rollback,
 atomic publication or race freedom. A failed multi-action run retains neither
@@ -142,8 +195,14 @@ acquisition touches one holder entry; strong value copying touches one object
 entry. Neither updates the unrelated table. Non-strong copies add no object
 entry. These use the existing generic acquisition path bound.
 
-These bounds concern radix-node operations only. Cell lookup/tombstoning is
-still list-backed, task maps are functions, event append may traverse history,
+A write performs at most one new-value acquisition and one old-value release.
+Entry adds one holder count and at most one object count. Exit touches one
+holder count and, on last-cell strong release, one object count. These facts
+follow from the executable call structure and the primitive path bounds;
+there is no whole-command instrumented cost theorem.
+
+These bounds concern radix-node operations only. Cell lookup/tombstoning,
+length and append are still list-backed, task maps are functions, event append may traverse history,
 and weak retirement uses the preceding model's registry representation.
 Encoding, arbitrary-precision integer arithmetic, allocation and native
 synchronization have no end-to-end bound here. The examples use simple unary
@@ -155,9 +214,8 @@ shape, absence of stored zero/unreachable keys, memory retention bounds or
 finite-counter overflow safety. Erasing a last-owner key is checked as an
 operation, not a global storage theorem for every admissible input table.
 
-Next, maintain these counters through writes and local entry/exit,
-and compose ownership with actual aggregate views and reentrant callback
-environments. Persistent backing-node ownership must remain distinct from
+Next, compose scalar ownership with actual aggregate views and reentrant
+callback environments. Persistent backing-node ownership must remain distinct from
 logical Perl value ownership. Fresh generation allocation, general destructors,
 resurrection, cyclic graphs and parallel final-owner/weak-read races remain
 separate obligations. No new Perl oracle claim is introduced: the evidence

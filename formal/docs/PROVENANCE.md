@@ -102,3 +102,10 @@ schedules and model-only weak-copy orderings before and after final release.
 The examples resolve captured source cells and bootstrap before the tested
 acquisitions. They preserve the same 40 observations and 28 sequential Perl
 comparisons. No native weak-upgrade or interpreter implementation was studied.
+
+The counter scope refinement now implements the full bounded scalar command
+language against the earlier CellPool reference. Single-bootstrap model-only
+fixtures exercise same-object writes, restored weak-cell destruction and
+peer-retained temporaries, resolving actual current/captured locations. They
+introduce no additional Perl probes or executable comparisons and make no claim
+of general source elaboration, native timing or arbitrary destructor behavior.
