@@ -208,13 +208,22 @@ only to the specification projection. Counted initialization must use that
 projection once, not the empty raw saved list. Canonical container positions
 contribute roots independently of the number of incoming source paths.
 
-The next lifetime boundary is frame-owned container retention and teardown,
-then callback captures. The current five containers have protected permanent
+The mixed-heap lifetime boundary is frame-owned container retention and teardown,
+then callback captures. Its current five containers have protected permanent
 strong aliases with initially live registry bits. Probe 139 requires the old
 array to survive without an explicit external strong alias until restoration,
 then permit container destruction and weak expiry. A frame-owned target is a
-proposed implementation of that ordering. Scalar coherence cannot
-substitute for container-to-element ownership. General allocator generation
+proposed implementation of that ordering. A separate TargetLifetime component
+now checks that lifecycle for one text array, using incremental target counts,
+saved cell identities and an actual restored-element destructor read. Nested
+holds and surviving-parent controls delay teardown appropriately. After the
+destructor read, weak retirement and child detachment form one atomic result;
+no relative observable ordering of those two updates is proved. Last-parent
+removal is an explicit input;
+releasing the old hash's outgoing edge still needs composition on the mixed
+heap. Guarded rejection of outgoing aliases keeps this component bounded; use
+the scalar alias counters when composing general child release. Scalar coherence
+cannot substitute for container-to-element ownership. General allocator generation
 reuse, broader shapes/keys and arbitrary source evaluation remain separate.
 See MIXED-OWNERS for the checked bound. Radix-node bounds alone
 do not bound function-valued task/scope map histories, list cell operations, event

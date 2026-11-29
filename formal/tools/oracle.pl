@@ -74,7 +74,7 @@ if($mode eq 'capture') {
 }
 if(defined $model) {
     require MIME::Base64;
-    my @compared=grep {$_->{source}=~/\A(?:00[1-4]-|103-|107-|113-|114-|115-|116-|117-|118-|119-|120-|121-|122-|123-|124-|125-|126-|127-|128-|129-|130-|131-|134-|135-|136-|137-|138-)/}
+    my @compared=grep {$_->{source}=~/\A(?:00[1-4]-|103-|107-|113-|114-|115-|116-|117-|118-|119-|120-|121-|122-|123-|124-|125-|126-|127-|128-|129-|130-|131-|134-|135-|136-|137-|138-|139-)/}
         @{$evidence->{cases}};
     my $expected=join '',map {$_->{source}."\n".MIME::Base64::decode_base64($_->{stdout_base64})} @compared;
     my $exe=abs_path($model); die 'Missing Lean executable' unless $exe && -x $exe;

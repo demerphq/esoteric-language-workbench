@@ -58,3 +58,5 @@ import PerlLocal.ArrayOwnerExamples
 import PerlLocal.OwnerProjection
 import PerlLocal.MixedOwners
 import PerlLocal.MixedOwnerExamples
+import PerlLocal.TargetLifetime
+import PerlLocal.TargetLifetimeExamples

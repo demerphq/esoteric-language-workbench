@@ -157,7 +157,8 @@ shared strong/weak heap. Roots/erase are proof-only; initialize counters from
 the projection once and use post-restoration roots for release commutation.
 Runtime saved remains empty. Protected external aliases retain all five admitted
 containers and preserve initially live bits; this is not frame-only retention
-or general container teardown. Probe 139 is the next frontier, not a comparison.
+or general container teardown. Probe 139 now has a separate lifecycle projection;
+it is not an end-to-end mixed-heap teardown comparison.
 Restorable checks hash raw/resolved correspondence; it does not promise array
 selectors stay in range. Full-handle classification does not prove generation
 allocation/reuse. The actual successful-array-leave theorem fixes the captured
@@ -170,3 +171,13 @@ Unchanged replacement shapes mean unchanged cell identities, not invariant weak
 reads or value isolation. Probe 139 exposes lifetime ordering after explicit
 strong aliases disappear; frame-owned retention is a proposed mechanism, not
 evidence about Perl's internal frame representation or exact owner count.
+
+TargetLifetime separately admits one text array, a last-parent edge and nested
+frame target holds, with incremental radix counts. Restore before releasing
+the frame target; last release observes the actual restored shape/cell heap,
+retires weak identity and detaches children. Reject outgoing-cell aliases and
+occupied fresh IDs rather than silently erasing/overwriting live cells.
+The generic laws do not establish coherence for every arbitrary input heap.
+Probe 139's parent-edge disappearance and replacement data are explicit inputs;
+old-hash-to-array release, task views and object-valued children remain unjoined.
+Keep that distinction visible when reporting the executable comparison.

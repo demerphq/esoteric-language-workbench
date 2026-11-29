@@ -130,11 +130,13 @@ No explicit strong alias to the old array remains after ancestor rebinding.
 The weak observer reads it inside the scope; its later destructor reads the
 restored `old`, and the observer is undef after exit. This establishes visible
 lifetime ordering, not Perl's internal retention mechanism or reference count.
-This is observation-only frontier evidence. The pinned model does not prove
-that behavior and must not be reported as doing so.
+The pinned model does not prove that behavior and must not be reported as doing
+so. A separate `TargetLifetime` component now checks a text-array lifecycle
+projection, with explicit last-parent removal as input; see TARGET-LIFETIME.
+Old-hash teardown and release of its outgoing array edge remain unjoined.
 
-The current inventory contains 43 live observations and 30 executable comparisons;
-probe 139 is not among the comparisons. Async schedules are model constructions,
+The current inventory contains 43 live observations and 31 executable comparisons;
+probe 139 is compared through that separate lifecycle projection. Async schedules are model constructions,
 not observations from a built-in Perl async runtime.
 
 ## Costs and next work
@@ -147,9 +149,10 @@ function-valued specifications with no native lookup or retention bound. Proof
 projection work is not runtime update work, but no whole-command latency,
 reclamation, finite-ID allocator or parallel weak-upgrade theorem follows.
 
-The proposed next lifetime mechanism for probe 139 is a restoration frame that
-owns its target container. Release that ownership only after restoration and account
-for container-to-element ownership and teardown on the same heap. Cycles,
+The separate lifecycle component makes a restoration frame own its target
+container and releases that ownership after restoration. The next integration
+must account for parent-to-child release, container-to-element ownership and
+teardown on this same mixed heap. Cycles,
 resurrection, arbitrary DESTROY callbacks, native races, broader hash/array
 operations and general source evaluation remain open. Existing standalone array
 push/shift proofs have not yet been joined to this mixed executor.

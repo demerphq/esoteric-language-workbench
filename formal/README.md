@@ -31,7 +31,7 @@ perl formal/tools/oracle.pl check --output formal/evidence/perl-5.44.0.json \
   --perl "$HOME/perl5/perlbrew/perls/perl-5.44.0/bin/perl"
 ```
 
-The thirty executable comparisons cover four explicit elaborations of sequential
+The thirty-one executable comparisons cover four elaborations of sequential
 scalar examples, one nested hash-entry example, two structural-array examples
 and five tied-hash protocols, including nested cleanup failures, plus the lexical
 hash element changing from an array reference to a hash reference and a nested
@@ -47,7 +47,9 @@ weak/strong restoration, writable saved scalar cells and cell aliases versus
 independent object-reference value copies, plus array restoration destruction
 after negative-index growth, positive-index shifting and void removal of a
 temporary, plus typed mixed-path capture, parent rebinding and nested hash/array
-ownership. The remaining thirteen probes document ordinary Perl behaviors outside those models.
+ownership, plus a bounded frame-owned target lifecycle projection with explicit
+parent-edge removal. The remaining twelve probes document ordinary Perl
+behaviors outside those models.
 Async examples are Lean-checked constructions;
 ordinary Perl provides no built-in async/await oracle for them. No Lean result
 is generated from the Perl outputs.
@@ -55,7 +57,7 @@ is generated from the Perl outputs.
 `make formal-test formal-oracle formal-review` runs the Lean build, all-theorem
 axiom audit, independent observation checks and an offline review document.
 Open `build/perl-local-async.html` for the combined readable view. The audit
-covers 834 named theorems and accepts only Lean's standard `propext` and
+covers 869 named theorems and accepts only Lean's standard `propext` and
 `Quot.sound` dependencies; no custom axioms or admitted proofs are used.
 
 Effectful callbacks retain their in-flight state across suspension. For every
@@ -169,5 +171,6 @@ Successful exit restores that captured array and preserves other array shapes;
 probe 138 agrees with the native executable. Aggregate roots are flattened only
 in a proof projection, keeping point operations free of a runtime ledger census.
 The five admitted containers have explicit permanent strong aliases. Read
-`docs/MIXED-OWNERS.md` for the proof, peer example and observation-only probe 139,
-which defines the next frame-only container-retention obligation.
+`docs/MIXED-OWNERS.md` for the proof and peer example, and
+`docs/TARGET-LIFETIME.md` for probe 139's separate bounded lifecycle projection.
+Joining parent-hash teardown and target lifetime to the mixed heap remains open.

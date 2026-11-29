@@ -48,12 +48,12 @@ sequential behavior.
 | Element view and lifetime integration | Lean `ElementOwners` | Fixed two-place view/ledger identity, saved inherited roots, finite-schedule exact counters/coherence, old aliases and unrelated edits; metadata alone does not retain cells; combined hash/array ownership, arbitrary hash size and callbacks remain open |
 | Array shape and lifetime integration | 137 plus Lean `ArrayOwners` | Signed current-shape restoration releases the actual displaced cell; shape/frame occurrence ledger, fresh entry/push and void shift, weak and peer alias witnesses, finite-schedule invariants; one fixed array, no general container teardown, holes/extension, mixed typed heap or native sequence bound |
 | Mixed hash/array capture with ownership | 138 plus Lean `MixedOwners` | Current typed parent reads, captured final ARRAY/selector, one stack, proof-only root projection, finite-schedule ownership and actual leave postcondition; ancestor rebind, escaped temporary and peer views; fixed retained catalog, no container teardown |
-| Container lifetime without external strong aliases | 139 | Observation only: restored element visible in final container DESTROY, weak observer undef after exit; frame-owned retention is a proposed mechanism, not an observed interpreter structure; permanent-alias model does not yet establish this case |
+| Container lifetime without external strong aliases | 139 | Separate text-array lifecycle projection: frame-only hold, actual restored-cell destructor observation, weak retirement and child detachment; last parent-edge removal is input, not a derivation from mixed parent-hash teardown; frame ownership is a proposed mechanism, not an observed interpreter structure |
 | Efficient selector and sparse views | Lean `Switching`, `Views`, `Materialization` | Checked RAM/path bounds and a materialization lower bound; no implementation benchmark |
 
 All 43 committed probes have exact source/executable digests, stdout/stderr
 bytes and status in `evidence/perl-5.44.0.json`. Cases 001-004, 103, 107, 113-131 and 134-138
-have thirty executable Lean observation comparisons; that number is deliberately
+have thirty-one executable Lean observation comparisons; that number is deliberately
 not reported as forty-three formalized target classes.
 
 ## Scope comes from the language, not an arbitrary list of builtins

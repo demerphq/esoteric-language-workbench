@@ -17,6 +17,7 @@ import PerlLocal.WeakSlotExamples
 import PerlLocal.CellOwnerExamples
 import PerlLocal.ArrayOwnerExamples
 import PerlLocal.MixedOwnerExamples
+import PerlLocal.TargetLifetimeExamples
 
 open PerlLocal PerlLocal.Examples
 
@@ -128,3 +129,5 @@ def main : IO Unit := do
   IO.print ArrayOwnerExamples.observations
   IO.print "138-mixed-path-owned-target.pl\n"
   IO.print MixedOwnerExamples.observations
+  IO.print "139-mixed-unpinned-container-frontier.pl\n"
+  IO.print TargetLifetimeExamples.observations
