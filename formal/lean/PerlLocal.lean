@@ -47,3 +47,5 @@ import PerlLocal.CellPoolExamples
 import PerlLocal.OwnershipCounters
 import PerlLocal.CounterRelease
 import PerlLocal.CounterReleaseExamples
+import PerlLocal.CounterAcquire
+import PerlLocal.CounterAcquireExamples

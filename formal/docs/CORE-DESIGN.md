@@ -155,8 +155,14 @@ Both release orders and arbitrary finite supported schedules agree with the
 reference model. Selection reuses both tables unchanged. This is evidence that
 retained aliases need not force a global owner scan at every release.
 
-The next lifetime step is to maintain the same invariant through acquisition,
-writes and local entry/exit, then compose with aggregate views and callback
+Capture and value-copy acquisition now preserve the same invariant and compose
+with release across arbitrary finite supported schedules. Copying uses current
+shared liveness: live weak contents strengthen, expired contents yield undef
+without reviving the referent. This is a serial atomic-step model, not a native
+weak-upgrade synchronization protocol. Capturing a cell adds no content owner.
+
+The next lifetime step is to maintain the same invariant through writes,
+cross-task sharing and local entry/exit, then compose with aggregate views and callback
 captures. Radix-node bounds alone do not bound list-backed cell access, event
 history, task lookup, registry updates, encoding, arithmetic or native races.
 Logical ownership also needs a separate accounting rule for shared persistent

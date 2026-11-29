@@ -198,6 +198,28 @@
 'PerlLocal.CellPoolExamples.peer_value_summary_is_required_beyond_cell_topology' depends on axioms: [propext]
 'PerlLocal.CellPoolExamples.defective_peer_value_accounting_still_passes_cell_topology' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.CounterAcquire.acquired_value_updates_exactly_its_strong_ownership' depends on axioms: [propext]
+'PerlLocal.CounterAcquire.capture_adds_exactly_one_real_holder' depends on axioms: [propext, Quot.sound]
+'PerlLocal.CounterAcquire.copied_value_adds_exactly_one_real_occurrence' depends on axioms: [propext, Quot.sound]
+'PerlLocal.CounterAcquire.capture_uses_exact_counters_and_refines_reference' depends on axioms: [propext, Quot.sound]
+'PerlLocal.CounterAcquire.value_copy_uses_exact_counters_and_refines_reference' depends on axioms: [propext, Quot.sound]
+'PerlLocal.CounterAcquire.supported_step_refines_reference' depends on axioms: [propext, Quot.sound]
+'PerlLocal.CounterAcquire.finite_acquire_release_run_refines_reference_and_keeps_exact_counters' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.CounterAcquireExamples.alias_acquisition_counts_holders_without_copying_the_value' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.CounterAcquireExamples.copying_a_live_weak_keeps_the_object_alive' depends on axioms: [propext, Quot.sound]
+'PerlLocal.CounterAcquireExamples.copying_an_expired_weak_pushes_undef_without_revival' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.CounterAcquireExamples.dropping_the_acquired_copy_destroys_only_if_it_was_strong' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.CounterAcquireExamples.occupied_undef_can_be_captured_and_copied' depends on axioms: [propext, Quot.sound]
+'PerlLocal.CounterAcquireExamples.missing_cell_rejects_both_acquisitions' depends on axioms: [propext, Quot.sound]
+'PerlLocal.CounterAcquireExamples.tombstoned_cell_rejects_both_acquisitions' depends on axioms: [propext, Quot.sound]
+'PerlLocal.CounterAcquireExamples.mixed_runs_keep_exact_counts_and_cell_topology' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.CounterAcquireExamples.last_value_preparation_has_exact_counts_and_coherent_cells' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.CounterRelease.occurrences_append' depends on axioms: [propext]
 'PerlLocal.CounterRelease.value_object_keys_count_strong_values' depends on axioms: [propext]
 'PerlLocal.CounterRelease.occupied_cell_keys_count_contents_once' depends on axioms: [propext]

@@ -96,3 +96,9 @@ closed tests use the earlier CellPool model as reference semantics, not as a
 runtime release subroutine. Both release orders and invalid-counter controls
 are model-only. They add no Perl probes or sequential comparisons. Their cost
 theorems count key-path operations, not measured native latency or memory use.
+
+The incremental capture/copy refinement adds mixed acquisition/release
+schedules and model-only weak-copy orderings before and after final release.
+The examples resolve captured source cells and bootstrap before the tested
+acquisitions. They preserve the same 40 observations and 28 sequential Perl
+comparisons. No native weak-upgrade or interpreter implementation was studied.

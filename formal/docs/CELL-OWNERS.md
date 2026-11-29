@@ -111,6 +111,6 @@ capture/value registers, and the pool proves they enumerate actual other tasks.
 The empty-ambient case retains the earlier single-context behavior. The combined
 scalar-cell pool preserves global topology and prevents retirement of a referent
 with remaining global owners; aggregate/callback composition and efficient
-accounting for its full command set remain open. COUNTERS now refines capture
-and copied-value release using concrete radix counts, including arbitrary
-finite release schedules, without global owner scans in that release path.
+accounting for its full command set remain open. COUNTERS now refines capture,
+value copying and both release paths using concrete radix counts, including
+arbitrary finite mixed schedules, without global owner scans on those paths.

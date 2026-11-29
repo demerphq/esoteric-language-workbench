@@ -1,10 +1,10 @@
-# Counter-driven scalar release
+# Counter-driven scalar ownership
 
-The shared scalar model now has an executable release path that decides cell
-and object death from maintained radix counters. It does not enumerate tasks,
-cell holders or object owners during release. Lean proves that any finite
-sequence of its two supported operations agrees with the earlier scanning
-reference model, including failure, while keeping both counter tables exact.
+The shared scalar model now has executable capture, copy and release paths
+that maintain radix counters and use them to decide cell and object death.
+They do not enumerate tasks, cell holders or object owners. Lean proves that
+any finite sequence of the four supported operations agrees with the earlier
+scanning reference model, including failure, while keeping both tables exact.
 
 This removes one particular source of global scans from the candidate core.
 It is a bounded ownership refinement, not yet a complete lifetime mechanism
@@ -29,10 +29,30 @@ prove the exact decrement, unchanged counts for every other key, and that
 `CounterRelease.bootstrap` scans a supplied reference state once to construct
 both tables. Its theorem counts each actual occurrence, including duplicate
 holders and independent copied values. This is preparation work; it is not
-part of selection or the counter-driven release path. The closed examples
-prepare local entry, sharing, value copying and scope exit with the reference
-executor before bootstrapping. Those operations have no optimized refinement
-in this checkpoint.
+part of selection or the counter-driven acquisition/release paths. The earlier
+release-only examples prepare local entry, sharing, value copying and scope
+exit with the reference executor before bootstrapping. The new acquisition
+examples bootstrap before their tested captures and copies. Local entry/exit,
+writes and cross-task sharing still require incremental refinements.
+
+## Actual acquisition operations
+
+The `CounterAcquire` capture action validates that the supplied scalar cell is occupied,
+pushes its identity into the executing task's capture registers and increments
+only its holder counter. Repeated aliases do not copy the cell contents or add
+another object-reference owner. No new cell is allocated.
+
+`copyValue` also validates the cell, then applies `WeakSlots.copyValue` using
+the current shared registry. The copied result is pushed into the task's
+independent value registers; its object count increments only if that result
+is strong. A live weak source produces a strong copy. An expired weak source
+produces an actual `undef` register that can be dropped normally. An occupied
+`undef` cell likewise permits copying and capturing; a missing or tombstoned
+cell rejects both operations. Validation precedes the returned state update.
+
+These primitives accept already admitted scalar identities. Occupancy is not
+a proof of source access authority, a general lvalue evaluator or a complete
+model of topic and argument aliases.
 
 ## Actual release operations
 
@@ -47,10 +67,11 @@ triggers destruction only on its last owner.
 Nonobject and weak values require no object-counter change. Empty registers
 fail. Counter underflow fails rather than inventing a release.
 
-The runtime call graph is `run` / `step`, `localContext`, `CellPool.commit`,
+The runtime call graph is the two modules' `run` / `step`, `localContext`, `CellPool.commit`,
 `releaseCell`, `releaseValue`, the radix counter primitives and `destroy`.
 It does not call `CellPool.snapshot`, peer summaries, owner-count folds or
-the scanning executor. The scan functions remain specification measures and
+the scanning executor. Acquisition also calls `WeakSlots.copyValue` and the
+counter acquisition primitive. The scan functions remain specification measures and
 proof comparison targets. `localContext` reconstructs only the current task's
 private payload over current shared cells and liveness.
 
@@ -76,8 +97,12 @@ Each successful result has exact counters, and its complete pool projection
 equals the reference result: cells, task payloads, selection, event log and
 shared weak liveness. Failure is reflected as well.
 
-`finite_release_run_refines_reference_and_keeps_exact_counters` lifts those
-laws to arbitrary finite task schedules of the two supported operations. Both
+`finite_release_run_refines_reference_and_keeps_exact_counters` lifts the
+release laws to arbitrary finite task schedules. `CounterAcquire` extends
+that result to mixed acquisition/release schedules through
+`finite_acquire_release_run_refines_reference_and_keeps_exact_counters`.
+Acquisition deltas follow the actual pushed holder or copied output value;
+they are not arbitrary increments supplied as proof hypotheses. Both
 runners select the requested logical task before each step. Every returned
 state has exact counters and coherent cell topology. Task selection itself
 keeps both counter roots unchanged.
@@ -91,6 +116,15 @@ A duplicate-capture example checks that dropping one of two aliases leaves
 the object count unchanged. Negative controls reject an absent holder count
 and an absent object count reached through the last-cell path.
 
+New fixtures start from one bootstrap before the tested acquisition. A new
+duplicate capture increments holders without increasing object ownership.
+Two schedules branch from the same last-strong-value state: copying the weak
+observer first keeps the object alive after the original value is released;
+releasing first makes the later copy `undef`, without republishing liveness.
+Dropping those respective copies either destroys once in task B's context or
+leaves task A's earlier single destruction unchanged. Captured sources are
+resolved from actual registers at execution, not substituted numeric cell IDs.
+
 These failure results describe a pure `Option` computation: an invalid path
 publishes no returned state. They do not prove native transactional rollback,
 atomic publication or race freedom. A failed multi-action run retains neither
@@ -103,7 +137,10 @@ diagnostics. Every successful prefix separately has exact state/event agreement.
 One counter acquisition or release uses at most two key paths, each bounded
 by encoded key length plus one. A capture drop touches one holder count and,
 on last-cell strong release, one object count. It therefore performs no
-owner-enumeration work proportional to the number of suspended peers.
+owner-enumeration work proportional to the number of suspended peers. Capture
+acquisition touches one holder entry; strong value copying touches one object
+entry. Neither updates the unrelated table. Non-strong copies add no object
+entry. These use the existing generic acquisition path bound.
 
 These bounds concern radix-node operations only. Cell lookup/tombstoning is
 still list-backed, task maps are functions, event append may traverse history,
@@ -118,10 +155,17 @@ shape, absence of stored zero/unreachable keys, memory retention bounds or
 finite-counter overflow safety. Erasing a last-owner key is checked as an
 operation, not a global storage theorem for every admissible input table.
 
-Next, maintain these counters through acquisition, writes and local entry/exit,
+Next, maintain these counters through writes and local entry/exit,
 and compose ownership with actual aggregate views and reentrant callback
 environments. Persistent backing-node ownership must remain distinct from
 logical Perl value ownership. Fresh generation allocation, general destructors,
 resurrection, cyclic graphs and parallel final-owner/weak-read races remain
 separate obligations. No new Perl oracle claim is introduced: the evidence
 stays at 40 observations and 28 sequential executable comparisons.
+
+In particular, weak copying and final release here are abstract atomic steps.
+The two checked serial orderings do not implement a race-safe native weak
+upgrade. `Counted` plus cell coherence does not imply that every live registry
+bit already has a strong owner. No general acquire/drop identity law or
+fresh-generation publication contract follows without additional validity
+conditions.

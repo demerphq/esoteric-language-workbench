@@ -107,10 +107,15 @@ referent liveness; require the separate remaining-global-owner property. State
 cross-task destructor context as an async policy. Peer folds are specification
 costs, not evidence of efficient counters or native atomic release.
 
-CounterRelease now refines capture/value drop through concrete radix tables.
+CounterRelease/CounterAcquire refine capture/copy and both drop paths through
+concrete radix tables.
 Keep reference scans outside the actual fast path, derive counter deltas from
 real source operations, and prove full state projection plus cache preservation.
-Release-only refinement does not cover entry/write/acquisition or aggregate
+These refinements do not cover entry/write/cross-task sharing or aggregate
 backing ownership. Option failure records no prefix trace or reason; it does not
 prove rollback of effects. Key-path bounds do not bound list cell/event costs,
 encoding, integer arithmetic or native concurrency. See COUNTERS.
+Copy weak values against current shared liveness and count the resulting value,
+not the raw weak tag. Occupied expired weak/undef copies succeed as actual undef
+registers; missing cells fail. Serial weak-copy/release orderings do not prove
+a native atomic weak upgrade or that every registry-live object has an owner.

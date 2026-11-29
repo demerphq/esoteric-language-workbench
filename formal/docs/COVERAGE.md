@@ -44,7 +44,7 @@ sequential behavior.
 | Topic and argument aliases | 132-133 | Observation only: loop/map/grep topics, repeated caller aliases, local argument redirection and whole-array alias breaking; see ALIASES |
 | Writable saved cells and scalar aliases versus value copies | 134, 136 | Stable-cell contents, actual captured accesses, two-way holder/occupancy invariant, owner-count laws and compared final-state coherence; no full source/task/callback graph refinement |
 | Shared scalar-cell and value ownership | Lean `CellPool` constructions | Current shared cells/registry, exact global snapshot counts, read-only peer summaries, global topology and remaining-owner liveness; no native parallel counters or aggregate/callback ownership composition |
-| Incremental scalar release accounting | Lean `OwnershipCounters` / `CounterRelease` | Capture/value drops use radix counts without peer scans; finite-run reference projection, exact caches and key-path bounds; acquisition, writes, local entry/exit, total latency and native synchronization remain open |
+| Incremental scalar ownership accounting | Lean `OwnershipCounters` / `CounterRelease` / `CounterAcquire` | Capture/copy and both drop paths use radix counts without peer scans; mixed finite-run reference projection, exact caches, live/expired weak copying and key-path bounds; writes, local entry/exit, cross-task sharing, total latency and native synchronization remain open |
 | Efficient selector and sparse views | Lean `Switching`, `Views`, `Materialization` | Checked RAM/path bounds and a materialization lower bound; no implementation benchmark |
 
 All 40 committed probes have exact source/executable digests, stdout/stderr

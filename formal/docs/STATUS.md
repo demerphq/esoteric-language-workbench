@@ -11,16 +11,17 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 635 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 651 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 140 build jobs,
+are used. `make formal-test formal-oracle formal-review` passes: 144 build jobs,
 40 live mainline Perl 5.44.0 probes and twenty-eight executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
 Astra-high independently reproduced the checks and accepted the counter-driven
-release refinement, including arbitrary finite schedules and both release orders.
-The actual release path uses radix counts without peer enumeration. The earlier
-shared snapshots remain the reference semantics. No development work was delegated.
+capture/copy and release refinements, including mixed finite schedules and both
+weak-copy/retirement orderings. These paths use radix counts without peer
+enumeration. The earlier shared snapshots remain the reference semantics.
+No development work was delegated.
 Aggregate-view and general callback ownership composition remain open.
 
 ## Current construction
@@ -154,9 +155,19 @@ prove complete reference projection and preservation of exact tables. Arbitrary
 finite supported schedules preserve coherence and match reference success/failure.
 Selection keeps both counter roots. Reversed release order exercises last-cell
 and last-object release in one action; duplicates and invalid zero counters have
-separate controls. Acquisition, writes and local entry/exit are still reference
-preparation. Key-path bounds exclude cell lists, task maps, registry/event costs,
-encoding, arithmetic and native races; see COUNTERS.
+separate controls. That module leaves acquisition, writes and local entry/exit
+to reference preparation. Key-path bounds exclude cell lists, task maps,
+registry/event costs, encoding, arithmetic and native races; see COUNTERS.
+
+`CounterAcquire` now adds occupied-cell capture and value copying to that
+counter-driven path. Capture changes holder multiplicity only; copying counts
+the actual `WeakSlots.copyValue` result against current shared liveness. Mixed
+finite schedules preserve exact tables/coherence and project to full reference
+success/failure, without rebuilding counters between operations. Live weak
+copying before final release retains the object; copying the same occupied weak
+cell after retirement pushes `undef` without revival or a second destruction.
+Missing cells fail while occupied undef succeeds. No native atomic weak upgrade
+or global strong-generation validity is inferred.
 
 ## Costs and contracts
 
@@ -184,8 +195,8 @@ Blocking denotes unsupported model behavior, not a Perl exception promise.
 
 1. Compose the shared scalar-cell ownership pool with task-relative aggregate
    views and explicit reentrant callback environments. Refine holder/object
-   counts through acquisition, writes and local entry/exit; release-only radix
-   refinement and its key-path bounds are checked. Elaborate topic,
+   counts through writes, cross-task sharing and local entry/exit; capture/copy
+   and release radix refinements are checked. Elaborate topic,
    argument and other aliases without copying their cells. Preserve destruction timing; specify
    destructor calls, resurrection and concurrent last-owner release.
 2. Extend the explicit tied-entry bridge to general lvalue/RHS/source evaluation,
