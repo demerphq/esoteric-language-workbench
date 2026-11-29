@@ -286,11 +286,16 @@ position does not imply a linear whole-operation bound with list storage.
 Compressed persistent view-node sharing needs an ownership refinement before
 it can replace that work. Physical backing counts are not logical Perl owners.
 
-Admission remains a design boundary. The current model starts with independent
-strong value copies and does not re-admit a retired view or reconstruct it from
-a stale base on weak access. If later access must recover earlier structural
-edits, retain an explicit non-owning task/object association or define another
-admission policy, with its child-retention/cycle costs. Shared parent-cell
-values must be counted once globally, not once per task reading them. Joining
+ViewAdmission now checks dynamic fresh admission from an explicitly authorized
+unlocalized donor's actual strong register. Matching live weak observers also
+require that donor for a fresh view; active weak upgrades instead retain the
+current view and work with a frame as sole local owner. Admission adds one
+independent strong value and one holder per donor shape occurrence, without
+copying payloads, importing frames or changing the recipient's escaped cells.
+Fresh re-admission discards prior structural edits. Recovering those edits would
+need a different non-owning association policy and explicit retention/cycle
+costs. Shared parent-cell values must be counted once globally, not once per
+task reading them. Joining
 those dynamic edges and mixed tagged frames to this view layer, plus native
-maps and incremental teardown, remains work. See VIEW-LIFETIME.
+maps and incremental teardown, remains work. Admission is an atomic authorized
+input, not a checked native weak-upgrade or actor permission protocol. See VIEW-LIFETIME and VIEW-ADMISSION.

@@ -61,7 +61,7 @@ is generated from the Perl outputs.
 `make formal-test formal-oracle formal-review` runs the Lean build, all-theorem
 axiom audit, independent observation checks and an offline review document.
 Open `build/perl-local-async.html` for the combined readable view. The audit
-covers 1071 named theorems and accepts only Lean's standard `propext` and
+covers 1097 named theorems and accepts only Lean's standard `propext` and
 `Quot.sound` dependencies; no custom axioms or admitted proofs are used.
 
 Effectful callbacks retain their in-flight state across suspension. For every
@@ -184,6 +184,9 @@ preserving hash/cell/array counts and matching direct alias reads and destructio
 orders. `docs/WRITABLE-ALIASES.md` adds writes and independent copied values,
 preserving the captured local target across replacement and copy reinstallation.
 `docs/VIEW-LIFETIME.md` adds a bounded shared arena with separate task-relative
-views, exact child-holder counts and actual final-releaser observations. The
-dynamic parent-edge/mixed-view heap, admission policy and native storage costs
-remain open integrations.
+views, exact child-holder counts and actual final-releaser observations.
+`docs/VIEW-ADMISSION.md` adds explicit dynamic admission from an authorized
+unlocalized donor and weak reacquisition, preserving escaped cell identities.
+Fresh admission discards prior structural edits; an active weak upgrade keeps
+its current view even when a local frame is its only owner. The dynamic
+parent-edge/mixed-view heap and native storage costs remain open integrations.

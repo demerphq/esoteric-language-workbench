@@ -11,13 +11,17 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 1071 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 1097 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 220 build jobs,
+are used. `make formal-test formal-oracle formal-review` passes: 224 build jobs,
 50 live mainline Perl 5.44.0 probes and thirty-eight executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
-Astra-high accepted the bounded shared-view milestone and independently
+Astra-high accepted the bounded dynamic-admission milestone: authorized fresh
+views, exact attachment inventories and frame-only active weak upgrade. Her
+independent mismatch guard recommendation is now a generic theorem even when
+the unrelated handle is live. She also accepted the shared-view milestone and
+independently
 reproduced 146. Her requested global-last frame control now verifies that B's
 leave restores `peer` before D(peer), weak expiry and final cleanup. Reversing
 release order for divergent views yields actual D(A)/D(B), a proposed async
@@ -284,12 +288,16 @@ schedule preserves holder/object caches, text-cell occupancy, view presence
 and liveness. Ordinary writes share cell contents; local/rebind operations
 change only one view's binding. Retirement preserves every remaining payload
 and consumes duplicate positions by multiplicity. The final global release
-reads the last releaser's current restored view before detachment. Initial
-views are explicit; no re-admission or weak-only view recovery is supplied.
+reads the last releaser's current restored view before detachment. ViewAdmission now adds authorized dynamic admission from an explicit
+unlocalized donor's actual strong register, plus matching-live-observer weak
+admission and active frame-only weak upgrades. Finite mixed schedules preserve
+ownership. Fresh re-admission keeps the recipient's escaped cells and adopts
+the donor's current shape; prior private edits are discarded. Atomic authorized
+inputs are assumed, not a proved actor permission or native weak-upgrade protocol.
 This is not an end-to-end lift of CapturedWrites or shared parent-cell roots.
 General mixed views and object graphs remain unjoined. See MIXED-OWNERS,
 TARGET-LIFETIME, PARENT-RELEASE, BAR-CELL-ALIASES, WRITABLE-ALIASES and
-VIEW-LIFETIME for costs and assumptions.
+VIEW-LIFETIME and VIEW-ADMISSION for costs and assumptions.
 
 ## Costs and contracts
 
@@ -315,13 +323,13 @@ Blocking denotes unsupported model behavior, not a Perl exception promise.
 
 ## Next proof obligations
 
-1. Define dynamic admission and re-admission for the checked shared-view layer,
-   including access through weak refs or a single parent cell shared across
-   tasks. Do not count that cell's value once per reader. Decide whether prior
-   structural edits persist through a non-owning task/object association or
-   whether re-admission is fresh. Lift the parent/cell/value cascade and mixed
-   tagged frames into this protocol; the current views admit independent
-   initial strong copies only. Generalize beyond text children and one target.
+1. Lift shared parent-cell ownership into the checked dynamic admission layer.
+   A cell's strong value owns its referent once regardless of its task readers;
+   an independent copied value adds a separate owner. Explicit authorized
+   unlocalized-donor admission and fresh re-admission are now checked, including
+   weak reacquisition and active frame-only upgrade. Join the parent/cell/value
+   cascade and mixed tagged frames without copying or duplicating those edges.
+   Generalize beyond text children and one target.
    Refine shared persistent child inventories without confusing backing counts
    with logical owners, and measure/bound startup and retirement separately
    from selector switching. The bounded cascades and shared-view topology are checked.

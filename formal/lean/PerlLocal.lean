@@ -73,3 +73,5 @@ import PerlLocal.CapturedWriteExamples
 import PerlLocal.TextArena
 import PerlLocal.ViewLifetime
 import PerlLocal.ViewLifetimeExamples
+import PerlLocal.ViewAdmission
+import PerlLocal.ViewAdmissionExamples

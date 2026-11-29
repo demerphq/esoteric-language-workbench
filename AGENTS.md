@@ -224,11 +224,18 @@ Global-last frame exit is a durable control, not only last incoming-value drop.
 Selection changes only the selector. Task.empty checks two list heads; root and
 owner folds are initialization/proof work. Retirement performs one release per
 position, with additional list/key/history costs, not a whole-operation linear
-bound. Admit initial views explicitly; there is no re-admission or stale base
-fallback. Dropping a view discards its edits; weak-only reacquisition needs a
-policy. Generic admission validation, cheap startup/fork and compressed shared
-view-node ownership remain unproved. Dynamic parent edges and the mixed tagged
-stack are not yet lifted into this layer. See VIEW-LIFETIME and prior chapters.
+bound. ViewAdmission extends initial views with explicit authorized fresh
+admission
+from an actual strong donor slot and unlocalized shape. Weak fresh admission
+also needs that donor; active weak upgrade needs no existing value slot and
+keeps frame-only local state. The observer is shared fixture input, not a proved
+recipient-held register. Re-admission discards prior edits, retains recipient
+captures and never reconstructs a stale base. Exact attachment inventories,
+success and finite-schedule preservation are checked. Cross-task permission,
+native atomic weak upgrade, cheap startup/fork and compressed shared view-node
+ownership remain unproved. Dynamic parent edges and the mixed tagged
+stack are not yet lifted into this layer. See VIEW-LIFETIME, VIEW-ADMISSION
+and prior chapters.
 Use constructive Fin equality in proof inventories; Std ordering packages can
 silently introduce Classical.choice, which the strict audit rejects.
 Keep these boundaries visible in reports.

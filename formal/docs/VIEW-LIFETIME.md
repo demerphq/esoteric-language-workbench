@@ -148,10 +148,12 @@ structural edits. A globally live weak array may therefore have no readable
 view in that retired task. Such access returns an unsupported model result;
 it is not a promised Perl exception or an inferred fresh base view.
 
-The broader design must decide whether later acquisition restores a retained
-non-owning task/object association or admits a fresh view from an explicit
-source. Retaining associations has separate child-lifetime and possible cycle
-costs. Neither choice should be hidden behind stale catalog fallback.
+The successor `ViewAdmission` supplies explicit authorized fresh admission
+from an unlocalized donor, weak reacquisition and active frame-only weak
+upgrades. Its finite schedules compose with this layer; see VIEW-ADMISSION for
+proofs, costs and the deliberate loss of prior structural edits on fresh
+re-admission. Retaining non-owning associations would need a different policy
+with explicit child-lifetime and cycle costs.
 
 Retirement makes one counted cell release per outgoing shape occurrence.
 Whole retirement is not generally linear in shape length: list-backed cell
