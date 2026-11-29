@@ -248,8 +248,19 @@ equality keeps array cleanup from copying scalar destructor context.
 
 Finite alias-aware programs preserve hash counts, cell counts/occupancy and
 target ownership/liveness. Probe 142 checks direct saved-cell reads and both
-cell/frame release orders, with complete event intervals. Writable escaped
-contents and independent copied array values are next: changing a cell must
-acquire replacement ownership before releasing its old value, while pending
-local frames retain their originally captured targets. See BAR-CELL-ALIASES
-for the bounded join, eight reference-scenario projections and exclusions.
+cell/frame release orders, with complete event intervals. TargetCopies and
+CapturedWrites now add actual copied-value registers and writable bar contents.
+Acquire replacement ownership, publish the new bar and parent bit, then release
+the actual old value without clearing a newly installed bit. Copies retain the
+array independently of the scalar cell; frames retain their original target
+through cell mutation. Reinstallation from a surviving copy restores a cell
+owner before that copy is dropped. Sole-owner overwrite destroys immediately
+during the write; the later cell drop adds no second event.
+
+The finite extended proof preserves all three ownership levels and target
+topology/liveness. Weak RHS copying consults current liveness, and non-target
+registers may survive the tracked array's death. Only a tracked ARRAY, retained
+replacement ARRAY and plain values are admitted by public writes/copies.
+Next compose these rules with task-private views and broader child inventories;
+the current callback only reads its own selected array element. See
+WRITABLE-ALIASES and BAR-CELL-ALIASES for comparisons and exclusions.

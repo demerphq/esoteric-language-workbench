@@ -123,8 +123,9 @@ array shapes are lists, the alias guard scans its admitted holder lists, and
 event histories have list costs. Actual reclamation is charged to final
 ownership release, not free scheduler work.
 
-The read-only bar-cell join is now checked in that successor. Next extend
-writable contents and combine retained task views with container-owned child inventories. Preserve
+The bar-cell join and subsequent writable/copied-value extension are now checked
+in AliasedParent and CapturedWrites; see BAR-CELL-ALIASES and WRITABLE-ALIASES.
+Next combine retained task views with container-owned child inventories. Preserve
 the distinction between logical ownership and shared persistent backing.
 Arbitrary object-valued children, destructor callbacks/resurrection, cycles,
 shape mutation, source elaboration, generation allocation, native races,

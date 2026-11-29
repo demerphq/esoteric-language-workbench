@@ -3,7 +3,8 @@ import PerlLocal.HolderDetach
 
 /-! One stable bar-cell identity, selected by optional hash membership or
 captured references. Its occupied strong value contributes one array owner,
-regardless of the number of cell holders. Read-only aliases; no ID reuse. -/
+regardless of the number of cell holders. CapturedWrites supplies the writable
+and copied-value extension. No ID reuse. -/
 namespace PerlLocal.AliasedParent
 
 abbrev Config := ParentRelease.Config
@@ -59,8 +60,8 @@ def releaseCell (index : Nat) (cell : CellId) (state : State) : Option State :=
     | some (.strong array) => if array = state.base.core.target then
         (TargetLifetime.rebindParent index updated.base.core).map fun core =>
           { updated with base := { updated.base with core } }
-      else none
-    | some _ => none
+      else some updated
+    | some _ => some updated
 
 def dropCapture (index : Nat) (state : State) : Option State :=
   match state.captured with
@@ -160,10 +161,41 @@ theorem pending_cell_release_restores_validity (cfg : Config) (state after : Sta
                 exact erased
           have one := delta.2.mp (by rw [payload]; rfl)
           have zero : cellOwners state = 0 := by omega
+          have loaded : state.base.bar = some value := by
+            cases storageCases with
+            | inl same => rw [payload] at same; cases same.1
+            | inr detachedValue =>
+                rcases detachedValue with ⟨actual, same, loaded, _⟩
+                have equal := Option.some.inj (same.symm.trans payload)
+                subst actual
+                exact loaded
+          have noTarget : value ≠ .strong state.base.core.target →
+              Valid cfg { state with holders := result.holders, base := { state.base with bar := result.storage } } := by
+            intro different
+            have parentFalse : state.base.core.parent = false := by
+              cases parentEq : state.base.core.parent with
+              | false => rfl
+              | true =>
+                  have actual := edge.mp parentEq
+                  exact False.elim (different (Option.some.inj (loaded.symm.trans actual)))
+            refine ⟨target, aligned, ?_, countEq, ?_⟩
+            · change state.base.core.parent = true ↔ result.storage = some (.strong state.base.core.target)
+              simp only [parentFalse, storageEq, Bool.false_eq_true, reduceCtorEq]
+            · change result.storage.isSome = decide (0 < cellOwners state)
+              rw [storageEq, zero]; rfl
           cases value with
-          | undef => simp only [payload] at completed; cases completed
-          | text _ => simp only [payload] at completed; cases completed
-          | weak _ => simp only [payload] at completed; cases completed
+          | undef =>
+              simp only [payload, Option.some.injEq] at completed
+              subst after
+              exact noTarget (by intro impossible; cases impossible)
+          | text _ =>
+              simp only [payload, Option.some.injEq] at completed
+              subst after
+              exact noTarget (by intro impossible; cases impossible)
+          | weak _ =>
+              simp only [payload, Option.some.injEq] at completed
+              subst after
+              exact noTarget (by intro impossible; cases impossible)
           | strong array =>
               simp only [payload] at completed
               split at completed
@@ -181,7 +213,10 @@ theorem pending_cell_release_restores_validity (cfg : Config) (state after : Sta
                   simp only [parent, storageEq, Bool.false_eq_true, reduceCtorEq]
                 · change result.storage.isSome = decide (0 < cellOwners state)
                   rw [storageEq, zero]; rfl
-              · cases completed
+              · rename_i different
+                simp only [Option.some.injEq] at completed
+                subst after
+                exact noTarget (fun equal => different (WeakSlots.Value.strong.inj equal))
 
 theorem parent_metadata_change_keeps_validity (cfg : Config) (state : State)
     (base : ParentRelease.State) (valid : Valid cfg state)
@@ -437,9 +472,9 @@ theorem cell_release_keeps_hash_owner_metadata (state after : State) (index : Na
           exact ⟨rfl, rfl, rfl⟩
       | some value =>
           cases value with
-          | undef => simp only [payload] at completed; cases completed
-          | text _ => simp only [payload] at completed; cases completed
-          | weak _ => simp only [payload] at completed; cases completed
+          | undef => simp only [payload, Option.some.injEq] at completed; cases completed; exact ⟨rfl, rfl, rfl⟩
+          | text _ => simp only [payload, Option.some.injEq] at completed; cases completed; exact ⟨rfl, rfl, rfl⟩
+          | weak _ => simp only [payload, Option.some.injEq] at completed; cases completed; exact ⟨rfl, rfl, rfl⟩
           | strong array =>
               simp only [payload] at completed
               split at completed
@@ -447,7 +482,7 @@ theorem cell_release_keeps_hash_owner_metadata (state after : State) (index : Na
                 rcases completed with ⟨_, _, same⟩
                 cases same
                 exact ⟨rfl, rfl, rfl⟩
-              · cases completed
+              · simp only [Option.some.injEq] at completed; cases completed; exact ⟨rfl, rfl, rfl⟩
 
 theorem hash_finalization_keeps_hash_owner_metadata (cfg : Config) (state after : State) (index : Nat)
     (completed : finalizeHash cfg index state = some after) :

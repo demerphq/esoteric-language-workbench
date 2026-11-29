@@ -50,12 +50,13 @@ sequential behavior.
 | Mixed hash/array capture with ownership | 138 plus Lean `MixedOwners` | Current typed parent reads, captured final ARRAY/selector, one stack, proof-only root projection, finite-schedule ownership and actual leave postcondition; ancestor rebind, escaped temporary and peer views; fixed retained catalog, no container teardown |
 | Container lifetime without external strong aliases | 139, 140 | Bounded actual root/hash-bar cascade to frame-only retention, restored-cell destructor observation (139), dedicated text-arena safety and liveness, hash-alias/self-assignment/snapshot controls (140); retained replacements, unaliased bar cell, no general mixed task-view graph join |
 | Escaped parent-entry scalar cell | 141, 142 | Alias-aware successor: hash membership versus occupied cell, captured IDs, exact holder/target/hash counts, direct saved-cell reads, both cleanup orders and duplicate aliases; read-only singleton contents, no general writable/source/task graph join |
+| Writable escaped parent cell and copied referent values | 143-145 | Acquire/publication/release ordering, independent value-copy owners, preserved captured local target, copy-held restoration, reinstallation/self-assignment and immediate sole-owner overwrite destruction; generic finite ownership/liveness laws, retained replacement, no broader graph/callback/native-race refinement |
 | Efficient selector and sparse views | Lean `Switching`, `Views`, `Materialization` | Checked RAM/path bounds and a materialization lower bound; no implementation benchmark |
 
-All 46 committed probes have exact source/executable digests, stdout/stderr
+All 49 committed probes have exact source/executable digests, stdout/stderr
 bytes and status in `evidence/perl-5.44.0.json`. Cases 001-004, 103, 107,
-113-131 and 134-142 have thirty-four executable Lean observation comparisons;
-that number is deliberately not reported as forty-six formalized target classes.
+113-131 and 134-145 have thirty-seven executable Lean observation comparisons;
+that number is deliberately not reported as forty-nine formalized target classes.
 
 ## Scope comes from the language, not an arbitrary list of builtins
 

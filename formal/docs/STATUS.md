@@ -11,23 +11,23 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 968 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 1009 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 202 build jobs,
-46 live mainline Perl 5.44.0 probes and thirty-four executable model comparisons.
+are used. `make formal-test formal-oracle formal-review` passes: 211 build jobs,
+49 live mainline Perl 5.44.0 probes and thirty-seven executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
-Astra-high accepted the read-only escaped-cell milestone and independently
-reproduced probe 142's release-order traces. Her review requested complete
-event intervals and separate hash-count preservation in the successor; both
-are now checked. The initial-program theorem conjoins cell/target safety and
-hash counts. She previously approved the alias-free parent cascade, target
-topology and mixed-view components. Probe 140/141 compare unblessed snapshots;
-139/142 also compare visible array destruction. Weak retirement and array-child
-detachment remain one atomic result without a relative observable-order law.
-Source probes use builtin::weaken, and captured/weak/path reads use actual
-stored identities. Writable bar-cell contents and general mixed task views
-remain open integrations.
+Astra-high accepted the writable-cell/copied-value milestone and independently
+reproduced probes 143/144. Her requested immediate sole-owner overwrite control
+is now probe 145, covering replacement-array, occupied undef and text writes.
+All event intervals are rendered. She previously approved the escaped-cell,
+parent cascade, target topology and mixed-view components. Probe 140/141 compare
+unblessed snapshots; 139 and 142-145 also compare visible array destruction.
+The destructor model reads its own selected element only; arbitrary callback
+access to the newly published bar or weak state is not proved. Weak retirement
+and array-child detachment remain one atomic result without a relative
+observable-order law. Source probes use builtin::weaken and actual stored
+captured/weak/copied/path identities. General mixed task views remain open.
 The earlier scalar/view models remain reference components.
 No development work was delegated.
 Aggregate-view and general callback ownership composition remain open.
@@ -268,9 +268,16 @@ target topology/liveness, and separately hash counts. Eight Boolean alias-free
 scenarios project to the complete original parent states; no universal
 alias-free program refinement is claimed. Probes 141/142 cover direct escaped
 reads, both release orders and duplicate aliases. Replacement objects remain
-retained; writable bar contents, general mixed views and object graphs remain
-unjoined. See MIXED-OWNERS, TARGET-LIFETIME, PARENT-RELEASE and
-BAR-CELL-ALIASES for costs and assumptions.
+retained. TargetLifetime now also counts actual strong copied-value occurrences.
+TargetCopies supplies copy/drop and acquire-before-publication replacement;
+CapturedWrites composes captured-cell writes, copied-register operations,
+self-assignment and reinstallation. Finite extended runs preserve hash/cell/
+target ownership and target topology/liveness. Plain occupied values stay
+distinct from tombstoned cells; non-target copies can survive target death.
+143-145 compare replacement/plain writes, copied lifetime, reinstallation and
+immediate write-triggered destruction. General mixed views and object graphs
+remain unjoined. See MIXED-OWNERS, TARGET-LIFETIME, PARENT-RELEASE,
+BAR-CELL-ALIASES and WRITABLE-ALIASES for costs and assumptions.
 
 ## Costs and contracts
 
@@ -296,13 +303,14 @@ Blocking denotes unsupported model behavior, not a Perl exception promise.
 
 ## Next proof obligations
 
-1. Extend the checked read-only escaped bar cell to writable contents and
-   independent copied referent values. Acquire replacement object ownership
-   before releasing the old value, and keep frame-owned captured targets
-   independent of later cell mutation. Then account for retained task views
-   and alias-aware child inventories on the mixed heap. The unaliased parent
-   cascade, read-only cell aliases, target topology and actual-edge agreement
-   are checked, including both release orders in 142. Removing permanent aliases
+1. Join the value-aware parent/cell/array cascade to retained task-private
+   aggregate views and their actual logical child inventories on the mixed
+   heap. Writes and independent copied values now retain captured local targets
+   correctly, including self-assignment, reinstallation and sole-owner overwrite
+   in 143-145. Generalize beyond the singleton bar and one reclaimed text array,
+   while keeping physical persistent backing distinct from logical ownership.
+   The unaliased/read-only/writable cascades and target topology are checked.
+   Removing permanent aliases
    without modeling those ownership edges is insufficient. The retained-catalog
    mixed-path join and one-stack cleanup are checked. Scale beyond the admitted
    domains, join the existing array-shape edits and explicit callback environments

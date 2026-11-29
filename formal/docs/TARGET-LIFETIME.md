@@ -15,8 +15,10 @@ strong target hold. Physical persistent backing contributes none.
 ## Checked ownership and cleanup
 
 The runtime target counter uses the existing concrete radix counter library.
-Its specification is the parent edge (zero or one) plus the number of pending
-frames. Successful entry, parent rebinding and exit preserve this equation,
+Its specification is the parent edge (zero or one), the number of pending
+frames and strong tracked-target occurrences in the real copied-value registers.
+The original fixtures leave those registers empty; TargetCopies supplies their
+copy/drop operations. Successful entry, parent rebinding and exit preserve this equation,
 as does every finite successful sequence of those actions. The equation is a
 proof inventory; release uses the counter rather than enumerating owners.
 

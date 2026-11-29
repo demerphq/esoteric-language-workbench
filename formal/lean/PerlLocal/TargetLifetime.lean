@@ -3,7 +3,8 @@ import PerlLocal.WeakSlots
 import PerlLocal.OwnershipCounters
 
 /-! A bounded target-container lifecycle component. One admitted text array has
-one parent edge and nested restoration-frame edges. Cells are stable identities;
+one parent edge, nested restoration-frame edges and independent copied values.
+Cells are stable identities;
 there are no escaped element aliases, object-valued children or shape edits.
 This component is not yet joined to MixedOwners' task-private views. -/
 namespace PerlLocal.TargetLifetime
@@ -30,12 +31,14 @@ structure State where
   cells : Cells
   next : Nat
   frames : List (ArrayLocal.Saved Loc) := []
+  copies : List Value := []
   counter : OwnershipCounters.Table
   registry : Registry
   observer : Value
   events : List Event := []
 
-def owners (state : State) : Nat := (if state.parent then 1 else 0) + state.frames.length
+def owners (state : State) : Nat :=
+  (if state.parent then 1 else 0) + state.frames.length + WeakSlots.count state.target state.copies
 
 def Counted (state : State) : Prop :=
   OwnershipCounters.get encoding state.counter () = owners state

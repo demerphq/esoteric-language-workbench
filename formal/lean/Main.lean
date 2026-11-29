@@ -20,6 +20,7 @@ import PerlLocal.MixedOwnerExamples
 import PerlLocal.TargetLifetimeExamples
 import PerlLocal.ParentReleaseExamples
 import PerlLocal.AliasedParentExamples
+import PerlLocal.CapturedWriteExamples
 
 open PerlLocal PerlLocal.Examples
 
@@ -139,3 +140,9 @@ def main : IO Unit := do
   IO.print AliasedParentExamples.observations141
   IO.print "142-bar-cell-alias-release-order.pl\n"
   IO.print AliasedParentExamples.observations142
+  IO.print "143-writable-bar-and-value-copies.pl\n"
+  IO.print CapturedWriteExamples.observations143
+  IO.print "144-copied-array-reinstallation.pl\n"
+  IO.print CapturedWriteExamples.observations144
+  IO.print "145-sole-owner-bar-overwrite.pl\n"
+  IO.print CapturedWriteExamples.observations145

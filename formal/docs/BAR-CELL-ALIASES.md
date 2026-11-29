@@ -143,8 +143,11 @@ array shapes remain lists, map/registry functions lack native retention bounds,
 and final child teardown has work proportional to its admitted children.
 No whole-program latency or native parallel performance theorem follows.
 
-The next composition is writable escaped-cell contents and task-private
-container views: shared cell mutation must acquire replacement referent ownership
-before releasing the old value, and all retained views must contribute their
-actual logical child holders. The earlier scalar write/counter and mixed-view
-proofs supply components; they are not automatically a combined graph theorem.
+CapturedWrites now composes writable escaped-cell contents and independent
+copied values; see WRITABLE-ALIASES. TargetLifetime's owner equation includes
+its new default-empty copied-value registers. The base commands described here
+remain the capture/parent/cleanup component, and its detachment policy now accepts
+plain/non-target payloads without decrementing the tracked array.
+The next composition is task-private container views: every retained view must
+contribute its actual logical child holders. The earlier mixed-view proofs
+supply components; they are not automatically a combined graph theorem.

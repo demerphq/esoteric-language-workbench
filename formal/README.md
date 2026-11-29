@@ -31,7 +31,7 @@ perl formal/tools/oracle.pl check --output formal/evidence/perl-5.44.0.json \
   --perl "$HOME/perl5/perlbrew/perls/perl-5.44.0/bin/perl"
 ```
 
-The thirty-four executable comparisons cover four elaborations of sequential
+The thirty-seven executable comparisons cover four elaborations of sequential
 scalar examples, one nested hash-entry example, two structural-array examples
 and five tied-hash protocols, including nested cleanup failures, plus the lexical
 hash element changing from an array reference to a hash reference and a nested
@@ -49,7 +49,9 @@ after negative-index growth, positive-index shifting and void removal of a
 temporary, plus typed mixed-path capture, parent rebinding and nested hash/array
 ownership, plus bounded frame-owned target lifetime with actual parent-hash
 teardown, hash-alias/self-assignment/liveness controls and escaped bar-cell
-aliases with direct reads and both cleanup orders. The remaining twelve probes document ordinary Perl
+aliases with direct reads and both cleanup orders, plus writable escaped cells,
+independent copied array values, reinstallation and immediate sole-owner write
+destruction. The remaining twelve probes document ordinary Perl
 behaviors outside those models.
 Async examples are Lean-checked constructions;
 ordinary Perl provides no built-in async/await oracle for them. No Lean result
@@ -58,7 +60,7 @@ is generated from the Perl outputs.
 `make formal-test formal-oracle formal-review` runs the Lean build, all-theorem
 axiom audit, independent observation checks and an offline review document.
 Open `build/perl-local-async.html` for the combined readable view. The audit
-covers 968 named theorems and accepts only Lean's standard `propext` and
+covers 1009 named theorems and accepts only Lean's standard `propext` and
 `Quot.sound` dependencies; no custom axioms or admitted proofs are used.
 
 Effectful callbacks retain their in-flight state across suspension. For every
@@ -178,5 +180,6 @@ The five admitted containers have explicit permanent strong aliases. Read
 proves reachable text-cell topology and parent-edge agreement.
 `docs/BAR-CELL-ALIASES.md` joins read-only escaped scalar cells to that cascade,
 preserving hash/cell/array counts and matching direct alias reads and destruction
-orders. Writable bar-cell contents and the general mixed task-view heap remain
-open integrations.
+orders. `docs/WRITABLE-ALIASES.md` adds writes and independent copied values,
+preserving the captured local target across replacement and copy reinstallation.
+The general mixed task-view heap remains an open integration.

@@ -137,7 +137,7 @@ ParentRelease subsequently joins actual root/hash-bar teardown to that component
 and now supplies the 139 comparison; see PARENT-RELEASE. This general mixed
 task-view executor still requires that integration.
 
-The current inventory contains 46 live observations and 34 executable comparisons;
+The current inventory contains 49 live observations and 37 executable comparisons;
 probe 139 is compared through the separate parent-triggered lifecycle projection.
 Async schedules are model constructions,
 not observations from a built-in Perl async runtime.

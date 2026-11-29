@@ -197,6 +197,21 @@ Boolean alias-free scenarios, not arbitrary programs/failures. Probe 142 checks
 direct captured-cell reads and both release orders. Render all event intervals
 in visible-destructor comparisons. Duplicate read-only IDs are interchangeable;
 the LIFO fixture does not claim a named-register or writable-alias protocol.
-Replacement objects remain retained. Writable bar-cell contents, mixed task
-views and general object graphs remain unjoined. See BAR-CELL-ALIASES and
-PARENT-RELEASE. Keep these boundaries visible in reports.
+TargetLifetime now also counts default-empty real copied-value registers;
+only strong occurrences of its target add owners. TargetCopies implements
+acquire/copy/drop and published parent replacement. CapturedWrites joins
+writable bar contents and actual copied-register reads to the existing base
+executor. Acquire incoming ownership, publish bar and parent bit, then release
+the actual old value; use releaseTarget rather than clearing the new bit on
+self-assignment. Plain/non-target final cell detachment does not decrement the
+tracked target. Public writes/copies admit only plain values and the old/retained
+replacement ARRAY; the low-level dispatcher is not a general object finalizer.
+RHS weak values copy through current registry liveness, not raw weak storage.
+Finite extended programs preserve hash/cell/target ownership and target liveness.
+143-145 check copy-held lifetime, replacement/plain writes, reinstalling from
+the actual saved copy, sole-owner self-assignment and immediate write-triggered
+destruction. Destructor callbacks still read only their own selected element;
+do not infer arbitrary callback access to the newly published bar/weak state.
+Replacement objects remain retained. Mixed task views and general object graphs
+remain unjoined. See WRITABLE-ALIASES, BAR-CELL-ALIASES and PARENT-RELEASE.
+Keep these boundaries visible in reports.

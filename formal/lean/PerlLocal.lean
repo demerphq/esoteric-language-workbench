@@ -67,3 +67,6 @@ import PerlLocal.HolderDetach
 import PerlLocal.CellDetachBridge
 import PerlLocal.AliasedParent
 import PerlLocal.AliasedParentExamples
+import PerlLocal.TargetCopies
+import PerlLocal.CapturedWrites
+import PerlLocal.CapturedWriteExamples

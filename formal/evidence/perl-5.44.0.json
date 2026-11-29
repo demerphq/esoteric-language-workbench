@@ -321,6 +321,27 @@
          "source" : "142-bar-cell-alias-release-order.pl",
          "stderr_base64" : "",
          "stdout_base64" : "ZWFybHkgaW5zaWRlPXRlbXAgZHJvcHBlZD10ZW1wIEQob2xkKSByZXN0b3JlZD1nb25lIGZpbmFsPWdvbmUvbmV3CmxhdGUgaW5zaWRlPXRlbXAgcmVzdG9yZWQ9b2xkIEQob2xkKSBmaW5hbD1nb25lL25ldwpkdXBsaWNhdGUgaW5zaWRlPXRlbXAgcmVtYWluaW5nPXRlbXAgcmVzdG9yZWQ9b2xkIEQob2xkKSBmaW5hbD1nb25lL25ldwpiZWZvcmUtaGFzaCBzYXZlZD1vbGQgaW5zaWRlPXRlbXAgRChvbGQpIGZpbmFsPWdvbmUvbmV3Cg=="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "fd19ed7df27b671e4eadcbd979c59f562bd6387e4ffce8941c90a23df84efaf5",
+         "source" : "143-writable-bar-and-value-copies.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "d3JpdGUgaW49bmV3L3RlbXAvbmV3Ly0gRChvbGQpIG91dD1nb25lIGNlbGxnb25lPWdvbmUvY29weT0tIGZpbmFsPWdvbmUvbmV3CmNvcHkgaW49bmV3L3RlbXAvbmV3L3RlbXAgb3V0PW9sZCBjZWxsZ29uZT1vbGQvY29weT1vbGQgRChvbGQpIGZpbmFsPWdvbmUvbmV3CmR1cGxpY2F0ZSBpbj1uZXcvdGVtcC9uZXcvdGVtcCBvdXQ9b2xkIGNlbGxnb25lPW9sZC9jb3B5PW9sZCBvbmU9b2xkIEQob2xkKSBmaW5hbD1nb25lL25ldwp1bmRlZiBpbj11bmRlZi90ZW1wL25ldy8tIEQob2xkKSBvdXQ9Z29uZSBjZWxsZ29uZT1nb25lL2NvcHk9LSBmaW5hbD1nb25lL25ldwp0ZXh0IGluPWxhYmVsL3RlbXAvbmV3Ly0gRChvbGQpIG91dD1nb25lIGNlbGxnb25lPWdvbmUvY29weT0tIGZpbmFsPWdvbmUvbmV3Cg=="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "cce9b5cdc8541c65837c90e2b87161db417551583062ebf0f723a8ba624e9817",
+         "source" : "144-copied-array-reinstallation.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "cmVpbnN0YWxsIGluPW5ldy90ZW1wIG91dD1vbGQgcmVjZWxsPW9sZC9vbGQgRChvbGQpIGZpbmFsPWdvbmUvbmV3CnNlbGY9b2xkL29sZCBEKG9sZCkgZmluYWw9Z29uZS9uZXcK"
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "34b8f695462efed58e6dc841b9b822787e4e87c547971a4cd135c52e2e36f5b2",
+         "source" : "145-sole-owner-bar-overwrite.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "c29sZS13cml0ZSBiZWZvcmU9b2xkIEQob2xkKSBwb3N0PW5ldy9nb25lIGZpbmFsPWdvbmUvbmV3CnNvbGUtdW5kZWYgYmVmb3JlPW9sZCBEKG9sZCkgcG9zdD11bmRlZi9nb25lIGZpbmFsPWdvbmUvbmV3CnNvbGUtdGV4dCBiZWZvcmU9b2xkIEQob2xkKSBwb3N0PWxhYmVsL2dvbmUgZmluYWw9Z29uZS9uZXcK"
       }
    ],
    "format" : 1,
