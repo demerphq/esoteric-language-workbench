@@ -370,6 +370,13 @@
          "source" : "149-mixed-cell-identity-final-frame.pl",
          "stderr_base64" : "",
          "stdout_base64" : "aW49aW5uZXIvY2hhbmdlZC9vdXRlciBtaWRkbGU9Y2hhbmdlZC9vdXRlciBEKG9sZCkgYWZ0ZXI9Y2hhbmdlZC9nb25lCg=="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "65ddea68901c7ad0b279890b8443522c2bc530ee6e975da38e1eeeb7e9a43848",
+         "source" : "150-weak-parent-frame-lifetime.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "aW49dGVtcC90ZW1wIEQob2xkKSBhZnRlcj1nb25lL2dvbmUK"
       }
    ],
    "format" : 1,

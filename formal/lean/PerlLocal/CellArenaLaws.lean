@@ -125,4 +125,97 @@ theorem detached_payload_accounts_for_the_only_removed_owner (keys : OwnershipCo
       simpa only [CellOwners.entryOwns, detachedOwner, Nat.add_zero] using balance
 
 
+def Subheap (before after : CellOwners.Cells) : Prop :=
+  ∀ cell value, CellOwners.lookup after cell = some value → CellOwners.lookup before cell = some value
+
+theorem detachment_erases_without_replacing_payloads (keys : OwnershipCounters.Encoding Nat)
+    (holders : OwnershipCounters.Table) (cells : CellOwners.Cells) (cell : Nat)
+    (result : HolderDetach.Result CellOwners.Cells WeakSlots.Value)
+    (completed : kernel keys holders cell cells = some result) : Subheap cells result.storage := by
+  have cases := HolderDetach.successful_detachment_storage_cases keys holders cell cells
+    CellOwners.lookup (fun storage location => storage.set location none) result completed
+  cases cases with
+  | inl nonfinal => rw [nonfinal.2]; exact fun _ _ loaded => loaded
+  | inr final =>
+      rcases final with ⟨old, _, loaded, erased⟩
+      have inside := CellOwners.occupied_location_is_within_table cells cell old loaded
+      intro query value present
+      rw [erased] at present
+      by_cases same : query = cell
+      · subst query
+        rw [CellOwners.lookup_set_here _ _ _ inside] at present
+        cases present
+      · rw [CellOwners.lookup_set_elsewhere _ cell query none (Ne.symm same)] at present
+        exact present
+
+theorem all_cells_implies_payload_lookup (cells : CellOwners.Cells)
+    (predicate : Option WeakSlots.Value → Bool) (all : cells.all predicate = true)
+    (cell : Nat) (value : WeakSlots.Value) (loaded : CellOwners.lookup cells cell = some value) :
+    predicate (some value) = true := by
+  induction cells generalizing cell with
+  | nil => cases loaded
+  | cons head rest ih =>
+      simp only [List.all_cons, Bool.and_eq_true] at all
+      cases cell with
+      | zero =>
+          cases head with
+          | none => cases loaded
+          | some original => cases loaded; exact all.1
+      | succ cell => exact ih all.2 cell loaded
+
+theorem payload_lookups_imply_all_cells (cells : CellOwners.Cells)
+    (predicate : Option WeakSlots.Value → Bool) (absent : predicate none = true)
+    (all : ∀ cell value, CellOwners.lookup cells cell = some value → predicate (some value) = true) :
+    cells.all predicate = true := by
+  induction cells with
+  | nil => rfl
+  | cons head rest ih =>
+      have first : predicate head = true := by
+        cases head with
+        | none => exact absent
+        | some value => exact all 0 value rfl
+      have tail : rest.all predicate = true := ih (fun cell value loaded => all (cell + 1) value loaded)
+      rw [List.all_cons, first, tail]
+      rfl
+
+theorem erasure_preserves_all_scalar_admission (before after : CellOwners.Cells)
+    (predicate : Option WeakSlots.Value → Bool) (absent : predicate none = true)
+    (admitted : before.all predicate = true) (subheap : Subheap before after) : after.all predicate = true := by
+  apply payload_lookups_imply_all_cells after predicate absent
+  intro cell value loaded
+  exact all_cells_implies_payload_lookup before predicate admitted cell value (subheap cell value loaded)
+
+
+theorem occupied_replacement_keeps_scalar_occupancy (keys : OwnershipCounters.Encoding Nat)
+    (cells : CellOwners.Cells) (holders : OwnershipCounters.Table) (cell : Nat)
+    (old value : WeakSlots.Value) (valid : Coherent keys cells holders)
+    (loaded : CellOwners.lookup cells cell = some old) :
+    Coherent keys (cells.set cell (some value)) holders := by
+  have inside := CellOwners.occupied_location_is_within_table cells cell old loaded
+  intro query
+  by_cases same : query = cell
+  · subst query
+    rw [CellOwners.lookup_set_here _ _ _ inside]
+    have occupied : (CellOwners.lookup cells cell).isSome = true := by rw [loaded]; rfl
+    exact ((valid cell).symm.trans occupied).symm
+  · rw [CellOwners.lookup_set_elsewhere _ cell query (some value) (Ne.symm same)]
+    exact valid query
+
+theorem occupied_replacement_preserves_scalar_admission (cells : CellOwners.Cells)
+    (cell : Nat) (old value : WeakSlots.Value) (predicate : Option WeakSlots.Value → Bool)
+    (loaded : CellOwners.lookup cells cell = some old) (absent : predicate none = true)
+    (before : cells.all predicate = true) (incoming : predicate (some value) = true) :
+    (cells.set cell (some value)).all predicate = true := by
+  have inside := CellOwners.occupied_location_is_within_table cells cell old loaded
+  apply payload_lookups_imply_all_cells _ predicate absent
+  intro query actual present
+  by_cases same : query = cell
+  · subst query
+    rw [CellOwners.lookup_set_here _ _ _ inside] at present
+    cases present
+    exact incoming
+  · rw [CellOwners.lookup_set_elsewhere _ cell query (some value) (Ne.symm same)] at present
+    exact all_cells_implies_payload_lookup cells predicate before query actual present
+
+
 end PerlLocal.CellArenaLaws

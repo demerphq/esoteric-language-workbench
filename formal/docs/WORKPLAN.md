@@ -66,10 +66,16 @@ full Perl fidelity or native thread safety proved while the relevant coverage
 rows or protocol obligations are still open.
 
 Joined-executor preservation matrix: observer setup, selector switching,
-parent capture and hash entry are universally checked. Array entry, captured
-writes, hash pop and array pop are still open. The two actual cleanup points
+parent capture, hash entry, captured writes and hash pop are universally
+checked. Array entry and array pop are still open. The two actual cleanup points
 in probe 149 have checked state invariants independently of those generic laws.
 The release machinery now has generic occupancy, total positive-inventory batch
 cleanup, remaining-owner protection and five-field pending-release Boundary
 proofs. Both actual final-pop phases in 149 instantiate them. Enclosing scope
 preservation must still restore all frame and role fields of public Valid.
+
+Finalizer planning now has an explicit ticket/argument-cell proposal in
+FINALIZATION-PLAN. Automatic argument cells are read-only and have an invocation
+holder independent of mutable @_ entries. Ordinary strong ownership then
+explains value rescue versus escaped-cell rescue. This planning evidence is
+not yet a tracked oracle comparison or a proved callback implementation.

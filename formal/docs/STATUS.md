@@ -11,10 +11,10 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 1228 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 1269 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
 are used. `make formal-test formal-oracle formal-review` passes: 258 build jobs,
-53 live mainline Perl 5.44.0 probes and forty-one executable model comparisons.
+54 live mainline Perl 5.44.0 probes and forty-two executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
 Astra-high accepted the writable-parent milestone and independently reproduced
@@ -414,3 +414,11 @@ batch detachment and pending target-release Boundary restoration. Remaining
 owners prevent destruction. Both phases of the actual final 149 pop instantiate
 these generic laws. The Boundary has five ownership fields; full frame/domain
 Valid preservation still belongs to the enclosing array/hash leave proofs.
+
+Hash cleanup and captured parent assignment now preserve all eleven joined
+Valid fields for arbitrary admitted states and finite task counts. Array entry
+and array cleanup remain the two missing operation laws before a joined finite
+schedule theorem. Probe 150 independently checks weak-parent frame retention;
+its last-owner observation is covered by the generic parent-write law and
+closed entry/exit ownership certificates. FINALIZATION-PLAN records a proposed
+read-only invocation-cell/ticket protocol; it is not a proved callback layer.

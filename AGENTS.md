@@ -320,3 +320,10 @@ detached payload as an extra independent value owner. To keep the strict audit
 constructive, when omega must close an Exists/record goal from impossible
 arithmetic, first prove `have impossible : False := by omega`, then use
 `False.elim impossible`; implicit contradiction can pull Classical.choice.
+MixedLifetimeScopes/Writes now establish full Valid for hash pop and actual
+captured-parent publication/release at arbitrary task count. Only array entry
+and array pop remain before the joined finite-schedule law. Probe 150 enters
+through an actual live weak parent; source scalar aliases count cell holders,
+not duplicate strong values. Expired/mismatched-generation resolution is not
+an autovivification contract. FINALIZATION-PLAN is explicitly planning evidence,
+not a checked effectful callback extension.

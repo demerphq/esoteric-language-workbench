@@ -86,3 +86,6 @@ import PerlLocal.MixedLifetimeExamples
 import PerlLocal.MixedLifetimePreservation
 import PerlLocal.CellArenaLaws
 import PerlLocal.MixedLifetimeRelease
+import PerlLocal.MixedLifetimeScopes
+import PerlLocal.MixedLifetimeWrites
+import PerlLocal.MixedLifetimeWeakExamples

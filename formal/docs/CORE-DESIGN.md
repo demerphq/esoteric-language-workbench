@@ -354,3 +354,11 @@ how peer structural edits interact with those records. Object-indexed associatio
 cleanup belongs to destruction costs, never scheduler-switch materialization.
 The current joined slice excludes structural edits and strong object children.
 See MIXED-LIFETIME and WORKPLAN.
+
+The joined kernel now proves full invariants for captured parent writes and
+hash cleanup. This supports keeping mutable parent scalar identity separate
+from array-frame target identity: changing the parent does not retarget an
+existing local. A live weak parent can establish a frame owner without an
+extra persistent strong value copy (probe 150). Atomic concurrent upgrade and
+effectful finalizers still need their own protocols; FINALIZATION-PLAN gives
+the proposed invocation-cell/ticket design and its unproved obligations.

@@ -131,7 +131,7 @@ The proof derives native fresh allocation and counter updates from actual
 successful operations. It proves that the new parent capability is either an
 old parent capability or the freshly allocated cell, which cannot be an old
 child because that child was occupied. No runtime capability census is added.
-Array entry, captured writes and both cleanup variants remain to establish
+Array entry and array cleanup remain to establish
 universal preservation for the complete joined command set.
 
 ## Checked pending-release phases
@@ -155,5 +155,24 @@ cover intermediate atomic cleanup states whose counter still accounts for a
 just-popped frame or whose private selection still awaits detachment. Boundary
 is deliberately weaker than public Valid: frame alignment, target tags, scalar
 domain and role separation remain obligations of the enclosing scope proof.
-These results do not yet constitute universal preservation for both leave
-variants, nor general callback/resurrection semantics.
+Hash cleanup now supplies all remaining public Valid fields; array cleanup
+still needs its enclosing scope proof. General callbacks and resurrection
+remain outside this release kernel.
+
+## Generic parent writes and hash cleanup
+
+MixedLifetimeScopes proves full Valid preservation for every successful hash
+pop. MixedLifetimeWrites proves it for actual captured-parent assignment,
+including acquire-before-publication and release of the loaded old value.
+Both compose the generic pending-debt Boundary with erasure, retained payloads
+and parent/child capability separation; neither scans the roots at runtime.
+These laws hold at arbitrary finite task count, rather than only for 149.
+
+Probe 150 adds entry through a live weak parent. Resolution checks the actual
+loaded handle, generation and current registry before acquiring the array
+frame owner. The separate source scalar has two cell holders but contributes
+only one object owner. Overwriting it leaves only the frame; the final exit
+observes the restored element and expires both actual weak observations.
+A live handle from another generation cannot supply the tracked target.
+Raw weak assignment operands remain outside this bounded write API; this
+resolution does not prove a native concurrent weak-upgrade protocol.

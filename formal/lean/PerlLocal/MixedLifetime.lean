@@ -122,9 +122,13 @@ def readWeak {size : Nat} (cfg : Config) (state : State size) (who : Fin size) (
 def observerAlive {size : Nat} (state : State size) : Bool :=
   match state.observer with | none => false | some target => state.registry target
 
+def readParentArray {size : Nat} (cfg : Config) (state : State size) (who : Fin size) (index : Nat) : Option String := do
+  let .strong target ← (readParent state who).map (WeakSlots.copyValue state.registry) | none
+  if target = cfg.target ∧ state.registry target = true then readArray state who index else none
+
 /-- An actual parent read seeds this nonowning weak observer. -/
 def observeParent {size : Nat} (state : State size) : Option (State size) := do
-  let .strong target ← readParent state state.selected | none
+  let .strong target ← (readParent state state.selected).map (WeakSlots.copyValue state.registry) | none
   if state.registry target then some { state with observer := some target } else none
 
 /-- Actual cell detachment; the caller dispatches only the returned old value. -/
@@ -208,7 +212,7 @@ def enterHash {size : Nat} (cfg : Config) (value : WeakSlots.Value) (state : Sta
 
 def enterArray {size : Nat} (cfg : Config) (selector : ArrayLocal.Selector) (text : String)
     (state : State size) : Option (State size) := do
-  let .strong target ← readParent state state.selected | none
+  let .strong target ← (readParent state state.selected).map (WeakSlots.copyValue state.registry) | none
   if target = cfg.target ∧ state.registry target = true then
     let current := state.tasks state.selected
     let cells ← shape state state.selected

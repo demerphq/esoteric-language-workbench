@@ -25,6 +25,7 @@ import PerlLocal.ViewLifetimeExamples
 import PerlLocal.SharedParentViewExamples
 import PerlLocal.WritableParentViewExamples
 import PerlLocal.MixedLifetimeExamples
+import PerlLocal.MixedLifetimeWeakExamples
 
 open PerlLocal PerlLocal.Examples
 
@@ -158,3 +159,5 @@ def main : IO Unit := do
   IO.print WritableParentViewExamples.observations148
   IO.print "149-mixed-cell-identity-final-frame.pl\n"
   IO.print MixedLifetimeExamples.observations149
+  IO.print "150-weak-parent-frame-lifetime.pl\n"
+  IO.print MixedLifetimeWeakExamples.observations150

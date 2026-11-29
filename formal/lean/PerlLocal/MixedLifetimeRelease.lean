@@ -337,4 +337,209 @@ theorem selected_inventory_retirement_restores_boundary {size : Nat} (cfg : Conf
     exact valid.canonical
 
 
+theorem pending_cell_release_restores_boundary {size : Nat} (cfg : Config)
+    (state after : State size) (cell : Nat)
+    (memory : CellArenaLaws.Coherent cfg.keys state.cells state.holders)
+    (pendingCell : ∀ query, OwnershipCounters.get cfg.keys state.holders query =
+      holders state query + if query = cell then 1 else 0)
+    (objectsCounted : OwnershipCounters.get TargetLifetime.encoding state.objects () = owners cfg state)
+    (live : state.registry cfg.target = decide (0 < owners cfg state))
+    (canonical : state.canonical.isSome = state.registry cfg.target)
+    (completed : releaseCell cfg cell state = some after) :
+    Boundary cfg after ∧ after.tasks = state.tasks ∧ after.selected = state.selected := by
+  unfold releaseCell at completed
+  simp only [Bind.bind, Option.bind_eq_some_iff] at completed
+  rcases completed with ⟨⟨detachedState, old⟩, detached, completed⟩
+  have safe := actual_detachment_keeps_occupancy_and_exact_delta cfg state detachedState cell old memory detached
+  have control := MixedLifetimeLaws.scalar_detachment_keeps_control cfg cell state detachedState old detached
+  have counted : ∀ query, OwnershipCounters.get cfg.keys detachedState.holders query = holders detachedState query := by
+    intro query
+    have before := pendingCell query
+    have delta := safe.2.1 query
+    have inventory := task_and_canonical_fields_determine_holder_inventory state detachedState control.1 control.2.2.2.1 query
+    omega
+  have ownerBalance : owners cfg state = owners cfg detachedState + CellArenaLaws.detachedOwner cfg.target old := by
+    have cells := safe.2.2 cfg.target
+    unfold owners
+    rw [control.1]
+    omega
+  have unchangedBoundary : CellArenaLaws.detachedOwner cfg.target old = 0 → Boundary cfg detachedState := by
+    intro noOwner
+    have same : owners cfg detachedState = owners cfg state := by rw [noOwner, Nat.add_zero] at ownerBalance; exact ownerBalance.symm
+    refine ⟨counted, safe.1, ?_, ?_, ?_⟩
+    · rw [control.2.1, same]; exact objectsCounted
+    · rw [control.2.2.1, same]; exact live
+    · rw [control.2.2.2.1, control.2.2.1]; exact canonical
+  cases old with
+  | none =>
+      cases completed
+      exact ⟨unchangedBoundary rfl, control.1, control.2.2.2.2.1⟩
+  | some value =>
+      cases value with
+      | undef | text _ | weak _ =>
+          cases completed
+          exact ⟨unchangedBoundary rfl, control.1, control.2.2.2.2.1⟩
+      | strong target =>
+          change releaseValue cfg (.strong target) detachedState = some after at completed
+          have correctTarget : target = cfg.target := by
+            have checked := completed
+            simp only [releaseValue] at checked
+            split at checked
+            · assumption
+            · cases checked
+          rw [correctTarget] at completed ownerBalance
+          simp only [CellArenaLaws.detachedOwner, WeakSlots.owns, ↓reduceIte] at ownerBalance
+          have positive : 0 < owners cfg state := by omega
+          have pending : OwnershipCounters.get TargetLifetime.encoding detachedState.objects () = owners cfg detachedState + 1 := by
+            rw [control.2.1, objectsCounted]
+            exact ownerBalance
+          have alive : detachedState.registry cfg.target = true := by
+            rw [control.2.2.1]
+            exact live.trans (decide_eq_true positive)
+          have source : detachedState.canonical.isSome = true := by
+            rw [control.2.2.2.1]
+            exact canonical.trans (live.trans (decide_eq_true positive))
+          have restored := pending_target_release_restores_ownership_boundary cfg detachedState after safe.1
+            counted pending alive source completed
+          exact ⟨restored.1, restored.2.1.trans control.1, restored.2.2.trans control.2.2.2.2.1⟩
+
+
+theorem native_detachment_is_a_subheap {size : Nat} (cfg : Config)
+    (state after : State size) (cell : Nat) (old : Option WeakSlots.Value)
+    (completed : detach cfg cell state = some (after, old)) : CellArenaLaws.Subheap state.cells after.cells := by
+  unfold detach at completed
+  simp only [Option.map_eq_some_iff] at completed
+  rcases completed with ⟨result, executed, same⟩
+  cases same
+  exact CellArenaLaws.detachment_erases_without_replacing_payloads cfg.keys state.holders state.cells cell result executed
+
+theorem plain_release_is_a_subheap {size : Nat} (cfg : Config)
+    (state after : State size) (cell : Nat)
+    (completed : releasePlainCell cfg cell state = some after) : CellArenaLaws.Subheap state.cells after.cells := by
+  unfold releasePlainCell at completed
+  simp only [Bind.bind, Option.bind_eq_some_iff] at completed
+  rcases completed with ⟨⟨next, old⟩, detached, completed⟩
+  have same : after = next := by
+    split at completed <;> first | (cases completed; rfl) | cases completed
+  subst after
+  exact native_detachment_is_a_subheap cfg state next cell old detached
+
+theorem plain_batch_is_a_subheap {size : Nat} (cfg : Config)
+    (cells : List Nat) (state after : State size)
+    (completed : releasePlainMany cfg cells state = some after) : CellArenaLaws.Subheap state.cells after.cells := by
+  induction cells generalizing state with
+  | nil => cases completed; exact fun _ _ loaded => loaded
+  | cons cell rest ih =>
+      simp only [releasePlainMany, Option.bind_eq_some_iff] at completed
+      rcases completed with ⟨next, released, completed⟩
+      have first := plain_release_is_a_subheap cfg state next cell released
+      have later := ih next completed
+      exact fun query value loaded => first query value (later query value loaded)
+
+theorem value_release_is_a_subheap {size : Nat} (cfg : Config)
+    (state after : State size) (value : WeakSlots.Value)
+    (completed : releaseValue cfg value state = some after) : CellArenaLaws.Subheap state.cells after.cells := by
+  cases value with
+  | undef | text _ | weak _ => cases completed; exact fun _ _ loaded => loaded
+  | strong target =>
+      simp only [releaseValue] at completed
+      split at completed
+      · simp only [Bind.bind, Option.bind_eq_some_iff] at completed
+        rcases completed with ⟨⟨counter, last⟩, _, completed⟩
+        cases last with
+        | false =>
+            simp only [Bool.false_eq_true, ↓reduceIte, Option.some.injEq] at completed
+            cases completed; exact fun _ _ loaded => loaded
+        | true =>
+            simp only [↓reduceIte, Option.bind_eq_some_iff] at completed
+            rcases completed with ⟨cells, _, completed⟩
+            let staged : State size := { state with
+              objects := counter, canonical := none
+              registry := WeakSlots.retire state.registry target
+              events := state.events ++ [.destroy target
+                ((readArray state state.selected cfg.observedIndex).map WeakSlots.Observed.text |>.getD .undef)] }
+            exact plain_batch_is_a_subheap cfg cells staged after completed
+      · cases completed
+
+theorem cell_release_is_a_subheap {size : Nat} (cfg : Config)
+    (state after : State size) (cell : Nat)
+    (completed : releaseCell cfg cell state = some after) : CellArenaLaws.Subheap state.cells after.cells := by
+  unfold releaseCell at completed
+  simp only [Bind.bind, Option.bind_eq_some_iff] at completed
+  rcases completed with ⟨⟨next, old⟩, detached, completed⟩
+  have first := native_detachment_is_a_subheap cfg state next cell old detached
+  cases old with
+  | none => cases completed; exact first
+  | some value =>
+      have later := value_release_is_a_subheap cfg next after value completed
+      exact fun query value loaded => first query value (later query value loaded)
+
+
+theorem value_release_only_retires_canonical_inventory {size : Nat} (cfg : Config)
+    (state after : State size) (value : WeakSlots.Value)
+    (completed : releaseValue cfg value state = some after) :
+    after.canonical = state.canonical ∨ after.canonical = none := by
+  cases value with
+  | undef | text _ | weak _ => cases completed; exact Or.inl rfl
+  | strong target =>
+      simp only [releaseValue] at completed
+      split at completed
+      · simp only [Bind.bind, Option.bind_eq_some_iff] at completed
+        rcases completed with ⟨⟨counter, last⟩, _, completed⟩
+        cases last with
+        | false =>
+            simp only [Bool.false_eq_true, ↓reduceIte, Option.some.injEq] at completed
+            cases completed; exact Or.inl rfl
+        | true =>
+            simp only [↓reduceIte, Option.bind_eq_some_iff] at completed
+            rcases completed with ⟨cells, _, completed⟩
+            have control := MixedLifetimeLaws.plain_batch_keeps_control cfg cells _ after completed
+            exact Or.inr control.2.2.2.1
+      · cases completed
+
+theorem cell_release_only_retires_canonical_inventory {size : Nat} (cfg : Config)
+    (state after : State size) (cell : Nat)
+    (completed : releaseCell cfg cell state = some after) :
+    after.canonical = state.canonical ∨ after.canonical = none := by
+  unfold releaseCell at completed
+  simp only [Bind.bind, Option.bind_eq_some_iff] at completed
+  rcases completed with ⟨⟨next, old⟩, detached, completed⟩
+  have control := MixedLifetimeLaws.scalar_detachment_keeps_control cfg cell state next old detached
+  cases old with
+  | none => cases completed; exact Or.inl control.2.2.2.1
+  | some value =>
+      rcases value_release_only_retires_canonical_inventory cfg next after value completed with same | retired
+      · exact Or.inl (same.trans control.2.2.2.1)
+      · exact Or.inr retired
+
+
+theorem staged_value_release_restores_boundary {size : Nat} (cfg : Config)
+    (state after : State size) (value : WeakSlots.Value)
+    (memory : CellArenaLaws.Coherent cfg.keys state.cells state.holders)
+    (counted : ∀ query, OwnershipCounters.get cfg.keys state.holders query = holders state query)
+    (pending : OwnershipCounters.get TargetLifetime.encoding state.objects () =
+      owners cfg state + WeakSlots.owns cfg.target value)
+    (live : state.registry cfg.target = decide (0 < owners cfg state + WeakSlots.owns cfg.target value))
+    (canonical : state.canonical.isSome = state.registry cfg.target)
+    (completed : releaseValue cfg value state = some after) :
+    Boundary cfg after ∧ after.tasks = state.tasks ∧ after.selected = state.selected := by
+  cases value with
+  | undef | text _ | weak _ =>
+      cases completed
+      simp only [WeakSlots.owns, Nat.add_zero] at pending live
+      exact ⟨⟨counted, memory, pending, live, canonical⟩, rfl, rfl⟩
+  | strong target =>
+      have correctTarget : target = cfg.target := by
+        have checked := completed
+        simp only [releaseValue] at checked
+        split at checked
+        · assumption
+        · cases checked
+      subst target
+      simp only [WeakSlots.owns, ↓reduceIte] at pending live
+      have alive : state.registry cfg.target = true := live.trans (decide_eq_true (by omega))
+      exact pending_target_release_restores_ownership_boundary cfg state after memory counted pending alive
+        (canonical.trans alive) completed
+
+
 end PerlLocal.MixedLifetimeRelease
