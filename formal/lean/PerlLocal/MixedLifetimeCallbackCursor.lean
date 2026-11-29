@@ -57,6 +57,19 @@ def start (runtime : Runtime size) (code : List Instruction) : Option (Cursor si
 def pause (cursor : Cursor size) : Cursor size := { cursor with paused := true }
 def resume (cursor : Cursor size) : Cursor size := { cursor with paused := false }
 
+theorem actual_registration_keeps_the_runtime_and_supplied_code
+    (runtime : Runtime size) (code : List Instruction) (cursor : Cursor size)
+    (completed : start runtime code = some cursor) :
+    cursor.runtime = { runtime with awaitingStart := false } ∧ cursor.code = code := by
+  unfold start at completed
+  split at completed
+  · simp only [Bind.bind,Option.bind_eq_some_iff] at completed
+    obtain ⟨ticket,_active,completed⟩ := completed
+    split at completed
+    · cases completed; exact ⟨rfl,rfl⟩
+    · cases completed
+  · cases completed
+
 
 def tick (cfg : Config) (cursor : Cursor size) : Option (Cursor size) := do
   if cursor.runtime.awaitingStart ∨ cursor.paused ∨ cursor.done then none else
@@ -162,6 +175,20 @@ def PublishedHistory (runtime : Runtime size) : Prop :=
   runtime.dispatched.Nodup ∧ match runtime.active with
     | none => True
     | some ticket => ticket.identity ∈ runtime.dispatched ∧ ticket.identity + 1 = runtime.nextTicket
+
+theorem actual_episode_publication_appends_one_fresh_latest_ticket (cfg : Config)
+    (before after : Runtime size) (history : FreshHistory before) (publication : PublishedHistory before)
+    (completed : beginEpisode cfg before = some after) : PublishedHistory after := by
+  have fresh := (fresh_episode_does_not_reuse_a_prior_ticket cfg before after history completed).1
+  rw [MixedLifetimeFinalizationOwnership.actual_episode_has_the_concrete_ownership_publication cfg before after completed]
+  refine ⟨?_,List.mem_append_right _ List.mem_cons_self,rfl⟩
+  apply List.nodup_append.mpr
+  refine ⟨publication.1,?_,?_⟩
+  · exact List.Pairwise.cons (fun _ impossible => nomatch impossible) List.Pairwise.nil
+  · intro old member identity singleton same
+    cases singleton with
+    | head => exact fresh (same ▸ member)
+    | tail _ impossible => cases impossible
 
 /-- A depth-zero private view exists exactly when this task's deferred
 retirement owns it. Dropping both records cannot hide an abandoned view. -/

@@ -867,12 +867,16 @@
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackContext.every_successful_body_schedule_preserves_the_public_boundary' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MixedLifetimeCallbackCursor.actual_registration_keeps_the_runtime_and_supplied_code' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MixedLifetimeCallbackCursor.successful_tick_has_an_active_input' depends on axioms: [propext, Quot.sound]
 'PerlLocal.MixedLifetimeCallbackCursor.pause_and_resume_preserve_the_pending_instruction_and_roots' does not depend on any axioms
 'PerlLocal.MixedLifetimeCallbackCursor.paused_callbacks_cannot_execute_an_instruction' depends on axioms: [propext]
 'PerlLocal.MixedLifetimeCallbackCursor.completed_tick_advances_exactly_once' depends on axioms: [propext, Quot.sound]
 'PerlLocal.MixedLifetimeCallbackCursor.command_consumes_only_its_actual_tick' depends on axioms: [propext, Quot.sound]
 'PerlLocal.MixedLifetimeCallbackCursor.successful_scheduler_traces_do_not_replay_completed_positions' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackCursor.actual_episode_publication_appends_one_fresh_latest_ticket' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackCursor.scheduler_pause_preserves_framed_callback_boundary' depends on axioms: [propext]
 'PerlLocal.MixedLifetimeCallbackCursor.scheduler_resume_preserves_framed_callback_boundary' depends on axioms: [propext]
@@ -921,11 +925,15 @@
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackCursorExamples.actual_rescue_prefixes_instantiate_full_body_preservation' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MixedLifetimeCallbackDomain.counted_retained_extended_root_has_an_actual_payload' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MixedLifetimeCallbackDomain.framed_retained_extended_root_has_an_actual_payload' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackDomain.retained_extended_root_has_an_actual_payload' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackDomain.a_plain_child_is_inside_the_existing_arena' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackDomain.counted_erasure_preserves_the_supported_callback_domain' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackDomain.framed_erasure_preserves_the_supported_callback_domain' depends on axioms: [propext,
  Quot.sound]
@@ -1544,6 +1552,19 @@
  Quot.sound]
 'PerlLocal.StructuralArrayCallbackPhase.every_successful_default_callback_schedule_preserves_the_framed_boundary' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.StructuralArrayDequeuePhase.dropping_a_queue_head_retains_only_preexisting_structural_roots' depends on axioms: [propext]
+'PerlLocal.StructuralArrayDequeuePhase.queue_head_removal_preserves_layout_under_reduced_children_and_monotone_arena' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayDequeuePhase.actual_dequeue_detachment_preserves_the_counted_storage_domain' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayDequeuePhase.actual_dequeue_without_child_establishes_ready' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayDequeuePhase.actual_episode_establishes_no_private_callback_capabilities' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayDequeuePhase.actual_dequeue_entering_a_child_establishes_registered_running' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayDequeuePhase.actual_ready_cleanup_step_preserves_the_full_execution_invariant' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.StructuralArrayExecutionInvariant.actual_completed_child_returns_to_ready_with_its_entire_tail' depends on axioms: [propext]
 'PerlLocal.StructuralArrayExecutionInvariant.inactive_ready_cleanup_is_guest_quiescent_exactly_when_its_queue_is_empty' depends on axioms: [propext]
 'PerlLocal.StructuralArrayExecutionInvariant.successful_default_callback_schedule_preserves_running_with_admitted_layout' depends on axioms: [propext,
@@ -1627,9 +1648,13 @@
 'PerlLocal.StructuralArrayQueueExamples.initial_inventory_has_exact_ownership' depends on axioms: [propext, Quot.sound]
 'PerlLocal.StructuralArrayQueueExamples.actual_splice_and_dequeue_derive_callback_ownership' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.StructuralArrayQueueExamples.actual_splice_has_an_admitted_ready_input' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.StructuralArrayQueueExamples.the_entered_callback_has_the_admitted_framed_boundary' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.StructuralArrayQueueExamples.actual_suspended_callback_returns_with_its_two_element_tail_owned' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayQueueExamples.both_actual_tail_releases_preserve_the_full_execution_invariant' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.StructuralArrayQueueExamples.both_actual_tail_releases_preserve_shared_heap_ownership' depends on axioms: [propext,
  Quot.sound]
@@ -1641,6 +1666,10 @@
 'PerlLocal.StructuralArrayWeakExamples.all_four_actual_child_entries_derive_ownership_from_queued_state' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.StructuralArrayWeakExamples.watched_scalar_bounds_admit_expired_observers' depends on axioms: [propext]
+'PerlLocal.StructuralArrayWeakExamples.all_four_queued_removals_are_admitted_ready_inputs' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayWeakExamples.all_four_actual_entries_establish_the_full_running_invariant' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.StructuralArrayWeakExamples.scalar_and_referent_weak_observations_match_elaborated_probe160' depends on axioms: [propext]
 'PerlLocal.Switching.selection_keeps_all_views' does not depend on any axioms
 'PerlLocal.Switching.selection_keeps_pending_cleanups' does not depend on any axioms

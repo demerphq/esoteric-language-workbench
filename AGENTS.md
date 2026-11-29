@@ -563,3 +563,15 @@ Running schedule wrapper explicitly assumes postLayout. Next generic Ready
 entry/normal dequeue capability/phase/Layout bridge. Avoid claiming whole Valid
 preservation until those assumptions are derived. Explicit List.mem_cons_self
 avoids Nat ordered-BEq's Classical.choice in singleton publication membership.
+Actual ready cleanup step now preserves full Valid in both outcomes, deriving
+Domain/native/ticket/history/registration/code/Layout from Ready through real
+scalar detach, owner decrement, beginEpisode and start. DetachedInventory is
+counted/coherent storage+capabilities while outgoing value awaits dispatch;
+never label that owner-debt prefix balanced Ready. Shared erasure uses these
+minimal premises; old Framed APIs project. Two-tail full entry and both ready
+releases now generic, and four160 fullRunning entries derive from queuedReady.
+InputReady admission is fixture evidence, not postcallbackphase certificates.
+ReturnedLayout remains supplied: next prove callback child subset + nonshrinking
+arena, transport Layout and remove that premise, then actualstep/drive Valid.
+Current strict1672/366/64/48 passes; source guest publication→Ready and termination
+are separate. Native experimental evidence remains singleworker only.

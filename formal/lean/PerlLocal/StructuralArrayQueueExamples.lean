@@ -1,9 +1,10 @@
-import PerlLocal.StructuralArrayExecutionInvariant
+import PerlLocal.StructuralArrayDequeuePhase
 import PerlLocal.StructuralArrayLifetimeExamples
 
 /-! The default callback returns while two real scalar holders remain queued.
-The entry's payload/domain phase is a bounded fixture; heap ownership, callback
-execution, return-to-ready and subsequent releases use the generic laws. -/
+The ready input is a bounded admitted fixture; actual entry capabilities,
+callback execution, return-to-ready and both tail releases use generic laws.
+Post-callback layout remains a separate fixture check. -/
 namespace PerlLocal.StructuralArrayQueueExamples
 open StructuralArrayLifetime StructuralArrayLifetimeLaws
 open MixedLifetimeFinalizationLaws MixedLifetimeCallbackCursor
@@ -46,11 +47,11 @@ theorem actual_splice_and_dequeue_derive_callback_ownership :
     initial_inventory_has_exact_ownership rfl rfl rfl
   exact actual_ready_cleanup_step_preserves_shared_heap_ownership config staged entered queued rfl rfl rfl rfl rfl
 
-theorem the_entered_callback_has_the_admitted_framed_boundary :
-    StructuralArrayCallbackPhase.Boundary config queuedContext enteredCursor := by
-  have owned := actual_splice_and_dequeue_derive_callback_ownership
-  change FramedOwnership config.child queuedContext.roots enteredCursor.runtime at owned
-  refine ⟨owned,⟨by decide,by decide,by decide,by decide⟩,?_,?_,?_,?_,by decide,?_,rfl⟩
+theorem actual_splice_has_an_admitted_ready_input : Ready config staged := by
+  have owned := actual_prefix_splice_preserves_relative_ownership config 3 initial staged
+    initial_inventory_has_exact_ownership rfl rfl rfl
+  refine ⟨owned,⟨by decide,by decide,by decide,by decide⟩,?_,?_,rfl,rfl,?_,?_,
+    ⟨by decide,by decide,by decide,by decide,by decide⟩⟩
   · refine ⟨?_,?_,?_⟩
     · intro who
       have same : who = (0 : Fin 1) := Fin.ext (by omega)
@@ -64,17 +65,17 @@ theorem the_entered_callback_has_the_admitted_framed_boundary :
       have same : who = (0 : Fin 1) := Fin.ext (by omega)
       subst who
       rfl
-  · refine ⟨rfl,rfl,rfl,?_,rfl,?_⟩
-    · decide
-    · intro pending impossible
-      cases impossible
-  · intro identity member
-    change identity ∈ ([0] : List Nat) at member
-    cases member with
-    | head => decide
-    | tail _ impossible => cases impossible
-  · exact ⟨by decide,List.mem_cons_self,rfl⟩
-  · exact ⟨_,rfl,rfl,rfl⟩
+  · exact ⟨rfl,rfl,rfl,rfl⟩
+  · intro identity impossible
+    cases impossible
+  · exact ⟨List.Pairwise.nil,True.intro⟩
+
+theorem the_entered_callback_has_the_admitted_framed_boundary :
+    StructuralArrayCallbackPhase.Boundary config queuedContext enteredCursor := by
+  have running := StructuralArrayDequeuePhase.actual_ready_cleanup_step_preserves_the_full_execution_invariant
+    config staged entered actual_splice_has_an_admitted_ready_input rfl
+  change Running config queuedContext enteredCursor at running
+  exact running.boundary
 
 theorem actual_suspended_callback_returns_with_its_two_element_tail_owned :
     Running config queuedContext returned ∧ Valid config readyAfterCallback := by
@@ -85,16 +86,21 @@ theorem actual_suspended_callback_returns_with_its_two_element_tail_owned :
   exact ⟨running,(actual_completed_child_returns_to_ready_with_its_entire_tail config queuedContext returned
     readyAfterCallback running rfl rfl).1⟩
 
-theorem both_actual_tail_releases_preserve_shared_heap_ownership :
-    Accounted config firstTail ∧ Accounted config secondTail := by
+theorem both_actual_tail_releases_preserve_the_full_execution_invariant :
+    Valid config firstTail ∧ Valid config secondTail := by
   have ready := actual_suspended_callback_returns_with_its_two_element_tail_owned.2
-  have first := actual_ready_cleanup_step_preserves_shared_heap_ownership config
-    { context := queuedContext,runtime := returned.runtime } firstTail ready.ownership rfl rfl rfl rfl rfl
-  have second := actual_ready_cleanup_step_preserves_shared_heap_ownership config
+  have first := StructuralArrayDequeuePhase.actual_ready_cleanup_step_preserves_the_full_execution_invariant config
+    { context := queuedContext,runtime := returned.runtime } firstTail ready rfl
+  have second := StructuralArrayDequeuePhase.actual_ready_cleanup_step_preserves_the_full_execution_invariant config
     { context := { queuedContext with releases := [4] },runtime := (match firstTail with
       | .ready state => state.runtime | .callback _ cursor => cursor.runtime) }
-    secondTail first rfl rfl rfl rfl rfl
+    secondTail first rfl
   exact ⟨first,second⟩
+
+theorem both_actual_tail_releases_preserve_shared_heap_ownership :
+    Accounted config firstTail ∧ Accounted config secondTail := by
+  have full := both_actual_tail_releases_preserve_the_full_execution_invariant
+  exact ⟨full.1.ownership,full.2.ownership⟩
 
 theorem returning_to_ready_does_not_skip_or_replay_the_actual_tail :
     queuedContext.releases = [3,4] ∧ returned.done = true ∧

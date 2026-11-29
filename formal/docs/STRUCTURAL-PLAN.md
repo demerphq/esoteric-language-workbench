@@ -325,13 +325,37 @@ and then `[]`, and only then permit quiescence. The single child event is neithe
 skipped nor replayed. Splice/dequeue ownership, callback execution, ready
 conversion and subsequent release ownership derive from the generic laws.
 
-Initial callback phase/domain facts and post-callback layout in this example
-are bounded fixture proofs. They are not a general ready-to-running proof.
+The ready input and post-callback layout in this example are bounded fixture
+proofs. Callback-entry phase/domain now derive from the general ready-step law.
 The running-schedule invariant wrapper explicitly requires the resulting layout;
 it does not infer layout from ownership. The next step is to establish domain,
-native/ticket alignment and layout through arbitrary admitted dequeue and
-callback transitions, replacing those fixture assumptions. The two tail releases
-currently derive Accounted, not the full Valid contract.
+native/ticket alignment and layout through callback transitions, replacing the
+remaining returned-layout assumption. Both tail releases now derive full Valid.
+
+## General ready dequeue establishes the actual next phase
+
+`actual_ready_cleanup_step_preserves_the_full_execution_invariant` now covers
+every successful dequeue from Ready, both immediate continuation and registered
+child entry. The proof follows actual detachment, object dispatch and cursor
+registration. No callback ticket, argument ownership or post-entry phase is
+supplied as a fixture premise. Code registration preserves the supplied code
+and shared arena, and publication appends a fresh latest ticket.
+
+The detachment prefix deliberately has a weaker `DetachedInventory`: exact
+scalar-holder counts, coherent storage, domain, native alignment, arena length
+and outer layout. The outgoing value still awaits object dispatch, so object
+counts are not assumed balanced against occupied cells at that transient point.
+The shared domain-erasure kernel now takes exactly counted/coherent storage;
+older framed-ownership callers remain specializations. Actual dispatch then
+establishes either full Ready or full Running with the retained tail.
+
+Arena bounds and reduced child roles transport the nonowning observer bound
+without requiring an expired observer to resolve. The two-tail example now
+derives entry phase/domain and both subsequent full ready invariants through
+the generic theorem. Probe160 likewise derives all four full running entry
+states from admitted queued inputs. Generic layout preservation across callback
+body/finish remains the next seam; guest publication to Ready and successful
+execution versus termination remain distinct obligations.
 
 ## Clear ordering and callback-visible shape remain distinct
 

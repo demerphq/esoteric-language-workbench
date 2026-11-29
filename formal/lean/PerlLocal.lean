@@ -121,6 +121,7 @@ import PerlLocal.StructuralArrayLifetime
 import PerlLocal.StructuralArrayLifetimeLaws
 import PerlLocal.StructuralArrayCallbackPhase
 import PerlLocal.StructuralArrayExecutionInvariant
+import PerlLocal.StructuralArrayDequeuePhase
 import PerlLocal.StructuralArrayQueueExamples
 import PerlLocal.StructuralArrayLifetimeExamples
 import PerlLocal.StructuralArrayWeakExamples

@@ -1,4 +1,5 @@
 import PerlLocal.StructuralArrayLifetimeExamples
+import PerlLocal.StructuralArrayDequeuePhase
 
 /-! A stored weak observer of the removed scalar is distinct from the weak
 referent observer and the finalizer's newly allocated readonly argument. -/
@@ -85,6 +86,37 @@ theorem all_four_actual_child_entries_derive_ownership_from_queued_state (remova
 theorem watched_scalar_bounds_admit_expired_observers (removal : Removal) (phase : Phase) :
     StructuralArrayLifetimeLaws.AdmittedLayout config (atPhase removal phase) := by
   cases removal <;> cases phase <;> exact ⟨by decide,by decide,by decide,by decide,by decide⟩
+
+theorem all_four_queued_removals_are_admitted_ready_inputs (removal : Removal) :
+    StructuralArrayExecutionInvariant.Ready config (staged removal) := by
+  refine ⟨scalar_observation_and_finalization_keep_exact_ownership removal .queued,?_,?_,?_,?_,?_,?_,?_,
+    watched_scalar_bounds_admit_expired_observers removal .queued⟩
+  · cases removal <;> exact ⟨by decide,by decide,by decide,by decide⟩
+  · refine ⟨?_,?_,?_⟩
+    · intro who
+      have same : who = (0 : Fin 1) := Fin.ext (by omega)
+      subst who
+      cases removal <;> rfl
+    · intro who frame member
+      have same : who = (0 : Fin 1) := Fin.ext (by omega)
+      subst who
+      cases removal <;> cases member
+    · intro who
+      have same : who = (0 : Fin 1) := Fin.ext (by omega)
+      subst who
+      cases removal <;> rfl
+  · cases removal <;> exact ⟨rfl,rfl,rfl,rfl⟩
+  · cases removal <;> rfl
+  · cases removal <;> rfl
+  · intro identity impossible
+    cases removal <;> cases impossible
+  · cases removal <;> exact ⟨List.Pairwise.nil,True.intro⟩
+
+theorem all_four_actual_entries_establish_the_full_running_invariant (removal : Removal) :
+    StructuralArrayExecutionInvariant.Valid config (enteredExecution removal) :=
+  StructuralArrayDequeuePhase.actual_ready_cleanup_step_preserves_the_full_execution_invariant
+    config (staged removal) (enteredExecution removal) (all_four_queued_removals_are_admitted_ready_inputs removal)
+    (actual_removals_watch_the_selected_scalar_and_enter_real_child_callbacks removal).2.2.2.2.2.1
 
 private def bit (value : Bool) : String := if value then "1" else "0"
 private def event (state : State) : String := String.join (state.runtime.memory.events.map fun event =>
