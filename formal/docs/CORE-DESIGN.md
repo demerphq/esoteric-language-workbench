@@ -237,9 +237,19 @@ history, task lookup, registry updates, encoding, arithmetic or native races.
 Logical ownership also needs a separate accounting rule for shared persistent
 view backing. See COUNTERS for the algorithm and explicit scope.
 
-Probe 141 gives the next storage requirement: an escaped reference to the bar
-scalar cell preserves its array value after the hash itself dies. Therefore
-container teardown must release a cell holder through alias-aware counts, then
-release the cell's value only if that cell loses its final holder. Hash-object
-alias counts alone cannot establish this behavior. See PARENT-RELEASE for the
-checked unaliased cascade and its comparison boundaries.
+AliasedParent now implements probe 141's escaped read-only bar cell: hash
+membership and occupied scalar storage are distinct, and captured cell IDs
+remain usable after the hash dies. Container teardown drops one cell holder;
+only final cell detachment releases the cell's actual strong array value.
+The target parent bit denotes that occupied value, independently of hash
+liveness and cell-alias multiplicity. The generic HolderDetach interface
+factors the common counter/load/erase operation; whole-result scalar-kernel
+equality keeps array cleanup from copying scalar destructor context.
+
+Finite alias-aware programs preserve hash counts, cell counts/occupancy and
+target ownership/liveness. Probe 142 checks direct saved-cell reads and both
+cell/frame release orders, with complete event intervals. Writable escaped
+contents and independent copied array values are next: changing a cell must
+acquire replacement ownership before releasing its old value, while pending
+local frames retain their originally captured targets. See BAR-CELL-ALIASES
+for the bounded join, eight reference-scenario projections and exclusions.

@@ -98,7 +98,7 @@ probe 140's snapshot renderer does not print. No exact destructor/event-trace
 refinement is claimed for those unblessed fixtures. Probe 139 separately
 compares its blessed array's visible event.
 
-Probe 141 is observation-only and exposes the next ownership boundary:
+For this alias-free reference, probe 141 exposes the ownership boundary:
 
 ```
 inside=-A:temp/new after=-A:old/new released=--:-/new
@@ -110,6 +110,8 @@ cannot reproduce that case yet. Composition must release the hash's cell
 holder through the existing alias-aware scalar counters; only final scalar
 cell release drops its contained array value. Counting incoming object aliases
 or retaining the entire hash is insufficient.
+The AliasedParent successor now implements that read-only captured-cell case
+and compares 141/142; see BAR-CELL-ALIASES. This executor remains its reference.
 
 ## Costs and remaining composition
 
@@ -121,8 +123,8 @@ array shapes are lists, the alias guard scans its admitted holder lists, and
 event histories have list costs. Actual reclamation is charged to final
 ownership release, not free scheduler work.
 
-Next join the unaliased bar edge to alias-aware scalar-cell lifetime, then
-combine retained task views with container-owned child inventories. Preserve
+The read-only bar-cell join is now checked in that successor. Next extend
+writable contents and combine retained task views with container-owned child inventories. Preserve
 the distinction between logical ownership and shared persistent backing.
 Arbitrary object-valued children, destructor callbacks/resurrection, cycles,
 shape mutation, source elaboration, generation allocation, native races,

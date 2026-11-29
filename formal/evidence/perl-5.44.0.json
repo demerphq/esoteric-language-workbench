@@ -314,6 +314,13 @@
          "source" : "141-parent-bar-cell-alias-frontier.pl",
          "stderr_base64" : "",
          "stdout_base64" : "aW5zaWRlPS1BOnRlbXAvbmV3IGFmdGVyPS1BOm9sZC9uZXcgcmVsZWFzZWQ9LS06LS9uZXcK"
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "4dd003a7dbaa0ef63fe6f94513f0c6762203bbe24b530d627a0f1f38d0d4abfa",
+         "source" : "142-bar-cell-alias-release-order.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "ZWFybHkgaW5zaWRlPXRlbXAgZHJvcHBlZD10ZW1wIEQob2xkKSByZXN0b3JlZD1nb25lIGZpbmFsPWdvbmUvbmV3CmxhdGUgaW5zaWRlPXRlbXAgcmVzdG9yZWQ9b2xkIEQob2xkKSBmaW5hbD1nb25lL25ldwpkdXBsaWNhdGUgaW5zaWRlPXRlbXAgcmVtYWluaW5nPXRlbXAgcmVzdG9yZWQ9b2xkIEQob2xkKSBmaW5hbD1nb25lL25ldwpiZWZvcmUtaGFzaCBzYXZlZD1vbGQgaW5zaWRlPXRlbXAgRChvbGQpIGZpbmFsPWdvbmUvbmV3Cg=="
       }
    ],
    "format" : 1,

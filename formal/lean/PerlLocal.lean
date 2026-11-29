@@ -63,3 +63,7 @@ import PerlLocal.TargetLifetimeExamples
 import PerlLocal.TargetTopology
 import PerlLocal.ParentRelease
 import PerlLocal.ParentReleaseExamples
+import PerlLocal.HolderDetach
+import PerlLocal.CellDetachBridge
+import PerlLocal.AliasedParent
+import PerlLocal.AliasedParentExamples

@@ -19,6 +19,7 @@ import PerlLocal.ArrayOwnerExamples
 import PerlLocal.MixedOwnerExamples
 import PerlLocal.TargetLifetimeExamples
 import PerlLocal.ParentReleaseExamples
+import PerlLocal.AliasedParentExamples
 
 open PerlLocal PerlLocal.Examples
 
@@ -131,6 +132,10 @@ def main : IO Unit := do
   IO.print "138-mixed-path-owned-target.pl\n"
   IO.print MixedOwnerExamples.observations
   IO.print "139-mixed-unpinned-container-frontier.pl\n"
-  IO.print ParentReleaseExamples.observations139
+  IO.print AliasedParentExamples.observations139
   IO.print "140-parent-hash-edge-release.pl\n"
-  IO.print ParentReleaseExamples.observations140
+  IO.print AliasedParentExamples.observations140
+  IO.print "141-parent-bar-cell-alias-frontier.pl\n"
+  IO.print AliasedParentExamples.observations141
+  IO.print "142-bar-cell-alias-release-order.pl\n"
+  IO.print AliasedParentExamples.observations142

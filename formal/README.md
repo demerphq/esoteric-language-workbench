@@ -31,7 +31,7 @@ perl formal/tools/oracle.pl check --output formal/evidence/perl-5.44.0.json \
   --perl "$HOME/perl5/perlbrew/perls/perl-5.44.0/bin/perl"
 ```
 
-The thirty-two executable comparisons cover four elaborations of sequential
+The thirty-four executable comparisons cover four elaborations of sequential
 scalar examples, one nested hash-entry example, two structural-array examples
 and five tied-hash protocols, including nested cleanup failures, plus the lexical
 hash element changing from an array reference to a hash reference and a nested
@@ -48,7 +48,8 @@ independent object-reference value copies, plus array restoration destruction
 after negative-index growth, positive-index shifting and void removal of a
 temporary, plus typed mixed-path capture, parent rebinding and nested hash/array
 ownership, plus bounded frame-owned target lifetime with actual parent-hash
-teardown and hash-alias/self-assignment/liveness controls. The remaining thirteen probes document ordinary Perl
+teardown, hash-alias/self-assignment/liveness controls and escaped bar-cell
+aliases with direct reads and both cleanup orders. The remaining twelve probes document ordinary Perl
 behaviors outside those models.
 Async examples are Lean-checked constructions;
 ordinary Perl provides no built-in async/await oracle for them. No Lean result
@@ -57,7 +58,7 @@ is generated from the Perl outputs.
 `make formal-test formal-oracle formal-review` runs the Lean build, all-theorem
 axiom audit, independent observation checks and an offline review document.
 Open `build/perl-local-async.html` for the combined readable view. The audit
-covers 922 named theorems and accepts only Lean's standard `propext` and
+covers 968 named theorems and accepts only Lean's standard `propext` and
 `Quot.sound` dependencies; no custom axioms or admitted proofs are used.
 
 Effectful callbacks retain their in-flight state across suspension. For every
@@ -174,5 +175,8 @@ The five admitted containers have explicit permanent strong aliases. Read
 `docs/MIXED-OWNERS.md` for the proof and peer example, and
 `docs/TARGET-LIFETIME.md` for the bounded lifecycle component.
 `docs/PARENT-RELEASE.md` joins actual parent-hash teardown to that lifetime and
-proves reachable text-cell topology and parent-edge agreement. Escaped bar-cell
-aliases and the general mixed task-view heap remain open integrations.
+proves reachable text-cell topology and parent-edge agreement.
+`docs/BAR-CELL-ALIASES.md` joins read-only escaped scalar cells to that cascade,
+preserving hash/cell/array counts and matching direct alias reads and destruction
+orders. Writable bar-cell contents and the general mixed task-view heap remain
+open integrations.

@@ -89,6 +89,57 @@ def writeRoot (cfg : Config) (incoming : WeakSlots.Value) (index : Nat) (state :
     if state.root = .strong (cfg.handle .oldHash) then releaseHash cfg index updated else some updated
   else none
 
+/-- Shared assignment prefix for alternate cell-release policies. The Bool
+records the actual outgoing old-hash occurrence, not an inferred path label. -/
+def prepareRootWrite (cfg : Config) (incoming : WeakSlots.Value) (state : State) : Option (State × Bool) :=
+  if (incoming = .strong (cfg.handle .oldHash) ∧ state.core.registry (cfg.handle .oldHash) = true) ∨
+      (incoming = .strong (cfg.handle .newHash) ∧ state.core.registry (cfg.handle .newHash) = true) then
+    some ({ acquireHashValue cfg incoming state with root := incoming },
+      decide (state.root = .strong (cfg.handle .oldHash)))
+  else none
+
+def prepareHashRelease (state : State) : Option (State × Bool) :=
+  (OwnershipCounters.release TargetLifetime.encoding state.hashCounter ()).map fun (counter, last) =>
+    ({ state with hashCounter := counter }, last)
+
+theorem root_assignment_factors_through_preparation (cfg : Config) (incoming : WeakSlots.Value)
+    (index : Nat) (state : State) :
+    writeRoot cfg incoming index state = (prepareRootWrite cfg incoming state).bind fun (updated, outgoing) =>
+      if outgoing then releaseHash cfg index updated else some updated := by
+  unfold writeRoot prepareRootWrite
+  split
+  · by_cases outgoing : state.root = .strong (cfg.handle .oldHash)
+    · simp only [outgoing, decide_true, ↓reduceIte, Option.bind_some]
+    · simp only [ite_eq_right outgoing, decide_eq_false outgoing, Option.bind_some, Bool.false_eq_true, ↓reduceIte]
+  · rfl
+
+theorem hash_release_factors_through_preparation (cfg : Config) (index : Nat) (state : State) :
+    releaseHash cfg index state = (prepareHashRelease state).bind fun (updated, last) =>
+      if last then finalizeHash cfg index updated else some updated := by
+  unfold releaseHash prepareHashRelease
+  cases OwnershipCounters.release TargetLifetime.encoding state.hashCounter () <;> rfl
+
+theorem prepared_root_write_keeps_core_and_bar (cfg : Config) (incoming : WeakSlots.Value)
+    (state prepared : State) (outgoing : Bool)
+    (completed : prepareRootWrite cfg incoming state = some (prepared, outgoing)) :
+    prepared.core = state.core ∧ prepared.bar = state.bar := by
+  unfold prepareRootWrite at completed
+  split at completed
+  · simp only [Option.some.injEq, Prod.mk.injEq] at completed
+    rw [← completed.1]
+    unfold acquireHashValue
+    split <;> exact ⟨rfl, rfl⟩
+  · cases completed
+
+theorem prepared_hash_release_keeps_core_and_bar (state prepared : State) (last : Bool)
+    (completed : prepareHashRelease state = some (prepared, last)) :
+    prepared.core = state.core ∧ prepared.bar = state.bar := by
+  unfold prepareHashRelease at completed
+  simp only [Option.map_eq_some_iff] at completed
+  rcases completed with ⟨⟨counter, flag⟩, _, same⟩
+  cases same
+  exact ⟨rfl, rfl⟩
+
 def retainHashAlias (cfg : Config) (state : State) : Option State :=
   if state.core.registry (cfg.handle .oldHash) then some { state with
     aliases := state.aliases + 1
@@ -225,6 +276,37 @@ theorem acquired_hash_value_updates_its_one_occurrence (cfg : Config)
   · simp only [acquireHashValue, ite_eq_left same,
       OwnershipCounters.acquiring_updates_exactly_one_count, ↓reduceIte]
   · simp only [acquireHashValue, ite_eq_right same, Nat.add_zero]
+
+theorem prepared_root_write_has_exact_pending_hash_count (cfg : Config) (incoming : WeakSlots.Value)
+    (state prepared : State) (outgoing : Bool) (counted : HashCounted cfg state)
+    (completed : prepareRootWrite cfg incoming state = some (prepared, outgoing)) :
+    OwnershipCounters.get TargetLifetime.encoding prepared.hashCounter () =
+      hashOwners cfg prepared + if outgoing then 1 else 0 := by
+  unfold prepareRootWrite at completed
+  split at completed
+  · simp only [Option.some.injEq, Prod.mk.injEq] at completed
+    rcases completed with ⟨preparedEq, outgoingEq⟩
+    subst prepared; subst outgoing
+    rw [acquired_hash_value_updates_its_one_occurrence, counted]
+    unfold hashOwners acquireHashValue
+    by_cases incomingOld : incoming = .strong (cfg.handle .oldHash)
+    all_goals by_cases outgoingOld : state.root = .strong (cfg.handle .oldHash)
+    all_goals simp only [incomingOld, outgoingOld, ↓reduceIte, decide_true, decide_false,
+      Bool.false_eq_true] <;> omega
+  · cases completed
+
+theorem prepared_hash_release_decrements_count_and_keeps_owners (state prepared : State) (last : Bool)
+    (completed : prepareHashRelease state = some (prepared, last)) :
+    OwnershipCounters.get TargetLifetime.encoding prepared.hashCounter () + 1 =
+      OwnershipCounters.get TargetLifetime.encoding state.hashCounter () ∧
+      prepared.root = state.root ∧ prepared.aliases = state.aliases := by
+  unfold prepareHashRelease at completed
+  simp only [Option.map_eq_some_iff] at completed
+  rcases completed with ⟨⟨counter, flag⟩, released, same⟩
+  cases same
+  have delta := OwnershipCounters.successful_release_decrements_exactly_one_count
+    TargetLifetime.encoding state.hashCounter counter () flag released
+  exact ⟨by simpa only [↓reduceIte] using delta.2.1 (), rfl, rfl⟩
 
 theorem root_write_preserves_hash_count (cfg : Config) (state after : State)
     (incoming : WeakSlots.Value) (index : Nat) (counted : HashCounted cfg state)

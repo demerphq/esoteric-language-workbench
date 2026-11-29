@@ -186,6 +186,17 @@ Finite programs preserve hash counts and target safety; a separate EdgeAligned
 invariant relates the parent bit to the actual stored strong edge. The initial
 fixture satisfies both. Probe 139 now uses that parent-triggered projection.
 Probe 140 compares unblessed liveness/path snapshots, not full destructor traces;
-141's escaped bar-cell alias is observation-only. Replacement objects remain
-retained. General mixed task views, bar-cell aliases and object graphs remain
-unjoined. See PARENT-RELEASE. Keep these boundaries visible in reports.
+141's read-only escaped bar cell is now joined by AliasedParent, with optional
+hash membership, singleton cell identity, actual captured IDs and radix holder
+counts. Only final cell detachment releases its one actual strong array value.
+HolderDetach supplies the common operation; CellDetachBridge proves whole
+Option equality to scalar release, without imposing its destructor context.
+Finite successor runs preserve cell/target safety and separately hash counts;
+the initial-program theorem conjoins both. Reference projection covers eight
+Boolean alias-free scenarios, not arbitrary programs/failures. Probe 142 checks
+direct captured-cell reads and both release orders. Render all event intervals
+in visible-destructor comparisons. Duplicate read-only IDs are interchangeable;
+the LIFO fixture does not claim a named-register or writable-alias protocol.
+Replacement objects remain retained. Writable bar-cell contents, mixed task
+views and general object graphs remain unjoined. See BAR-CELL-ALIASES and
+PARENT-RELEASE. Keep these boundaries visible in reports.
