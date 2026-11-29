@@ -157,7 +157,9 @@ also remain lists, and heap/registry functions lack native storage bounds.
 These results establish ownership ordering and payload retention, not native
 throughput or whole-command constant latency.
 
-Next integrate this value-aware cascade with retained task-private aggregate
-views and a broader object graph. Each view's actual child holders must be
-accounted for independently of physical persistent backing; migration and
-selector switching must retain those roots without replaying localizations.
+The subsequent ViewLifetime layer now joins admitted task-relative arrays to
+a shared text arena, with exact child-holder inventories and final release
+through the selected view; see VIEW-LIFETIME. This is not yet an end-to-end
+lift of the writable parent/cell cascade. Next connect dynamic parent ownership
+to view admission and a broader graph, independently of physical persistent
+backing. Migration and switching must retain roots without replaying locals.

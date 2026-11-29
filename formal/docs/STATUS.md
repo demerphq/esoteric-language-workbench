@@ -11,23 +11,25 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 1009 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 1071 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 211 build jobs,
-49 live mainline Perl 5.44.0 probes and thirty-seven executable model comparisons.
+are used. `make formal-test formal-oracle formal-review` passes: 220 build jobs,
+50 live mainline Perl 5.44.0 probes and thirty-eight executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
-Astra-high accepted the writable-cell/copied-value milestone and independently
-reproduced probes 143/144. Her requested immediate sole-owner overwrite control
-is now probe 145, covering replacement-array, occupied undef and text writes.
-All event intervals are rendered. She previously approved the escaped-cell,
-parent cascade, target topology and mixed-view components. Probe 140/141 compare
-unblessed snapshots; 139 and 142-145 also compare visible array destruction.
+Astra-high accepted the bounded shared-view milestone and independently
+reproduced 146. Her requested global-last frame control now verifies that B's
+leave restores `peer` before D(peer), weak expiry and final cleanup. Reversing
+release order for divergent views yields actual D(A)/D(B), a proposed async
+policy. She previously approved writable copied values, escaped cells, parent
+cascades and mixed-view components. Probe 140/141 compare unblessed snapshots;
+139 and 142-146 also compare visible array destruction.
 The destructor model reads its own selected element only; arbitrary callback
 access to the newly published bar or weak state is not proved. Weak retirement
 and array-child detachment remain one atomic result without a relative
 observable-order law. Source probes use builtin::weaken and actual stored
-captured/weak/copied/path identities. General mixed task views remain open.
+captured/weak/copied/path identities. Dynamic parent-to-view admission and the
+general mixed task-view graph remain open.
 The earlier scalar/view models remain reference components.
 No development work was delegated.
 Aggregate-view and general callback ownership composition remain open.
@@ -275,9 +277,19 @@ self-assignment and reinstallation. Finite extended runs preserve hash/cell/
 target ownership and target topology/liveness. Plain occupied values stay
 distinct from tombstoned cells; non-target copies can survive target death.
 143-145 compare replacement/plain writes, copied lifetime, reinstallation and
-immediate write-triggered destruction. General mixed views and object graphs
-remain unjoined. See MIXED-OWNERS, TARGET-LIFETIME, PARENT-RELEASE,
-BAR-CELL-ALIASES and WRITABLE-ALIASES for costs and assumptions.
+immediate write-triggered destruction. TextArena/ViewLifetime now supply one
+shared text arena and target registry with optional task shapes, frames,
+actual strong incoming values and captured scalar IDs. Every finite successful
+schedule preserves holder/object caches, text-cell occupancy, view presence
+and liveness. Ordinary writes share cell contents; local/rebind operations
+change only one view's binding. Retirement preserves every remaining payload
+and consumes duplicate positions by multiplicity. The final global release
+reads the last releaser's current restored view before detachment. Initial
+views are explicit; no re-admission or weak-only view recovery is supplied.
+This is not an end-to-end lift of CapturedWrites or shared parent-cell roots.
+General mixed views and object graphs remain unjoined. See MIXED-OWNERS,
+TARGET-LIFETIME, PARENT-RELEASE, BAR-CELL-ALIASES, WRITABLE-ALIASES and
+VIEW-LIFETIME for costs and assumptions.
 
 ## Costs and contracts
 
@@ -303,13 +315,16 @@ Blocking denotes unsupported model behavior, not a Perl exception promise.
 
 ## Next proof obligations
 
-1. Join the value-aware parent/cell/array cascade to retained task-private
-   aggregate views and their actual logical child inventories on the mixed
-   heap. Writes and independent copied values now retain captured local targets
-   correctly, including self-assignment, reinstallation and sole-owner overwrite
-   in 143-145. Generalize beyond the singleton bar and one reclaimed text array,
-   while keeping physical persistent backing distinct from logical ownership.
-   The unaliased/read-only/writable cascades and target topology are checked.
+1. Define dynamic admission and re-admission for the checked shared-view layer,
+   including access through weak refs or a single parent cell shared across
+   tasks. Do not count that cell's value once per reader. Decide whether prior
+   structural edits persist through a non-owning task/object association or
+   whether re-admission is fresh. Lift the parent/cell/value cascade and mixed
+   tagged frames into this protocol; the current views admit independent
+   initial strong copies only. Generalize beyond text children and one target.
+   Refine shared persistent child inventories without confusing backing counts
+   with logical owners, and measure/bound startup and retirement separately
+   from selector switching. The bounded cascades and shared-view topology are checked.
    Removing permanent aliases
    without modeling those ownership edges is insufficient. The retained-catalog
    mixed-path join and one-stack cleanup are checked. Scale beyond the admitted

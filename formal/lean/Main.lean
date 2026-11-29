@@ -21,6 +21,7 @@ import PerlLocal.TargetLifetimeExamples
 import PerlLocal.ParentReleaseExamples
 import PerlLocal.AliasedParentExamples
 import PerlLocal.CapturedWriteExamples
+import PerlLocal.ViewLifetimeExamples
 
 open PerlLocal PerlLocal.Examples
 
@@ -146,3 +147,5 @@ def main : IO Unit := do
   IO.print CapturedWriteExamples.observations144
   IO.print "145-sole-owner-bar-overwrite.pl\n"
   IO.print CapturedWriteExamples.observations145
+  IO.print "146-array-view-element-alias-lifetime.pl\n"
+  IO.print ViewLifetimeExamples.observations146

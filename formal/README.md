@@ -31,7 +31,7 @@ perl formal/tools/oracle.pl check --output formal/evidence/perl-5.44.0.json \
   --perl "$HOME/perl5/perlbrew/perls/perl-5.44.0/bin/perl"
 ```
 
-The thirty-seven executable comparisons cover four elaborations of sequential
+The thirty-eight executable comparisons cover four elaborations of sequential
 scalar examples, one nested hash-entry example, two structural-array examples
 and five tied-hash protocols, including nested cleanup failures, plus the lexical
 hash element changing from an array reference to a hash reference and a nested
@@ -51,7 +51,8 @@ ownership, plus bounded frame-owned target lifetime with actual parent-hash
 teardown, hash-alias/self-assignment/liveness controls and escaped bar-cell
 aliases with direct reads and both cleanup orders, plus writable escaped cells,
 independent copied array values, reinstallation and immediate sole-owner write
-destruction. The remaining twelve probes document ordinary Perl
+destruction, plus an escaped array-element cell surviving array destruction.
+The remaining twelve probes document ordinary Perl
 behaviors outside those models.
 Async examples are Lean-checked constructions;
 ordinary Perl provides no built-in async/await oracle for them. No Lean result
@@ -60,7 +61,7 @@ is generated from the Perl outputs.
 `make formal-test formal-oracle formal-review` runs the Lean build, all-theorem
 axiom audit, independent observation checks and an offline review document.
 Open `build/perl-local-async.html` for the combined readable view. The audit
-covers 1009 named theorems and accepts only Lean's standard `propext` and
+covers 1071 named theorems and accepts only Lean's standard `propext` and
 `Quot.sound` dependencies; no custom axioms or admitted proofs are used.
 
 Effectful callbacks retain their in-flight state across suspension. For every
@@ -182,4 +183,7 @@ proves reachable text-cell topology and parent-edge agreement.
 preserving hash/cell/array counts and matching direct alias reads and destruction
 orders. `docs/WRITABLE-ALIASES.md` adds writes and independent copied values,
 preserving the captured local target across replacement and copy reinstallation.
-The general mixed task-view heap remains an open integration.
+`docs/VIEW-LIFETIME.md` adds a bounded shared arena with separate task-relative
+views, exact child-holder counts and actual final-releaser observations. The
+dynamic parent-edge/mixed-view heap, admission policy and native storage costs
+remain open integrations.

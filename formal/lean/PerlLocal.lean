@@ -70,3 +70,6 @@ import PerlLocal.AliasedParentExamples
 import PerlLocal.TargetCopies
 import PerlLocal.CapturedWrites
 import PerlLocal.CapturedWriteExamples
+import PerlLocal.TextArena
+import PerlLocal.ViewLifetime
+import PerlLocal.ViewLifetimeExamples

@@ -212,6 +212,23 @@ Finite extended programs preserve hash/cell/target ownership and target liveness
 the actual saved copy, sole-owner self-assignment and immediate write-triggered
 destruction. Destructor callbacks still read only their own selected element;
 do not infer arbitrary callback access to the newly published bar/weak state.
-Replacement objects remain retained. Mixed task views and general object graphs
-remain unjoined. See WRITABLE-ALIASES, BAR-CELL-ALIASES and PARENT-RELEASE.
+TextArena/ViewLifetime now join admitted task-relative ARRAY views to one shared
+text arena, cell-holder table, target counter and weak registry. Explicit incoming
+strong values and frames own the target; each present shape contributes children
+once. Do not sum two task reads of one shared owning cell as two value owners.
+Finite schedules preserve all caches, cell occupancy, view presence and global
+liveness. Nonfinal retirement detaches one view; final release reads the actual
+last releaser's restored view before detachment. D(A)/D(B) is a proposed async
+policy, not ordinary Perl evidence. 146 compares the single-view element alias.
+Global-last frame exit is a durable control, not only last incoming-value drop.
+Selection changes only the selector. Task.empty checks two list heads; root and
+owner folds are initialization/proof work. Retirement performs one release per
+position, with additional list/key/history costs, not a whole-operation linear
+bound. Admit initial views explicitly; there is no re-admission or stale base
+fallback. Dropping a view discards its edits; weak-only reacquisition needs a
+policy. Generic admission validation, cheap startup/fork and compressed shared
+view-node ownership remain unproved. Dynamic parent edges and the mixed tagged
+stack are not yet lifted into this layer. See VIEW-LIFETIME and prior chapters.
+Use constructive Fin equality in proof inventories; Std ordering packages can
+silently introduce Classical.choice, which the strict audit rejects.
 Keep these boundaries visible in reports.

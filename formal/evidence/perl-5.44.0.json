@@ -342,6 +342,13 @@
          "source" : "145-sole-owner-bar-overwrite.pl",
          "stderr_base64" : "",
          "stdout_base64" : "c29sZS13cml0ZSBiZWZvcmU9b2xkIEQob2xkKSBwb3N0PW5ldy9nb25lIGZpbmFsPWdvbmUvbmV3CnNvbGUtdW5kZWYgYmVmb3JlPW9sZCBEKG9sZCkgcG9zdD11bmRlZi9nb25lIGZpbmFsPWdvbmUvbmV3CnNvbGUtdGV4dCBiZWZvcmU9b2xkIEQob2xkKSBwb3N0PWxhYmVsL2dvbmUgZmluYWw9Z29uZS9uZXcK"
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "227b61bab83cc57303cf59fa737e6c5dc24c0878f9b2ab82255368fe6e5c1fe7",
+         "source" : "146-array-view-element-alias-lifetime.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "aW5zaWRlPXRlbXAvb2xkIHJlc3RvcmVkPW9sZCBEKG9sZCkgYWZ0ZXI9Z29uZS9vbGQgZG9uZQo="
       }
    ],
    "format" : 1,

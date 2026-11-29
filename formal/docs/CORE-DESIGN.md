@@ -261,6 +261,36 @@ The finite extended proof preserves all three ownership levels and target
 topology/liveness. Weak RHS copying consults current liveness, and non-target
 registers may survive the tracked array's death. Only a tracked ARRAY, retained
 replacement ARRAY and plain values are admitted by public writes/copies.
-Next compose these rules with task-private views and broader child inventories;
-the current callback only reads its own selected array element. See
+The current callback only reads its own selected array element. See
 WRITABLE-ALIASES and BAR-CELL-ALIASES for comparisons and exclusions.
+
+TextArena/ViewLifetime now join admitted task-relative array views to one
+shared text-cell heap, cell-holder table, object counter and weak registry.
+Explicit strong incoming values and local frames own the array; each active
+view contributes its selected child positions once. Extra incoming copies
+within that view do not duplicate its child inventory. Peer scalar-cell writes
+remain shared, while local bindings and explicit structural rebindings choose
+private cells. Saved frames retain identities and observe peer writes to them.
+
+Retiring the first task's view drops only its actual children, preserving
+every payload still held by another view, frame or escaped alias. Final global
+release observes the last releaser's restored view before weak expiry and
+detachment. A/B views with different selected values distinguish D(A) from D(B)
+when release order reverses. This is a proposed async finalizer policy; 146
+separately checks ordinary single-task array/element-alias lifetime. A frame
+can be the last global owner and must restore before that destruction too.
+
+Selector switching changes one selector without attaching, retiring or replaying
+views. Initialization and retirement have separate costs; one release per child
+position does not imply a linear whole-operation bound with list storage.
+Compressed persistent view-node sharing needs an ownership refinement before
+it can replace that work. Physical backing counts are not logical Perl owners.
+
+Admission remains a design boundary. The current model starts with independent
+strong value copies and does not re-admit a retired view or reconstruct it from
+a stale base on weak access. If later access must recover earlier structural
+edits, retain an explicit non-owning task/object association or define another
+admission policy, with its child-retention/cycle costs. Shared parent-cell
+values must be counted once globally, not once per task reading them. Joining
+those dynamic edges and mixed tagged frames to this view layer, plus native
+maps and incremental teardown, remains work. See VIEW-LIFETIME.
