@@ -218,14 +218,19 @@ theorem rescuing_an_actual_argument_cell_preserves_exact_ownership (cfg : Config
     rw [sameOwners]; exact valid.live
 
 
-theorem observing_the_actual_argument_adds_no_ownership (cfg : Config)
-    (runtime after : Runtime size) (valid : Ownership cfg runtime)
-    (completed : observeArgument runtime = some after) : Ownership cfg after := by
+theorem framed_observing_the_actual_argument_adds_no_ownership (cfg : Config) (retained : List Nat)
+    (runtime after : Runtime size) (valid : FramedOwnership cfg retained runtime)
+    (completed : observeArgument runtime = some after) : FramedOwnership cfg retained after := by
   unfold observeArgument at completed
   simp only [Bind.bind, Option.bind_eq_some_iff] at completed
   rcases completed with ⟨cell, _, value, _, same⟩
   cases same
   exact ⟨valid.counted, valid.occupied, valid.objects, valid.live, valid.canonical⟩
+
+theorem observing_the_actual_argument_adds_no_ownership (cfg : Config)
+    (runtime after : Runtime size) (valid : Ownership cfg runtime)
+    (completed : observeArgument runtime = some after) : Ownership cfg after :=
+  framed_observing_the_actual_argument_adds_no_ownership cfg [] runtime after valid completed
 
 /-- The shared text-allocation kernel, independent of which actual binding or
 argument operation publishes the fresh holder. Root lists are proof projections. -/

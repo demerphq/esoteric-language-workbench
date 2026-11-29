@@ -597,9 +597,14 @@ theorem selected_instruction_is_inside_the_code (code : List Instruction) (index
       | zero => exact Nat.zero_lt_succ _
       | succ index => exact Nat.succ_lt_succ (ih index loaded)
 
-theorem actual_callback_body_tick_preserves_the_public_boundary (cfg : Config)
-    (cursor after : Cursor size) (valid : WellFormed cfg cursor) (body : after.done = false)
-    (completed : tick cfg cursor = some after) : WellFormed cfg after := by
+theorem actual_framed_callback_body_tick_preserves_the_public_boundary (cfg : Config) (retained : List Nat)
+    (cursor after : Cursor size) (valid : FramedWellFormed cfg retained cursor) (body : after.done = false)
+    (operation : ∀ instruction runtime,
+      ArrayLocal.getAt cursor.code cursor.next = some instruction → instruction.isFinish = false →
+      execute cfg instruction cursor.runtime = some runtime →
+      FramedOwnership cfg retained runtime ∧ Context cursor.runtime runtime ∧
+        ReadonlySupport cursor.runtime runtime ∧ Domain cfg runtime)
+    (completed : tick cfg cursor = some after) : FramedWellFormed cfg retained after := by
   unfold tick at completed
   split at completed
   · cases completed
@@ -612,12 +617,9 @@ theorem actual_callback_body_tick_preserves_the_public_boundary (cfg : Config)
       cases same
       change instruction.isFinish = false at body
       have activeFlag : cursor.runtime.active.isSome = true := by rw [active]; rfl
-      have ownership := MixedLifetimeCallbackPreservation.every_supported_body_instruction_preserves_accounted_ownership cfg instruction
-        cursor.runtime runtime valid.ownership activeFlag body executed
-      have native := every_supported_body_instruction_preserves_context_and_domain cfg instruction cursor.runtime runtime
-        valid.ownership valid.domain activeFlag body executed
+      obtain ⟨ownership,native⟩ := operation instruction runtime loaded body executed
       let marked : Runtime size := { runtime with awaitingStart := false }
-      have markedOwnership : Ownership cfg marked :=
+      have markedOwnership : FramedOwnership cfg retained marked :=
         ⟨ownership.counted,ownership.occupied,ownership.objects,ownership.live,ownership.canonical⟩
       have context : Context cursor.runtime marked :=
         ⟨native.1.active,native.1.invocation,native.1.readonly,native.1.waiting,native.1.nextTicket,native.1.dispatched,
@@ -625,7 +627,7 @@ theorem actual_callback_body_tick_preserves_the_public_boundary (cfg : Config)
       have domain : Domain cfg marked :=
         ⟨native.2.2.admitted,native.2.2.children,native.2.2.separated,native.2.2.readonlyBounded⟩
       refine ⟨markedOwnership, domain, unchanged_context_preserves_native_view_alignment cfg cursor.runtime marked context valid.native,
-        retained_body_context_preserves_ticket_alignment cfg cursor.runtime marked context markedOwnership native.2.1 activeFlag valid.alignment,
+        framed_retained_body_context_preserves_ticket_alignment cfg retained cursor.runtime marked context markedOwnership native.2.1 activeFlag valid.alignment,
         ?_, ?_, ?_, ?_, rfl⟩
       · intro identity member
         rw [context.dispatched] at member
@@ -640,6 +642,17 @@ theorem actual_callback_body_tick_preserves_the_public_boundary (cfg : Config)
         rw [body]
         exact ⟨ticket,context.active.trans active,matchesTicket.1,matchesTicket.2.1⟩
     · cases completed
+
+theorem actual_callback_body_tick_preserves_the_public_boundary (cfg : Config)
+    (cursor after : Cursor size) (valid : WellFormed cfg cursor) (body : after.done = false)
+    (completed : tick cfg cursor = some after) : WellFormed cfg after := by
+  apply actual_framed_callback_body_tick_preserves_the_public_boundary cfg [] cursor after valid body _ completed
+  intro instruction runtime _loaded body executed
+  have active := successful_tick_has_an_active_input cfg cursor after completed
+  exact ⟨MixedLifetimeCallbackPreservation.every_supported_body_instruction_preserves_accounted_ownership cfg instruction
+      cursor.runtime runtime valid.ownership active body executed,
+    every_supported_body_instruction_preserves_context_and_domain cfg instruction cursor.runtime runtime
+      valid.ownership valid.domain active body executed⟩
 
 
 theorem every_successful_body_schedule_preserves_the_public_boundary (cfg : Config)

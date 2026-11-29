@@ -57,6 +57,7 @@ def start (runtime : Runtime size) (code : List Instruction) : Option (Cursor si
 def pause (cursor : Cursor size) : Cursor size := { cursor with paused := true }
 def resume (cursor : Cursor size) : Cursor size := { cursor with paused := false }
 
+
 def tick (cfg : Config) (cursor : Cursor size) : Option (Cursor size) := do
   if cursor.runtime.awaitingStart ∨ cursor.paused ∨ cursor.done then none else
     let ticket ← cursor.runtime.active
@@ -67,6 +68,16 @@ def tick (cfg : Config) (cursor : Cursor size) : Option (Cursor size) := do
         runtime := { runtime with awaitingStart := false }
         next := cursor.next + 1, done := instruction.isFinish }
     else none
+
+theorem successful_tick_has_an_active_input (cfg : Config) (cursor after : Cursor size)
+    (completed : tick cfg cursor = some after) : cursor.runtime.active.isSome = true := by
+  unfold tick at completed
+  split at completed
+  · cases completed
+  · simp only [Bind.bind,Option.bind_eq_some_iff] at completed
+    obtain ⟨ticket,active,_rest⟩ := completed
+    rw [active]
+    rfl
 
 inductive Command where
   | tick | pause | resume
@@ -165,8 +176,8 @@ structure NativeAlignment (cfg : Config) (runtime : Runtime size) : Prop where
         (runtime.memory.tasks who).arrayDepth = 0 ∧ (runtime.memory.tasks who).view = some pending.cells
       else (runtime.memory.tasks who).view.isSome = decide (0 < (runtime.memory.tasks who).arrayDepth)
 
-structure WellFormed (cfg : Config) (cursor : Cursor size) : Prop where
-  ownership : Ownership cfg cursor.runtime
+structure FramedWellFormed (cfg : Config) (retained : List Nat) (cursor : Cursor size) : Prop where
+  ownership : FramedOwnership cfg retained cursor.runtime
   domain : MixedLifetimeCallbackDomain.Domain cfg cursor.runtime
   native : NativeAlignment cfg cursor.runtime
   alignment : Aligned cfg cursor.runtime
@@ -177,25 +188,40 @@ structure WellFormed (cfg : Config) (cursor : Cursor size) : Prop where
     ∃ ticket, cursor.runtime.active = some ticket ∧ ticket.identity = cursor.ticket ∧ ticket.task = cursor.task
   registered : cursor.runtime.awaitingStart = false
 
+/-- Ordinary callback entry is the specialization with no external retained
+holders. The same phase/history contract also applies to framed cleanup. -/
+abbrev WellFormed (cfg : Config) (cursor : Cursor size) : Prop :=
+  FramedWellFormed cfg [] cursor
+
+theorem scheduler_pause_preserves_framed_callback_boundary (cfg : Config) (retained : List Nat)
+    (cursor : Cursor size) (valid : FramedWellFormed cfg retained cursor) :
+    FramedWellFormed cfg retained (pause cursor) :=
+  ⟨valid.ownership, valid.domain, valid.native, valid.alignment, valid.history, valid.publication, valid.position, valid.phase, valid.registered⟩
+
+theorem scheduler_resume_preserves_framed_callback_boundary (cfg : Config) (retained : List Nat)
+    (cursor : Cursor size) (valid : FramedWellFormed cfg retained cursor) :
+    FramedWellFormed cfg retained (resume cursor) :=
+  ⟨valid.ownership, valid.domain, valid.native, valid.alignment, valid.history, valid.publication, valid.position, valid.phase, valid.registered⟩
+
 theorem scheduler_pause_preserves_callback_boundary (cfg : Config) (cursor : Cursor size)
     (valid : WellFormed cfg cursor) : WellFormed cfg (pause cursor) :=
-  ⟨valid.ownership, valid.domain, valid.native, valid.alignment, valid.history, valid.publication, valid.position, valid.phase, valid.registered⟩
+  scheduler_pause_preserves_framed_callback_boundary cfg [] cursor valid
 
 theorem scheduler_resume_preserves_callback_boundary (cfg : Config) (cursor : Cursor size)
     (valid : WellFormed cfg cursor) : WellFormed cfg (resume cursor) :=
-  ⟨valid.ownership, valid.domain, valid.native, valid.alignment, valid.history, valid.publication, valid.position, valid.phase, valid.registered⟩
+  scheduler_resume_preserves_framed_callback_boundary cfg [] cursor valid
 
 theorem completed_callbacks_cannot_execute_again (cfg : Config) (cursor : Cursor size)
     (done : cursor.done = true) : tick cfg cursor = none := by
   simp only [tick, done, or_true, ↓reduceIte]
 
-theorem actual_start_establishes_the_public_callback_boundary (cfg : Config)
+theorem actual_start_establishes_the_framed_callback_boundary (cfg : Config) (retained : List Nat)
     (runtime : Runtime size) (code : List Instruction) (cursor : Cursor size)
-    (ownership : Ownership cfg runtime) (aligned : Aligned cfg runtime) (history : FreshHistory runtime)
+    (ownership : FramedOwnership cfg retained runtime) (aligned : Aligned cfg runtime) (history : FreshHistory runtime)
     (publication : PublishedHistory runtime)
     (domain : MixedLifetimeCallbackDomain.Domain cfg runtime)
     (native : NativeAlignment cfg runtime)
-    (completed : start runtime code = some cursor) : WellFormed cfg cursor := by
+    (completed : start runtime code = some cursor) : FramedWellFormed cfg retained cursor := by
   unfold start at completed
   split at completed
   · simp only [Bind.bind, Option.bind_eq_some_iff] at completed
@@ -208,6 +234,16 @@ theorem actual_start_establishes_the_public_callback_boundary (cfg : Config)
         aligned, history, publication, Nat.zero_le _, ⟨ticket, active, rfl, rfl⟩, rfl⟩
     · cases completed
   · cases completed
+
+theorem actual_start_establishes_the_public_callback_boundary (cfg : Config)
+    (runtime : Runtime size) (code : List Instruction) (cursor : Cursor size)
+    (ownership : Ownership cfg runtime) (aligned : Aligned cfg runtime) (history : FreshHistory runtime)
+    (publication : PublishedHistory runtime)
+    (domain : MixedLifetimeCallbackDomain.Domain cfg runtime)
+    (native : NativeAlignment cfg runtime)
+    (completed : start runtime code = some cursor) : WellFormed cfg cursor :=
+  actual_start_establishes_the_framed_callback_boundary cfg [] runtime code cursor
+    ownership aligned history publication domain native completed
 
 theorem executing_callback_cannot_start_another_cursor (cfg : Config)
     (cursor : Cursor size) (code : List Instruction) (valid : WellFormed cfg cursor) :

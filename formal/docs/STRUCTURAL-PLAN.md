@@ -276,6 +276,29 @@ scalar. This is a freshness theorem about owners; weak observers remain subject
 to their separate allocated-ID bound and may point at tombstones. Domain,
 observer-bound and phase preservation still belong to the reachable invariant.
 
+## One callback phase contract with retained structural roots
+
+`FramedWellFormed` now carries the existing ownership, domain, native alignment,
+ticket/retirement alignment, history, instruction-position and registration
+contract with an explicit retained-root projection. Ordinary `WellFormed` is
+its empty-root specialization. Real registration, pause and resume preserve this
+contract; no second callback phase definition or mutable root ledger is added.
+
+The generic body-tick proof derives cursor metadata from the actual selected
+instruction and its ownership/context/readonly/domain postconditions. Existing
+ordinary body proofs use its empty specialization. The structural chapter
+discharges those postconditions for actual observe and argument-clear operations,
+using shared raw-root kernels rather than fabricated parent frames. Consequently,
+successful nonfinish ticks of `[observe, clear, finish]` preserve the full framed
+callback boundary with every queued outer scalar still retained.
+
+This assumes an established input callback boundary. Establishing it generically
+from an admitted ready dequeue and recovering ready state through finish remain
+open. The eventual structural invariant must also carry registered code equality,
+outer layout/observer bounds and the no-private continuation condition. It must
+retain A's actual captured identity: layout currently separates it from B and
+checks frame targets, but does not assert equality to `cfg.outer`.
+
 ## Clear ordering and callback-visible shape remain distinct
 
 Review found a source-visible release-order distinction and corrected the

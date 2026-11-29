@@ -537,3 +537,11 @@ proved by callers. Fresh arena ID absent from all structural/native owning roots
 including frames/queues. Nonowning observers still require allocated-ID bound,
 not occupancy. Next Domain/layout/ready-running phase + callback transport;
 source coverage and totality have not broadened.
+FramedWellFormed is now the single callback phase/history/capability contract;
+old WellFormed is retained=[] specialization. Actual start/pause/resume generic;
+body tick derives phase from selected operation postconditions. Structural
+observe/clear default-code body now preserves full framed boundary; no fake
+Parent records. Input boundary is assumed, not yet derived from generic dequeue.
+Next admitted ready→entry and no-private finish→ready, carry code=cfg.callback,
+Layout in both modes, allocated observer bounds and actual captured A identity.
+Layout alone does not imply A=cfg.outer. Current strict1641/357/64/48 passes.
