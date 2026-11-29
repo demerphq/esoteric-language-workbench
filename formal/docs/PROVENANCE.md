@@ -142,3 +142,12 @@ and exact streams are recorded; the 43-observation inventory has 30 model
 comparisons. Shared-task examples are Lean-only constructions, and typed
 payload handles are admitted inputs rather than a modeled allocator. No
 interpreter implementation was consulted.
+
+Probe 147 is independently authored pure Perl using builtin::weaken. A helper
+returns a scalar alias to avoid an extra lexical holder during final teardown.
+The source tests independent array copying, localization through that copy,
+reads through two parent-cell aliases and every release interval. The Lean
+shared-parent executor independently renders selected-view reads and actual
+event deltas. All 51 live observations and 39 executable comparisons pass.
+Divergent async parent/task finalizer views are model policies without a Perl
+async oracle. No interpreter implementation internals were consulted.

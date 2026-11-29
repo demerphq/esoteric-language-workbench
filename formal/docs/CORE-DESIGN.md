@@ -299,3 +299,23 @@ task reading them. Joining
 those dynamic edges and mixed tagged frames to this view layer, plus native
 maps and incremental teardown, remains work. Admission is an atomic authorized
 input, not a checked native weak-upgrade or actor permission protocol. See VIEW-LIFETIME and VIEW-ADMISSION.
+
+SharedParentView now makes one shared parent's strong value an explicit owner
+context, separate from real task contexts and scalar-holder multiplicity. This
+is a reuse of the proof kernel, not a scheduler task per scalar. The actual
+singleton payload supplies the referent identity; reads then use the caller's
+active view. Inactive access needs explicit admission; active copies preserve
+frame-only local state. A loaded identity is borrowed only for that atomic
+read/copy, with no escaping or suspended uncounted reference.
+
+The final scalar holder removes its stored strong value and source child
+inventory. Real task copies can keep their private views alive; the reverse
+order makes the scalar source view the final destructor's own-element context.
+The executing caller is restored afterward. Indexed holder-register release allows independent peer teardown, with a
+checked prefix/suffix preservation law. Current list indices can shift and
+removal traverses the prefix; efficient native register lookup remains open.
+One source inventory per cell here
+is a bounded construction, not a general ownership rule for arbitrary shared
+object graphs. The source inventory has real child costs. Writable replacement,
+parent-hash teardown, object-valued children and mixed tagged frames still need
+composition. See SHARED-PARENT-VIEW and probe 147.

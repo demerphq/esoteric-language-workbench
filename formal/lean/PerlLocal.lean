@@ -75,3 +75,6 @@ import PerlLocal.ViewLifetime
 import PerlLocal.ViewLifetimeExamples
 import PerlLocal.ViewAdmission
 import PerlLocal.ViewAdmissionExamples
+import PerlLocal.ViewFraming
+import PerlLocal.SharedParentView
+import PerlLocal.SharedParentViewExamples

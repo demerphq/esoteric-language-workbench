@@ -225,17 +225,38 @@ Selection changes only the selector. Task.empty checks two list heads; root and
 owner folds are initialization/proof work. Retirement performs one release per
 position, with additional list/key/history costs, not a whole-operation linear
 bound. ViewAdmission extends initial views with explicit authorized fresh
-admission
-from an actual strong donor slot and unlocalized shape. Weak fresh admission
+admission from an actual strong donor slot and unlocalized shape. Weak fresh admission
 also needs that donor; active weak upgrade needs no existing value slot and
 keeps frame-only local state. The observer is shared fixture input, not a proved
 recipient-held register. Re-admission discards prior edits, retains recipient
 captures and never reconstructs a stale base. Exact attachment inventories,
 success and finite-schedule preservation are checked. Cross-task permission,
 native atomic weak upgrade, cheap startup/fork and compressed shared view-node
-ownership remain unproved. Dynamic parent edges and the mixed tagged
-stack are not yet lifted into this layer. See VIEW-LIFETIME, VIEW-ADMISSION
+ownership remain unproved. The fixed strong parent-cell bridge is described
+below; writable parent edges and the mixed tagged stack remain unjoined. See VIEW-LIFETIME, VIEW-ADMISSION
 and prior chapters.
 Use constructive Fin equality in proof inventories; Std ordering packages can
 silently introduce Classical.choice, which the strict audit rejects.
 Keep these boundaries visible in reports.
+
+SharedParentView joins one fixed strong scalar slot to the shared task-view
+layer. Context zero is that actual occupied value plus its source inventory,
+not an extra strong alias or user task; positive contexts are real tasks.
+Reader aliases count only cell holders, independent copies add object owners.
+Parent load supplies identity; dereference MUST select the caller's active
+view, including locals established through another reference. Inactive reads
+are unsupported until admission. The identity borrow cannot escape or suspend.
+Active parent copy preserves frame-only private views. Final scalar detachment
+releases its one actual value and source children; final task release observes
+its private restored view. Source-view finalization is an explicit own-element
+policy, distinct from the real caller restored before return; no ambient
+callback-local theorem follows. Probe 147 compares sequential parent aliases.
+ViewFraming derives unselected-context protection from actual commands; do not
+add runtime whole-source comparisons. One per-cell source inventory is bounded
+and has real child roots, not a general arbitrary-graph ownership design.
+Writable parent contents/hash teardown, mixed tagged frames, object children,
+native maps and parallel protocols remain open. Indexed parent-cell holder
+release supports independent task release order; removeAlias proves actual
+loaded ownership and exact prefix/suffix preservation. List indices shift and
+removal traverses its prefix; do not claim stable IDs or constant-time release.
+See SHARED-PARENT-VIEW.

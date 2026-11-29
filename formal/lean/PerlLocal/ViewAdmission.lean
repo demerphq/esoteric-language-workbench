@@ -226,14 +226,52 @@ theorem installation_has_exact_inventory_delta {size : Nat} (cfg : Config)
   · intro peer different
     simp only [install, setTask, ite_eq_right different]
 
+/-- Acquire one independent strong value in an already active view. The caller
+must establish a real live source; this helper does not supply that authority. -/
+def acquireActive {size : Nat} (cfg : Config) (state : State size) : State size :=
+  { setTask state state.selected
+      { state.tasks state.selected with values := .strong cfg.target :: (state.tasks state.selected).values } with
+    targetCounter := OwnershipCounters.acquire TargetLifetime.encoding state.targetCounter () }
+
+theorem acquiring_active_value_preserves_ownership {size : Nat} (cfg : Config)
+    (state : State size) (valid : Valid cfg state)
+    (live : state.registry cfg.target = true)
+    (active : (state.tasks state.selected).shape.isSome = true) : Valid cfg (acquireActive cfg state) := by
+  let next : ViewLifetime.Task := { state.tasks state.selected with
+    values := .strong cfg.target :: (state.tasks state.selected).values }
+  let result : State size := { setTask state state.selected next with
+    targetCounter := OwnershipCounters.acquire TargetLifetime.encoding state.targetCounter () }
+  have balance := task_update_object_balance state state.selected next
+  change objectOwners result + (state.tasks state.selected).owners = objectOwners state + next.owners at balance
+  have delta : objectOwners result = objectOwners state + 1 := by
+    simp only [next, ViewLifetime.Task.owners, List.length_cons] at balance
+    omega
+  refine ⟨⟨valid.arena, ?_⟩, ?_⟩
+  · intro cell
+    change TextArena.count cfg.keys state.arena cell = holderCount (setTask state state.selected next) cell
+    rw [values_update_keeps_child_inventory]
+    exact valid.cells cell
+  · apply core_after_task_update cfg state result state.selected next valid.toCoreValid rfl _ _ _ _
+    · change OwnershipCounters.get TargetLifetime.encoding
+        (OwnershipCounters.acquire TargetLifetime.encoding state.targetCounter ()) () = _
+      rw [OwnershipCounters.acquiring_updates_exactly_one_count, valid.objects, delta]
+      rfl
+    · change (state.tasks state.selected).shape.isSome = decide (0 < next.owners)
+      have positive : 0 < next.owners := by simp only [next, ViewLifetime.Task.owners, List.length_cons]; omega
+      exact active.trans (decide_eq_true positive).symm
+    · intro item member
+      simp only [next, List.mem_cons] at member
+      cases member with
+      | inl same => exact same
+      | inr member => exact valid.incoming state.selected item member
+    · change state.registry cfg.target = decide (0 < objectOwners result)
+      exact live.trans (decide_eq_true (by rw [delta]; omega)).symm
+
 /-- Upgrade the explicit shared fixture observer without replacing an active
 view. A frame-only owner need not have a strong value register to copy. -/
 def upgradeActive {size : Nat} (cfg : Config) (state : State size) : Option (State size) :=
   if state.observer = cfg.target ∧ state.registry state.observer = true ∧
-      (state.tasks state.selected).shape.isSome = true then
-    some { setTask state state.selected
-      { state.tasks state.selected with values := .strong cfg.target :: (state.tasks state.selected).values } with
-      targetCounter := OwnershipCounters.acquire TargetLifetime.encoding state.targetCounter () }
+      (state.tasks state.selected).shape.isSome = true then some (acquireActive cfg state)
   else none
 
 theorem active_weak_upgrade_preserves_ownership {size : Nat} (cfg : Config)
@@ -241,41 +279,12 @@ theorem active_weak_upgrade_preserves_ownership {size : Nat} (cfg : Config)
     (completed : upgradeActive cfg state = some after) : Valid cfg after := by
   unfold upgradeActive at completed
   split at completed
-  next allowed =>
+  · rename_i allowed
     rcases allowed with ⟨handle, live, active⟩
     cases completed
-    let next : ViewLifetime.Task := { state.tasks state.selected with
-      values := .strong cfg.target :: (state.tasks state.selected).values }
-    let result : State size := { setTask state state.selected next with
-      targetCounter := OwnershipCounters.acquire TargetLifetime.encoding state.targetCounter () }
-    have balance := task_update_object_balance state state.selected next
-    change objectOwners result + (state.tasks state.selected).owners = objectOwners state + next.owners at balance
-    have delta : objectOwners result = objectOwners state + 1 := by
-      simp only [next, ViewLifetime.Task.owners, List.length_cons] at balance
-      omega
-    refine ⟨⟨valid.arena, ?_⟩, ?_⟩
-    · intro cell
-      change TextArena.count cfg.keys state.arena cell = holderCount (setTask state state.selected next) cell
-      rw [values_update_keeps_child_inventory]
-      exact valid.cells cell
-    · apply core_after_task_update cfg state result state.selected next valid.toCoreValid rfl _ _ _ _
-      · change OwnershipCounters.get TargetLifetime.encoding
-          (OwnershipCounters.acquire TargetLifetime.encoding state.targetCounter ()) () = _
-        rw [OwnershipCounters.acquiring_updates_exactly_one_count, valid.objects, delta]
-        rfl
-      · change (state.tasks state.selected).shape.isSome = decide (0 < next.owners)
-        have positive : 0 < next.owners := by simp only [next, ViewLifetime.Task.owners, List.length_cons]; omega
-        exact active.trans (decide_eq_true positive).symm
-      · intro item member
-        simp only [next, List.mem_cons] at member
-        cases member with
-        | inl same => exact same
-        | inr member => exact valid.incoming state.selected item member
-      · change state.registry cfg.target = decide (0 < objectOwners result)
-        rw [handle] at live
-        exact live.trans (decide_eq_true (by rw [delta]; omega)).symm
-  next rejected => cases completed
-
+    rw [handle] at live
+    exact acquiring_active_value_preserves_ownership cfg state valid live active
+  · cases completed
 
 theorem weak_authorized_admission_succeeds {size : Nat} (cfg : Config) (state : State size)
     (donor : Fin size) (slot : Nat) (shape : List Nat)
@@ -300,7 +309,7 @@ theorem active_upgrade_keeps_entire_arena_and_view {size : Nat} (cfg : Config)
   unfold upgradeActive at completed
   split at completed
   · cases completed
-    simp only [setTask, ↓reduceIte, and_self]
+    simp only [acquireActive, setTask, ↓reduceIte, and_self]
   · cases completed
 
 

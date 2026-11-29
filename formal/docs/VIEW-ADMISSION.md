@@ -112,3 +112,8 @@ object-valued children and mixed tagged cleanup to admission remains the next
 integration obligation. General destructors, cycles, callbacks, incremental
 cleanup, native parallel races and efficient native maps remain outside the
 proved model.
+
+The successor SharedParentView now joins one fixed strong scalar slot to this
+layer. It distinguishes reader cell handles from actual independent copies and
+preserves caller-relative local access. See SHARED-PARENT-VIEW; writable parent
+contents, hash teardown and mixed object graphs remain separate obligations.

@@ -349,6 +349,13 @@
          "source" : "146-array-view-element-alias-lifetime.pl",
          "stderr_base64" : "",
          "stdout_base64" : "aW5zaWRlPXRlbXAvb2xkIHJlc3RvcmVkPW9sZCBEKG9sZCkgYWZ0ZXI9Z29uZS9vbGQgZG9uZQo="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "ff0c1445adcfefb18d4b92454e120415173d305cd85230e76380efcf022d278b",
+         "source" : "147-shared-parent-cell-and-local-view.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "aW5zaWRlPXRlbXAvdGVtcC90ZW1wIHJlc3RvcmVkPW9sZCBmaXJzdD1saXZlIGNvcGllZD1saXZlIEQob2xkKSBkb25lPWdvbmUK"
       }
    ],
    "format" : 1,

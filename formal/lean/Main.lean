@@ -22,6 +22,7 @@ import PerlLocal.ParentReleaseExamples
 import PerlLocal.AliasedParentExamples
 import PerlLocal.CapturedWriteExamples
 import PerlLocal.ViewLifetimeExamples
+import PerlLocal.SharedParentViewExamples
 
 open PerlLocal PerlLocal.Examples
 
@@ -149,3 +150,5 @@ def main : IO Unit := do
   IO.print CapturedWriteExamples.observations145
   IO.print "146-array-view-element-alias-lifetime.pl\n"
   IO.print ViewLifetimeExamples.observations146
+  IO.print "147-shared-parent-cell-and-local-view.pl\n"
+  IO.print SharedParentViewExamples.observations147

@@ -11,29 +11,33 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 1097 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 1133 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 224 build jobs,
-50 live mainline Perl 5.44.0 probes and thirty-eight executable model comparisons.
+are used. `make formal-test formal-oracle formal-review` passes: 234 build jobs,
+51 live mainline Perl 5.44.0 probes and thirty-nine executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
-Astra-high accepted the bounded dynamic-admission milestone: authorized fresh
-views, exact attachment inventories and frame-only active weak upgrade. Her
+Astra-high accepted the shared-parent bridge and independently reproduced
+probe 147. Her cross-task release-order concern is resolved by indexed removal
+with exact prefix/suffix preservation and a nonhead peer-release execution.
+List indices still shift and removal traverses its prefix. She also accepted
+the bounded dynamic-admission milestone: authorized fresh views, exact attachment inventories and frame-only active weak upgrade. Her
 independent mismatch guard recommendation is now a generic theorem even when
 the unrelated handle is live. She also accepted the shared-view milestone and
-independently
-reproduced 146. Her requested global-last frame control now verifies that B's
+independently reproduced 146. Her requested global-last frame control now verifies that B's
 leave restores `peer` before D(peer), weak expiry and final cleanup. Reversing
 release order for divergent views yields actual D(A)/D(B), a proposed async
 policy. She previously approved writable copied values, escaped cells, parent
 cascades and mixed-view components. Probe 140/141 compare unblessed snapshots;
-139 and 142-146 also compare visible array destruction.
+139 and 142-147 also compare visible array destruction.
 The destructor model reads its own selected element only; arbitrary callback
 access to the newly published bar or weak state is not proved. Weak retirement
 and array-child detachment remain one atomic result without a relative
 observable-order law. Source probes use builtin::weaken and actual stored
-captured/weak/copied/path identities. Dynamic parent-to-view admission and the
-general mixed task-view graph remain open.
+captured/weak/copied/path identities. SharedParentView now joins one stored
+strong parent value to real task views without counting reader aliases as
+array owners. Parent-alias dereference uses the caller's active view. The
+writable parent/hash cascade and general mixed task-view graph remain open.
 The earlier scalar/view models remain reference components.
 No development work was delegated.
 Aggregate-view and general callback ownership composition remain open.
@@ -297,7 +301,14 @@ inputs are assumed, not a proved actor permission or native weak-upgrade protoco
 This is not an end-to-end lift of CapturedWrites or shared parent-cell roots.
 General mixed views and object graphs remain unjoined. See MIXED-OWNERS,
 TARGET-LIFETIME, PARENT-RELEASE, BAR-CELL-ALIASES, WRITABLE-ALIASES and
-VIEW-LIFETIME and VIEW-ADMISSION for costs and assumptions.
+VIEW-LIFETIME, VIEW-ADMISSION and SHARED-PARENT-VIEW for costs and assumptions.
+The latter adds one actual occupied parent slot, tagged cell-holder registers,
+active-view reads/copies and indexed final-holder detachment independent of
+peer release order. Generic finite schedules
+preserve cell/view ownership; two readers hold one object owner, while an
+independent copy adds one. Both final-task and final-cell release orders succeed
+with different private/source destructor observations. Probe 147 compares
+sequential parent aliases, copied-value local access and destruction.
 
 ## Costs and contracts
 
@@ -323,13 +334,13 @@ Blocking denotes unsupported model behavior, not a Perl exception promise.
 
 ## Next proof obligations
 
-1. Lift shared parent-cell ownership into the checked dynamic admission layer.
-   A cell's strong value owns its referent once regardless of its task readers;
-   an independent copied value adds a separate owner. Explicit authorized
-   unlocalized-donor admission and fresh re-admission are now checked, including
-   weak reacquisition and active frame-only upgrade. Join the parent/cell/value
-   cascade and mixed tagged frames without copying or duplicating those edges.
-   Generalize beyond text children and one target.
+1. Extend the checked shared-parent/view bridge to writable scalar contents,
+   parent-hash membership/teardown and the mixed tagged restoration stack. The
+   bounded fixed strong parent slot, reader-versus-copy ownership, caller-view
+   dereference and final-cell/task release are checked. Join the earlier
+   CapturedWrites cascade without duplicating actual stored values or importing
+   a source view in place of the caller's local. Generalize beyond text children
+   and one target.
    Refine shared persistent child inventories without confusing backing counts
    with logical owners, and measure/bound startup and retirement separately
    from selector switching. The bounded cascades and shared-view topology are checked.

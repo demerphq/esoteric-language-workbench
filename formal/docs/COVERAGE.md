@@ -51,13 +51,14 @@ sequential behavior.
 | Container lifetime without external strong aliases | 139, 140 | Bounded actual root/hash-bar cascade to frame-only retention, restored-cell destructor observation (139), dedicated text-arena safety and liveness, hash-alias/self-assignment/snapshot controls (140); retained replacements, unaliased bar cell, no general mixed task-view graph join |
 | Escaped parent-entry scalar cell | 141, 142 | Alias-aware successor: hash membership versus occupied cell, captured IDs, exact holder/target/hash counts, direct saved-cell reads, both cleanup orders and duplicate aliases; read-only singleton contents, no general writable/source/task graph join |
 | Writable escaped parent cell and copied referent values | 143-145 | Acquire/publication/release ordering, independent value-copy owners, preserved captured local target, copy-held restoration, reinstallation/self-assignment and immediate sole-owner overwrite destruction; generic finite ownership/liveness laws, retained replacement, no broader graph/callback/native-race refinement |
-| Shared task views and target-owned child inventories | 146 plus Lean two-task constructions | Actual shared text cells, private shape/frame selections, once-per-view child holders, finite-schedule exact counts/occupancy/liveness, order-sensitive selected-view finalization and escaping element cells; explicit initial copies plus authorized fresh admission/weak reacquisition and active frame-only upgrades; no shared parent-edge lift or native storage bound |
+| Shared task views and target-owned child inventories | 146 plus Lean two-task constructions | Actual shared text cells, private shape/frame selections, once-per-view child holders, finite-schedule exact counts/occupancy/liveness, order-sensitive selected-view finalization and escaping element cells; explicit initial copies plus authorized fresh admission/weak reacquisition and active frame-only upgrades; no general parent/mixed graph lift or native storage bound |
+| Shared parent scalar across task views | 147 plus Lean shared-parent constructions | Actual one-value parent storage, cell-holder versus referent-owner separation, caller-relative dereference, active frame-only copy, final-cell/task release and finite-schedule preservation; fixed strong content, no writable/hash/mixed-graph lift |
 | Efficient selector and sparse views | Lean `Switching`, `Views`, `Materialization` | Checked RAM/path bounds and a materialization lower bound; no implementation benchmark |
 
-All 50 committed probes have exact source/executable digests, stdout/stderr
+All 51 committed probes have exact source/executable digests, stdout/stderr
 bytes and status in `evidence/perl-5.44.0.json`. Cases 001-004, 103, 107,
-113-131 and 134-146 have thirty-eight executable Lean observation comparisons;
-that number is deliberately not reported as fifty formalized target classes.
+113-131 and 134-147 have thirty-nine executable Lean observation comparisons;
+that number is deliberately not reported as fifty-one formalized target classes.
 
 ## Scope comes from the language, not an arbitrary list of builtins
 
