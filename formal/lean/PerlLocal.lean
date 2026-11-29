@@ -101,3 +101,4 @@ import PerlLocal.MixedLifetimeCallbackCursor
 import PerlLocal.MixedLifetimeCallbackCursorExamples
 import PerlLocal.MixedLifetimeFinalizationOwnership
 import PerlLocal.MixedLifetimeCallbackPreservation
+import PerlLocal.MixedLifetimeCallbackDomain

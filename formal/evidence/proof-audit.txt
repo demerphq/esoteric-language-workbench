@@ -726,10 +726,15 @@
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackCursor.scheduler_traces_cannot_reinitialize_the_executing_episode' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MixedLifetimeCallbackCursor.completed_public_callback_has_native_ownership_invariants' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MixedLifetimeCallbackCursorExamples.actual_boundaries_align_ticket_invocation_and_pending_private_retirement' depends on axioms: [propext]
 'PerlLocal.MixedLifetimeCallbackCursorExamples.actual_boundaries_have_fresh_automatic_history' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackCursorExamples.actual_histories_publish_unique_active_tickets' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeCallbackCursorExamples.actual_boundaries_preserve_argument_and_child_roles' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeCallbackCursorExamples.actual_private_views_match_their_retirement_in_both_directions' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MixedLifetimeCallbackCursorExamples.observed_programs_enter_the_actual_callback_cursor' depends on axioms: [propext]
 'PerlLocal.MixedLifetimeCallbackCursorExamples.pausing_after_value_rescue_resumes_at_clear_without_another_copy' depends on axioms: [propext]
 'PerlLocal.MixedLifetimeCallbackCursorExamples.pausing_after_local_argument_clear_resumes_at_its_restoration' depends on axioms: [propext]
@@ -744,6 +749,30 @@
 'PerlLocal.MixedLifetimeCallbackCursorExamples.actual_rescue_prefixes_instantiate_universal_callback_ownership' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackCursorExamples.target_ownership_alone_does_not_guarantee_total_callback_return' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackCursorExamples.the_supported_callback_domain_rejects_the_foreign_child_control' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackCursorExamples.lost_retirement_is_rejected_before_native_reentry' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeCallbackCursorExamples.completed_observation_programs_reenter_the_native_ownership_boundary' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackDomain.retained_extended_root_has_an_actual_payload' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackDomain.a_plain_child_is_inside_the_existing_arena' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackDomain.erasure_preserves_the_supported_callback_domain' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackDomain.fresh_scalar_publication_preserves_the_supported_domain' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackDomain.plain_text_assignment_preserves_the_supported_domain' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackDomain.nonzero_occurrence_identifies_a_member' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeCallbackDomain.fresh_occurrence_delta_adds_no_other_capability' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackDomain.bounded_readonly_metadata_cannot_mark_the_next_fresh_cell' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackDomain.actual_callback_entry_preserves_the_supported_domain' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackDomain.actual_local_argument_entry_preserves_the_supported_domain' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackPreservation.active_dispatch_changes_only_the_object_counter' depends on axioms: [propext,
  Quot.sound]

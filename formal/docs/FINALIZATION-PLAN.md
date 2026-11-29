@@ -203,3 +203,38 @@ child as if it were plain text. The next phase must carry admitted payload,
 plain canonical/private/saved-child domain and role separation alongside
 ticket/continuation alignment. General recursive object graphs require a
 wider dispatcher, rather than weakening that domain premise.
+
+## Supported payloads, argument provenance and native reentry
+
+MixedLifetimeCallbackDomain separates target accounting from the supported
+payload/capability domain. Scalar strong references name the tracked target;
+canonical/private/saved-array children have nonstrong payloads. Parent authority
+includes ordinary native parent cells plus invocation, current argument and
+saved argument-local roots, since an argument can become a captured scalar.
+Those roles are disjoint from array children. Read-only IDs stay inside the
+monotone arena, so a fresh local scalar cannot inherit an obsolete future mark.
+
+Generic laws preserve this domain under actual erasure with retained roots,
+fresh admitted publication and plain text assignment. Actual episode entry and
+local argument entry instantiate them. All eighteen observation boundaries
+satisfy the domain, and the foreign-child control is explicitly rejected. These
+laws introduce no operational inventory scan; source operations maintain the
+same counters and identities as before.
+
+Public WellFormed now additionally carries native frame targets, exact array
+depth and a bidirectional view/retirement relation. A task has a view when its
+array depth is positive, or when its specific depth-zero view is retained by
+the actual pending private retirement. The ticket and runtime retirement records
+must agree. Second rescue episodes can have no private view and no retirement.
+Removing both records from the first episode is explicitly rejected: raw return
+would otherwise retire the object while abandoning a depth-zero private view.
+
+A completed public WellFormed cursor projects to all eleven MixedLifetime.Valid
+ownership fields. The three completed observation programs instantiate that
+bridge. This is an ownership projection: Runtime's persistent read-only
+attributes must still guard later guest writes through escaped scalar aliases.
+It is not permission to erase those attributes or bypass the runtime wrappers.
+
+Universal preservation of the stronger payload/role/native alignment through
+all body instructions, normal return totality and generic no-rescue observation
+refinement remain next. A correct target count alone discharges none of them.

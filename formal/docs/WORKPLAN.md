@@ -100,3 +100,10 @@ body instruction, actual tick and successful scheduler prefix ending before
 return preserves Ownership. Next transport full alignment and the admitted/
 plain-child domain, then prove return totality and generic no-rescue refinement.
 The target-only foreign-child counterexample makes the domain premise explicit.
+
+The public callback boundary now includes payload admission, plain children,
+extended argument/capture-role separation, read-only bounds and bidirectional
+native view retirement. Generic entry/local-entry/domain transport and completed
+native ownership projection are checked. The lost-retirement control is rejected.
+Next transport the stronger domain/alignment through arbitrary body prefixes,
+then prove normal return totality and generic no-rescue observation refinement.

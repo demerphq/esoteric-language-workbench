@@ -1,4 +1,5 @@
 import PerlLocal.MixedLifetimeFinalizationLaws
+import PerlLocal.MixedLifetimeCallbackDomain
 
 /-! A public callback instruction cursor. Scheduler pauses retain the next
 instruction and all runtime roots; successful ticks consume one instruction.
@@ -151,8 +152,23 @@ def PublishedHistory (runtime : Runtime size) : Prop :=
     | none => True
     | some ticket => ticket.identity ∈ runtime.dispatched ∧ ticket.identity + 1 = runtime.nextTicket
 
+/-- A depth-zero private view exists exactly when this task's deferred
+retirement owns it. Dropping both records cannot hide an abandoned view. -/
+structure NativeAlignment (cfg : Config) (runtime : Runtime size) : Prop where
+  depths : ∀ who, (runtime.memory.tasks who).arrayDepth = (runtime.memory.tasks who).frameOwners
+  targets : ∀ who frame, frame ∈ (runtime.memory.tasks who).pending → match frame with
+    | .hash _ => True
+    | .array target _ _ => target = cfg.target
+  views : ∀ who, match runtime.waiting with
+    | none => (runtime.memory.tasks who).view.isSome = decide (0 < (runtime.memory.tasks who).arrayDepth)
+    | some pending => if who = pending.task then
+        (runtime.memory.tasks who).arrayDepth = 0 ∧ (runtime.memory.tasks who).view = some pending.cells
+      else (runtime.memory.tasks who).view.isSome = decide (0 < (runtime.memory.tasks who).arrayDepth)
+
 structure WellFormed (cfg : Config) (cursor : Cursor size) : Prop where
   ownership : Ownership cfg cursor.runtime
+  domain : MixedLifetimeCallbackDomain.Domain cfg cursor.runtime
+  native : NativeAlignment cfg cursor.runtime
   alignment : Aligned cfg cursor.runtime
   history : FreshHistory cursor.runtime
   publication : PublishedHistory cursor.runtime
@@ -163,11 +179,11 @@ structure WellFormed (cfg : Config) (cursor : Cursor size) : Prop where
 
 theorem scheduler_pause_preserves_callback_boundary (cfg : Config) (cursor : Cursor size)
     (valid : WellFormed cfg cursor) : WellFormed cfg (pause cursor) :=
-  ⟨valid.ownership, valid.alignment, valid.history, valid.publication, valid.position, valid.phase, valid.registered⟩
+  ⟨valid.ownership, valid.domain, valid.native, valid.alignment, valid.history, valid.publication, valid.position, valid.phase, valid.registered⟩
 
 theorem scheduler_resume_preserves_callback_boundary (cfg : Config) (cursor : Cursor size)
     (valid : WellFormed cfg cursor) : WellFormed cfg (resume cursor) :=
-  ⟨valid.ownership, valid.alignment, valid.history, valid.publication, valid.position, valid.phase, valid.registered⟩
+  ⟨valid.ownership, valid.domain, valid.native, valid.alignment, valid.history, valid.publication, valid.position, valid.phase, valid.registered⟩
 
 theorem completed_callbacks_cannot_execute_again (cfg : Config) (cursor : Cursor size)
     (done : cursor.done = true) : tick cfg cursor = none := by
@@ -177,6 +193,8 @@ theorem actual_start_establishes_the_public_callback_boundary (cfg : Config)
     (runtime : Runtime size) (code : List Instruction) (cursor : Cursor size)
     (ownership : Ownership cfg runtime) (aligned : Aligned cfg runtime) (history : FreshHistory runtime)
     (publication : PublishedHistory runtime)
+    (domain : MixedLifetimeCallbackDomain.Domain cfg runtime)
+    (native : NativeAlignment cfg runtime)
     (completed : start runtime code = some cursor) : WellFormed cfg cursor := by
   unfold start at completed
   split at completed
@@ -185,6 +203,8 @@ theorem actual_start_establishes_the_public_callback_boundary (cfg : Config)
     split at completed
     · cases completed
       exact ⟨⟨ownership.counted, ownership.occupied, ownership.objects, ownership.live, ownership.canonical⟩,
+        ⟨domain.admitted, domain.children, domain.separated, domain.readonlyBounded⟩,
+        ⟨native.depths, native.targets, native.views⟩,
         aligned, history, publication, Nat.zero_le _, ⟨ticket, active, rfl, rfl⟩, rfl⟩
     · cases completed
   · cases completed
@@ -224,5 +244,34 @@ theorem scheduler_traces_cannot_reinitialize_the_executing_episode (cfg : Config
           | pause | resume => cases first; exact registered
         exact ih next nextRegistered completed
   exact ⟨marker, by simp only [start, marker, Bool.false_eq_true, ↓reduceIte]⟩
+
+
+/-- This is an ownership projection. Runtime read-only attributes remain
+necessary for later guest writes through escaped invocation-cell aliases. -/
+theorem completed_public_callback_has_native_ownership_invariants (cfg : Config)
+    (cursor : Cursor size) (valid : WellFormed cfg cursor) (done : cursor.done = true) :
+    MixedLifetime.Valid cfg cursor.runtime.memory := by
+  have active := valid.phase
+  rw [done] at active
+  change cursor.runtime.active = none at active
+  have aligned := valid.alignment
+  simp only [Aligned, active] at aligned
+  have roots : MixedLifetimeFinalization.roots cursor.runtime = MixedLifetime.roots cursor.runtime.memory := by
+    simp only [MixedLifetimeFinalization.roots, continuationRoots, aligned.1, aligned.2.1,
+      aligned.2.2.1, Option.toList_none, List.nil_append, List.append_nil]
+  refine ⟨?_, valid.ownership.occupied, valid.ownership.objects, ?_, valid.ownership.canonical,
+    valid.native.depths, ?_, valid.native.targets, valid.domain.admitted, valid.domain.children, ?_⟩
+  · intro cell
+    have counted := valid.ownership.counted cell
+    rw [roots] at counted
+    exact counted
+  · simpa only [active, Option.isSome_none, Bool.false_eq_true, or_false] using valid.ownership.live
+  · intro who
+    have views := valid.native.views who
+    rw [aligned.2.2.2] at views
+    exact views
+  · apply List.all_eq_true.mpr
+    intro parent member
+    exact List.all_eq_true.mp valid.domain.separated parent (List.mem_append.mpr (Or.inl member))
 
 end PerlLocal.MixedLifetimeCallbackCursor

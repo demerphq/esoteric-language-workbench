@@ -383,3 +383,13 @@ formally satisfies target-only Ownership while return fails on a foreign strong
 child. Next transport admitted payload/plain canonical/private/saved-child domain
 and role separation with ticket/view/invocation alignment, then return totality.
 Runtime/generic proofs now import their actual dependencies, not test modules.
+CallbackDomain adds scalar admission/plain child inventory, extended parentRoles
+(native parentCells plus invocation/current/saved argument roots), separation
+from children and readonly-ID bounds. Generic erasure/fresh/text laws plus actual
+entry/local-entry preserve it;18 concrete boundaries checked. Public WellFormed
+also carries NativeAlignment: exact depths/targets and bidirectional views vs
+pending private retirement (depth0/matching task/cells). forgottenRetirement
+regression rejects deleting both records; second episodes can have neither.
+Completed WellFormed projects to all11 native Valid fields, but Runtime readonly
+permissions persist. Next transport stronger domain/alignment through body steps
+and normal return; do not confuse accounting-prefix preservation with those.

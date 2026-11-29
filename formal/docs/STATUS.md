@@ -11,9 +11,9 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 1390 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 1406 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 294 build jobs,
+are used. `make formal-test formal-oracle formal-review` passes: 296 build jobs,
 57 live mainline Perl 5.44.0 probes and forty-three executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
@@ -468,3 +468,12 @@ actual detached referent value. Plain referent writes also admit weak old values
 Runtime and generic proof imports now avoid concrete test modules. Full public
 alignment/domain preservation and callback return remain next. A checked foreign
 strong-child regression shows target accounting alone cannot guarantee return.
+
+Callback WellFormed now includes the supported payload/role domain, bounded
+read-only IDs and native frame/depth facts. Argument and saved-local cells are
+parent capabilities, disjoint from array children. The private-view/retirement
+relation is bidirectional; a lost-retirement regression rejects the stale-view
+case. Generic domain transport covers erasure, fresh publication, text storage,
+episode entry and local argument entry. Completed WellFormed callbacks project
+to all eleven native ownership fields, and all three actual endings instantiate
+that bridge. Stronger body preservation and total return are still open.

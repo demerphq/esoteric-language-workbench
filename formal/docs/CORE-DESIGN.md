@@ -401,3 +401,10 @@ different checked counter deltas. This establishes accounting across actual
 pauses; it does not yet establish full callback-domain preservation or return.
 The foreign-child counterexample requires a separate supported payload domain
 until recursive multi-object destruction is joined.
+
+Callback context must retain both argument provenance and deferred view cleanup.
+Public invariants now prevent argument-to-capture promotion from crossing into
+the bounded array-child domain, and require each depth-zero private view to have
+its actual retirement continuation. Completed supported cursors recover the
+native ownership invariant while retaining read-only cell permissions. These
+are proof obligations on maintained state, not scheduler-time heap scans.
