@@ -165,26 +165,38 @@ theorem removing_invocation_publishes_one_actual_holder_debt (before : Runtime s
     Option.toList_some, List.nil_append, CounterRelease.occurrences_append, OwnershipCounters.occurrences]
   omega
 
-theorem retained_invocation_can_be_dropped_at_return (cfg : Config)
-    (before : Runtime size) (cell : Nat) (ownership : Ownership cfg before) (domain : Domain cfg before)
+theorem framed_retained_invocation_can_be_dropped_at_return (cfg : Config) (ancestors : List Nat)
+    (before : Runtime size) (cell : Nat) (ownership : FramedOwnership cfg ancestors before) (domain : Domain cfg before)
     (active : before.active.isSome = true) (invocation : before.invocation = some cell) :
-    ∃ after, dropCell cfg cell { before with invocation := none } = some after ∧ Ownership cfg after := by
+    ∃ after, dropCell cfg cell { before with invocation := none } = some after ∧ FramedOwnership cfg ancestors after := by
   have root : cell ∈ MixedLifetimeFinalization.roots before := List.mem_append.mpr (Or.inr
     (List.mem_append.mpr (Or.inl (List.mem_append.mpr (Or.inl (by rw [invocation]; exact List.mem_cons_self))))))
-  rcases retained_extended_root_has_an_actual_payload cfg before ownership cell root with ⟨value, loaded⟩
+  rcases framed_retained_extended_root_has_an_actual_payload cfg ancestors before ownership cell root with ⟨value, loaded⟩
   have positive : 0 < OwnershipCounters.get cfg.keys before.memory.holders cell :=
     of_decide_eq_true ((ownership.occupied cell).symm.trans (by rw [loaded]; rfl))
   let staged : Runtime size := { before with invocation := none }
   rcases active_admitted_cell_release_is_total cfg staged cell ownership.occupied positive ownership.objects domain.admitted active with
     ⟨after, released⟩
   have pending : ∀ query, OwnershipCounters.get cfg.keys staged.memory.holders query =
-      OwnershipCounters.occurrences query (MixedLifetimeFinalization.roots staged) + if query = cell then 1 else 0 := by
+      OwnershipCounters.occurrences query (ancestors ++ MixedLifetimeFinalization.roots staged) + if query = cell then 1 else 0 := by
     intro query
-    exact (ownership.counted query).trans (removing_invocation_publishes_one_actual_holder_debt before cell invocation query).symm
+    have counted := ownership.counted query
+    have delta := removing_invocation_publishes_one_actual_holder_debt before cell invocation query
+    rw [CounterRelease.occurrences_append] at counted ⊢
+    change OwnershipCounters.get cfg.keys before.memory.holders query = _
+    change OwnershipCounters.occurrences query (MixedLifetimeFinalization.roots staged) +
+      (if query = cell then 1 else 0) = OwnershipCounters.occurrences query (MixedLifetimeFinalization.roots before) at delta
+    omega
   have alive : before.memory.registry cfg.target = true := ownership.live.trans (decide_eq_true (Or.inr active))
-  exact ⟨after, released, MixedLifetimeCallbackPreservation.active_cell_release_restores_exact_ownership cfg staged after cell
+  exact ⟨after, released, MixedLifetimeCallbackPreservation.framed_active_cell_release_restores_exact_ownership cfg ancestors staged after cell
     ownership.occupied pending ownership.objects active alive (ownership.canonical.trans alive) released⟩
 
+
+theorem retained_invocation_can_be_dropped_at_return (cfg : Config)
+    (before : Runtime size) (cell : Nat) (ownership : Ownership cfg before) (domain : Domain cfg before)
+    (active : before.active.isSome = true) (invocation : before.invocation = some cell) :
+    ∃ after, dropCell cfg cell { before with invocation := none } = some after ∧ Ownership cfg after :=
+  framed_retained_invocation_can_be_dropped_at_return cfg [] before cell ownership domain active invocation
 
 theorem invocation_removal_keeps_the_supported_domain (cfg : Config) (before : Runtime size)
     (cell : Nat) (domain : Domain cfg before) (invocation : before.invocation = some cell) :
@@ -201,8 +213,8 @@ theorem invocation_removal_keeps_the_supported_domain (cfg : Config) (before : R
 
 /-- Internal return boundary after removing both kinds of invocation holders.
 The active ticket pins the body; current guest owners may now be zero. -/
-structure ReturnReady (cfg : Config) (runtime : Runtime size) (ticket : Ticket size) : Prop where
-  ownership : Ownership cfg runtime
+structure FramedReturnReady (cfg : Config) (ancestors : List Nat) (runtime : Runtime size) (ticket : Ticket size) : Prop where
+  ownership : FramedOwnership cfg ancestors runtime
   domain : Domain cfg runtime
   native : NativeAlignment cfg runtime
   active : runtime.active = some ticket
@@ -213,33 +225,36 @@ structure ReturnReady (cfg : Config) (runtime : Runtime size) (ticket : Ticket s
   task : ticket.task = runtime.memory.selected
   retirement : ∀ pending, ticket.continuation = some pending → pending.task = ticket.task
 
-theorem balanced_callback_can_remove_its_internal_holders (cfg : Config)
-    (before : Runtime size) (ownership : Ownership cfg before) (domain : Domain cfg before)
+abbrev ReturnReady (cfg : Config) (runtime : Runtime size) (ticket : Ticket size) : Prop :=
+  FramedReturnReady cfg [] runtime ticket
+
+theorem balanced_framed_callback_can_remove_its_internal_holders (cfg : Config) (ancestors : List Nat)
+    (before : Runtime size) (ownership : FramedOwnership cfg ancestors before) (domain : Domain cfg before)
     (native : NativeAlignment cfg before) (aligned : Aligned cfg before)
     (active : before.active.isSome = true) (frames : before.argumentFrames = []) :
     ∃ ticket cleared released, before.active = some ticket ∧
       clearArguments cfg before.arguments.length before = some cleared ∧
       cleared.invocation = some ticket.argument ∧
       dropCell cfg ticket.argument { cleared with invocation := none } = some released ∧
-      ReturnReady cfg released ticket := by
+      FramedReturnReady cfg ancestors released ticket := by
   cases ticketEq : before.active with
   | none => rw [ticketEq] at active; cases active
   | some ticket =>
-      rcases clearing_all_admitted_arguments_is_total cfg before.arguments.length before ownership domain active rfl with ⟨cleared, clearedAll⟩
-      have clearedOwnership := MixedLifetimeCallbackPreservation.clearing_argument_holders_preserves_exact_ownership cfg _ before cleared ownership active clearedAll
-      have clearContext := actual_argument_clearing_preserves_context_and_domain cfg _ before cleared ownership domain active clearedAll
+      rcases framed_clearing_all_admitted_arguments_is_total cfg ancestors before.arguments.length before ownership domain active rfl with ⟨cleared, clearedAll⟩
+      have clearedOwnership := MixedLifetimeCallbackPreservation.framed_clearing_argument_holders_preserves_exact_ownership cfg ancestors _ before cleared ownership active clearedAll
+      have clearContext := framed_actual_argument_clearing_preserves_context_and_domain cfg ancestors _ before cleared ownership domain active clearedAll
       have clearedNative := unchanged_context_preserves_native_view_alignment cfg before cleared clearContext.1 native
-      have clearedAligned := retained_body_context_preserves_ticket_alignment cfg before cleared clearContext.1 clearedOwnership clearContext.2.1 active aligned
+      have clearedAligned := framed_retained_body_context_preserves_ticket_alignment cfg ancestors before cleared clearContext.1 clearedOwnership clearContext.2.1 active aligned
       have clearedActive : cleared.active = some ticket := clearContext.1.active.trans ticketEq
       have clearedFlag : cleared.active.isSome = true := by rw [clearedActive]; rfl
       simp only [Aligned, clearedActive] at clearedAligned
       have invocation := clearedAligned.2.1
-      rcases retained_invocation_can_be_dropped_at_return cfg cleared ticket.argument clearedOwnership clearContext.2.2 clearedFlag invocation with
+      rcases framed_retained_invocation_can_be_dropped_at_return cfg ancestors cleared ticket.argument clearedOwnership clearContext.2.2 clearedFlag invocation with
         ⟨released, dropped, releasedOwnership⟩
       let staged : Runtime size := { cleared with invocation := none }
       have stagedDomain := invocation_removal_keeps_the_supported_domain cfg cleared ticket.argument clearContext.2.2 invocation
       have stagedNative : NativeAlignment cfg staged := ⟨clearedNative.depths,clearedNative.targets,clearedNative.views⟩
-      have releaseContext := active_cell_release_preserves_the_callback_context cfg staged released ticket.argument clearedFlag dropped
+      have releaseContext := framed_active_cell_release_preserves_the_callback_context cfg ancestors staged released ticket.argument clearedFlag dropped
       have releasedNative := unchanged_context_preserves_native_view_alignment cfg staged released releaseContext.1 stagedNative
       have releasedDomain := releaseContext.2.2.2 stagedDomain releasedOwnership
       rcases active_argument_clear_changes_only_arguments_and_memory cfg _ before cleared active clearedAll with ⟨clearMemory, clearEq⟩
@@ -259,6 +274,17 @@ theorem balanced_callback_can_remove_its_internal_holders (cfg : Config)
       · intro pending continuation
         exact (clearedAligned.2.2.2.2.2 pending continuation).1
 
+
+theorem balanced_callback_can_remove_its_internal_holders (cfg : Config)
+    (before : Runtime size) (ownership : Ownership cfg before) (domain : Domain cfg before)
+    (native : NativeAlignment cfg before) (aligned : Aligned cfg before)
+    (active : before.active.isSome = true) (frames : before.argumentFrames = []) :
+    ∃ ticket cleared released, before.active = some ticket ∧
+      clearArguments cfg before.arguments.length before = some cleared ∧
+      cleared.invocation = some ticket.argument ∧
+      dropCell cfg ticket.argument { cleared with invocation := none } = some released ∧
+      ReturnReady cfg released ticket :=
+  balanced_framed_callback_can_remove_its_internal_holders cfg [] before ownership domain native aligned active frames
 
 theorem matching_private_retirement_is_total (cfg : Config) (before : Runtime size)
     (boundary : MixedLifetimeRelease.Boundary cfg before.memory) (domain : Domain cfg before)

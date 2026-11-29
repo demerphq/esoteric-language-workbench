@@ -2,6 +2,7 @@ import PerlLocal.ScalarFinalizationEntry
 import PerlLocal.ScalarFinalizationDispatch
 import PerlLocal.FramedFinalizationReturn
 import PerlLocal.FramedFinalizationBody
+import PerlLocal.FramedFinalizationHandoff
 import PerlLocal.MixedLifetimeWrites
 import PerlLocal.MixedLifetimeExamples
 
@@ -197,10 +198,30 @@ def childReadyRuntime : MixedLifetimeFinalization.Runtime 1 :=
   (MixedLifetimeFinalization.dropCell config 6 { childClearedRuntime with invocation := none }).getD runtime
 def childTicket : MixedLifetimeFinalization.Ticket 1 := { identity := 0,task := 0,argument := 6,continuation := none }
 
+theorem child_start_has_native_view_and_ticket_alignment :
+    MixedLifetimeCallbackCursor.NativeAlignment config childStart.child.runtime ∧
+    MixedLifetimeCallbackCursor.Aligned config childStart.child.runtime := by
+  constructor
+  · refine ⟨?_,?_,?_⟩
+    · intro who
+      have same : who = (0 : Fin 1) := Fin.ext (by omega)
+      subst who; rfl
+    · intro who frame member
+      have same : who = (0 : Fin 1) := Fin.ext (by omega)
+      subst who; cases member
+    · intro who
+      have same : who = (0 : Fin 1) := Fin.ext (by omega)
+      subst who; rfl
+  · refine ⟨rfl,rfl,rfl,rfl,rfl,?_⟩
+    intro pending impossible
+    cases impossible
+
 theorem actual_child_argument_clear_uses_generic_framed_body_preservation :
     MixedLifetimeFinalizationLaws.FramedOwnership config
       (ScalarFinalizationFrames.ancestorRoots childStart.parents) childClearedRuntime ∧
-    MixedLifetimeCallbackDomain.Domain config childClearedRuntime := by
+    MixedLifetimeCallbackDomain.Domain config childClearedRuntime ∧
+    MixedLifetimeCallbackCursor.Aligned config childClearedRuntime ∧
+    MixedLifetimeCallbackCursor.NativeAlignment config childClearedRuntime := by
   have enteredOwned := actual_child_entry_counts_both_parent_lease_and_new_argument_holders
   have startOwned : MixedLifetimeFinalizationLaws.FramedOwnership config
       (ScalarFinalizationFrames.ancestorRoots childStart.parents) childStart.child.runtime :=
@@ -209,17 +230,22 @@ theorem actual_child_argument_clear_uses_generic_framed_body_preservation :
   have observedOwned := ScalarFinalizationFrames.actual_argument_observation_preserves_ancestor_relative_ownership config childStart.parents
     childStart.child.runtime observed startOwned (by rfl)
   have startDomain : MixedLifetimeCallbackDomain.Domain config childStart.child.runtime := ⟨by decide,by decide,by decide,by decide⟩
-  have observedDomain := (MixedLifetimeCallbackContext.actual_argument_observation_preserves_context_and_domain config
-    childStart.child.runtime observed startDomain (by rfl)).2.2
-  have post := FramedFinalizationBody.actual_framed_argument_clear_preserves_ownership_domain_and_context config childStart.parents
-    observed childClearedRuntime observedOwned observedDomain (by rfl) (by rfl)
-  exact ⟨post.1,post.2.1⟩
+  have observation := MixedLifetimeCallbackContext.actual_argument_observation_preserves_context_and_domain config
+    childStart.child.runtime observed startDomain (by rfl)
+  have observedAligned := MixedLifetimeCallbackContext.framed_retained_body_context_preserves_ticket_alignment config
+    (ScalarFinalizationFrames.ancestorRoots childStart.parents) childStart.child.runtime observed observation.1 observedOwned
+    observation.2.1 (by rfl) child_start_has_native_view_and_ticket_alignment.2
+  have observedNative := MixedLifetimeCallbackContext.unchanged_context_preserves_native_view_alignment config
+    childStart.child.runtime observed observation.1 child_start_has_native_view_and_ticket_alignment.1
+  have post := FramedFinalizationBody.actual_framed_argument_clear_preserves_the_running_phase config childStart.parents
+    observed childClearedRuntime observedOwned observation.2.2 observedAligned observedNative (by rfl) (by rfl)
+  exact ⟨post.1,post.2.1,post.2.2.1,post.2.2.2.1⟩
 
 theorem actual_child_invocation_removal_instantiates_generic_framed_release :
     MixedLifetimeFinalizationLaws.FramedOwnership config
       (ScalarFinalizationFrames.ancestorRoots childStart.parents) childReadyRuntime := by
   have owned := actual_child_argument_clear_uses_generic_framed_body_preservation.1
-  have domain := actual_child_argument_clear_uses_generic_framed_body_preservation.2
+  have domain := actual_child_argument_clear_uses_generic_framed_body_preservation.2.1
   rcases FramedFinalizationReturn.framed_invocation_removal_is_total_and_preserves_ancestor_ownership config childStart.parents
     childClearedRuntime 6 owned domain (by rfl) (by rfl) with ⟨result,executed,post⟩
   have same : result = childReadyRuntime := Option.some.inj (executed.symm.trans (by rfl))
@@ -231,7 +257,7 @@ theorem actual_child_completion_instantiates_generic_framed_retirement :
       (ScalarFinalizationFrames.ancestorRoots childEnd.parents) childEnd.child.runtime ∧
     CellOwners.lookup childEnd.child.runtime.memory.cells parent.target = some .undef := by
   have stagedDomain := MixedLifetimeCallbackReturn.invocation_removal_keeps_the_supported_domain config childClearedRuntime 6
-    actual_child_argument_clear_uses_generic_framed_body_preservation.2 (by rfl)
+    actual_child_argument_clear_uses_generic_framed_body_preservation.2.1 (by rfl)
   have context := MixedLifetimeCallbackContext.framed_active_cell_release_preserves_the_callback_context config
     (ScalarFinalizationFrames.ancestorRoots childStart.parents) { childClearedRuntime with invocation := none }
     childReadyRuntime 6 (by rfl) (by rfl)
@@ -245,5 +271,21 @@ theorem actual_child_completion_instantiates_generic_framed_retirement :
   exact FramedFinalizationReturn.retained_parent_payload_is_unchanged_after_framed_child_completion config childStart.parents
     childReadyRuntime childEnd.child.runtime post.1 post.2.2.2.2.2.1 { parent with next := 1 }
     (by exact List.mem_cons_self) .undef (by rfl)
+
+def childBeforeFinish := (MixedLifetimeCallbackCursor.run config [.tick,.tick] childStart.child).getD childStart.child
+
+theorem actual_finish_and_parent_resumption_instantiate_the_generic_handoff :
+    ScalarFinalizationDispatch.resumeParent (.child childEnd) =
+      some (.parent { parent with next := 1 } [] childEnd.child.runtime) ∧
+    MixedLifetimeFinalizationLaws.FramedOwnership config (ScalarFinalizationFrames.ancestorRoots childEnd.parents) childEnd.child.runtime := by
+  have phase := actual_child_argument_clear_uses_generic_framed_body_preservation
+  have noPrivate : ∀ ticket, childBeforeFinish.runtime.active = some ticket → ticket.continuation = none := by
+    intro ticket active
+    have same : childTicket = ticket := Option.some.inj ((show childBeforeFinish.runtime.active = some childTicket from rfl).symm.trans active)
+    subst ticket; rfl
+  have post := FramedFinalizationHandoff.actual_finished_child_resumes_the_saved_parent_with_framed_ownership config
+    { childStart with child := childBeforeFinish } childEnd.child { parent with next := 1 } [] phase.1 phase.2.1
+    phase.2.2.2 phase.2.2.1 (by rfl) noPrivate (by rfl) (by rfl) (by rfl)
+  exact ⟨post.1,post.2.1⟩
 
 end PerlLocal.ScalarFinalizationEntryExamples

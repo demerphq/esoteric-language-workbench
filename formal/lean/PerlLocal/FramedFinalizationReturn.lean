@@ -13,33 +13,8 @@ theorem framed_invocation_removal_is_total_and_preserves_ancestor_ownership (cfg
     (ownership : FramedOwnership cfg (ancestorRoots parents) before) (domain : Domain cfg before)
     (active : before.active.isSome = true) (invocation : before.invocation = some cell) :
     ∃ after, dropCell cfg cell { before with invocation := none } = some after ∧
-      FramedOwnership cfg (ancestorRoots parents) after := by
-  have root : cell ∈ MixedLifetimeFinalization.roots before := List.mem_append.mpr (Or.inr
-    (List.mem_append.mpr (Or.inl (List.mem_append.mpr (Or.inl (by rw [invocation]; exact List.mem_cons_self))))))
-  have nonzero : OwnershipCounters.occurrences cell
-      (ancestorRoots parents ++ MixedLifetimeFinalization.roots before) ≠ 0 := by
-    intro zero
-    exact (OwnershipCounters.occurrences_zero_iff_absent _ _).mp zero (List.mem_append.mpr (Or.inr root))
-  have positive : 0 < OwnershipCounters.get cfg.keys before.memory.holders cell := by
-    rw [ownership.counted]; omega
-  let staged : Runtime size := { before with invocation := none }
-  rcases active_admitted_cell_release_is_total cfg staged cell ownership.occupied positive ownership.objects domain.admitted active with
-    ⟨after,released⟩
-  have pending : ∀ query, OwnershipCounters.get cfg.keys staged.memory.holders query =
-      OwnershipCounters.occurrences query (ancestorRoots parents ++ MixedLifetimeFinalization.roots staged) +
-        if query = cell then 1 else 0 := by
-    intro query
-    have counted := ownership.counted query
-    have delta := removing_invocation_publishes_one_actual_holder_debt before cell invocation query
-    rw [CounterRelease.occurrences_append] at counted ⊢
-    change OwnershipCounters.get cfg.keys before.memory.holders query = _
-    change OwnershipCounters.occurrences query (MixedLifetimeFinalization.roots staged) +
-      (if query = cell then 1 else 0) = OwnershipCounters.occurrences query (MixedLifetimeFinalization.roots before) at delta
-    omega
-  have alive : before.memory.registry cfg.target = true := ownership.live.trans (decide_eq_true (Or.inr active))
-  exact ⟨after,released,MixedLifetimeCallbackPreservation.framed_active_cell_release_restores_exact_ownership
-    cfg (ancestorRoots parents) staged after cell ownership.occupied pending ownership.objects active alive
-    (ownership.canonical.trans alive) released⟩
+      FramedOwnership cfg (ancestorRoots parents) after :=
+  framed_retained_invocation_can_be_dropped_at_return cfg (ancestorRoots parents) before cell ownership domain active invocation
 
 theorem zero_owner_child_completion_is_total_and_keeps_ancestor_ownership (cfg : Config)
     (parents : List (Parent size)) (before : Runtime size) (ticket : Ticket size)

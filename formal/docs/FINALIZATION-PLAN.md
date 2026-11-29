@@ -464,3 +464,28 @@ checkpoint. Next join balanced no-private return to the saved parent instruction
 using a relative ready record after invocation removal, then prove final cleared
 parent-lease release recovers native validity whether or not other aliases keep
 that undef scalar alive. General framed locals/private retirement remain open.
+
+## Relative ready state through actual finish and resumption
+
+The core FramedReturnReady now generalizes ReturnReady; the old public interface
+is its empty-ancestor specialization. Actual balanced clearing and invocation
+removal produce this relative ready record with ownership, domain, native
+alignment, the real active ticket, empty internal holders, releasing task and
+matching pending-retirement identity. Running Aligned is not incorrectly
+required after its invocation root has gone. The earlier ancestor invocation
+lemma is now a corollary of the same generalized core rather than a duplicate.
+
+FramedFinalizationHandoff composes this record with no-private completion for
+rescue and death, establishing total balanced return and sidecar preservation.
+The actual successful finish tick preserves framed ownership and clears the
+child ticket. A general resume theorem consumes that completed child control
+and returns exactly the saved parent frame with the child's actual post-return
+runtime. Repeating resume on the returned parent state fails. Probe156 now
+derives its final child finish and PC1 resumption through these generic laws.
+The initial supported Domain and native/ticket alignment remain fixture facts.
+
+The lower return theorem proves totality; the cursor handoff theorem separately
+assumes a successful finishing tick. Balanced locals and no private retirement
+remain preconditions. Astra accepted this checkpoint. Next export domain/native
+alignment through completion and prove generic singleton cleared-parent lease
+release to native Valid, both with another surviving alias and without one.

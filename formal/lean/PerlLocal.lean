@@ -114,3 +114,4 @@ import PerlLocal.ScalarFinalizationFrames
 import PerlLocal.ScalarFinalizationDispatch
 import PerlLocal.FramedFinalizationReturn
 import PerlLocal.FramedFinalizationBody
+import PerlLocal.FramedFinalizationHandoff

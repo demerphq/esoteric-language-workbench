@@ -479,3 +479,10 @@ identity. It does not treat @_ as a set or release a payload once per alias.
 The model derives the child's pre-return state through actual operations; a
 separate relative ready state is needed after invocation removal, when running
 argument alignment no longer applies.
+
+The checked child handoff now crosses a relative ready state after internal
+holders disappear, preserving ticket/retirement/caller identity without pretending
+the callback is still running with an argument root. Actual finish and resumption
+return the one saved parent frame and updated child runtime; the resumed mode
+cannot repeat that child return. Native reentry is still deferred until the
+parent's explicit lease is retired.

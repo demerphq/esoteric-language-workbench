@@ -538,6 +538,15 @@
  Quot.sound]
 'PerlLocal.FramedFinalizationBody.framed_argument_clear_is_total_and_preserves_the_running_phase' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.FramedFinalizationHandoff.actual_completion_without_private_retirement_keeps_runtime_sidecars' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.FramedFinalizationHandoff.balanced_child_return_without_private_retirement_is_total' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.FramedFinalizationHandoff.balanced_unwinding_return_is_the_balanced_native_return' depends on axioms: [propext]
+'PerlLocal.FramedFinalizationHandoff.actual_balanced_child_finish_keeps_framed_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.FramedFinalizationHandoff.actual_finished_child_resumes_the_saved_parent_with_framed_ownership' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.FramedFinalizationReturn.framed_invocation_removal_is_total_and_preserves_ancestor_ownership' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.FramedFinalizationReturn.zero_owner_child_completion_is_total_and_keeps_ancestor_ownership' depends on axioms: [propext,
@@ -949,9 +958,13 @@
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackReturn.removing_invocation_publishes_one_actual_holder_debt' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MixedLifetimeCallbackReturn.framed_retained_invocation_can_be_dropped_at_return' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MixedLifetimeCallbackReturn.retained_invocation_can_be_dropped_at_return' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackReturn.invocation_removal_keeps_the_supported_domain' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackReturn.balanced_framed_callback_can_remove_its_internal_holders' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackReturn.balanced_callback_can_remove_its_internal_holders' depends on axioms: [propext,
  Quot.sound]
@@ -1387,11 +1400,15 @@
  Quot.sound]
 'PerlLocal.ScalarFinalizationEntryExamples.actual_nested_program_executes_from_parent_store_through_both_returns' depends on axioms: [propext]
 'PerlLocal.ScalarFinalizationEntryExamples.nested_scalar_and_array_lifetimes_match_the_elaborated_probe156' depends on axioms: [propext]
+'PerlLocal.ScalarFinalizationEntryExamples.child_start_has_native_view_and_ticket_alignment' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.ScalarFinalizationEntryExamples.actual_child_argument_clear_uses_generic_framed_body_preservation' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.ScalarFinalizationEntryExamples.actual_child_invocation_removal_instantiates_generic_framed_release' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.ScalarFinalizationEntryExamples.actual_child_completion_instantiates_generic_framed_retirement' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ScalarFinalizationEntryExamples.actual_finish_and_parent_resumption_instantiate_the_generic_handoff' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.ScalarFinalizationFrames.empty_parent_frames_recover_the_existing_public_ownership' depends on axioms: [propext]
 'PerlLocal.ScalarFinalizationFrames.scalar_entry_installs_its_parent_lease_without_resetting_runtime' depends on axioms: [propext,

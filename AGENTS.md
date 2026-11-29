@@ -471,3 +471,11 @@ ownership/domain now derive from actual start/observe/clear; ready Domain from
 actual invocation removal, no former closed intermediate certs. Initial Domain
 still fixture fact. Next relative return-ready/actual finish/resume and generic
 singleton cleared-parent lease release →native Valid; permit surviving aliases.
+FramedReturnReady generalizes core ReturnReady (old [] API). Generic balanced
+preparation retains real ticket/waiting/task alignment after internal roots go.
+FramedFinalizationHandoff proves total balanced no-private native return, actual
+successful finish framed ownership, and resume exact saved parent+updated runtime
+once.156 PC1 handoff now generic. Lower return total, cursor theorem assumes
+successful finish; locals balanced/no private continuation. Next completion domain/
+native transport + generic singleton undef lease release (keep other aliases or
+tombstone last) to native Valid; final fixture certificate still pending removal.
