@@ -1,5 +1,6 @@
 import PerlLocal.MixedLifetimeCallbackCursor
 import PerlLocal.MixedLifetimeCallbackPreservation
+import PerlLocal.MixedLifetimeCallbackContext
 import PerlLocal.MixedLifetimeFinalizationExamples
 
 namespace PerlLocal.MixedLifetimeCallbackCursorExamples
@@ -222,5 +223,14 @@ theorem completed_observation_programs_reenter_the_native_ownership_boundary :
   exact ⟨completed_public_callback_has_native_ownership_invariants config noRescueEnd valid.2.2.1 (by rfl),
     completed_public_callback_has_native_ownership_invariants config valueEnd valid.2.2.2.1 (by rfl),
     completed_public_callback_has_native_ownership_invariants config cellEnd valid.2.2.2.2 (by rfl)⟩
+
+
+theorem actual_rescue_prefixes_instantiate_full_body_preservation :
+    WellFormed config valuePrefix ∧ WellFormed config cellPrefix := by
+  have starts := all_three_actual_cursors_start_well_formed
+  exact ⟨MixedLifetimeCallbackContext.every_successful_body_schedule_preserves_the_public_boundary config
+      [.tick,.tick] valueStart valuePrefix starts.2.1 (by rfl) (by rfl),
+    MixedLifetimeCallbackContext.every_successful_body_schedule_preserves_the_public_boundary config
+      (List.replicate 4 .tick) cellStart cellPrefix starts.2.2 (by rfl) (by rfl)⟩
 
 end PerlLocal.MixedLifetimeCallbackCursorExamples

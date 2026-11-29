@@ -107,3 +107,10 @@ native view retirement. Generic entry/local-entry/domain transport and completed
 native ownership projection are checked. The lost-retirement control is rejected.
 Next transport the stronger domain/alignment through arbitrary body prefixes,
 then prove normal return totality and generic no-rescue observation refinement.
+
+Full public callback-body preservation is now checked through arbitrary
+successful pre-return scheduler prefixes. Next prove normal return with explicit
+argumentFrames = []: total argument clearing, invocation drop, rescue/death
+split, canonical/private retirement and native ownership reentry. Then provide
+actual finite argument-local unwind to discharge that precondition. Generic
+no-rescue observations and the structural/multi-object/parallel work follow.

@@ -238,3 +238,32 @@ It is not permission to erase those attributes or bypass the runtime wrappers.
 Universal preservation of the stronger payload/role/native alignment through
 all body instructions, normal return totality and generic no-rescue observation
 refinement remain next. A correct target count alone discharges none of them.
+
+## Full supported body-prefix preservation
+
+MixedLifetimeCallbackContext now transports the full public boundary through
+every supported successful nonreturn instruction and arbitrary successful
+scheduler prefixes ending before finish. Its context projection preserves
+actual pending frames, view cell IDs, cached depth, releasing task, weak registry,
+canonical inventory and ticket/continuation history. Text mutation can change
+the referent's contents without changing that restoration context.
+
+Read-only support is per physical scalar: its payload is unchanged or absent.
+The relation composes and permits last-holder retirement of an escaped cell.
+For the current invocation, poststep Ownership and the retained invocation root
+rule out absence, preserving its actual strong value. Erasure, fresh locals,
+guarded referent writes, value and cell rescue, capture release, argument clearing
+and missing-slot restoration instantiate these laws. Exact extended parent roles
+continue to exclude array children when arguments become writable captures.
+
+Actual paused value-rescue and local-clear prefixes now instantiate the full
+generic theorem rather than relying only on closed field certificates. Finish
+is deliberately excluded. Normal return will first require balanced argument
+locals, then clear arguments/drop invocation and distinguish rescue from death.
+A real finite local unwind can subsequently discharge that precondition.
+
+The cursor currently admits straight-line instruction lists. Its monotone
+position theorem does not prohibit intentional repeated instructions in future
+guest loops; richer control flow needs a continuation-preservation formulation.
+Peer execution against a changing shared heap and native parallel arbitration
+remain separate from this pause/resume scheduler.

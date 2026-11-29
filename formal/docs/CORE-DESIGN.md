@@ -408,3 +408,10 @@ the bounded array-child domain, and require each depth-zero private view to have
 its actual retirement continuation. Completed supported cursors recover the
 native ownership invariant while retaining read-only cell permissions. These
 are proof obligations on maintained state, not scheduler-time heap scans.
+
+The callback context proof now joins exact accounting to physical read-only
+scalar support and restoration metadata through arbitrary supported pre-return
+schedules. Retained invocation roots prevent premature loss of the original
+argument; escaped old cells may retire normally. This is a maintained-state
+contract suitable for suspended callbacks, with return and parallel execution
+still separate transitions to prove.

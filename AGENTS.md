@@ -393,3 +393,11 @@ regression rejects deleting both records; second episodes can have neither.
 Completed WellFormed projects to all11 native Valid fields, but Runtime readonly
 permissions persist. Next transport stronger domain/alignment through body steps
 and normal return; do not confuse accounting-prefix preservation with those.
+CallbackContext now proves full WellFormed preservation for supported successful
+nonreturn instructions/ticks and arbitrary successful pre-finish schedules.
+ReadonlySupport allows unchanged/absent old read-only payloads; post Ownership
+plus retained invocation root rules out absence for current arg. Context keeps
+exact frames/views/depth and ticket/task/registry/canonical metadata. Actual paused
+prefixes instantiate the full theorem. Finish is excluded; next normal return
+with argumentFrames=[] then actual finite local unwind. Current cursor is
+straight-line: monotone PC is not a general guest-loop restriction.
