@@ -35,7 +35,7 @@ def execute (cfg : Config) (instruction : Instruction) (runtime : Runtime size) 
   | .write index text => writeReferentText cfg index text runtime
   | .dropCopy => dropRescuedValue cfg runtime
   | .dropCapture => dropRescuedCell cfg runtime
-  | .finish => returnFromCallback cfg runtime
+  | .finish => returnWithArgumentUnwind cfg runtime
 
 structure Cursor (size : Nat) where
   runtime : Runtime size

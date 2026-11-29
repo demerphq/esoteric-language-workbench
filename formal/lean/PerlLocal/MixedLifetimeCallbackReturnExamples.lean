@@ -59,10 +59,36 @@ theorem observed_finish_controls_instantiate_full_public_preservation :
   have cellBefore := every_successful_body_schedule_preserves_the_public_boundary config
     (List.replicate 7 .tick) cellStart cellBeforeFinish starts.2.2 (by rfl) (by rfl)
   exact ⟨actual_finish_tick_preserves_the_public_boundary config noRescueBeforeFinish noRescueEnd noneBefore
-      (by rfl) (by rfl) (by rfl),
+      (by rfl) (by rfl),
     actual_finish_tick_preserves_the_public_boundary config valueBeforeFinish valueEnd valueBefore
-      (by rfl) (by rfl) (by rfl),
+      (by rfl) (by rfl),
     actual_finish_tick_preserves_the_public_boundary config cellBeforeFinish cellEnd cellBefore
-      (by rfl) (by rfl) (by rfl)⟩
+      (by rfl) (by rfl)⟩
+
+def automaticLocalCode : List Instruction := [.observe,.local "outer",.local "inner",.clear,.finish]
+def automaticLocalStart : Cursor 1 := { noRescueStart with code := automaticLocalCode }
+def automaticLocalBeforeFinish := (MixedLifetimeCallbackCursor.run config (List.replicate 4 .tick) automaticLocalStart).getD fallback
+def automaticLocalEnd := (tick config automaticLocalBeforeFinish).getD fallback
+
+theorem finish_actually_unwinds_nested_locals_after_arguments_were_cleared :
+    start entered automaticLocalCode = some automaticLocalStart ∧
+    automaticLocalBeforeFinish.runtime.arguments = [] ∧
+    automaticLocalBeforeFinish.runtime.argumentFrames = [7,6] ∧
+    tick config automaticLocalBeforeFinish = some automaticLocalEnd ∧
+    automaticLocalEnd.done = true ∧ automaticLocalEnd.runtime.argumentFrames = [] ∧
+    automaticLocalEnd.runtime.memory.events = afterNone.memory.events ∧
+    automaticLocalEnd.runtime.memory.cells = afterNone.memory.cells ++ [none,none] ∧
+    automaticLocalEnd.runtime.memory.registry = afterNone.memory.registry := by
+  exact ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩
+
+theorem automatic_local_finish_inherits_generic_schedule_and_native_preservation :
+    WellFormed config automaticLocalEnd ∧ Valid config automaticLocalEnd.runtime.memory := by
+  have known := all_three_actual_cursors_start_well_formed.1
+  have beginning : WellFormed config automaticLocalStart :=
+    ⟨known.ownership,known.domain,known.native,known.alignment,known.history,known.publication,
+      by decide,known.phase,known.registered⟩
+  have complete := every_successful_callback_schedule_preserves_the_public_boundary config
+    (List.replicate 5 .tick) automaticLocalStart automaticLocalEnd beginning (by rfl)
+  exact ⟨complete,completed_public_callback_has_native_ownership_invariants config automaticLocalEnd complete (by rfl)⟩
 
 end PerlLocal.MixedLifetimeCallbackReturnExamples

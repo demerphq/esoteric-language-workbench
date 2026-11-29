@@ -11,10 +11,10 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 1472 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 1479 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 304 build jobs,
-57 live mainline Perl 5.44.0 probes and forty-three executable model comparisons.
+are used. `make formal-test formal-oracle formal-review` passes: 306 build jobs,
+58 live mainline Perl 5.44.0 probes and forty-three executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
 Astra-high accepted the writable-parent milestone and independently reproduced

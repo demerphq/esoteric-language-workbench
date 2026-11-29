@@ -220,6 +220,19 @@ def leaveArgument (cfg : Config) (runtime : Runtime size) : Option (Runtime size
       some { runtime with arguments := [previous], argumentFrames := saved }
   | _, _ => none
 
+/-- Execute real argument-local restorations before retiring invocation roots.
+Fuel is the pending frame count, not a scan of reachable object state. -/
+def unwindArgumentLocals (cfg : Config) : Nat → Runtime size → Option (Runtime size)
+  | 0, runtime => if runtime.argumentFrames = [] then some runtime else none
+  | fuel + 1, runtime =>
+      match runtime.argumentFrames with
+      | [] => some runtime
+      | _ :: _ => (leaveArgument cfg runtime).bind (unwindArgumentLocals cfg fuel)
+
+def returnWithArgumentUnwind (cfg : Config) (runtime : Runtime size) : Option (Runtime size) := do
+  let restored ← unwindArgumentLocals cfg runtime.argumentFrames.length runtime
+  returnFromCallback cfg restored
+
 /-- Referent mutation is distinct from assignment to the read-only argument
 scalar. The bounded child API changes only an actual plain text payload. -/
 def writeReferentText (cfg : Config) (index : Nat) (text : String)

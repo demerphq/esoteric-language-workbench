@@ -724,11 +724,16 @@
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackCompletion.actual_normal_return_preserves_the_completed_boundary' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MixedLifetimeCallbackCompletion.return_with_argument_unwind_is_total_and_preserves_completion' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackCompletion.actual_return_with_argument_unwind_preserves_completion' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MixedLifetimeCallbackCompletion.actual_finish_tick_preserves_the_public_boundary' depends on axioms: [propext,
  Quot.sound]
-'PerlLocal.MixedLifetimeCallbackCompletion.every_successful_balanced_tick_preserves_the_public_boundary' depends on axioms: [propext,
+'PerlLocal.MixedLifetimeCallbackCompletion.every_successful_tick_preserves_the_public_boundary' depends on axioms: [propext,
  Quot.sound]
-'PerlLocal.MixedLifetimeCallbackCompletion.balanced_finish_instruction_is_total' depends on axioms: [propext,
+'PerlLocal.MixedLifetimeCallbackCompletion.finish_instruction_is_total' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeCallbackCompletion.every_successful_callback_schedule_preserves_the_public_boundary' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackContext.context_reflexive' does not depend on any axioms
 'PerlLocal.MixedLifetimeCallbackContext.context_transitive' does not depend on any axioms
@@ -924,6 +929,13 @@
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackReturnExamples.finalization_joins_the_array_pop_after_parent_restoration' depends on axioms: [propext]
 'PerlLocal.MixedLifetimeCallbackReturnExamples.observed_finish_controls_instantiate_full_public_preservation' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackReturnExamples.finish_actually_unwinds_nested_locals_after_arguments_were_cleared' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeCallbackReturnExamples.automatic_local_finish_inherits_generic_schedule_and_native_preservation' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackUnwind.active_argument_local_exit_is_total_and_removes_one_frame' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackUnwind.finite_actual_argument_unwind_is_total_and_preserves_the_callback' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MixedLifetimeExamples.both_actual_pops_complete' depends on axioms: [propext]
 'PerlLocal.MixedLifetimeExamples.saved_parent_cell_mutation_releases_only_its_actual_strong_value' depends on axioms: [propext]

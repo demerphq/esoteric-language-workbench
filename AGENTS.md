@@ -415,3 +415,11 @@ retirement restore ordinary ownership/domain/native alignment with no stranded
 zero-depth view; dispatcher history and readonly metadata persist. Three152
 controls instantiate generic body+finish laws. Next actual finite argument-local
 unwind must discharge the balance precondition before finish is generally total.
+CallbackUnwind now proves actual leaveArgument totality/decreasing frame count
+and finite unwind preserving Ownership/Domain/Context/ReadonlySupport. Cursor
+finish calls returnWithArgumentUnwind; finish totality has no balance premise,
+and successful full callback schedules preserve WellFormed. Nested locals plus
+argument clearing instantiate automatic return/native Valid. Probe154 is an
+independent oracle-only weak original/outer-cell lifetime control. Epilogue is
+one tick, linear in frame count; no suspension-between-pops claim. Next generic
+no-rescue refinement, structural/general graphs and interrupted cleanup remain.

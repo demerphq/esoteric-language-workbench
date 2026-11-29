@@ -431,3 +431,12 @@ public invariant and original read-only scalar permissions. This is a useful
 implementation interface: internal cleanup may temporarily use an active-body
 pin, but callers receive ordinary ownership plus no stranded retirement view.
 Balanced argument locals remain required until the finite epilogue is joined.
+
+Argument-local restoration is now an actual finite VM epilogue, proved total
+from coherent admitted ownership. Normal return no longer asks the caller to
+balance local argument scopes. Clearing @_ does not discard saved scalar-cell
+identity: restoration can recreate slot zero, then release the holder actually
+displaced by the next restoration. Complete callback schedules preserve the
+public invariant and completed states recover native Valid. Unwind costs one
+real restoration/release per frame within the current atomic finish tick;
+constant-time task switching does not mean constant-time scope cleanup.

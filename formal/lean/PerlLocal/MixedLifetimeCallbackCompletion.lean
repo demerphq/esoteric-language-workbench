@@ -1,4 +1,4 @@
-import PerlLocal.MixedLifetimeCallbackReturn
+import PerlLocal.MixedLifetimeCallbackUnwind
 
 /-! Postconditions of normal completion. Deferred private retirement removes
 the phase-view exception before native ownership invariants are reentered. -/
@@ -6,6 +6,7 @@ namespace PerlLocal.MixedLifetimeCallbackCompletion
 open MixedLifetime MixedLifetimeFinalization MixedLifetimeFinalizationLaws
 open MixedLifetimeCallbackCursor MixedLifetimeCallbackDomain MixedLifetimeCallbackContext
 open MixedLifetimeCallbackReturn
+open MixedLifetimeCallbackUnwind
 
 structure Completed (cfg : Config) (runtime : Runtime size) : Prop where
   boundary : MixedLifetimeRelease.Boundary cfg runtime.memory
@@ -225,9 +226,42 @@ theorem actual_normal_return_preserves_the_completed_boundary (cfg : Config)
   exact post
 
 
+theorem return_with_argument_unwind_is_total_and_preserves_completion (cfg : Config)
+    (before : Runtime size) (ownership : Ownership cfg before) (domain : Domain cfg before)
+    (native : NativeAlignment cfg before) (aligned : Aligned cfg before)
+    (active : before.active.isSome = true) :
+    ∃ after, returnWithArgumentUnwind cfg before = some after ∧ Completed cfg after ∧
+      after.dispatched = before.dispatched ∧ after.nextTicket = before.nextTicket ∧
+      after.memory.selected = before.memory.selected ∧ after.readonly = before.readonly := by
+  rcases finite_actual_argument_unwind_is_total_and_preserves_the_callback cfg before.argumentFrames.length
+    before ownership domain active rfl with ⟨restored,unwound,owned,admitted,context,support,empty⟩
+  have restoredNative := unchanged_context_preserves_native_view_alignment cfg before restored context native
+  have restoredAligned := retained_body_context_preserves_ticket_alignment cfg before restored context owned support active aligned
+  have restoredActive : restored.active.isSome = true := by rw [context.active]; exact active
+  rcases normal_return_produces_the_completed_runtime cfg restored owned admitted restoredNative restoredAligned restoredActive empty with
+    ⟨after,returned,post⟩
+  rcases post.2.1 with ⟨memory,metadata⟩
+  refine ⟨after,?_,post.1,?_,?_,post.2.2.trans context.selected,?_⟩
+  · simp only [returnWithArgumentUnwind,Bind.bind,unwound,Option.bind_some]; exact returned
+  · rw [metadata]; exact context.dispatched
+  · rw [metadata]; exact context.nextTicket
+  · rw [metadata]; exact context.readonly
+
+theorem actual_return_with_argument_unwind_preserves_completion (cfg : Config)
+    (before after : Runtime size) (ownership : Ownership cfg before) (domain : Domain cfg before)
+    (native : NativeAlignment cfg before) (aligned : Aligned cfg before)
+    (active : before.active.isSome = true) (completed : returnWithArgumentUnwind cfg before = some after) :
+    Completed cfg after ∧ after.dispatched = before.dispatched ∧ after.nextTicket = before.nextTicket ∧
+      after.memory.selected = before.memory.selected ∧ after.readonly = before.readonly := by
+  rcases return_with_argument_unwind_is_total_and_preserves_completion cfg before ownership domain native aligned active with
+    ⟨expected,executed,post⟩
+  have same : expected = after := Option.some.inj (executed.symm.trans completed)
+  subst after
+  exact post
+
 theorem actual_finish_tick_preserves_the_public_boundary (cfg : Config)
     (cursor after : Cursor size) (valid : WellFormed cfg cursor)
-    (frames : cursor.runtime.argumentFrames = []) (finished : after.done = true)
+    (finished : after.done = true)
     (completed : tick cfg cursor = some after) : WellFormed cfg after := by
   unfold tick at completed
   split at completed
@@ -240,10 +274,10 @@ theorem actual_finish_tick_preserves_the_public_boundary (cfg : Config)
       cases same
       change instruction.isFinish = true at finished
       cases instruction <;> first | cases finished | skip
-      change returnFromCallback cfg cursor.runtime = some runtime at executed
+      change returnWithArgumentUnwind cfg cursor.runtime = some runtime at executed
       have activeFlag : cursor.runtime.active.isSome = true := by rw [active]; rfl
-      have post := actual_normal_return_preserves_the_completed_boundary cfg cursor.runtime runtime
-        valid.ownership valid.domain valid.native valid.alignment activeFlag frames executed
+      have post := actual_return_with_argument_unwind_preserves_completion cfg cursor.runtime runtime
+        valid.ownership valid.domain valid.native valid.alignment activeFlag executed
       let marked : Runtime size := { runtime with awaitingStart := false }
       have owned : Ownership cfg marked := ordinary_boundary_with_empty_internal_roots_has_exact_ownership cfg marked
         post.1.boundary post.1.active post.1.invocation post.1.arguments post.1.frames
@@ -254,37 +288,34 @@ theorem actual_finish_tick_preserves_the_public_boundary (cfg : Config)
         change Aligned cfg runtime
         simp only [Aligned,post.1.active]
         exact ⟨post.1.invocation,post.1.arguments,post.1.frames,post.1.waiting⟩
-      rcases post.2.1 with ⟨memory,metadata⟩
       have history : FreshHistory marked := by
         intro identity member
         change identity ∈ runtime.dispatched at member
-        rw [metadata] at member
+        rw [post.2.1] at member
         change identity < runtime.nextTicket
-        rw [metadata]
+        rw [post.2.2.1]
         exact valid.history identity member
       have publication : PublishedHistory marked := by
         unfold PublishedHistory
         change runtime.dispatched.Nodup ∧ (match runtime.active with
           | none => True
           | some ticket => ticket.identity ∈ runtime.dispatched ∧ ticket.identity + 1 = runtime.nextTicket)
-        rw [post.1.active,metadata]
+        rw [post.1.active,post.2.1]
         exact ⟨valid.publication.1,True.intro⟩
       exact ⟨owned,domain,native,aligned,history,publication,
         Nat.succ_le_of_lt (selected_instruction_is_inside_the_code cursor.code cursor.next .finish loaded),post.1.active,rfl⟩
     · cases completed
 
-theorem every_successful_balanced_tick_preserves_the_public_boundary (cfg : Config)
+theorem every_successful_tick_preserves_the_public_boundary (cfg : Config)
     (cursor after : Cursor size) (valid : WellFormed cfg cursor)
-    (balanced : after.done = true → cursor.runtime.argumentFrames = [])
     (completed : tick cfg cursor = some after) : WellFormed cfg after := by
   cases flag : after.done with
   | false => exact actual_callback_body_tick_preserves_the_public_boundary cfg cursor after valid flag completed
-  | true => exact actual_finish_tick_preserves_the_public_boundary cfg cursor after valid (balanced flag) flag completed
+  | true => exact actual_finish_tick_preserves_the_public_boundary cfg cursor after valid flag completed
 
-theorem balanced_finish_instruction_is_total (cfg : Config)
+theorem finish_instruction_is_total (cfg : Config)
     (cursor : Cursor size) (valid : WellFormed cfg cursor)
     (running : cursor.done = false) (unpaused : cursor.paused = false)
-    (frames : cursor.runtime.argumentFrames = [])
     (loaded : ArrayLocal.getAt cursor.code cursor.next = some .finish) :
     ∃ after, tick cfg cursor = some after ∧ after.done = true ∧ WellFormed cfg after := by
   have phase := valid.phase
@@ -293,8 +324,8 @@ theorem balanced_finish_instruction_is_total (cfg : Config)
   have aligned := valid.alignment
   simp only [Aligned,active] at aligned
   have activeFlag : cursor.runtime.active.isSome = true := by rw [active]; rfl
-  rcases normal_callback_return_is_total_when_argument_locals_are_balanced cfg cursor.runtime
-    valid.ownership valid.domain valid.native valid.alignment activeFlag frames with ⟨runtime,returned⟩
+  rcases return_with_argument_unwind_is_total_and_preserves_completion cfg cursor.runtime
+    valid.ownership valid.domain valid.native valid.alignment activeFlag with ⟨runtime,returned,_⟩
   let after : Cursor size := { cursor with
     runtime := { runtime with awaitingStart := false }
     next := cursor.next + 1, done := true }
@@ -302,6 +333,21 @@ theorem balanced_finish_instruction_is_total (cfg : Config)
     simp only [tick,valid.registered,unpaused,running,Bool.false_eq_true,false_or,↓reduceIte,
       active,Bind.bind,Option.bind_some,identity,task,← aligned.1,Instruction.isFinish,loaded,execute,returned,
       and_self,after]
-  exact ⟨after,completed,rfl,actual_finish_tick_preserves_the_public_boundary cfg cursor after valid frames rfl completed⟩
+  exact ⟨after,completed,rfl,actual_finish_tick_preserves_the_public_boundary cfg cursor after valid rfl completed⟩
+
+theorem every_successful_callback_schedule_preserves_the_public_boundary (cfg : Config)
+    (commands : List MixedLifetimeCallbackCursor.Command) (cursor after : Cursor size) (valid : WellFormed cfg cursor)
+    (completed : run cfg commands cursor = some after) : WellFormed cfg after := by
+  induction commands generalizing cursor with
+  | nil => cases completed; exact valid
+  | cons command rest ih =>
+      simp only [run,Option.bind_eq_some_iff] at completed
+      rcases completed with ⟨next,first,completed⟩
+      have nextValid : WellFormed cfg next := by
+        cases command with
+        | tick => exact every_successful_tick_preserves_the_public_boundary cfg cursor next valid first
+        | pause => cases first; exact scheduler_pause_preserves_callback_boundary cfg cursor valid
+        | resume => cases first; exact scheduler_resume_preserves_callback_boundary cfg cursor valid
+      exact ih next nextValid completed
 
 end PerlLocal.MixedLifetimeCallbackCompletion

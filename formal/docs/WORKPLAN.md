@@ -126,3 +126,10 @@ Balanced finish is total, and all three 152 controls instantiate generic body
 and finish preservation. Next implement finite actual argument-local unwind
 and join it to finish, removing the balance precondition. Then continue generic
 no-rescue refinement and the structural/general graph obligations above.
+
+Actual finite argument-local unwind now discharges finish's balance premise.
+Full normal finish is total, all successful callback scheduler traces preserve
+WellFormed, and nested local/clear/automatic-return reaches native Valid. The
+cleanup loop is one atomic tick with work proportional to pending frames;
+preemptible cleanup remains separate. Next generic no-rescue refinement and
+structural/general graph composition remain outstanding.

@@ -319,3 +319,30 @@ Argument-local balance is still an explicit precondition. Next implement and
 prove the actual finite leaveArgument epilogue, including restoring a saved
 slot after argument clearing. Exceptions/cancellation, general referent graphs,
 peer execution and native parallel arbitration remain separate obligations.
+
+## Automatic finite argument-local unwind
+
+The real finish instruction now calls returnWithArgumentUnwind. Its epilogue
+executes leaveArgument once per pending argument-local frame before ordinary
+argument/invocation retirement. MixedLifetimeCallbackUnwind proves every pop
+is total on the admitted active boundary, removes one actual frame, and preserves
+Ownership, Domain, callback Context and read-only support. Induction on the
+actual frame count establishes finite total unwind. Transported ticket/native
+alignment then feeds the checked normal return.
+
+Full finish totality no longer requires balanced argument locals. Actual finish
+preservation and arbitrary successful callback scheduler traces preserve full
+WellFormed, including traces that finish. A nested two-local program clears
+arguments and returns without explicit leave instructions: the epilogue restores
+saved cells 7 then 6, releases both temporary cells, and reaches native Valid.
+Its no-rescue events and registry match the existing control, modulo extra
+allocation tombstones. Probe 154 independently observes the original argument,
+saved outer local and object staying weakly visible inside the callback after
+clearing arguments, then all expiring on return. It is oracle-only; the model
+currently stores only the original argument weak observer.
+
+The epilogue executes within one scheduler tick. Its work grows with pending
+cleanup depth; this is not a constant-time unwind or a proof of suspension
+between pops. Scheduler switching itself must retain a cursor/root handle
+rather than unwinding scopes. Exceptions, cancellation and interrupted cleanup
+still require explicit continuation policies. Astra accepted this checkpoint.

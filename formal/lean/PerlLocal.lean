@@ -104,5 +104,6 @@ import PerlLocal.MixedLifetimeCallbackPreservation
 import PerlLocal.MixedLifetimeCallbackDomain
 import PerlLocal.MixedLifetimeCallbackContext
 import PerlLocal.MixedLifetimeCallbackReturn
+import PerlLocal.MixedLifetimeCallbackUnwind
 import PerlLocal.MixedLifetimeCallbackCompletion
 import PerlLocal.MixedLifetimeCallbackReturnExamples

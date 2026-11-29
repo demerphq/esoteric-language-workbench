@@ -398,6 +398,13 @@
          "source" : "153-negative-selector-cleared-array-lifetime.pl",
          "stderr_base64" : "",
          "stdout_base64" : "cG9zaXRpdmU9Mi9saXZlIEQocG9zaXRpdmUpIGNsZWFyZWQ9Z29uZQpuZWdhdGl2ZT0wL2xpdmUgY2xlYXJlZD1saXZlCm91dD1saXZlCmVuZD1saXZlCkQobmVnYXRpdmUpIA=="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "2ea7809b248fcfc438fc10a32fd572a2fcc28571c4384498af6687c3655676d6",
+         "source" : "154-finalizer-nested-argument-unwind.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "ZHVyaW5nPTEvMS8xLzAKYWZ0ZXI9MC8wLzAK"
       }
    ],
    "format" : 1,
