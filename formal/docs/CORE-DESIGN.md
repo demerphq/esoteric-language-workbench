@@ -512,3 +512,10 @@ unconsumed scalar holders across a child callback. Universal structural-action
 preservation is still pending. Ordinary clear/splice callback-visible outer
 lengths in159 differ from the adapter's published-sequence policy, so arbitrary
 callback access to that outer shape remains an explicit fidelity boundary.
+
+Scalar weak identity and referent weak identity now have a joined removal control:
+the removed scalar expires before B's destructor, while B survives through its
+fresh readonly invocation argument and active episode. Both expire afterward
+without scanning weak observers. The stored scalar observer is not an owning
+root and can legitimately point at a tombstone. Production ID reuse must pair
+that index with generation/liveness validation rather than reviving the observer.

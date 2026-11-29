@@ -145,7 +145,7 @@ theorem every_actual_structural_boundary_has_exact_shared_heap_ownership (checkp
 theorem every_executed_structural_boundary_has_admitted_child_and_outer_roles (checkpoint : Checkpoint) :
     MixedLifetimeCallbackDomain.Domain config.child (atCheckpoint checkpoint).runtime ∧
       StructuralArrayLifetimeLaws.AdmittedLayout config (atCheckpoint checkpoint) := by
-  cases checkpoint <;> exact ⟨⟨by decide,by decide,by decide,by decide⟩,⟨by decide,by decide,by decide,by decide⟩⟩
+  cases checkpoint <;> exact ⟨⟨by decide,by decide,by decide,by decide⟩,⟨by decide,by decide,by decide,by decide,by decide⟩⟩
 
 private def events (state : State) : String := String.join (state.runtime.memory.events.map fun event =>
   match event with | .destroy _ (.text text) => "D(" ++ text ++ ") " | _ => "unsupported ")

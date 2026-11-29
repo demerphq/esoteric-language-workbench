@@ -1525,6 +1525,8 @@
 'PerlLocal.StructuralArrayLifetimeLaws.actual_outer_holdings_resolve_in_the_same_shared_arena' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.StructuralArrayLifetimeLaws.outer_aliases_preserve_the_same_positional_inventory_and_child_heap' does not depend on any axioms
+'PerlLocal.StructuralArrayLifetimeLaws.weak_scalar_observation_selects_a_real_slot_without_acquiring_ownership' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.StructuralArrayLifetimeLaws.outer_aliases_preserve_relative_ownership' depends on axioms: [propext]
 'PerlLocal.StructuralArrayLifetimeLaws.removing_a_head_moves_its_actual_holder_into_the_cleanup_queue' depends on axioms: [propext,
  Quot.sound]
@@ -1536,6 +1538,12 @@
  Quot.sound]
 'PerlLocal.StructuralArrayLifetimeLaws.every_completed_cleanup_prefix_keeps_the_published_outer_state' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.StructuralArrayWeakExamples.actual_removals_watch_the_selected_scalar_and_enter_real_child_callbacks' depends on axioms: [propext]
+'PerlLocal.StructuralArrayWeakExamples.removed_scalar_expires_before_live_referent_finalization_then_both_are_gone' depends on axioms: [propext]
+'PerlLocal.StructuralArrayWeakExamples.scalar_observation_and_finalization_keep_exact_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayWeakExamples.watched_scalar_bounds_admit_expired_observers' depends on axioms: [propext]
+'PerlLocal.StructuralArrayWeakExamples.scalar_and_referent_weak_observations_match_elaborated_probe160' depends on axioms: [propext]
 'PerlLocal.Switching.selection_keeps_all_views' does not depend on any axioms
 'PerlLocal.Switching.selection_keeps_pending_cleanups' does not depend on any axioms
 'PerlLocal.Switching.selection_runs_no_provider_callbacks' does not depend on any axioms

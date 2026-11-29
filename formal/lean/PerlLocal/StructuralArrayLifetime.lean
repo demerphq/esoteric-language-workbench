@@ -19,6 +19,7 @@ structure Context where
   pending : List MixedLifetime.Frame := []
   releases : List Nat := []
   aliases : Nat := 1
+  scalarObserver : Option Nat := none
 
 /-- Proof projection only. Aliases to the retained outer object do not create
 another positional inventory. Cleanup queues are real continuation holders. -/
@@ -144,6 +145,20 @@ def clear (_cfg : Config) (state : State) : Option State :=
   else none
 
 def aliasOuter (state : State) : State := { state with context := { state.context with aliases := state.context.aliases + 1 } }
+
+/-- Observe the actual selected scalar weakly. IDs do not reuse arena positions
+in this model; no structural or referent owner is acquired. -/
+def observeScalar (index : Nat) (state : State) : Option State := do
+  if available state then
+    let some cell ← ArrayLocal.getAt state.context.cells index | none
+    let _ ← CellOwners.lookup state.runtime.memory.cells cell
+    some { state with context := { state.context with scalarObserver := some cell } }
+  else none
+
+def weakScalarAlive (state : State) : Bool :=
+  match state.context.scalarObserver with
+  | none => false
+  | some cell => (CellOwners.lookup state.runtime.memory.cells cell).isSome
 
 def capture (cfg : Config) (index : Nat) (state : State) : Option State := do
   if available state then

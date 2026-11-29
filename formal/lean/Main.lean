@@ -2,6 +2,7 @@ import PerlLocal.Examples
 import PerlLocal.ScalarFinalizationEntryExamples
 import PerlLocal.ScalarFinalizationLocalExamples
 import PerlLocal.StructuralArrayLifetimeExamples
+import PerlLocal.StructuralArrayWeakExamples
 import PerlLocal.HashLocal
 import PerlLocal.ArrayLocal
 import PerlLocal.TiedHash
@@ -175,3 +176,5 @@ def main : IO Unit := do
   IO.print ScalarFinalizationLocalExamples.observations157
   IO.print "158-structural-scalar-alias-holders.pl\n"
   IO.print StructuralArrayLifetimeExamples.observations158
+  IO.print "160-removed-scalar-and-referent-weak-lifetimes.pl\n"
+  IO.print StructuralArrayWeakExamples.observations160

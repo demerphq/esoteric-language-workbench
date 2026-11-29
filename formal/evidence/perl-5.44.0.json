@@ -440,6 +440,13 @@
          "source" : "159-clear-splice-release-order-and-visible-length.pl",
          "stderr_base64" : "",
          "stdout_base64" : "Y2xlYXIgRChjKS8zIEQoYikvMyBEKGEpLzMgYWZ0ZXI9MApzcGxpY2UgRChhKS8zIEQoYikvMyBEKGMpLzAgYWZ0ZXI9MAo="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "02d3417dd099e5cfe524e2166cf271a0ec3accf70e7b96a5bb14405ac59effc0",
+         "source" : "160-removed-scalar-and-referent-weak-lifetimes.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "RChwb3ApPTAvMSBhZnRlcj0wLzAKRChzaGlmdCk9MC8xIGFmdGVyPTAvMApEKHNwbGljZSk9MC8xIGFmdGVyPTAvMApEKGNsZWFyKT0wLzEgYWZ0ZXI9MC8wCg=="
       }
    ],
    "format" : 1,

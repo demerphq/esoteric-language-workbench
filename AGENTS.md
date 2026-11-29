@@ -507,3 +507,9 @@ Clear queue reverse positions vs forward prefix splice corrected after review.
 Published-A law is executor/B-label-only, not arbitrary A-inspecting callbacks.
 Next reachable invariant +publication/dequeue/B-call/return preservation, then
 measured view selector; A lifecycle, peers, negative153/mutation159 fidelity open.
+160 now independently checks pop/shift/splice/clear old-scalar weak0 vs referent
+weak1 at ENTERED D, then0/0. Context.scalarObserver selected by actual slot+lookup
+is nonowning, distinct from fresh D arg (1vs3); generic no-acquire law and16 actual
+phase ownership certs. Layout observer bound allows tombstone, never requires
+Some payload. Arena IDs nonreused; scalar generation reuse remains open. No159
+outer-array callback-shape claim follows. Next general structural preservation.

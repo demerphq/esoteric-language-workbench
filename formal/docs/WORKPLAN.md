@@ -116,7 +116,7 @@ suffix law, not whole passive-body equivalence to atomic cleanup.
    callback continuation composition. Then discharge native storage, costs
    and parallel ownership/weak-upgrade/message-transfer protocols above.
 
-Probes 151-152,156-158 have elaborated model comparisons;153-155 and159 remain independent
+Probes 151-152,156-158 and160 have elaborated model comparisons;153-155 and159 remain independent
 oracle-only argument-unwind and graph controls. No claim of full
 Perl fidelity, general graph reclamation, native thread safety or cheap spawn
 follows from the current bounded executor.

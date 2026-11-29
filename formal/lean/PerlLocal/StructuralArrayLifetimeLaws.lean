@@ -18,6 +18,9 @@ structure AdmittedLayout (cfg : Config) (state : State) : Prop where
     | .hash _ => false) = true
   separated : state.context.roots.all (fun outer => (MixedLifetime.childCells state.runtime.memory).all
     (fun child => decide (outer ≠ child))) = true
+  observerBounded : (match state.context.scalarObserver with
+    | none => true
+    | some cell => decide (cell < state.runtime.memory.cells.length)) = true
 
 theorem actual_outer_holdings_resolve_in_the_same_shared_arena (cfg : Config) (state : State)
     (ownership : FramedOwnership cfg.child state.context.roots state.runtime)
@@ -38,6 +41,24 @@ theorem outer_aliases_preserve_the_same_positional_inventory_and_child_heap (sta
     (aliasOuter state).context.roots = state.context.roots ∧
       (aliasOuter state).runtime = state.runtime ∧
       (aliasOuter state).context.object = state.context.object := ⟨rfl,rfl,rfl⟩
+
+theorem weak_scalar_observation_selects_a_real_slot_without_acquiring_ownership (index : Nat)
+    (before after : State) (completed : observeScalar index before = some after) :
+    ∃ cell, ArrayLocal.getAt before.context.cells index = some (some cell) ∧
+      after.context.scalarObserver = some cell ∧ after.runtime = before.runtime ∧
+      after.context.roots = before.context.roots := by
+  unfold observeScalar at completed
+  split at completed
+  · simp only [Bind.bind,Option.bind_eq_some_iff] at completed
+    rcases completed with ⟨selected,position,completed⟩
+    cases selected with
+    | none => cases completed
+    | some cell =>
+        simp only [Option.bind_eq_some_iff] at completed
+        rcases completed with ⟨value,loaded,same⟩
+        cases same
+        exact ⟨cell,position,rfl,rfl,rfl⟩
+  · cases completed
 
 theorem outer_aliases_preserve_relative_ownership (cfg : Config) (state : State)
     (ownership : FramedOwnership cfg.child state.context.roots state.runtime) :

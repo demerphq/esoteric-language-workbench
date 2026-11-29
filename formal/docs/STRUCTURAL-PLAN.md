@@ -236,3 +236,23 @@ Probe159 remains oracle-only and this mutation-staging contract remains open;
 no silent architectural departure or unsupported callback is counted as fidelity.
 The retained A contract also does not prove A finalization, general object
 graphs, peer conflict/rebase, native synchronization or persistent-node costs.
+
+## Removed scalar weak identity differs from its referent
+
+Probe160 independently checks pop, shift, void splice and whole-array clear
+with one blessed child. A weak reference to the actual element scalar is gone
+when B's destructor begins, while a separate weak reference to B remains live.
+Both are gone after the callback returns. This supports scalar detachment
+before referent finalization; B's fresh readonly argument is a different scalar.
+
+The structural context now stores a nonowning scalar observer selected by an
+actual current-index lookup. Its generic observation law preserves the runtime
+and holder inventory and records the selected scalar. The four executable
+removals retain observer1 while callback entry creates argument3; actual entered
+and completed states produce0/1 then0/0, matching the elaborated comparison.
+Their sixteen watched/queued/entered/finished boundaries have exact all-Nat
+ownership certificates and admitted outer layout. The observer bound permits
+an allocated-but-tombstoned ID: weak observers do not require occupied cells.
+IDs are never reused in this arena layer; generation-sensitive scalar-ID reuse
+remains a native allocator obligation. This control does not settle159's outer
+array observations inside arbitrary callbacks.

@@ -120,3 +120,4 @@ import PerlLocal.ScalarFinalizationLocalExamples
 import PerlLocal.StructuralArrayLifetime
 import PerlLocal.StructuralArrayLifetimeLaws
 import PerlLocal.StructuralArrayLifetimeExamples
+import PerlLocal.StructuralArrayWeakExamples
