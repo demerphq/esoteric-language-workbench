@@ -1,4 +1,5 @@
 import PerlLocal.ScalarFinalizationEntry
+import PerlLocal.ScalarFinalizationDispatch
 import PerlLocal.MixedLifetimeWrites
 import PerlLocal.MixedLifetimeExamples
 
@@ -53,5 +54,139 @@ theorem parent_target_lease_is_an_actual_counted_holder_without_copying_its_chil
     ScalarFinalizationEntry.Ownership config parentEntry :=
   moving_the_last_binding_holder_into_the_target_lease_preserves_ownership config beforePop 0 []
     actual_source_clear_leaves_only_the_local_scalar_payload_owner (by rfl)
+
+def parent : ScalarFinalizationFrames.Parent 1 := { identity := 0,target := 5,task := 0,next := 0 }
+def runtime : MixedLifetimeFinalization.Runtime 1 := { memory := parentEntry.memory }
+def childEntered := (ScalarFinalizationDispatch.clearChild config parent runtime).getD runtime
+
+theorem actual_parent_store_publishes_undef_before_entering_the_child :
+    ScalarFinalizationDispatch.clearChild config parent runtime = some childEntered ∧
+    CellOwners.lookup childEntered.memory.cells 5 = some .undef ∧
+    OwnershipCounters.get config.keys childEntered.memory.holders 5 = 1 ∧
+    childEntered.active.isSome = true ∧
+    childEntered.invocation = some 6 ∧ childEntered.arguments = [6] ∧
+    childEntered.memory.events = [.destroy config.target (.text "child")] ∧
+    readParent childEntered.memory 0 = some (.text "original") := by
+  exact ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩
+
+theorem actual_child_entry_counts_both_parent_lease_and_new_argument_holders :
+    MixedLifetimeFinalizationLaws.FramedOwnership config (ScalarFinalizationFrames.ancestorRoots [parent]) childEntered := by
+  have before := ScalarFinalizationFrames.scalar_entry_installs_its_parent_lease_without_resetting_runtime config parentEntry parent runtime
+    parent_target_lease_is_an_actual_counted_holder_without_copying_its_child (by rfl) (by rfl) (by rfl) (by rfl) (by rfl) (by rfl)
+  exact ScalarFinalizationDispatch.actual_child_entry_restores_ancestor_relative_ownership config parent [] runtime childEntered
+    before (by rfl) (by rfl) (by rfl) (by rfl) (by rfl) (by rfl) (by rfl) (by rfl) (by rfl)
+
+def childCode : List MixedLifetimeCallbackCursor.Instruction := [.observe,.clear,.finish]
+def childStart := (ScalarFinalizationDispatch.startChild config parent [] runtime childCode).getD {
+  parents := [],child := { runtime,code := [],ticket := 0,task := 0 } }
+
+theorem actual_child_start_consumes_registration_and_saves_the_parent_instruction :
+    ScalarFinalizationDispatch.startChild config parent [] runtime childCode = some childStart ∧
+    childStart.parents = [{ parent with next := 1 }] ∧
+    childStart.child.next = 0 ∧ childStart.child.runtime.awaitingStart = false ∧
+    childStart.child.runtime.active.isSome = true ∧
+    CellOwners.lookup childStart.child.runtime.memory.cells 5 = some .undef := by
+  exact ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
+
+def sharedParentEntry : ScalarFinalizationEntry.Phase 1 := opened entered 0 []
+def sharedRuntime : MixedLifetimeFinalization.Runtime 1 := { memory := sharedParentEntry.memory }
+def sharedAfterStore := (ScalarFinalizationDispatch.clearChild config parent sharedRuntime).getD sharedRuntime
+
+theorem surviving_child_owner_continues_the_parent_with_its_actual_store :
+    ScalarFinalizationDispatch.stepParentStore config parent [] sharedRuntime childCode =
+      some (.parent { parent with next := 1 } [] sharedAfterStore) ∧
+    CellOwners.lookup sharedAfterStore.memory.cells 5 = some .undef ∧
+    sharedAfterStore.active = none ∧ sharedAfterStore.memory.registry config.target = true ∧
+    OwnershipCounters.get TargetLifetime.encoding sharedAfterStore.memory.objects () = 1 ∧
+    sharedAfterStore.memory.events = [] := by
+  refine ⟨?_,rfl,rfl,rfl,rfl,rfl⟩
+  exact ScalarFinalizationDispatch.a_store_without_dispatch_keeps_the_updated_runtime_and_advances_parent config parent []
+    sharedRuntime sharedAfterStore childCode (by rfl) (by rfl)
+
+def childEnd : ScalarFinalizationFrames.Nested 1 := { childStart with child :=
+  (MixedLifetimeCallbackCursor.run config [.tick,.pause,.resume,.tick,.tick] childStart.child).getD childStart.child }
+def parentResumed : ScalarFinalizationDispatch.StoreResult 1 :=
+  (ScalarFinalizationDispatch.resumeParent (.child childEnd)).getD (.child childEnd)
+def finishedRuntime : MixedLifetimeFinalization.Runtime 1 :=
+  (MixedLifetimeFinalization.dropCell config 5 childEnd.child.runtime).getD runtime
+
+theorem actual_child_return_resumes_parent_once_and_parent_return_releases_its_lease :
+    MixedLifetimeCallbackCursor.run config [.tick,.pause,.resume,.tick,.tick] childStart.child = some childEnd.child ∧
+    childEnd.child.done = true ∧
+    CellOwners.lookup childEnd.child.runtime.memory.cells 5 = some .undef ∧
+    childEnd.child.runtime.memory.registry config.target = false ∧
+    ScalarFinalizationDispatch.resumeParent (.child childEnd) = some parentResumed ∧
+    parentResumed = .parent { parent with next := 1 } [] childEnd.child.runtime ∧
+    ScalarFinalizationDispatch.resumeParent parentResumed = none ∧
+    ScalarFinalizationDispatch.finishParent config parentResumed = some (.done finishedRuntime) ∧
+    CellOwners.lookup finishedRuntime.memory.cells 5 = none ∧
+    readParent finishedRuntime.memory 0 = some (.text "original") := by
+  exact ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩
+
+theorem completed_child_keeps_exact_framed_ownership_for_the_parent :
+    MixedLifetimeFinalizationLaws.FramedOwnership config
+      (ScalarFinalizationFrames.ancestorRoots childEnd.parents) childEnd.child.runtime := by
+  have certificate : childEnd.child.runtime.memory.holders = OwnershipCounters.fromKeys config.keys
+      (ScalarFinalizationFrames.ancestorRoots childEnd.parents ++ MixedLifetimeFinalization.roots childEnd.child.runtime) := by rfl
+  have counts : ∀ cell, OwnershipCounters.get config.keys childEnd.child.runtime.memory.holders cell =
+      OwnershipCounters.occurrences cell
+        (ScalarFinalizationFrames.ancestorRoots childEnd.parents ++ MixedLifetimeFinalization.roots childEnd.child.runtime) := by
+    intro cell
+    rw [certificate,OwnershipCounters.initialized_table_is_exact]
+  refine ⟨counts,?_,rfl,rfl,rfl⟩
+  intro cell
+  rw [counts]
+  rcases cell with _ | (_ | (_ | (_ | (_ | (_ | (_ | cell)))))) <;> rfl
+
+theorem final_parent_return_recovers_native_validity : Valid config finishedRuntime.memory := by
+  have counts := MixedLifetimeLaws.canonical_inventory_certificate config finishedRuntime.memory (by rfl)
+  refine ⟨counts,?_,rfl,rfl,rfl,?_,?_,?_,rfl,rfl,rfl⟩
+  · intro cell
+    rw [counts]
+    rcases cell with _ | (_ | (_ | (_ | (_ | (_ | (_ | cell)))))) <;> rfl
+  · intro who
+    have same : who = (0 : Fin 1) := Fin.ext (by omega)
+    subst who; rfl
+  · intro who
+    have same : who = (0 : Fin 1) := Fin.ext (by omega)
+    subst who; rfl
+  · intro who frame member
+    have same : who = (0 : Fin 1) := Fin.ext (by omega)
+    subst who; cases member
+
+theorem actual_nested_program_executes_from_parent_store_through_both_returns :
+    ScalarFinalizationDispatch.run config childCode 6 (.parent parent [] runtime) = some (.done finishedRuntime) := by rfl
+
+/-- These nonowning observers come from the actual outgoing lvalue and its
+loaded ARRAY reference. Neither observer contributes a cell or object owner. -/
+def scalarObserver : Nat := (beforePop.tasks beforePop.selected).binding
+def childObserver : Option WeakSlots.Handle := do
+  let .strong target ← readParent beforePop beforePop.selected | none
+  some target
+
+private def scalarAlive (runtime : MixedLifetimeFinalization.Runtime 1) : Bool :=
+  (CellOwners.lookup runtime.memory.cells scalarObserver).isSome
+private def childAlive (runtime : MixedLifetimeFinalization.Runtime 1) : Bool :=
+  match childObserver with | none => false | some target => runtime.memory.registry target
+private def bit (value : Bool) : String := if value then "1" else "0"
+private def bindingText (memory : State 1) : String :=
+  match readParent memory 0 with | some (.text text) => text | _ => "unsupported"
+private def childClass : String :=
+  match CellOwners.lookup parentEntry.memory.cells scalarObserver with
+  | some (.strong target) => if target = config.target then "LocalScalarChild" else "unsupported"
+  | _ => "unsupported"
+
+/-- Source-elaborated observations of the actual prepared parent program and
+child cursor. Parent readonly argument construction remains outside this model. -/
+def observations156 : String :=
+  "inside(parentweak=" ++ bit (scalarAlive { memory := beforePop }) ++
+  ") parent(binding=" ++ bindingText parentEntry.memory ++ ",child=" ++ childClass ++
+  ") child(parentweak=" ++ bit (scalarAlive childStart.child.runtime) ++
+  ") parent-end(childweak=" ++ bit (childAlive childEnd.child.runtime) ++
+  ") after=" ++ bindingText finishedRuntime.memory ++ "/" ++ bit (scalarAlive finishedRuntime) ++
+  "/" ++ bit (childAlive finishedRuntime) ++ "\n"
+
+theorem nested_scalar_and_array_lifetimes_match_the_elaborated_probe156 : observations156 =
+    "inside(parentweak=1) parent(binding=original,child=LocalScalarChild) child(parentweak=1) parent-end(childweak=0) after=original/0/0\n" := rfl
 
 end PerlLocal.ScalarFinalizationEntryExamples

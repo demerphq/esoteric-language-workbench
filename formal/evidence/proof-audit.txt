@@ -999,6 +999,8 @@
  Quot.sound]
 'PerlLocal.MixedLifetimeFinalizationOwnership.callback_entry_adds_one_actual_object_owner' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MixedLifetimeFinalizationOwnership.framed_final_owner_callback_entry_restores_exact_ownership' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MixedLifetimeFinalizationOwnership.final_owner_callback_entry_restores_exact_ownership' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MixedLifetimeLaws.projected_array_frames_count_actual_target_holds' depends on axioms: [propext, Quot.sound]
@@ -1310,6 +1312,17 @@
 'PerlLocal.ReentrantExamples.paused_nested_throw_resumes_without_replay' depends on axioms: [propext]
 'PerlLocal.ReentrantExamples.older_outer_cleanup_waits_for_nested_catch_and_unwind' depends on axioms: [propext]
 'PerlLocal.ReentrantExamples.unsupported_inner_restoration_retains_outer_occurrence' depends on axioms: [propext]
+'PerlLocal.ScalarFinalizationDispatch.a_store_without_dispatch_keeps_the_updated_runtime_and_advances_parent' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ScalarFinalizationDispatch.parent_resumption_consumes_the_child_control_once' depends on axioms: [propext]
+'PerlLocal.ScalarFinalizationDispatch.completed_scalar_programs_cannot_execute_again' depends on axioms: [propext]
+'PerlLocal.ScalarFinalizationDispatch.active_child_prevents_replaying_the_parent_store' depends on axioms: [propext]
+'PerlLocal.ScalarFinalizationDispatch.actual_child_start_saves_the_instruction_after_the_store' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ScalarFinalizationDispatch.publishing_parent_undef_removes_exactly_one_child_owner' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ScalarFinalizationDispatch.actual_child_entry_restores_ancestor_relative_ownership' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.ScalarFinalizationEntry.unblessed_release_is_exactly_the_existing_detachment' depends on axioms: [propext]
 'PerlLocal.ScalarFinalizationEntry.last_blessed_release_transfers_the_holder_without_erasing_the_value' depends on axioms: [propext]
 'PerlLocal.ScalarFinalizationEntry.nonfinal_blessed_release_uses_the_existing_detachment' depends on axioms: [propext]
@@ -1328,6 +1341,28 @@
 'PerlLocal.ScalarFinalizationEntryExamples.actual_local_pop_enters_parent_with_restored_binding_and_live_child' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.ScalarFinalizationEntryExamples.parent_target_lease_is_an_actual_counted_holder_without_copying_its_child' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ScalarFinalizationEntryExamples.actual_parent_store_publishes_undef_before_entering_the_child' depends on axioms: [propext]
+'PerlLocal.ScalarFinalizationEntryExamples.actual_child_entry_counts_both_parent_lease_and_new_argument_holders' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ScalarFinalizationEntryExamples.actual_child_start_consumes_registration_and_saves_the_parent_instruction' depends on axioms: [propext]
+'PerlLocal.ScalarFinalizationEntryExamples.surviving_child_owner_continues_the_parent_with_its_actual_store' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ScalarFinalizationEntryExamples.actual_child_return_resumes_parent_once_and_parent_return_releases_its_lease' depends on axioms: [propext]
+'PerlLocal.ScalarFinalizationEntryExamples.completed_child_keeps_exact_framed_ownership_for_the_parent' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ScalarFinalizationEntryExamples.final_parent_return_recovers_native_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ScalarFinalizationEntryExamples.actual_nested_program_executes_from_parent_store_through_both_returns' depends on axioms: [propext]
+'PerlLocal.ScalarFinalizationEntryExamples.nested_scalar_and_array_lifetimes_match_the_elaborated_probe156' depends on axioms: [propext]
+'PerlLocal.ScalarFinalizationFrames.empty_parent_frames_recover_the_existing_public_ownership' depends on axioms: [propext]
+'PerlLocal.ScalarFinalizationFrames.scalar_entry_installs_its_parent_lease_without_resetting_runtime' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ScalarFinalizationFrames.ancestor_projection_counts_a_repeated_target_with_multiplicity' does not depend on any axioms
+'PerlLocal.ScalarFinalizationFrames.scheduler_pause_retains_the_actual_parent_frames_and_framed_ownership' depends on axioms: [propext]
+'PerlLocal.ScalarFinalizationFrames.a_suspended_parent_lease_has_a_current_shared_payload' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ScalarFinalizationFrames.actual_argument_observation_preserves_ancestor_relative_ownership' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.SharedParentView.removing_alias_loads_and_consumes_one_register' depends on axioms: [propext, Quot.sound]
 'PerlLocal.SharedParentView.removing_alias_preserves_every_other_register' depends on axioms: [propext, Quot.sound]

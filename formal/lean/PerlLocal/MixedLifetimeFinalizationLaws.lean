@@ -6,14 +6,19 @@ open MixedLifetime MixedLifetimeFinalization
 
 /-- The callback phase counts actual additional invocation/argument holders,
 not an extra object owner per root or a copied payload in ticket metadata. -/
-structure Ownership {size : Nat} (cfg : Config) (runtime : Runtime size) : Prop where
+structure FramedOwnership {size : Nat} (cfg : Config) (ancestors : List Nat) (runtime : Runtime size) : Prop where
   counted : ∀ cell, OwnershipCounters.get cfg.keys runtime.memory.holders cell =
-    OwnershipCounters.occurrences cell (MixedLifetimeFinalization.roots runtime)
+    OwnershipCounters.occurrences cell (ancestors ++ MixedLifetimeFinalization.roots runtime)
   occupied : CellArenaLaws.Coherent cfg.keys runtime.memory.cells runtime.memory.holders
   objects : OwnershipCounters.get TargetLifetime.encoding runtime.memory.objects () = MixedLifetime.owners cfg runtime.memory
   live : runtime.memory.registry cfg.target = decide
     (0 < MixedLifetime.owners cfg runtime.memory ∨ runtime.active.isSome = true)
   canonical : runtime.memory.canonical.isSome = runtime.memory.registry cfg.target
+
+/-- The original public API is the empty suspended-parent specialization.
+Ancestor inventories are projected from stored frames by the outer executor. -/
+abbrev Ownership {size : Nat} (cfg : Config) (runtime : Runtime size) : Prop :=
+  FramedOwnership cfg [] runtime
 
 def FreshHistory (runtime : Runtime size) : Prop :=
   ∀ identity, identity ∈ runtime.dispatched → identity < runtime.nextTicket

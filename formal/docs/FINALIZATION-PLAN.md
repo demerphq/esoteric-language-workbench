@@ -401,3 +401,14 @@ parent frame with the existing child executor using projected ancestor roots,
 then execute the nested child callback and resume the parent once on the same
 heap. Native ownership reentry requires empty ancestors. Probe 156 remains
 oracle-only beyond its checked entry boundary.
+
+FramedOwnership now parameterizes the existing child ownership contract by
+projected suspended-parent roots; the original API is the empty specialization.
+Generic actual callback entry and parent-store child dispatch support this
+boundary. Parent store publishes undef first and preserves existing sidecars.
+Its no-dispatch outcome retains the completed store and advances the parent.
+The actual prepared156 program now starts the child, runs it with pause/resume,
+resumes parent once and returns, recovering native Valid. Its observations match
+Perl156, but framed child body/return invariants currently have concrete end
+certificates, not universal preservation. Parent scalar argument construction
+and scalar weak generation handling remain open.

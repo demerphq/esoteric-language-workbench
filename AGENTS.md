@@ -447,3 +447,14 @@ Phase.lease is the target scalar, not readonly $_[0]. Next derive ancestor roots
 from one saved parent continuation, parameterize child ownership and resume on
 one shared heap; native reentry specializes empty ancestors. No hidden captures
 or second independently mutable ancestor-root inventory.
+FramedOwnership now generalizes the existing child boundary; Ownership is its
+empty specialization. Frames store target/task/identity/next once, root inventory
+is pure projection, no second heap. Entry bridge accepts existing same-memory
+runtime/sidecars. Generic callback entry and actual parent-undef→child dispatch
+preserve framed ownership. Parent opcode retains non-dispatch stores; actual
+child start consumes registration/savesPC1. Prepared156 executes child pause/
+resume/return, consumes child control into parent once, releases target lease
+and reaches native Valid. 156 now elaborated model comparison, parent readonly
+argument cell/scalar refs+generation weak registry still omitted. Returned framed
+ownership has concrete all-Nat cert, not universal framed body/return law; next
+prove it. Parent scalar and ARRAY ticket IDs have distinct target kinds.

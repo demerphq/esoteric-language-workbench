@@ -139,3 +139,39 @@ ancestor case. The lease is on the blessed target scalar. It is distinct from
 Perl's fresh readonly argument cell containing a reference to that scalar.
 Before allocating that argument, specify whether the lease moves into its one
 outgoing edge or remains an explicit runtime pin, without double charging it.
+
+## Connected parent store, child execution and both returns
+
+The parent frame now stores identity, scalar target, releasing task and saved
+instruction once; ancestorRoots is a pure projection. Nested stores these
+frames plus the existing child cursor, whose runtime contains the only shared
+heap. FramedOwnership counts projected ancestors and current child/native roots;
+its empty specialization is the previous Ownership API. The generic entry
+bridge preserves an existing runtime's sidecars instead of constructing a new
+runtime and losing prior readonly identities, ticket history or observers.
+
+ScalarFinalizationDispatch publishes undef in the actual parent scalar before
+passing the old ARRAY reference to the existing dispatcher. Generic successful
+child entry preserves ancestor-relative ownership, using the generalized actual
+callback-entry theorem. startChild consumes the registration marker and saves
+the instruction after the store. The parent opcode also preserves a successful
+store when another owner prevents child dispatch: it advances the parent with
+the updated runtime instead of returning a failed child-start result.
+
+The concrete execution now runs the child observe/clear/finish cursor, including
+pause/resume, consumes completed child control into the saved parent instruction
+once, and drops the cleared parent's target lease on return. A six-step outer
+program runs through both returns. The completed child has a closed all-Nat
+framed ownership certificate; final parent return has native Valid. A second
+control keeps a different ARRAY owner and continues the parent without dispatch.
+
+Probe 156 now has an executable source-elaborated comparison. Scalar and ARRAY
+weak observers derive from the actual outgoing lvalue and loaded ARRAY identity;
+observations read actual current payload occupancy, object registry and restored
+binding at the checked states. The prepared parent body is `clear child; return`.
+This does not model the parent's fresh readonly argument cell, ordinary scalar
+reference construction, generation-sensitive scalar weak refs, arbitrary guest
+methods, general nested graphs or exception handling. Scalar parent identities
+and ARRAY tickets belong to distinct target kinds; coincident numeric fixture
+IDs are not one shared automatic episode. Generic framed child body/return
+preservation remains next; concrete end certificates do not prove that law.

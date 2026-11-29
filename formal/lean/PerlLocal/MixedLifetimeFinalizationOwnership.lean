@@ -58,18 +58,18 @@ theorem callback_entry_adds_one_actual_object_owner (cfg : Config) (runtime : Ru
   simp only [CellOwners.cellCount, WeakSlots.owns, ↓reduceIte]
   omega
 
-theorem final_owner_callback_entry_restores_exact_ownership (cfg : Config)
+theorem framed_final_owner_callback_entry_restores_exact_ownership (cfg : Config) (ancestors : List Nat)
     (runtime after : Runtime size)
     (memory : CellArenaLaws.Coherent cfg.keys runtime.memory.cells runtime.memory.holders)
     (counted : ∀ query, OwnershipCounters.get cfg.keys runtime.memory.holders query =
-      OwnershipCounters.occurrences query (MixedLifetimeFinalization.roots runtime))
+      OwnershipCounters.occurrences query (ancestors ++ MixedLifetimeFinalization.roots runtime))
     (noOwners : MixedLifetime.owners cfg runtime.memory = 0)
     (noCount : OwnershipCounters.get TargetLifetime.encoding runtime.memory.objects () = 0)
     (alive : runtime.memory.registry cfg.target = true)
     (canonical : runtime.memory.canonical.isSome = true)
     (invocation : runtime.invocation = none) (arguments : runtime.arguments = [])
     (frames : runtime.argumentFrames = [])
-    (completed : beginEpisode cfg runtime = some after) : Ownership cfg after := by
+    (completed : beginEpisode cfg runtime = some after) : FramedOwnership cfg ancestors after := by
   rw [actual_episode_has_the_concrete_ownership_publication cfg runtime after completed]
   have inventory := callback_entry_owns_two_cell_holders_but_one_payload cfg runtime invocation arguments frames
   have ownDelta := callback_entry_adds_one_actual_object_owner cfg runtime
@@ -81,9 +81,15 @@ theorem final_owner_callback_entry_restores_exact_ownership (cfg : Config)
     omega
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro query
+    have rootDelta : OwnershipCounters.occurrences query (ancestors ++ MixedLifetimeFinalization.roots (opened cfg runtime)) =
+        OwnershipCounters.occurrences query (ancestors ++ MixedLifetimeFinalization.roots runtime) +
+          (if query = runtime.memory.cells.length then 1 else 0) +
+          (if query = runtime.memory.cells.length then 1 else 0) := by
+      simp only [CounterRelease.occurrences_append,inventory]
+      omega
     change OwnershipCounters.get cfg.keys (OwnershipCounters.acquire cfg.keys
       (OwnershipCounters.acquire cfg.keys runtime.memory.holders runtime.memory.cells.length) runtime.memory.cells.length) query = _
-    rw [OwnershipCounters.acquiring_updates_exactly_one_count, OwnershipCounters.acquiring_updates_exactly_one_count, counted, inventory]
+    rw [OwnershipCounters.acquiring_updates_exactly_one_count, OwnershipCounters.acquiring_updates_exactly_one_count, counted, rootDelta]
   · intro query
     change (CellOwners.lookup (runtime.memory.cells ++ [some (.strong cfg.target)]) query).isSome =
       decide (0 < OwnershipCounters.get cfg.keys (OwnershipCounters.acquire cfg.keys
@@ -102,5 +108,20 @@ theorem final_owner_callback_entry_restores_exact_ownership (cfg : Config)
     exact (decide_eq_true (Or.inr rfl)).symm
   · change runtime.memory.canonical.isSome = runtime.memory.registry cfg.target
     exact canonical.trans alive.symm
+
+theorem final_owner_callback_entry_restores_exact_ownership (cfg : Config)
+    (runtime after : Runtime size)
+    (memory : CellArenaLaws.Coherent cfg.keys runtime.memory.cells runtime.memory.holders)
+    (counted : ∀ query, OwnershipCounters.get cfg.keys runtime.memory.holders query =
+      OwnershipCounters.occurrences query (MixedLifetimeFinalization.roots runtime))
+    (noOwners : MixedLifetime.owners cfg runtime.memory = 0)
+    (noCount : OwnershipCounters.get TargetLifetime.encoding runtime.memory.objects () = 0)
+    (alive : runtime.memory.registry cfg.target = true)
+    (canonical : runtime.memory.canonical.isSome = true)
+    (invocation : runtime.invocation = none) (arguments : runtime.arguments = [])
+    (frames : runtime.argumentFrames = [])
+    (completed : beginEpisode cfg runtime = some after) : Ownership cfg after :=
+  framed_final_owner_callback_entry_restores_exact_ownership cfg [] runtime after memory counted noOwners noCount
+    alive canonical invocation arguments frames completed
 
 end PerlLocal.MixedLifetimeFinalizationOwnership

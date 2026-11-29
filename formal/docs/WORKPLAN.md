@@ -88,15 +88,16 @@ suffix law, not whole passive-body equivalence to atomic cleanup.
 
 ## Immediate proof and design gates
 
-1. Compare a passive complete callback with atomic cleanup modulo fresh dead
+1. Generalize nested child body/return preservation under projected ancestor
+   roots. The actual hash-pop/scalar-store/child-call/parent-resume execution
+   now matches 156, with generic framed entry and concrete returned-state
+   certificates. Prove the same composition for arbitrary admitted states;
+   then add scalar argument-reference construction and generation-sensitive
+   weak identity. Parent readonly argument creation is not in this witness.
+2. Compare a passive complete callback with atomic cleanup modulo fresh dead
    invocation/local cells and read-only metadata. Compare old guest lookups/
    holders and current task state; distinguish terminal observations from
    future-allocation simulation. Preserve intentional effects for general bodies.
-2. Extend actual hash-local pop with a blessed outgoing scalar cell retaining
-   its actual ARRAY-valued payload through parent DESTROY. Probes 155-156 require
-   restored binding visibility, nested child finalization while parent weak
-   remains live, and exactly-once parent resumption. Refine unblessed release
-   to HolderDetach. See STRUCTURAL-PLAN for the connected graph gate.
 3. Join authoritative structural mutation, object-valued children and parent
    teardown without stale owning bases. Probes 151 and 153 remain oracle-only;
    negative out-of-range retention needs an explicit fidelity decision.
@@ -104,7 +105,7 @@ suffix law, not whole passive-body equivalence to atomic cleanup.
    callback continuation composition. Then discharge native storage, costs
    and parallel ownership/weak-upgrade/message-transfer protocols above.
 
-Probes 152 has an elaborated model comparison; 154-156 are independent
-argument-unwind and graph controls, currently oracle-only. No claim of full
+Probes 152 and 156 have elaborated model comparisons; 154-155 remain independent
+oracle-only argument-unwind and graph controls. No claim of full
 Perl fidelity, general graph reclamation, native thread safety or cheap spawn
 follows from the current bounded executor.

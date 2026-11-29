@@ -189,7 +189,8 @@ theorem rescuing_an_actual_argument_cell_preserves_exact_ownership (cfg : Config
   refine ⟨?_, ?_, ?_, ?_, valid.canonical⟩
   · intro query
     change OwnershipCounters.get cfg.keys (OwnershipCounters.acquire cfg.keys runtime.memory.holders cell) query = _
-    rw [OwnershipCounters.acquiring_updates_exactly_one_count, valid.counted, rootDelta]
+    simp only [List.nil_append]
+    rw [OwnershipCounters.acquiring_updates_exactly_one_count, valid.counted, List.nil_append, rootDelta]
   · intro query
     change (CellOwners.lookup runtime.memory.cells query).isSome =
       decide (0 < OwnershipCounters.get cfg.keys (OwnershipCounters.acquire cfg.keys runtime.memory.holders cell) query)
@@ -255,7 +256,8 @@ theorem local_argument_rebinding_preserves_exact_ownership (cfg : Config)
       refine ⟨?_, ?_, ?_, ?_, valid.canonical⟩
       · intro query
         change OwnershipCounters.get cfg.keys (OwnershipCounters.acquire cfg.keys runtime.memory.holders runtime.memory.cells.length) query = _
-        rw [OwnershipCounters.acquiring_updates_exactly_one_count, valid.counted, roots]
+        simp only [List.nil_append]
+        rw [OwnershipCounters.acquiring_updates_exactly_one_count, valid.counted, List.nil_append, roots]
       · intro query
         change (CellOwners.lookup (runtime.memory.cells ++ [some (.text text)]) query).isSome =
           decide (0 < OwnershipCounters.get cfg.keys (OwnershipCounters.acquire cfg.keys runtime.memory.holders runtime.memory.cells.length) query)

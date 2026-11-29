@@ -1,4 +1,5 @@
 import PerlLocal.Examples
+import PerlLocal.ScalarFinalizationEntryExamples
 import PerlLocal.HashLocal
 import PerlLocal.ArrayLocal
 import PerlLocal.TiedHash
@@ -164,3 +165,5 @@ def main : IO Unit := do
   IO.print MixedLifetimeWeakExamples.observations150
   IO.print "152-automatic-finalizer-argument-owners.pl\n"
   IO.print MixedLifetimeFinalizationExamples.observations152
+  IO.print "156-local-blessed-scalar-nested-finalization.pl\n"
+  IO.print ScalarFinalizationEntryExamples.observations156

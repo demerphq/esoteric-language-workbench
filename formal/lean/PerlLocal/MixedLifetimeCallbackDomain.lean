@@ -25,7 +25,7 @@ theorem retained_extended_root_has_an_actual_payload (cfg : Config) (runtime : R
     intro zero
     exact (OwnershipCounters.occurrences_zero_iff_absent cell (MixedLifetimeFinalization.roots runtime)).mp zero member
   have positive : 0 < OwnershipCounters.get cfg.keys runtime.memory.holders cell := by
-    rw [valid.counted]; omega
+    rw [valid.counted,List.nil_append]; omega
   have occupied := (valid.occupied cell).trans (decide_eq_true positive)
   cases loaded : CellOwners.lookup runtime.memory.cells cell with
   | none => rw [loaded] at occupied; cases occupied

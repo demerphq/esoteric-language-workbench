@@ -456,3 +456,12 @@ copy. Unblessed detachment remains the old kernel. Nested execution will derive
 ancestor roots from stored parent continuations and return the updated shared
 heap to the saved instruction; a target lease and a readonly argument cell
 are distinct ownership roles.
+
+Nested finalization now has an executable connected control: publish the parent
+scalar's undef, release its child ARRAY, suspend one parent frame, run the
+existing child cursor, resume at the saved instruction once, and finally release
+the scalar lease. A surviving child owner takes a separate continuation outcome
+that preserves the actual store. Both use one shared heap; ancestor root counts
+are projected from stored frames rather than duplicated caches. The original
+ownership contract is the no-ancestor specialization. Generic framed entry is
+proved; general framed body/return preservation is still a separate obligation.
