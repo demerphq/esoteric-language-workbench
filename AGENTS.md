@@ -513,3 +513,12 @@ is nonowning, distinct from fresh D arg (1vs3); generic no-acquire law and16 act
 phase ownership certs. Layout observer bound allows tombstone, never requires
 Some payload. Arena IDs nonreused; scalar generation reuse remains open. No159
 outer-array callback-shape claim follows. Next general structural preservation.
+Structural publication now has generic pop/splice/clear exact sequence/queue
+and relative ownership laws; sparse resolved leave includes positive holes and
+saved=outgoing. Actual ready cleanup step preserves FramedOwnership through real
+detach/dispatch/start, both noncallback and last-B entry. Accounted projects the
+sole runtime; four160 entries instantiate it from queued ownership. Requires
+successful step, inactive input and empty callback internals; no totality or full
+Domain/layout/phase/body/finish invariant claim. Arbitrary cfg.callback may not
+finish. Next fresh entry/push + reachable phase contract and callback transport;
+159 outer-visible staging and153 unresolved negative selectors remain open.

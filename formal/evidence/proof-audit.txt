@@ -1557,6 +1557,20 @@
  Quot.sound]
 'PerlLocal.StructuralArrayLifetimeLaws.dequeue_transfers_exactly_one_actual_head_holder' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.StructuralArrayLifetimeLaws.dispatch_without_callback_keeps_referent_liveness' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLifetimeLaws.actual_dequeue_entering_a_child_preserves_relative_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLifetimeLaws.actual_dequeue_without_child_preserves_relative_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLifetimeLaws.actual_dequeue_preserves_relative_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLifetimeLaws.registering_an_actual_child_preserves_relative_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLifetimeLaws.actual_dispatch_mode_selection_preserves_relative_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLifetimeLaws.actual_ready_cleanup_step_preserves_shared_heap_ownership' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.StructuralArrayLifetimeLaws.actual_dequeue_keeps_the_exact_untouched_tail' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.StructuralArrayLifetimeLaws.every_child_tick_or_return_keeps_the_entire_outer_context' depends on axioms: [propext,
@@ -1568,6 +1582,8 @@
 'PerlLocal.StructuralArrayWeakExamples.actual_removals_watch_the_selected_scalar_and_enter_real_child_callbacks' depends on axioms: [propext]
 'PerlLocal.StructuralArrayWeakExamples.removed_scalar_expires_before_live_referent_finalization_then_both_are_gone' depends on axioms: [propext]
 'PerlLocal.StructuralArrayWeakExamples.scalar_observation_and_finalization_keep_exact_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayWeakExamples.all_four_actual_child_entries_derive_ownership_from_queued_state' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.StructuralArrayWeakExamples.watched_scalar_bounds_admit_expired_observers' depends on axioms: [propext]
 'PerlLocal.StructuralArrayWeakExamples.scalar_and_referent_weak_observations_match_elaborated_probe160' depends on axioms: [propext]

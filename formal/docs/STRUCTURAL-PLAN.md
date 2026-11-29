@@ -234,8 +234,31 @@ negative out-of-range behavior in153 is still outside this result.
 
 Dequeue has an exact one-head holder-debt law and preserves the ordered tail.
 Every child tick and child-to-caller return preserves the entire outer context,
-including that queue. These are control and inventory results: shared-heap
-ownership through actual release/dispatch/body/return is the next proof gate.
+including that queue.
+
+## Actual dequeue preserves shared-heap ownership
+
+The generic ready-step proof now follows the actual `dropCell`, dispatcher and
+mode selection into the existing callback cursor. Scalar detachment removes
+exactly one holder; only a detached strong payload removes an object owner.
+If a callback begins, the real last-owner decrement and fresh argument
+publication reestablish relative ownership with the untouched queue tail still
+retained. Otherwise the dispatcher preserves referent liveness and the updated
+arena has exact ownership without a callback. Holes and duplicate scalar IDs
+remain covered by the projected root inventory.
+
+The proof assumes a successful step from an inactive runtime with no invocation,
+argument entries or argument-local frames. Its `Accounted` predicate projects
+the sole runtime in the actual ready/callback execution mode. All four probe160
+removals now also derive callback-entry ownership from their queued states
+through this generic theorem, alongside the existing boundary certificates.
+
+This is successful-step ownership preservation, not total execution or the full
+reachable-state invariant. Domain, layout and phase alignment must still be
+transported through release and admitted callback bodies/finish. Arbitrary
+configured callback code can be empty or unable to finish; eventual completion
+needs a terminating admitted program contract. Fresh entry/push preservation
+also remains open. None of these laws settle159's outer-shape observations.
 
 ## Clear ordering and callback-visible shape remain distinct
 

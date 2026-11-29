@@ -508,8 +508,11 @@ authoritative holders over one arena. B owns its own fields, not a shadow of A.
 Shifted temporaries, pushed tails, restored holes and escaped/duplicate scalar
 aliases have checked executions and ownership at each selected boundary.
 Object aliases do not multiply positional inventories. Queued cleanup carries
-unconsumed scalar holders across a child callback. Universal structural-action
-preservation is still pending. Ordinary clear/splice callback-visible outer
+unconsumed scalar holders across a child callback. Generic removal/restoration
+publication now preserves holder multiplicity, and actual successful dequeue
+preserves shared-heap ownership through nonfinal release or real child dispatch
+and registration. Domain/layout/phase and full callback preservation remain
+pending. Ordinary clear/splice callback-visible outer
 lengths in159 differ from the adapter's published-sequence policy, so arbitrary
 callback access to that outer shape remains an explicit fidelity boundary.
 
