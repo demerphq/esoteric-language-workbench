@@ -177,7 +177,15 @@ frame target holds, with incremental radix counts. Restore before releasing
 the frame target; last release observes the actual restored shape/cell heap,
 retires weak identity and detaches children. Reject outgoing-cell aliases and
 occupied fresh IDs rather than silently erasing/overwriting live cells.
-The generic laws do not establish coherence for every arbitrary input heap.
-Probe 139's parent-edge disappearance and replacement data are explicit inputs;
-old-hash-to-array release, task views and object-valued children remain unjoined.
-Keep that distinction visible when reporting the executable comparison.
+TargetTopology now preserves exact dedicated text-arena occupancy, target counts
+and shape/registry liveness across finite successful executions from Valid
+states. Arbitrary malformed heaps do not satisfy that premise.
+ParentRelease joins one actual root/bar edge to the lifecycle: final old-hash
+release reads its unaliased strong bar value and triggers target release.
+Finite programs preserve hash counts and target safety; a separate EdgeAligned
+invariant relates the parent bit to the actual stored strong edge. The initial
+fixture satisfies both. Probe 139 now uses that parent-triggered projection.
+Probe 140 compares unblessed liveness/path snapshots, not full destructor traces;
+141's escaped bar-cell alias is observation-only. Replacement objects remain
+retained. General mixed task views, bar-cell aliases and object graphs remain
+unjoined. See PARENT-RELEASE. Keep these boundaries visible in reports.

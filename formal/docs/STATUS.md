@@ -11,13 +11,17 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 869 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 922 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 182 build jobs,
-43 live mainline Perl 5.44.0 probes and thirty-one executable model comparisons.
+are used. `make formal-test formal-oracle formal-review` passes: 191 build jobs,
+45 live mainline Perl 5.44.0 probes and thirty-two executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
-Astra-high accepted the guarded target-lifecycle milestone and requested actual
+Astra-high accepted the bounded parent-hash cascade and independently checked
+the hash-alias/bar-cell-alias distinction in probes 140/141. Her review requested
+parent-bit/stored-edge agreement and actual root reads for self-assignment;
+both are now checked. Probe 140 compares snapshots for unblessed arrays, not
+an exact destructor-event trace. She previously accepted the guarded target-lifecycle milestone and requested actual
 weak-observer dereference plus expired/wrong-target negative controls. These
 are checked; weak retirement and child detachment are an atomic result, with
 no relative observable ordering proved. She previously accepted the retained
@@ -25,9 +29,9 @@ container mixed join, the post-restoration
 ownership projection and the actual successful-leave postcondition. Probe 138
 and the peer construction use real parent/captured-cell reads. Her source-order
 review moved weak-observer initialization after capture, and both new probes
-use builtin::weaken. Probe 139 now has a separate bounded frame-owned lifecycle
-projection, including nested/surviving-parent controls. Its last-parent-edge
-removal is an explicit input, not a mixed-heap parent-hash teardown derivation.
+use builtin::weaken. Probe 139 now derives parent-edge removal from an actual
+root/bar cascade. The original component-level projection keeps that removal
+as input. General mixed task views and aliased bar-cell release remain open.
 The earlier scalar/view models remain reference components.
 No development work was delegated.
 Aggregate-view and general callback ownership composition remain open.
@@ -251,10 +255,17 @@ target counts across finite runs, restored-cell preservation, actual destructor
 lookup before weak retirement and child detachment for one text array. It
 rejects outgoing aliases before reclamation and occupied fresh cells before
 entry. Closed constructions cover nested holds, a surviving parent, final parent
-release without frames and unsupported selectors. There is no full arbitrary-
-input coherence invariant or mixed-view/object-child teardown theorem. The last
-parent edge and replacement data are explicit inputs. See MIXED-OWNERS and
-TARGET-LIFETIME for costs and assumptions.
+release without frames and unsupported selectors. TargetTopology now preserves
+dedicated text-arena occupancy and shape/registry/owner agreement across finite
+successful runs from Valid states. ParentRelease reads actual root/bar values,
+derives the outgoing edge release on final hash teardown and preserves exact
+hash counts plus target safety. A separate finite-run EdgeAligned invariant
+relates the parent bit to the actual strong bar value. The initial fixture
+satisfies both. Probe 140 compares hash aliases, self-assignment and no-frame
+liveness/path snapshots. Probe 141's escaped bar cell remains observation-only.
+Replacement objects remain retained; general mixed views, object graphs and
+bar-cell aliases remain unjoined. See MIXED-OWNERS, TARGET-LIFETIME and
+PARENT-RELEASE for costs and assumptions.
 
 ## Costs and contracts
 
@@ -280,13 +291,13 @@ Blocking denotes unsupported model behavior, not a Perl exception promise.
 
 ## Next proof obligations
 
-1. Join the checked frame-owned target lifecycle component to the mixed heap:
-   derive old-parent hash destruction and its outgoing array-edge release,
-   then account for retained task views and alias-aware child-cell release.
-   Prove reachable-state child occupancy and agreement between target holds,
-   shape and registry liveness before composing the components.
-   Probe 139's lifecycle projection checks restore-before-destruction/weak
-   expiry, but takes last-parent removal as input. Removing permanent aliases
+1. Join the bounded parent/hash/array cascade to alias-aware child-cell release:
+   probe 141 keeps the array alive through an escaped bar-cell reference after
+   its hash dies. Release the hash's holder, and release the cell's strong value
+   only on its final holder. Then account for retained task views on the mixed
+   heap. Dedicated target topology and parent-bit/stored-edge agreement are
+   checked; probe 139 now derives parent loss through the unaliased bar case.
+   Removing permanent aliases
    without modeling those ownership edges is insufficient. The retained-catalog
    mixed-path join and one-stack cleanup are checked. Scale beyond the admitted
    domains, join the existing array-shape edits and explicit callback environments

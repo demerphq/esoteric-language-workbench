@@ -219,9 +219,15 @@ saved cell identities and an actual restored-element destructor read. Nested
 holds and surviving-parent controls delay teardown appropriately. After the
 destructor read, weak retirement and child detachment form one atomic result;
 no relative observable ordering of those two updates is proved. Last-parent
-removal is an explicit input;
-releasing the old hash's outgoing edge still needs composition on the mixed
-heap. Guarded rejection of outgoing aliases keeps this component bounded; use
+removal is an explicit input to that original component. ParentRelease now
+derives it from actual root overwrite and the old hash's stored strong bar
+value. Hash aliases delay teardown without multiplying its one child edge;
+incoming ownership is acquired before outgoing release for self-assignment.
+The one registry carries parent retirement through target release. A separate
+EdgeAligned invariant relates the parent bit to the actual strong bar value.
+TargetTopology preserves dedicated arena occupancy and target shape/registry
+liveness from valid initial states. General task views still need composition
+on the mixed heap. Guarded rejection of outgoing aliases keeps this component bounded; use
 the scalar alias counters when composing general child release. Scalar coherence
 cannot substitute for container-to-element ownership. General allocator generation
 reuse, broader shapes/keys and arbitrary source evaluation remain separate.
@@ -230,3 +236,10 @@ do not bound function-valued task/scope map histories, list cell operations, eve
 history, task lookup, registry updates, encoding, arithmetic or native races.
 Logical ownership also needs a separate accounting rule for shared persistent
 view backing. See COUNTERS for the algorithm and explicit scope.
+
+Probe 141 gives the next storage requirement: an escaped reference to the bar
+scalar cell preserves its array value after the hash itself dies. Therefore
+container teardown must release a cell holder through alias-aware counts, then
+release the cell's value only if that cell loses its final holder. Hash-object
+alias counts alone cannot establish this behavior. See PARENT-RELEASE for the
+checked unaliased cascade and its comparison boundaries.

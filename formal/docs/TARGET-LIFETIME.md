@@ -90,7 +90,9 @@ This is a **lifecycle projection** of probe 139, not an end-to-end formalization
 of its source program. The disappearance of the last parent edge is an explicit
 input. In the Perl source, rebinding `$foo[1]` also makes the old hash unreachable;
 its outgoing `bar` edge must then be released. That parent-hash teardown is not
-yet composed here. The replacement array is separately retained fixture data;
+yet composed in this component. The subsequent ParentRelease wrapper now derives
+that removal through actual root/bar values and supplies the executable 139
+comparison; see PARENT-RELEASE. The replacement array here is separately retained fixture data;
 its `new` output is read from that data rather than a shared mixed-path walk.
 The prior `MixedOwners` construction proves actual typed path capture, but still
 uses permanently retained containers. Those results are not automatically one
@@ -105,11 +107,15 @@ costs. Heap and registry functions are mathematical specifications without
 native lookup/history bounds. No constant-time localization or teardown claim
 follows. These costs do not require replaying the entire heap on a switch.
 
-Next, compose parent-to-child object release with the mixed-path heap and
+TargetTopology now proves dedicated text-arena occupancy and target
+shape/registry/owner agreement across finite successful runs from valid states.
+The original arbitrary-input claims above remain limited; these stronger laws
+require the stated initial invariant. ParentRelease composes the unaliased
+parent edge. Next, compose that release with the mixed-path heap and
 alias-aware cell counters. Task-private container views must own exactly their
 admitted child cells while those views are retained; catalog entries remain
-nonowning. Prove reachable-state child occupancy and connect target holds to
-shape and registry liveness. Object-valued children need ordered recursive
+nonowning. Extend the checked target topology to that larger heap.
+Object-valued children need ordered recursive
 release and destructor context. Arbitrary graphs, cycles, resurrection, captured element aliases in
 this component, shape mutation, source elaboration and native concurrency
 remain open obligations.

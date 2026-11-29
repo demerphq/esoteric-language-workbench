@@ -300,6 +300,20 @@
          "source" : "139-mixed-unpinned-container-frontier.pl",
          "stderr_base64" : "",
          "stdout_base64" : "aW5zaWRlPXRlbXAgRChvbGQpIGFmdGVyPWdvbmUvbmV3Cg=="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "01f3c6678ad4467a695d89fd6b052ff7f2806299776116c17c818712581a061d",
+         "source" : "140-parent-hash-edge-release.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "cGxhaW4gaW5zaWRlPS1BOnRlbXAvbmV3IGFmdGVyPS0tOi0vbmV3IHJlbGVhc2VkPS0tOi0vbmV3CmFsaWFzIGluc2lkZT1IQTp0ZW1wL25ldyBhZnRlcj1IQTpvbGQvbmV3IHJlbGVhc2VkPS0tOi0vbmV3CnNlbGYgaW5zaWRlPUhBOnRlbXAvdGVtcCBhZnRlcj1IQTpvbGQvb2xkIHJlbGVhc2VkPS0tOi0vbmV3Cm5vLWZyYW1lIGluc2lkZT0tLTotL25ldyBhZnRlcj0tLTotL25ldyByZWxlYXNlZD0tLTotL25ldwo="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "ac6da9fb333888fd5ab1cd7c92fb5c4d8062f259d5a76ebb19dc23e2904f084a",
+         "source" : "141-parent-bar-cell-alias-frontier.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "aW5zaWRlPS1BOnRlbXAvbmV3IGFmdGVyPS1BOm9sZC9uZXcgcmVsZWFzZWQ9LS06LS9uZXcK"
       }
    ],
    "format" : 1,

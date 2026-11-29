@@ -133,10 +133,13 @@ lifetime ordering, not Perl's internal retention mechanism or reference count.
 The pinned model does not prove that behavior and must not be reported as doing
 so. A separate `TargetLifetime` component now checks a text-array lifecycle
 projection, with explicit last-parent removal as input; see TARGET-LIFETIME.
-Old-hash teardown and release of its outgoing array edge remain unjoined.
+ParentRelease subsequently joins actual root/hash-bar teardown to that component
+and now supplies the 139 comparison; see PARENT-RELEASE. This general mixed
+task-view executor still requires that integration.
 
-The current inventory contains 43 live observations and 31 executable comparisons;
-probe 139 is compared through that separate lifecycle projection. Async schedules are model constructions,
+The current inventory contains 45 live observations and 32 executable comparisons;
+probe 139 is compared through the separate parent-triggered lifecycle projection.
+Async schedules are model constructions,
 not observations from a built-in Perl async runtime.
 
 ## Costs and next work
