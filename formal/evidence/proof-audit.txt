@@ -565,6 +565,10 @@
  Quot.sound]
 'PerlLocal.FramedFinalizationHandoff.actual_unwinding_child_return_preserves_domain_and_native_alignment' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.FramedFinalizationHandoff.raw_child_return_with_argument_unwind_preserves_the_framed_boundary' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.FramedFinalizationHandoff.actual_no_private_finish_tick_preserves_the_framed_boundary' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.FramedFinalizationHandoff.raw_child_return_with_argument_unwind_preserves_framed_ownership' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.FramedFinalizationHandoff.child_return_with_argument_unwind_preserves_framed_ownership' depends on axioms: [propext,
@@ -855,6 +859,8 @@
 'PerlLocal.MixedLifetimeCallbackContext.every_supported_body_instruction_preserves_context_and_domain' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackContext.selected_instruction_is_inside_the_code' does not depend on any axioms
+'PerlLocal.MixedLifetimeCallbackContext.actual_framed_callback_body_tick_preserves_boundary_and_context' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MixedLifetimeCallbackContext.actual_framed_callback_body_tick_preserves_the_public_boundary' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackContext.actual_callback_body_tick_preserves_the_public_boundary' depends on axioms: [propext,
@@ -1527,9 +1533,16 @@
  Quot.sound]
 'PerlLocal.SharedParentViewExamples.releasing_foreign_or_missing_alias_register_is_rejected' depends on axioms: [propext]
 'PerlLocal.StructuralArrayCallbackPhase.pause_and_resume_preserve_the_same_framed_callback_boundary' depends on axioms: [propext]
+'PerlLocal.StructuralArrayCallbackPhase.actual_observe_or_clear_tick_preserves_boundary_and_context' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.StructuralArrayCallbackPhase.actual_observe_or_clear_tick_preserves_the_framed_boundary' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.StructuralArrayCallbackPhase.default_code_selects_only_admitted_body_instructions' depends on axioms: [propext]
 'PerlLocal.StructuralArrayCallbackPhase.default_callback_body_preserves_the_framed_boundary' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayCallbackPhase.actual_default_tick_preserves_boundary_code_and_no_private_retirement' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayCallbackPhase.every_successful_default_callback_schedule_preserves_the_framed_boundary' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.StructuralArrayLifetimeExamples.actual_shift_and_exit_restore_against_the_current_sequence' depends on axioms: [propext]
 'PerlLocal.StructuralArrayLifetimeExamples.actual_pop_dispatches_the_saved_child_and_preserves_the_moved_temporary' depends on axioms: [propext]

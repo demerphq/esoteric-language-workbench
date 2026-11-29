@@ -597,14 +597,15 @@ theorem selected_instruction_is_inside_the_code (code : List Instruction) (index
       | zero => exact Nat.zero_lt_succ _
       | succ index => exact Nat.succ_lt_succ (ih index loaded)
 
-theorem actual_framed_callback_body_tick_preserves_the_public_boundary (cfg : Config) (retained : List Nat)
+theorem actual_framed_callback_body_tick_preserves_boundary_and_context (cfg : Config) (retained : List Nat)
     (cursor after : Cursor size) (valid : FramedWellFormed cfg retained cursor) (body : after.done = false)
     (operation : ∀ instruction runtime,
       ArrayLocal.getAt cursor.code cursor.next = some instruction → instruction.isFinish = false →
       execute cfg instruction cursor.runtime = some runtime →
       FramedOwnership cfg retained runtime ∧ Context cursor.runtime runtime ∧
         ReadonlySupport cursor.runtime runtime ∧ Domain cfg runtime)
-    (completed : tick cfg cursor = some after) : FramedWellFormed cfg retained after := by
+    (completed : tick cfg cursor = some after) :
+    FramedWellFormed cfg retained after ∧ Context cursor.runtime after.runtime := by
   unfold tick at completed
   split at completed
   · cases completed
@@ -626,6 +627,7 @@ theorem actual_framed_callback_body_tick_preserves_the_public_boundary (cfg : Co
           valid.registered.symm,native.1.selected,native.1.registry,native.1.canonical,native.1.tasks⟩
       have domain : Domain cfg marked :=
         ⟨native.2.2.admitted,native.2.2.children,native.2.2.separated,native.2.2.readonlyBounded⟩
+      refine ⟨?_,context⟩
       refine ⟨markedOwnership, domain, unchanged_context_preserves_native_view_alignment cfg cursor.runtime marked context valid.native,
         framed_retained_body_context_preserves_ticket_alignment cfg retained cursor.runtime marked context markedOwnership native.2.1 activeFlag valid.alignment,
         ?_, ?_, ?_, ?_, rfl⟩
@@ -642,6 +644,16 @@ theorem actual_framed_callback_body_tick_preserves_the_public_boundary (cfg : Co
         rw [body]
         exact ⟨ticket,context.active.trans active,matchesTicket.1,matchesTicket.2.1⟩
     · cases completed
+
+theorem actual_framed_callback_body_tick_preserves_the_public_boundary (cfg : Config) (retained : List Nat)
+    (cursor after : Cursor size) (valid : FramedWellFormed cfg retained cursor) (body : after.done = false)
+    (operation : ∀ instruction runtime,
+      ArrayLocal.getAt cursor.code cursor.next = some instruction → instruction.isFinish = false →
+      execute cfg instruction cursor.runtime = some runtime →
+      FramedOwnership cfg retained runtime ∧ Context cursor.runtime runtime ∧
+        ReadonlySupport cursor.runtime runtime ∧ Domain cfg runtime)
+    (completed : tick cfg cursor = some after) : FramedWellFormed cfg retained after :=
+  (actual_framed_callback_body_tick_preserves_boundary_and_context cfg retained cursor after valid body operation completed).1
 
 theorem actual_callback_body_tick_preserves_the_public_boundary (cfg : Config)
     (cursor after : Cursor size) (valid : WellFormed cfg cursor) (body : after.done = false)

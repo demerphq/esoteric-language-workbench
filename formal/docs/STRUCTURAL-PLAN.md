@@ -292,9 +292,18 @@ using shared raw-root kernels rather than fabricated parent frames. Consequently
 successful nonfinish ticks of `[observe, clear, finish]` preserve the full framed
 callback boundary with every queued outer scalar still retained.
 
+The no-private finish bridge now follows actual argument-local unwind and
+normal return, preserving relative ownership, domain, native alignment and
+history while clearing internal callback roots. Actual finish ticks preserve
+the framed cursor boundary. Every successful finite default-code schedule,
+including pause/resume and finish, retains that boundary, exact registered code
+and absence of private retirement. Body context is exported from the shared
+tick kernel instead of reconstructing its queue/continuation facts separately.
+
 This assumes an established input callback boundary. Establishing it generically
-from an admitted ready dequeue and recovering ready state through finish remain
-open. The eventual structural invariant must also carry registered code equality,
+from an admitted ready dequeue and composing the completed cursor back into the
+ready executor with a possibly nonempty queue remain open. The eventual
+structural invariant must also carry registered code equality,
 outer layout/observer bounds and the no-private continuation condition. It must
 retain A's actual captured identity: layout currently separates it from B and
 checks frame targets, but does not assert equality to `cfg.outer`.

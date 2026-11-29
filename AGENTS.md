@@ -545,3 +545,11 @@ Parent records. Input boundary is assumed, not yet derived from generic dequeue.
 Next admitted ready→entry and no-private finish→ready, carry code=cfg.callback,
 Layout in both modes, allocated observer bounds and actual captured A identity.
 Layout alone does not imply A=cfg.outer. Current strict1641/357/64/48 passes.
+No-private framed return now exports Owned/Domain/Native/Aligned/inactive plus
+history/frontier/registration after actual arg-local unwind. Actual finish tick
+preserves FramedWellFormed. Successful default callback schedules preserve full
+boundary + exact code + waitingnone across pause/resume/body/finish. Body kernel
+exports actual Context; old public API projects. Next one structural Execution
+invariant: establish entry from admitted ready, translate done+Aligned to ready,
+retain ordered nonempty tail (ready != guest-quiescent), Layout/observer/code/
+capturedA. Two-element tail witness should continue cleanup after childreturn.
