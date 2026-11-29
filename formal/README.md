@@ -31,7 +31,7 @@ perl formal/tools/oracle.pl check --output formal/evidence/perl-5.44.0.json \
   --perl "$HOME/perl5/perlbrew/perls/perl-5.44.0/bin/perl"
 ```
 
-The twenty-nine executable comparisons cover four explicit elaborations of sequential
+The thirty executable comparisons cover four explicit elaborations of sequential
 scalar examples, one nested hash-entry example, two structural-array examples
 and five tied-hash protocols, including nested cleanup failures, plus the lexical
 hash element changing from an array reference to a hash reference and a nested
@@ -46,8 +46,8 @@ local destruction with escaped value aliases, and weak-reference lifetime, plus 
 weak/strong restoration, writable saved scalar cells and cell aliases versus
 independent object-reference value copies, plus array restoration destruction
 after negative-index growth, positive-index shifting and void removal of a
-temporary. The remaining
-twelve probes document ordinary Perl behaviors outside those models.
+temporary, plus typed mixed-path capture, parent rebinding and nested hash/array
+ownership. The remaining thirteen probes document ordinary Perl behaviors outside those models.
 Async examples are Lean-checked constructions;
 ordinary Perl provides no built-in async/await oracle for them. No Lean result
 is generated from the Perl outputs.
@@ -55,7 +55,7 @@ is generated from the Perl outputs.
 `make formal-test formal-oracle formal-review` runs the Lean build, all-theorem
 axiom audit, independent observation checks and an offline review document.
 Open `build/perl-local-async.html` for the combined readable view. The audit
-covers 773 named theorems and accepts only Lean's standard `propext` and
+covers 834 named theorems and accepts only Lean's standard `propext` and
 `Quot.sound` dependencies; no custom axioms or admitted proofs are used.
 
 Effectful callbacks retain their in-flight state across suspension. For every
@@ -160,5 +160,14 @@ array per task. Restoration releases the cell displaced at the current
 selector, which can differ from the original temporary. Probe 137 checks that
 destruction ordering against the native model executable. Read
 `docs/ARRAY-OWNERS.md` for positive/negative selectors, peer aliases and costs.
-The next join is actual mixed-path capture on a shared typed heap with one
-hash/array restoration stack and an explicit container-lifetime rule.
+The mixed-path join below supplies one typed heap and one restoration stack;
+its container-lifetime assumption remains explicit.
+
+The bounded mixed join is now checked on one scalar heap and one tagged stack:
+`local $foo[1]{bar}[2]` captures the final array before an ancestor is rebound.
+Successful exit restores that captured array and preserves other array shapes;
+probe 138 agrees with the native executable. Aggregate roots are flattened only
+in a proof projection, keeping point operations free of a runtime ledger census.
+The five admitted containers have explicit permanent strong aliases. Read
+`docs/MIXED-OWNERS.md` for the proof, peer example and observation-only probe 139,
+which defines the next frame-only container-retention obligation.

@@ -138,6 +138,7 @@ object generation validity, cycles and resurrection remain open.
 
 Array elements such as `$foo[1]` and mixed paths such as `$foo[1]{bar}[2]`
 remain explicit requirements. ARRAY-OWNERS now connects dense shape holders and
-saved signed selectors to the counters. Actual mixed-path capture, a shared
-typed heap and heterogeneous restoration order remain the next integration.
-A generic place tag alone does not establish mixed-path semantics.
+saved signed selectors to the counters. MIXED-OWNERS adds actual parent-cell
+capture on a shared typed heap and one tagged stack under explicit permanent
+container retention. Frame-only retention and teardown remain open; a generic
+place tag alone does not establish those semantics.

@@ -16,6 +16,7 @@ import PerlLocal.LifetimeExamples
 import PerlLocal.WeakSlotExamples
 import PerlLocal.CellOwnerExamples
 import PerlLocal.ArrayOwnerExamples
+import PerlLocal.MixedOwnerExamples
 
 open PerlLocal PerlLocal.Examples
 
@@ -125,3 +126,5 @@ def main : IO Unit := do
   IO.print CellOwnerExamples.observations
   IO.print "137-array-restoration-ownership.pl\n"
   IO.print ArrayOwnerExamples.observations
+  IO.print "138-mixed-path-owned-target.pl\n"
+  IO.print MixedOwnerExamples.observations

@@ -151,3 +151,22 @@ capture must retain its final container and use one tagged restoration stack;
 do not combine independent protected ledgers or count frame metadata twice.
 See ARRAY-OWNERS and probe 137. Generic counter release/topology and scalar
 ledger helpers are shared with ElementOwners.
+
+MixedOwners now uses one tagged stack and actual typed parent reads on the
+shared strong/weak heap. Roots/erase are proof-only; initialize counters from
+the projection once and use post-restoration roots for release commutation.
+Runtime saved remains empty. Protected external aliases retain all five admitted
+containers and preserve initially live bits; this is not frame-only retention
+or general container teardown. Probe 139 is the next frontier, not a comparison.
+Restorable checks hash raw/resolved correspondence; it does not promise array
+selectors stay in range. Full-handle classification does not prove generation
+allocation/reuse. The actual successful-array-leave theorem fixes the captured
+container, preserves other views and pops one frame. Scalar parent mutation
+cannot retarget that frame. See MIXED-OWNERS and probes 138-139.
+Match source evaluation order in fixtures: capture the temporary before reading
+through it for copy/weaken, and observe actual stored weak cells. Use builtin
+weak operations in these pure-Perl probes rather than XS-backed utility modules.
+Unchanged replacement shapes mean unchanged cell identities, not invariant weak
+reads or value isolation. Probe 139 exposes lifetime ordering after explicit
+strong aliases disappear; frame-owned retention is a proposed mechanism, not
+evidence about Perl's internal frame representation or exact owner count.

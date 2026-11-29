@@ -129,3 +129,16 @@ and exact stream/status bytes. Earlier evidence is unchanged. The current
 inventory has 41 live observations and 29 executable model comparisons.
 Peer-array aliases and weak observations are Lean-only async constructions.
 The bridges reuse public shape/selector contracts, not implementation code.
+
+Probe 138 is independently written pure Perl using builtin::weaken and named
+strong aliases retaining the admitted old/new containers. The mixed native
+executor follows actual parent cells, captures the temporary before reading it
+to seed the weak observer, and renders the current heap and destruction events.
+The direct weak store is a selected copy/weaken elaboration while strong owners
+remain, not a general builtin proof. Probe 139 has no permanent alias to its
+old ARRAY and is observation-only evidence for the next lifetime boundary.
+Both traces were independently reproduced during Astra review. Source hashes
+and exact streams are recorded; the 43-observation inventory has 30 model
+comparisons. Shared-task examples are Lean-only constructions, and typed
+payload handles are admitted inputs rather than a modeled allocator. No
+interpreter implementation was consulted.

@@ -127,4 +127,52 @@ theorem scalar_step_commutes_with_projection {size : Nat} (layout : Layout) (roo
           rw [← projecting_pop_value]
           exact release_value_commutes_with_projection layout roots { before with pool := popValue before.pool task rest } task old
 
+theorem value_release_keeps_task_payloads {size : Nat} (layout : Layout) (before after : CounterRelease.State size)
+    (task : Fin size) (value : WeakSlots.Value) (executed : releaseValue layout task value before = some after) :
+    after.pool.tasks = before.pool.tasks := by
+  cases value with
+  | undef => cases executed; rfl
+  | text text => cases executed; rfl
+  | weak handle => cases executed; rfl
+  | strong handle =>
+      cases released : OwnershipCounters.release layout.objects before.objects handle with
+      | none => simp only [releaseValue, released] at executed; cases executed
+      | some pair =>
+          obtain ⟨objects, last⟩ := pair
+          cases last <;> simp only [releaseValue, released] at executed <;> cases executed <;> rfl
+
+theorem cell_release_keeps_task_payloads {size : Nat} (layout : Layout) (before after : CounterRelease.State size)
+    (task : Fin size) (cell : Loc) (executed : releaseCell layout task cell before = some after) :
+    after.pool.tasks = before.pool.tasks := by
+  cases released : OwnershipCounters.release layout.holders before.holders cell with
+  | none => simp only [releaseCell, released] at executed; cases executed
+  | some pair =>
+      obtain ⟨holders, last⟩ := pair
+      cases last with
+      | false => simp only [releaseCell, released] at executed; cases executed; rfl
+      | true =>
+          cases found : CellOwners.lookup before.pool.cells cell with
+          | none => simp only [releaseCell, released, found] at executed; cases executed
+          | some value =>
+              simp only [releaseCell, released, found] at executed
+              let dropped : CounterRelease.State size := { before with
+                holders, pool := { before.pool with cells := before.pool.cells.set cell none } }
+              change releaseValue layout task value dropped = some after at executed
+              exact value_release_keeps_task_payloads layout dropped after task value executed
+
+theorem scan_cell_release_preserves_remaining_liveness {size : Nat} (before after : CellPool.Pool size)
+    (task : Fin size) (cell : Loc) (value : WeakSlots.Value) (handle : WeakSlots.Handle)
+    (occupied : CellOwners.lookup before.cells cell = some value)
+    (projected : some after = scanReleaseCell task cell before) (remaining : 0 < CellPool.strongCount after handle) :
+    after.registry handle = before.registry handle := by
+  have equal := Option.some.inj (projected.trans (scan_cell_release_is_kernel_projection before task cell value occupied))
+  rw [equal] at remaining ⊢
+  have readOnly := CellOwners.releasing_cell_keeps_peer_summaries cell (CellPool.snapshot before task)
+  have counts := CellPool.every_snapshot_counts_each_object_owner_once
+    (CellPool.commit task (CellOwners.releaseCell cell (CellPool.snapshot before task)) before) task handle
+  rw [CellPool.snapshot_committed_task before task _ readOnly.1 readOnly.2] at counts
+  have positive : 0 < CellOwners.strongCount (CellOwners.releaseCell cell (CellPool.snapshot before task)) handle := by
+    rw [counts]; exact remaining
+  exact CellOwners.releasing_cell_preserves_liveness_of_remaining_owners cell (CellPool.snapshot before task) handle positive
+
 end PerlLocal.OwnerProjection

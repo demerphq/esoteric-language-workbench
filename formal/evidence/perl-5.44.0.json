@@ -286,6 +286,20 @@
          "source" : "137-array-restoration-ownership.pl",
          "stderr_base64" : "",
          "stdout_base64" : "aW5zaWRlIEQoYykgb3V0c2lkZT1hLHQsYixkIEQodCkgYWZ0ZXIKRChzKSBzaGlmdGVkIHJlc3RvcmVkPWEKcG9zaXRpdmUtaW5zaWRlIEQoYykgcG9zaXRpdmUtb3V0c2lkZT10LGIgRCh0KSBwb3NpdGl2ZS1hZnRlcgo="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "2d3a16f05b22a3da676224e3e6f11eca3c28ad130638e389096afbd4d0790675",
+         "source" : "138-mixed-path-owned-target.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "aW5zaWRlIG9sZD1hLGIsdCBuZXc9eCx5LHogcmVzdG9yZWQgb2xkPWEsYixjIG5ldz14LHkseiBEKHQpIHdlYWs9Z29uZQpEKGMpIG5lc3RlZD14LHksbiBEKG4pIGlubmVyLXJlc3RvcmVkPXgseSx6IGhhc2gtcmVzdG9yZWQ9YSxiLGRvbmUK"
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "f49c035ff6ddfb0bfd576b592c99dff31e0d869b3393240b80dfd8f38a9f5ee7",
+         "source" : "139-mixed-unpinned-container-frontier.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "aW5zaWRlPXRlbXAgRChvbGQpIGFmdGVyPWdvbmUvbmV3Cg=="
       }
    ],
    "format" : 1,

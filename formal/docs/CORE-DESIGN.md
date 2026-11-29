@@ -195,12 +195,28 @@ shift can instead destroy the temporary before exit. These timings agree with
 ordinary Perl probe 137. Lists still make shape/ledger updates linear in shape
 length; no native persistent-sequence bound follows. See ARRAY-OWNERS.
 
-The next lifetime boundary is actual mixed-path capture on a shared typed
-heap and one hash/array cleanup stack, then callback captures. `$foo[1]` and
-combinations such as `$foo[1]{bar}[2]` are part of the target. Capture must retain
-the final container through cleanup, independently of later parent rebinding;
-scalar-cell coherence alone does not establish that ownership. Scaling beyond
-the admitted containers/keys needs its own representation. Radix-node bounds alone
+Mixed-path capture now operates on one shared strong/weak scalar heap and one
+tagged hash/array stack. Each parent hop reads current cells and validates its
+typed full handle; the frame captures the final array and selector once. Scalar
+ancestor writes cannot retarget it. Actual successful cleanup restores that
+array, preserves other arrays and the hash view, and pops the head. Native
+probe 138 and a two-task example exercise the combined path and ownership.
+
+The mixed runtime also removes the flattened aggregate ledger from point
+execution. A whole-result commuting proof lets views/frames supply scalar roots
+only to the specification projection. Counted initialization must use that
+projection once, not the empty raw saved list. Canonical container positions
+contribute roots independently of the number of incoming source paths.
+
+The next lifetime boundary is frame-owned container retention and teardown,
+then callback captures. The current five containers have protected permanent
+strong aliases with initially live registry bits. Probe 139 requires the old
+array to survive without an explicit external strong alias until restoration,
+then permit container destruction and weak expiry. A frame-owned target is a
+proposed implementation of that ordering. Scalar coherence cannot
+substitute for container-to-element ownership. General allocator generation
+reuse, broader shapes/keys and arbitrary source evaluation remain separate.
+See MIXED-OWNERS for the checked bound. Radix-node bounds alone
 do not bound function-valued task/scope map histories, list cell operations, event
 history, task lookup, registry updates, encoding, arithmetic or native races.
 Logical ownership also needs a separate accounting rule for shared persistent

@@ -56,3 +56,5 @@ import PerlLocal.ElementOwnerExamples
 import PerlLocal.ArrayOwners
 import PerlLocal.ArrayOwnerExamples
 import PerlLocal.OwnerProjection
+import PerlLocal.MixedOwners
+import PerlLocal.MixedOwnerExamples

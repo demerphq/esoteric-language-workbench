@@ -11,17 +11,17 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 773 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 834 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 169 build jobs,
-41 live mainline Perl 5.44.0 probes and twenty-nine executable model comparisons.
+are used. `make formal-test formal-oracle formal-review` passes: 176 build jobs,
+43 live mainline Perl 5.44.0 probes and thirty executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
-Astra-high accepted the dense-array ownership join, including current-selector
-displacement, duplicate occurrences, peer alias lifetime and weak observation.
-She identified tail push as the needed negative-selector test and confirmed
-the independent Perl destruction ordering. Fixed-array shape construction is
-hoisted before task-map installation; task-map cost bounds remain open.
+Astra-high accepted the retained-container mixed join, the post-restoration
+ownership projection and the actual successful-leave postcondition. Probe 138
+and the peer construction use real parent/captured-cell reads. Her source-order
+review moved weak-observer initialization after capture, and both new probes
+use builtin::weaken. Frame-only retention is recorded separately in probe 139.
 The earlier scalar/view models remain reference components.
 No development work was delegated.
 Aggregate-view and general callback ownership composition remain open.
@@ -220,6 +220,28 @@ The fixed array container is retained outside teardown; native sequence costs,
 holes/out-of-range restoration and a shared typed mixed-path heap/stack remain
 open. See ARRAY-OWNERS.
 
+`OwnerProjection` now lets aggregate bindings and frames stay in native view
+structures while their scalar-holder ledger is attached only for proof. Fast
+release and restricted scalar steps commute on the full Option result. Mixed
+bootstrap counts the projection once; point operations never call roots/erase.
+`MixedOwners` uses one shared strong/weak heap, a fixed typed catalog of three
+arrays/two hashes, actual radix views and one heterogeneous frame stack. Parent
+lookup validates current full handles and kinds; final ARRAY identity/selector
+is captured once. Protected strong aliases and prior live bits retain the
+catalog through ancestor writes. Successful operations and arbitrary finite
+schedules preserve exact projected counts/coherence, empty runtime saved
+metadata, protected aliases/live bits and saved hash correspondence. The
+successful-array-leave theorem restores the captured selector, preserves other
+arrays/hash view and pops one frame, independently of current ancestor contents.
+Probe 138 matches native counter execution after a real parent rebind, escaped
+temporary/weak observation and nested hash/array cleanup. A two-task construction
+checks separate views, out-of-order exit and final peer release. Probe 139 is
+observation-only: without an explicit external strong alias, the old array
+survives until its destructor reads the restored value, and its weak observer
+is undef after exit. A frame-owned target is the proposed mechanism, not an
+observation of interpreter internals. The pinned catalog does not establish
+that frontier. See MIXED-OWNERS for costs and assumptions.
+
 ## Costs and contracts
 
 Selecting retained continuation handles does not walk their views or replay
@@ -244,13 +266,13 @@ Blocking denotes unsupported model behavior, not a Perl exception promise.
 
 ## Next proof obligations
 
-1. Join actual mixed hash/array target capture on a shared typed heap and one
-   ordered restoration stack. Follow `$foo[1]{bar}[2]` through current parent
-   cells, capture final ARRAY identity/selector once, then rebind an ancestor
-   without retargeting cleanup. Specify what retains the captured container
-   through restoration; scalar coherence alone is insufficient. The bounded
-   hash and dense-array lifetime joins are checked separately. Scale beyond
-   their admitted domains and join explicit callback environments
+1. Make the restoration frame itself retain its target container, with explicit
+   container-to-element ownership and teardown on the mixed heap. Meet probe
+   139 after dropping the last parent reference: restore before final container
+   destruction, then expire the weak observer. Removing permanent aliases
+   without modeling those ownership edges is insufficient. The retained-catalog
+   mixed-path join and one-stack cleanup are checked. Scale beyond the admitted
+   domains, join the existing array-shape edits and explicit callback environments
    without counting physical persistent backing as logical owners. Elaborate topic,
    argument and other aliases without copying their cells. Preserve destruction timing; specify
    destructor calls, resurrection and concurrent last-owner release.

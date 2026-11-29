@@ -108,8 +108,9 @@ retire that object prematurely. The final peer alias drop destroys once in
 that peer's scalar context and expires its actual stored weak observer.
 Initial sequential and peer pools satisfy the generic invariants.
 
-The evidence now contains 41 live Perl observations and 29 executable
-comparisons. These are selected sequential elaborations plus Lean-only async
+This array checkpoint added probe 137 and its native comparison. MIXED-OWNERS
+subsequently adds probe 138 and observation-only 139; see STATUS for current
+totals. These remain selected sequential elaborations plus Lean-only async
 constructions, not observations of a built-in Perl async runtime.
 
 ## Costs and next integration
@@ -123,11 +124,10 @@ but function-valued task maps have no native lookup or retention bound. Cell
 storage and event history remain lists. These are explicit specification costs,
 not an efficient persistent sequence or a whole-command latency theorem.
 
-The next checkpoint is a shared typed heap and actual mixed-path target
-capture for `local $foo[1]{bar}[2]`. It must read parent cells, validate container
-kinds, capture the final ARRAY identity and selector once, and retain that
-container until cleanup even after an ancestor is rebound. Hash and array
-restoration need one ordered tagged stack; the independently protected ledgers
-must not simply be concatenated or their frame metadata counted twice. Full
+MIXED-OWNERS now supplies a shared typed scalar heap and actual mixed-path
+capture for `local $foo[1]{bar}[2]`, with one tagged stack and a proof-only root
+ledger. Its fixed containers are explicitly retained by permanent strong aliases.
+Frame-only container lifetime and teardown are the next checkpoint, alongside
+eventual integration of this module's push/shift operations. Full
 container reachability, recursive destruction, cycles, resurrection and native
 parallel weak/release races remain separate obligations.
