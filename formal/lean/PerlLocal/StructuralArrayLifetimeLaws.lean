@@ -88,6 +88,131 @@ theorem a_published_head_removal_still_has_exact_relative_ownership (cfg : Confi
   rw [CounterRelease.occurrences_append,transfer,← CounterRelease.occurrences_append]
   exact ownership.counted cell
 
+/-- Root inventory is a specification projection: reordering actual holders
+changes cleanup order, but never their multiplicity. -/
+theorem occurrences_ignore_permutation (cell : Nat) (first last : List Nat)
+    (permutation : first.Perm last) :
+    OwnershipCounters.occurrences cell first = OwnershipCounters.occurrences cell last := by
+  induction permutation with
+  | nil => rfl
+  | cons value _ ih => simp only [OwnershipCounters.occurrences,ih]
+  | swap first second rest => simp only [OwnershipCounters.occurrences]; omega
+  | trans _ _ ihFirst ihLast => exact ihFirst.trans ihLast
+
+theorem unchanged_heap_and_root_multiplicity_preserve_relative_ownership
+    (cfg : Config) (before after : Context) (runtime : MixedLifetimeFinalization.Runtime 1)
+    (ownership : FramedOwnership cfg.child before.roots runtime)
+    (transferred : ∀ cell, OwnershipCounters.occurrences cell after.roots =
+      OwnershipCounters.occurrences cell before.roots) :
+    FramedOwnership cfg.child after.roots runtime := by
+  refine ⟨?_,ownership.occupied,ownership.objects,ownership.live,ownership.canonical⟩
+  intro cell
+  rw [CounterRelease.occurrences_append,transferred,← CounterRelease.occurrences_append]
+  exact ownership.counted cell
+
+theorem prefix_splice_moves_every_removed_holder_to_its_forward_queue
+    (cfg : Config) (count : Nat) (state : State)
+    (ready : available state = true) (empty : state.context.releases = []) :
+    ∃ after, splicePrefix cfg count state = some after ∧ after.runtime = state.runtime ∧
+      after.context.cells = state.context.cells.drop count ∧ after.context.releases = (state.context.cells.take count).filterMap id ∧
+      ∀ cell, OwnershipCounters.occurrences cell after.context.roots =
+        OwnershipCounters.occurrences cell state.context.roots := by
+  refine ⟨{ state with context := { state.context with cells := state.context.cells.drop count, releases := (state.context.cells.take count).filterMap id } },by simp only [splicePrefix,ready,↓reduceIte],rfl,rfl,rfl,?_⟩
+  intro cell
+  have splitCells := congrArg (fun cells : List (Option Nat) => cells.filterMap id)
+    (List.take_append_drop count state.context.cells)
+  rw [List.filterMap_append] at splitCells
+  have counts := congrArg (OwnershipCounters.occurrences cell) splitCells
+  simp only [CounterRelease.occurrences_append] at counts
+  simp only [Context.roots,empty,List.append_nil,CounterRelease.occurrences_append]
+  omega
+
+theorem clear_moves_every_holder_to_its_reverse_queue (cfg : Config) (state : State)
+    (ready : available state = true) (empty : state.context.releases = []) :
+    ∃ after, clear cfg state = some after ∧ after.runtime = state.runtime ∧
+      after.context.cells = [] ∧ after.context.releases = state.context.cells.reverse.filterMap id ∧
+      ∀ cell, OwnershipCounters.occurrences cell after.context.roots =
+        OwnershipCounters.occurrences cell state.context.roots := by
+  refine ⟨{ state with context := { state.context with cells := [], releases := state.context.cells.reverse.filterMap id } },by simp only [clear,ready,↓reduceIte],rfl,rfl,rfl,?_⟩
+  intro cell
+  have reversed := occurrences_ignore_permutation cell
+    (state.context.cells.reverse.filterMap id) (state.context.cells.filterMap id)
+    (List.reverse_perm _ |>.filterMap id)
+  simp only [Context.roots,empty,List.filterMap_nil,List.nil_append,List.append_nil,
+    CounterRelease.occurrences_append,reversed]
+  omega
+
+theorem removeLast_returns_the_actual_front_and_last (cells : List α) (front : List α) (last : α)
+    (removed : removeLast cells = some (front,last)) : cells = front ++ [last] := by
+  induction cells generalizing front with
+  | nil => cases removed
+  | cons head rest ih =>
+      cases rest with
+      | nil => cases removed; rfl
+      | cons next rest =>
+          simp only [removeLast,Option.map_eq_some_iff] at removed
+          rcases removed with ⟨⟨prior,tail⟩,removed,same⟩
+          cases same
+          simpa only [List.cons_append] using congrArg (List.cons head) (ih _ removed)
+
+theorem pop_moves_the_actual_last_holder_to_its_queue (cfg : Config) (state : State)
+    (front : List (Option Nat)) (last : Option Nat)
+    (ready : available state = true) (empty : state.context.releases = [])
+    (removed : removeLast state.context.cells = some (front,last)) :
+    ∃ after, pop cfg state = some after ∧ after.runtime = state.runtime ∧
+      after.context.cells = front ∧ after.context.releases = last.toList ∧
+      ∀ cell, OwnershipCounters.occurrences cell after.context.roots =
+        OwnershipCounters.occurrences cell state.context.roots := by
+  refine ⟨{ state with context := { state.context with cells := front, releases := last.toList } },by simp only [pop,ready,↓reduceIte,removed],rfl,rfl,rfl,?_⟩
+  have sequence := removeLast_returns_the_actual_front_and_last _ _ _ removed
+  intro cell
+  cases last <;> simp only [Context.roots,sequence,empty,List.filterMap_append,
+    List.filterMap_cons,List.filterMap_nil,id,Option.toList_none,Option.toList_some,
+    List.append_nil,CounterRelease.occurrences_append,OwnershipCounters.occurrences] <;> omega
+
+theorem actual_prefix_splice_preserves_relative_ownership (cfg : Config) (count : Nat)
+    (before after : State) (ownership : FramedOwnership cfg.child before.context.roots before.runtime)
+    (ready : available before = true) (empty : before.context.releases = [])
+    (completed : splicePrefix cfg count before = some after) :
+    FramedOwnership cfg.child after.context.roots after.runtime := by
+  obtain ⟨published,actual,sameRuntime,_shape,_queue,transferred⟩ :=
+    prefix_splice_moves_every_removed_holder_to_its_forward_queue cfg count before ready empty
+  have same : published = after := Option.some.inj (actual.symm.trans completed)
+  subst published
+  rw [sameRuntime]
+  exact unchanged_heap_and_root_multiplicity_preserve_relative_ownership cfg _ _ _ ownership transferred
+
+theorem actual_clear_preserves_relative_ownership (cfg : Config) (before after : State)
+    (ownership : FramedOwnership cfg.child before.context.roots before.runtime)
+    (ready : available before = true) (empty : before.context.releases = [])
+    (completed : clear cfg before = some after) :
+    FramedOwnership cfg.child after.context.roots after.runtime := by
+  obtain ⟨published,actual,sameRuntime,_shape,_queue,transferred⟩ :=
+    clear_moves_every_holder_to_its_reverse_queue cfg before ready empty
+  have same : published = after := Option.some.inj (actual.symm.trans completed)
+  subst published
+  rw [sameRuntime]
+  exact unchanged_heap_and_root_multiplicity_preserve_relative_ownership cfg _ _ _ ownership transferred
+
+theorem actual_pop_preserves_relative_ownership (cfg : Config) (before after : State)
+    (ownership : FramedOwnership cfg.child before.context.roots before.runtime)
+    (ready : available before = true) (empty : before.context.releases = [])
+    (completed : pop cfg before = some after) :
+    FramedOwnership cfg.child after.context.roots after.runtime := by
+  cases removed : removeLast before.context.cells with
+  | none =>
+      simp only [pop,ready,↓reduceIte,removed] at completed
+      cases completed
+      exact ownership
+  | some pair =>
+      obtain ⟨front,last⟩ := pair
+      obtain ⟨published,actual,sameRuntime,_shape,_queue,transferred⟩ :=
+        pop_moves_the_actual_last_holder_to_its_queue cfg before front last ready empty removed
+      have same : published = after := Option.some.inj (actual.symm.trans completed)
+      subst published
+      rw [sameRuntime]
+      exact unchanged_heap_and_root_multiplicity_preserve_relative_ownership cfg _ _ _ ownership transferred
+
 theorem starting_a_child_carries_the_published_outer_context (cfg : Config) (context : Context)
     (runtime : MixedLifetimeFinalization.Runtime 1) (after : Execution)
     (completed : enterRuntime cfg context runtime = some after) : contextOf after = context := by

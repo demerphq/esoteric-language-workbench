@@ -213,8 +213,16 @@ outer-vs-B-child role checks. These include publication queues and callback
 entry. Generic laws establish alias invariance, transfer of the shifted head
 into the queue, retained-root resolution and preservation of the published
 shape/stack/object/alias count through actual cleanup steps and finite prefixes.
-These certificates are not universal structural-command/child-preservation
-laws. The remaining proof is an execution invariant preserved by publication,
+Generic publication laws now also cover actual pop, prefix splice and clear
+for arbitrary slot lists, including holes and repeated scalar IDs. Their
+conclusions expose the exact published sequence and ordered cleanup queue,
+and preserve every holder's multiplicity and full relative ownership on the
+unchanged heap. Empty pop is an unchanged successful operation. These laws
+transport ownership; they do not execute or verify the subsequent releases.
+
+These results are not universal structural-command/child-preservation
+laws. The remaining proof is an execution invariant preserved by fresh entry,
+restoration,
 actual dequeue, callback start/body/return and resumed queue processing.
 
 ## Clear ordering and callback-visible shape remain distinct

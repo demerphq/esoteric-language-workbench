@@ -1532,6 +1532,21 @@
  Quot.sound]
 'PerlLocal.StructuralArrayLifetimeLaws.a_published_head_removal_still_has_exact_relative_ownership' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.StructuralArrayLifetimeLaws.occurrences_ignore_permutation' depends on axioms: [propext, Quot.sound]
+'PerlLocal.StructuralArrayLifetimeLaws.unchanged_heap_and_root_multiplicity_preserve_relative_ownership' depends on axioms: [propext]
+'PerlLocal.StructuralArrayLifetimeLaws.prefix_splice_moves_every_removed_holder_to_its_forward_queue' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLifetimeLaws.clear_moves_every_holder_to_its_reverse_queue' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLifetimeLaws.removeLast_returns_the_actual_front_and_last' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLifetimeLaws.pop_moves_the_actual_last_holder_to_its_queue' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLifetimeLaws.actual_prefix_splice_preserves_relative_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLifetimeLaws.actual_clear_preserves_relative_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLifetimeLaws.actual_pop_preserves_relative_ownership' depends on axioms: [propext, Quot.sound]
 'PerlLocal.StructuralArrayLifetimeLaws.starting_a_child_carries_the_published_outer_context' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.StructuralArrayLifetimeLaws.every_cleanup_step_keeps_the_published_shape_and_restoration_stack' depends on axioms: [propext,
