@@ -409,3 +409,9 @@ or zero-owner canonical cleanup and matching private retirement. Three152 contro
 instantiate totality;149 comparison is final ARRAY pop after HASH restoration.
 This is existence, not full post-return WellFormed yet. Next prove returned public
 boundary + finish integration, then actual finite argument-local unwind.
+CallbackCompletion now proves full actual normal-return Completed plus cursor
+finish WellFormed preservation and balanced-finish totality. Canonical and private
+retirement restore ordinary ownership/domain/native alignment with no stranded
+zero-depth view; dispatcher history and readonly metadata persist. Three152
+controls instantiate generic body+finish laws. Next actual finite argument-local
+unwind must discharge the balance precondition before finish is generally total.

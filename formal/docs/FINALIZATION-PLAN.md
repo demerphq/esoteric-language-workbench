@@ -297,3 +297,25 @@ proof must preserve the full public boundary for that returned state and join
 it to finish. An actual finite argument-local unwind can later remove the
 balance precondition. Exceptions, cancellation and preemptible cleanup phases
 are not inferred from this normal-return theorem.
+
+## Full normal completion and the actual finish instruction
+
+MixedLifetimeCallbackCompletion now proves full post-return preservation, not
+just existence. Both branches of actual completeEpisode produce Completed:
+ordinary ownership boundary, admitted payload/child roles, exact native view
+alignment, empty internal argument/invocation/frame roots, no active ticket and
+no deferred retirement. Private retirement removes its depth-zero view exception
+and releases actual positional holders. Metadata transport preserves dispatcher
+history and read-only permissions; resurrection does not make its escaped
+argument scalar writable.
+
+The actual cursor finish tick now preserves full WellFormed. A running,
+unpaused cursor selecting finish with balanced argument locals also has a
+successful tick and a well-formed completed result. The no-rescue, value-rescue
+and cell-rescue programs instantiate generic body-prefix and finish preservation,
+rather than relying on closed end-state certificates for this result.
+
+Argument-local balance is still an explicit precondition. Next implement and
+prove the actual finite leaveArgument epilogue, including restoring a saved
+slot after argument clearing. Exceptions/cancellation, general referent graphs,
+peer execution and native parallel arbitration remain separate obligations.

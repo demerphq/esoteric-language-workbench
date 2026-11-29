@@ -422,3 +422,12 @@ one explicit return-phase ticket/context through zero-owner cleanup. The same
 native completion helper handles both outcomes. Full post-return invariant
 preservation and finite local unwinding are the next proofs; this is not yet
 an exception, cancellation or parallel-finalization guarantee.
+
+Full callback completion now has a checked boundary back into native ownership.
+The VM finish instruction consumes the active ticket only after releasing
+internal argument/invocation holders, deciding rescue, and retiring canonical
+and deferred private holdings as appropriate. Both outcomes preserve the full
+public invariant and original read-only scalar permissions. This is a useful
+implementation interface: internal cleanup may temporarily use an active-body
+pin, but callers receive ordinary ownership plus no stranded retirement view.
+Balanced argument locals remain required until the finite epilogue is joined.

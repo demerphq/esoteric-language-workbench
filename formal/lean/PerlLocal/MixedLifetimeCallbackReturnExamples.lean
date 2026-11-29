@@ -1,10 +1,11 @@
-import PerlLocal.MixedLifetimeCallbackReturn
+import PerlLocal.MixedLifetimeCallbackCompletion
 import PerlLocal.MixedLifetimeCallbackCursorExamples
 
 namespace PerlLocal.MixedLifetimeCallbackReturnExamples
 open MixedLifetime MixedLifetimeFinalization MixedLifetimeFinalizationLaws
 open MixedLifetimeCallbackCursor MixedLifetimeCallbackCursorExamples
 open MixedLifetimeCallbackReturn MixedLifetimeFinalizationExamples
+open MixedLifetimeCallbackCompletion MixedLifetimeCallbackContext
 open MixedLifetimeExamples (config)
 set_option maxRecDepth 32768
 set_option maxHeartbeats 3000000
@@ -43,5 +44,25 @@ theorem finalization_joins_the_array_pop_after_parent_restoration :
     (mixedFinished.memory.tasks 0).view = none ∧
     readParent mixedFinished.memory 0 = some (.text "changed") := by
   exact ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩
+
+def noRescueBeforeFinish := (MixedLifetimeCallbackCursor.run config (List.replicate 2 .tick) noRescueStart).getD fallback
+def valueBeforeFinish := (MixedLifetimeCallbackCursor.run config (List.replicate 3 .tick) valueStart).getD fallback
+def cellBeforeFinish := (MixedLifetimeCallbackCursor.run config (List.replicate 7 .tick) cellStart).getD fallback
+
+theorem observed_finish_controls_instantiate_full_public_preservation :
+    WellFormed config noRescueEnd ∧ WellFormed config valueEnd ∧ WellFormed config cellEnd := by
+  have starts := all_three_actual_cursors_start_well_formed
+  have noneBefore := every_successful_body_schedule_preserves_the_public_boundary config
+    (List.replicate 2 .tick) noRescueStart noRescueBeforeFinish starts.1 (by rfl) (by rfl)
+  have valueBefore := every_successful_body_schedule_preserves_the_public_boundary config
+    (List.replicate 3 .tick) valueStart valueBeforeFinish starts.2.1 (by rfl) (by rfl)
+  have cellBefore := every_successful_body_schedule_preserves_the_public_boundary config
+    (List.replicate 7 .tick) cellStart cellBeforeFinish starts.2.2 (by rfl) (by rfl)
+  exact ⟨actual_finish_tick_preserves_the_public_boundary config noRescueBeforeFinish noRescueEnd noneBefore
+      (by rfl) (by rfl) (by rfl),
+    actual_finish_tick_preserves_the_public_boundary config valueBeforeFinish valueEnd valueBefore
+      (by rfl) (by rfl) (by rfl),
+    actual_finish_tick_preserves_the_public_boundary config cellBeforeFinish cellEnd cellBefore
+      (by rfl) (by rfl) (by rfl)⟩
 
 end PerlLocal.MixedLifetimeCallbackReturnExamples

@@ -120,3 +120,9 @@ for that same returned state and finish tick, then actual finite argument-local
 unwind to remove the balance precondition. ReturnReady retains the active ticket,
 releasing task and private retirement while all internal argument holders are
 removed; completeEpisode then handles both rescue and final retirement.
+
+Full normal-return preservation and actual finish integration are checked.
+Balanced finish is total, and all three 152 controls instantiate generic body
+and finish preservation. Next implement finite actual argument-local unwind
+and join it to finish, removing the balance precondition. Then continue generic
+no-rescue refinement and the structural/general graph obligations above.
