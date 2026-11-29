@@ -279,6 +279,13 @@
          "source" : "136-cell-alias-vs-value-owner.pl",
          "stderr_base64" : "",
          "stdout_base64" : "bW9kZT1kcm9wIHJlc3RvcmVkPWJhc2UgZHJvcC1hIGRyb3AtY29weSBkZXN0cm95L3Zpc2libGU9YmFzZSBkcm9wLWIgYWZ0ZXIKbW9kZT13cml0ZSByZXN0b3JlZD1iYXNlIGRyb3AtY29weSBkZXN0cm95L3Zpc2libGU9YmFzZSBlZGl0ZWQ9ZWRpdGVkOmVkaXRlZCBkcm9wLWEgZHJvcC1iIGFmdGVyCg=="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "593d6028f985deceb7b995fcdea42fadce25fe33a6cd7bafe2ccd8baf93e9909",
+         "source" : "137-array-restoration-ownership.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "aW5zaWRlIEQoYykgb3V0c2lkZT1hLHQsYixkIEQodCkgYWZ0ZXIKRChzKSBzaGlmdGVkIHJlc3RvcmVkPWEKcG9zaXRpdmUtaW5zaWRlIEQoYykgcG9zaXRpdmUtb3V0c2lkZT10LGIgRCh0KSBwb3NpdGl2ZS1hZnRlcgo="
       }
    ],
    "format" : 1,

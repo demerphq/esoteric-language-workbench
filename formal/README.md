@@ -31,7 +31,7 @@ perl formal/tools/oracle.pl check --output formal/evidence/perl-5.44.0.json \
   --perl "$HOME/perl5/perlbrew/perls/perl-5.44.0/bin/perl"
 ```
 
-The twenty-eight executable comparisons cover four explicit elaborations of sequential
+The twenty-nine executable comparisons cover four explicit elaborations of sequential
 scalar examples, one nested hash-entry example, two structural-array examples
 and five tied-hash protocols, including nested cleanup failures, plus the lexical
 hash element changing from an array reference to a hash reference and a nested
@@ -44,7 +44,9 @@ entry/installation failure with an identical older cleanup, and reentrant
 callback ordinary locals with nested catch and rethrow, deterministic
 local destruction with escaped value aliases, and weak-reference lifetime, plus saved weak-valued locals and same-target
 weak/strong restoration, writable saved scalar cells and cell aliases versus
-independent object-reference value copies. The remaining
+independent object-reference value copies, plus array restoration destruction
+after negative-index growth, positive-index shifting and void removal of a
+temporary. The remaining
 twelve probes document ordinary Perl behaviors outside those models.
 Async examples are Lean-checked constructions;
 ordinary Perl provides no built-in async/await oracle for them. No Lean result
@@ -53,7 +55,7 @@ is generated from the Perl outputs.
 `make formal-test formal-oracle formal-review` runs the Lean build, all-theorem
 axiom audit, independent observation checks and an offline review document.
 Open `build/perl-local-async.html` for the combined readable view. The audit
-covers 725 named theorems and accepts only Lean's standard `propext` and
+covers 767 named theorems and accepts only Lean's standard `propext` and
 `Quot.sound` dependencies; no custom axioms or admitted proofs are used.
 
 Effectful callbacks retain their in-flight state across suspension. For every
@@ -142,13 +144,21 @@ counters without enumerating peer holdings. Any finite mixed schedule of
 capture/copy, release, write, local entry/exit and output refines the scanning
 model and keeps both tables exact. Read `docs/COUNTERS.md` for self-assignment,
 restored weak bindings, peer-retained temporaries and the limits of the path
-bounds. Aggregate views, callbacks, source access authority, general object
-graphs and native synchronization remain separate work.
+bounds. The bounded element and array joins follow below; callback ownership,
+source access authority, general graphs and native synchronization remain open.
 
 Element views now join scalar ownership in a fixed two-place/task model.
 Localization, point restoration and structural rebind maintain an exact ledger
 of live bindings and saved frames against actual radix lookups. Old aliases
 and escaped temporaries survive appropriately, while hidden base metadata
 does not pin an unneeded cell. Read `docs/ELEMENT-OWNERS.md` for the checked
-identity/lifetime boundary. Array-shape ownership and mixed hash/array paths
-remain explicit next steps; the earlier provider proofs are not yet joined.
+identity/lifetime boundary. The dense-array join follows below; combined
+hash/array ownership and actual mixed-path capture remain open.
+
+Signed array shapes now join the same ownership counters for one admitted
+array per task. Restoration releases the cell displaced at the current
+selector, which can differ from the original temporary. Probe 137 checks that
+destruction ordering against the native model executable. Read
+`docs/ARRAY-OWNERS.md` for positive/negative selectors, peer aliases and costs.
+The next join is actual mixed-path capture on a shared typed heap with one
+hash/array restoration stack and an explicit container-lifetime rule.

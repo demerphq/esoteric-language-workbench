@@ -139,3 +139,15 @@ still lack native lookup/retention bounds; see ELEMENT-OWNERS.
 The required target includes array elements (`$foo[1]`) and mixed paths such as
 `$foo[1]{bar}[2]`. Their existing shape/selector/path models must join lifetime
 accounting; the two-place hash-entry result does not discharge that obligation.
+
+ArrayOwners now joins one dense array per task to a shape-plus-frame ledger.
+Saved signed selectors restore against current shape; release the cell actually
+displaced, not the original temporary. Tail push is essential for testing a
+negative selector's changed target; void shift can destroy the temporary before
+exit. Duplicated cell positions count multiplicity. Shape/ledger traversal is
+an explicit list cost; do not call it constant-time or owner enumeration.
+The fixed admitted container itself is outside teardown. Actual mixed-path
+capture must retain its final container and use one tagged restoration stack;
+do not combine independent protected ledgers or count frame metadata twice.
+See ARRAY-OWNERS and probe 137. Generic counter release/topology and scalar
+ledger helpers are shared with ElementOwners.

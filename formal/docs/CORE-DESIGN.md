@@ -186,11 +186,21 @@ effectful destructors. Structural rebind is a model primitive, not ordinary
 Perl assignment through a selected scalar; the latter preserves alias identity.
 See ELEMENT-OWNERS for the universal invariants and composed witnesses.
 
-The next lifetime boundary is array-shape and mixed-path ownership, then
-callback captures. `$foo[1]` and combinations such as `$foo[1]{bar}[2]` are
-part of the target. We must connect saved selectors and actual target capture
-to logical holder transitions, not merely add array place tags. Scaling beyond
-the two admitted keys needs its own representation. Radix-node bounds alone
+Dense array shapes now have their own ownership join. Saved frames retain the
+previous cell; current positions retain the cells selected by the task's radix
+shape. Exit rebases the saved signed selector and releases the cell displaced
+there, which can differ from the original temporary. Tail growth can leave
+that temporary in the array while unwind destroys a different object. Void
+shift can instead destroy the temporary before exit. These timings agree with
+ordinary Perl probe 137. Lists still make shape/ledger updates linear in shape
+length; no native persistent-sequence bound follows. See ARRAY-OWNERS.
+
+The next lifetime boundary is actual mixed-path capture on a shared typed
+heap and one hash/array cleanup stack, then callback captures. `$foo[1]` and
+combinations such as `$foo[1]{bar}[2]` are part of the target. Capture must retain
+the final container through cleanup, independently of later parent rebinding;
+scalar-cell coherence alone does not establish that ownership. Scaling beyond
+the admitted containers/keys needs its own representation. Radix-node bounds alone
 do not bound function-valued task/scope map histories, list cell operations, event
 history, task lookup, registry updates, encoding, arithmetic or native races.
 Logical ownership also needs a separate accounting rule for shared persistent

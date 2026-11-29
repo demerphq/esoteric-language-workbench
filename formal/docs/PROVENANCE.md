@@ -119,3 +119,13 @@ logical holder disappears. These are model-only constructions; the 40 Perl
 observations and 28 sequential comparisons are unchanged. Arrays and mixed
 paths still have separate earlier provider evidence, not a joined ownership
 proof. No interpreter implementation was read.
+
+Probe 137 is independently authored pure Perl with visible DESTROY labels.
+It compares negative tail-growth restoration, direct positive `[1]` restoration
+after shift, and void removal of a temporary. The counter executor independently
+elaborates these operations; output strings use actual selected shapes and
+recorded destruction events. Capture/check retain source and executable hashes
+and exact stream/status bytes. Earlier evidence is unchanged. The current
+inventory has 41 live observations and 29 executable model comparisons.
+Peer-array aliases and weak observations are Lean-only async constructions.
+The bridges reuse public shape/selector contracts, not implementation code.

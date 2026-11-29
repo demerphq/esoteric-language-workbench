@@ -26,6 +26,54 @@
 'PerlLocal.ArrayLocal.restoration_uses_current_selector' depends on axioms: [propext, Quot.sound]
 'PerlLocal.ArrayLocal.positive_index_restore_after_shift' does not depend on any axioms
 'PerlLocal.ArrayLocal.negative_index_is_rebased_after_growth' does not depend on any axioms
+'PerlLocal.ArrayOwnerExamples.sequential_array_destruction_matches_the_independent_probe' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ArrayOwnerExamples.positive_index_one_restores_current_position_after_shift' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ArrayOwnerExamples.negative_restore_releases_c_while_t_remains_in_shape' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ArrayOwnerExamples.peer_alias_keeps_temporary_after_it_leaves_the_array_shape' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ArrayOwnerExamples.final_peer_release_expires_the_actual_weak_observer' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ArrayOwnerExamples.out_of_range_exit_is_unsupported_before_release' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ArrayOwnerExamples.peer_initial_is_valid' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ArrayOwnerExamples.sequential_initial_is_aligned' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ArrayOwnerExamples.sequential_initial_cells_are_coherent' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ArrayOwnerExamples.sequential_initial_is_valid' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ArrayOwnerExamples.finite_peer_array_schedules_preserve_all_invariants' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ArrayOwners.frame_tail_is_saved_cells' depends on axioms: [propext]
+'PerlLocal.ArrayOwners.selected_shape_is_existing_provider' depends on axioms: [propext]
+'PerlLocal.ArrayOwners.prepared_exit_uses_existing_signed_restoration' depends on axioms: [propext]
+'PerlLocal.ArrayOwners.replacing_counts_exactly_the_displaced_occurrence' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ArrayOwners.installing_keeps_alignment' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ArrayOwners.fresh_counters_do_not_change_alignment' depends on axioms: [propext]
+'PerlLocal.ArrayOwners.installed_holder_balance' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ArrayOwners.installed_old_content_count' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ArrayOwners.installed_new_content_count' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ArrayOwners.entry_adds_only_fresh_holder' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ArrayOwners.push_adds_only_fresh_holder' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ArrayOwners.entry_keeps_alignment' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ArrayOwners.push_keeps_alignment' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ArrayOwners.coherent_after_fresh_holder' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ArrayOwners.fresh_stage_has_exact_counters' depends on axioms: [propext]
+'PerlLocal.ArrayOwners.entry_preparation_preserves_valid' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ArrayOwners.push_preserves_valid' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ArrayOwners.exit_removes_current_displaced_holder' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ArrayOwners.shift_removes_only_current_head' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ArrayOwners.pending_topology_after_one_holder_removed' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ArrayOwners.shape_cell_is_occupied' depends on axioms: [propext]
+'PerlLocal.ArrayOwners.changed_saved_equal_keeps_alignment' does not depend on any axioms
+'PerlLocal.ArrayOwners.finish_displaced_cell_release' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ArrayOwners.exit_preparation_keeps_alignment' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ArrayOwners.exit_releases_displaced_cell_after_current_shape_restoration' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ArrayOwners.void_shift_releases_only_removed_head' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ArrayOwners.delegate_preserves_valid' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ArrayOwners.actual_array_step_preserves_valid' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ArrayOwners.finite_array_schedules_preserve_exact_ownership_and_shapes' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.ArrayScopeExamples.initial_array_scope_is_well_formed' depends on axioms: [propext, Quot.sound]
 'PerlLocal.ArrayScopeExamples.growing_preserves_allocation' depends on axioms: [propext]
 'PerlLocal.ArrayScopeExamples.mapped_states_keep_allocation' depends on axioms: [propext]
@@ -380,6 +428,7 @@
 'PerlLocal.ElementOwners.kernel_value_release_keeps_saved' depends on axioms: [propext]
 'PerlLocal.ElementOwners.kernel_cell_release_keeps_saved' depends on axioms: [propext]
 'PerlLocal.ElementOwners.changed_saved_equal_preserves_alignment' depends on axioms: [propext]
+'PerlLocal.ElementOwners.counter_release_with_pending_topology' depends on axioms: [propext, Quot.sound]
 'PerlLocal.ElementOwners.finishing_cell_release_preserves_invariants' depends on axioms: [propext, Quot.sound]
 'PerlLocal.ElementOwners.current_cell_is_occupied' depends on axioms: [propext]
 'PerlLocal.ElementOwners.exit_has_pending_topology' depends on axioms: [propext, Quot.sound]
@@ -390,6 +439,7 @@
 'PerlLocal.ElementOwners.exit_restores_only_the_saved_raw_entry' depends on axioms: [propext]
 'PerlLocal.ElementOwners.exit_keeps_unrelated_current_override' depends on axioms: [propext]
 'PerlLocal.ElementOwners.scalar_kernel_keeps_saved' depends on axioms: [propext]
+'PerlLocal.ElementOwners.scalar_counter_step_preserves_ledger' depends on axioms: [propext, Quot.sound]
 'PerlLocal.ElementOwners.delegate_keeps_all_invariants' depends on axioms: [propext, Quot.sound]
 'PerlLocal.ElementOwners.actual_element_step_keeps_all_invariants' depends on axioms: [propext, Quot.sound]
 'PerlLocal.ElementOwners.arbitrary_element_schedules_keep_view_alignment_and_exact_ownership' depends on axioms: [propext,

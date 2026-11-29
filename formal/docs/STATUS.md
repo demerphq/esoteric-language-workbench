@@ -11,17 +11,18 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 725 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 767 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 152 build jobs,
-40 live mainline Perl 5.44.0 probes and twenty-eight executable model comparisons.
+are used. `make formal-test formal-oracle formal-review` passes: 167 build jobs,
+41 live mainline Perl 5.44.0 probes and twenty-nine executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
-Astra-high reviewed the element-view ownership join, including the logical
-ledger, saved inherited bindings and nonowning base metadata. Her review
-identified a closure-chain cache cost, now removed with a concrete location
-pair, and the actual weak-observer access path, now checked in the fixture.
-The earlier scalar and view models remain reference components.
+Astra-high accepted the dense-array ownership join, including current-selector
+displacement, duplicate occurrences, peer alias lifetime and weak observation.
+She identified tail push as the needed negative-selector test and confirmed
+the independent Perl destruction ordering. Fixed-array shape construction is
+hoisted before task-map installation; task-map cost bounds remain open.
+The earlier scalar/view models remain reference components.
 No development work was delegated.
 Aggregate-view and general callback ownership composition remain open.
 
@@ -202,6 +203,23 @@ tail update and radix primitives, not function-valued task maps, cell lists or
 native memory. Array shape/mixed-path ownership and destructor code reading
 the restored element remain open; see ELEMENT-OWNERS.
 
+`ArrayOwners` now joins one admitted dense array per task to an exact
+shape-plus-saved-cell ledger. Actual radix shape lookup and existing signed
+selector/restore operations determine the target. Entry transfers previous
+position ownership into its frame and acquires a fresh cell. Tail push adds a
+fresh owner; void shift removes the head (empty shape is unchanged). Exit
+restores at the current selector and releases the actual displaced cell,
+possibly leaving the original temporary elsewhere in the shape. Generic
+occurrence balance needs no uniqueness assumption. Every successful supported
+step and finite schedule preserves exact counters, alignment and coherence.
+Shared generic release/topology and scalar-ledger proofs were factored from
+ElementOwners. Probe 137 compares actual native counter execution with Perl
+on negative growth, direct positive `[1]` shift and early temporary destruction
+under void shift. Actual weak cells and peer-retained aliases are checked.
+The fixed array container is retained outside teardown; native sequence costs,
+holes/out-of-range restoration and a shared typed mixed-path heap/stack remain
+open. See ARRAY-OWNERS.
+
 ## Costs and contracts
 
 Selecting retained continuation handles does not walk their views or replay
@@ -226,11 +244,13 @@ Blocking denotes unsupported model behavior, not a Perl exception promise.
 
 ## Next proof obligations
 
-1. Extend the bounded element-view ownership join to array shapes, saved signed
-   selectors and actual mixed hash/array target capture. Preserve old aliases,
-   current-shape restoration and one heterogeneous cleanup order; `$foo[1]`
-   and paths such as `$foo[1]{bar}[2]` are required, not optional extras.
-   Scale beyond two admitted keys and join explicit callback environments
+1. Join actual mixed hash/array target capture on a shared typed heap and one
+   ordered restoration stack. Follow `$foo[1]{bar}[2]` through current parent
+   cells, capture final ARRAY identity/selector once, then rebind an ancestor
+   without retargeting cleanup. Specify what retains the captured container
+   through restoration; scalar coherence alone is insufficient. The bounded
+   hash and dense-array lifetime joins are checked separately. Scale beyond
+   their admitted domains and join explicit callback environments
    without counting physical persistent backing as logical owners. Elaborate topic,
    argument and other aliases without copying their cells. Preserve destruction timing; specify
    destructor calls, resurrection and concurrent last-owner release.

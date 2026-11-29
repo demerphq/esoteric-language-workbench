@@ -214,13 +214,14 @@ shape, absence of stored zero/unreachable keys, memory retention bounds or
 finite-counter overflow safety. Erasing a last-owner key is checked as an
 operation, not a global storage theorem for every admissible input table.
 
-ELEMENT-OWNERS now joins two admitted radix entries and their saved roots to
-these counters. Scaling to arbitrary hashes, array-shape/mixed-path ownership
-and reentrant callback environments remains open. Persistent backing-node ownership must remain distinct from
+ELEMENT-OWNERS joins two admitted radix entries and their saved roots to these
+counters; ARRAY-OWNERS adds the isolated dense-array case. Arbitrary hashes,
+combined hash/array ownership and reentrant callback environments remain open.
+Persistent backing-node ownership must remain distinct from
 logical Perl value ownership. Fresh generation allocation, general destructors,
 resurrection, cyclic graphs and parallel final-owner/weak-read races remain
-separate obligations. No new Perl oracle claim is introduced: the evidence
-stays at 40 observations and 28 sequential executable comparisons.
+separate obligations. These scalar fixtures introduce no new Perl oracle
+claim; ARRAY-OWNERS subsequently adds the array destruction comparison.
 
 In particular, weak copying and final release here are abstract atomic steps.
 The two checked serial orderings do not implement a race-safe native weak

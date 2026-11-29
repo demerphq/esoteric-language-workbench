@@ -376,19 +376,19 @@ theorem changed_saved_equal_preserves_alignment {size : Nat} (config : Config) (
   intro task
   exact ⟨(saved task).trans (aligned task).1, (aligned task).2⟩
 
-theorem finishing_cell_release_preserves_invariants {size : Nat} (layout : Layout) (config : Config)
-    (state : State size) (task : Fin size) (location : Loc) (value : WeakSlots.Value)
-    (occupied : CellOwners.lookup state.owned.pool.cells location = some value)
-    (pending : PendingCell layout state.owned location) (aligned : Aligned config state)
-    (topology : CellOwners.PendingRelease location (CellPool.snapshot state.owned.pool task)) :
-    ∃ owned, releaseCell layout task location state.owned = some owned ∧ Counted layout owned ∧
-      Aligned config { state with owned } ∧ CellPool.Coherent owned.pool ∧
-      some owned.pool = scanReleaseCell task location state.owned.pool := by
-  obtain ⟨owned, executed, counted, projected⟩ := counter_cell_release_refines_scan layout task location state.owned value occupied pending
-  have kernel := scan_cell_release_is_kernel_projection state.owned.pool task location value occupied
-  have equal : owned.pool = CellPool.commit task (CellOwners.releaseCell location (CellPool.snapshot state.owned.pool task)) state.owned.pool :=
+theorem counter_release_with_pending_topology {size : Nat} (layout : Layout)
+    (state : CounterRelease.State size) (task : Fin size) (location : Loc) (value : WeakSlots.Value)
+    (occupied : CellOwners.lookup state.pool.cells location = some value)
+    (pending : PendingCell layout state location)
+    (topology : CellOwners.PendingRelease location (CellPool.snapshot state.pool task)) :
+    ∃ owned, releaseCell layout task location state = some owned ∧ Counted layout owned ∧
+      (∀ peer, (owned.pool.tasks peer).saved = (state.pool.tasks peer).saved) ∧ CellPool.Coherent owned.pool ∧
+      some owned.pool = scanReleaseCell task location state.pool := by
+  obtain ⟨owned, executed, counted, projected⟩ := counter_cell_release_refines_scan layout task location state value occupied pending
+  have kernel := scan_cell_release_is_kernel_projection state.pool task location value occupied
+  have equal : owned.pool = CellPool.commit task (CellOwners.releaseCell location (CellPool.snapshot state.pool task)) state.pool :=
     Option.some.inj (projected.trans kernel)
-  have saved : ∀ peer, (owned.pool.tasks peer).saved = (state.owned.pool.tasks peer).saved := by
+  have saved : ∀ peer, (owned.pool.tasks peer).saved = (state.pool.tasks peer).saved := by
     intro peer
     rw [equal]
     by_cases same : peer = task
@@ -400,6 +400,18 @@ theorem finishing_cell_release_preserves_invariants {size : Nat} (layout : Layou
     apply CellPool.committing_preserves_topology_from_cell_holders
     · exact CellOwners.releasing_last_cell_holder_restores_coherence location _ topology
     · exact (CellOwners.releasing_cell_keeps_peer_summaries location _).1
+  exact ⟨owned, executed, counted, saved, well, projected⟩
+
+theorem finishing_cell_release_preserves_invariants {size : Nat} (layout : Layout) (config : Config)
+    (state : State size) (task : Fin size) (location : Loc) (value : WeakSlots.Value)
+    (occupied : CellOwners.lookup state.owned.pool.cells location = some value)
+    (pending : PendingCell layout state.owned location) (aligned : Aligned config state)
+    (topology : CellOwners.PendingRelease location (CellPool.snapshot state.owned.pool task)) :
+    ∃ owned, releaseCell layout task location state.owned = some owned ∧ Counted layout owned ∧
+      Aligned config { state with owned } ∧ CellPool.Coherent owned.pool ∧
+      some owned.pool = scanReleaseCell task location state.owned.pool := by
+  obtain ⟨owned, executed, counted, saved, well, projected⟩ :=
+    counter_release_with_pending_topology layout state.owned task location value occupied pending topology
   exact ⟨owned, executed, counted, changed_saved_equal_preserves_alignment config state owned aligned saved, well, projected⟩
 
 theorem current_cell_is_occupied {size : Nat} (config : Config) (state : State size) (task : Fin size)
@@ -609,6 +621,29 @@ theorem scalar_kernel_keeps_saved (action : Scalar) (before after : CellOwners.S
 def Valid {size : Nat} (layout : Layout) (config : Config) (state : State size) : Prop :=
   Counted layout state.owned ∧ Aligned config state ∧ CellPool.Coherent state.owned.pool
 
+theorem scalar_counter_step_preserves_ledger {size : Nat} (layout : Layout)
+    (state owned : CounterRelease.State size) (task : Fin size) (action : Scalar)
+    (counted : Counted layout state) (well : CellPool.Coherent state.pool)
+    (completed : CounterScopes.step layout task action.action state = some owned) :
+    Counted layout owned ∧ (∀ peer, (owned.pool.tasks peer).saved = (state.pool.tasks peer).saved) ∧ CellPool.Coherent owned.pool := by
+  have refined := CounterScopes.every_scalar_step_refines_reference layout state task action.action counted well
+  have projected : CellPool.executeAt task action.action state.pool = some owned.pool := by
+    have same := refined.1; rw [completed, Option.map_some] at same; exact same.symm
+  have saved : ∀ peer, (owned.pool.tasks peer).saved = (state.pool.tasks peer).saved := by
+    intro peer
+    cases kernel : CellOwners.execute action.action (CellPool.snapshot state.pool task) with
+    | none => simp only [CellPool.executeAt, kernel, Option.map_none] at projected; cases projected
+    | some next =>
+        simp only [CellPool.executeAt, kernel, Option.map_some, Option.some.injEq] at projected
+        rw [← projected]
+        by_cases same : peer = task
+        · subst peer
+          simp only [CellPool.commit, CellPool.payload, ↓reduceIte]
+          exact scalar_kernel_keeps_saved action _ next kernel
+        · simp only [CellPool.commit, ite_eq_right same]
+  exact ⟨refined.2 owned completed, saved,
+    CellPool.actual_task_step_preserves_global_cell_ownership task action.action state.pool owned.pool well projected⟩
+
 theorem delegate_keeps_all_invariants {size : Nat} (layout : Layout) (config : Config) (state result : State size)
     (task : Fin size) (action : Scalar) (valid : Valid layout config state)
     (executed : delegate layout task action state = some result) : Valid layout config result := by
@@ -617,23 +652,8 @@ theorem delegate_keeps_all_invariants {size : Nat} (layout : Layout) (config : C
   | some owned =>
       simp only [delegate, completed, Option.map_some, Option.some.injEq] at executed
       subst result
-      have refined := CounterScopes.every_scalar_step_refines_reference layout state.owned task action.action valid.1 valid.2.2
-      have projected : CellPool.executeAt task action.action state.owned.pool = some owned.pool := by
-        have same := refined.1; rw [completed, Option.map_some] at same; exact same.symm
-      have saved : ∀ peer, (owned.pool.tasks peer).saved = (state.owned.pool.tasks peer).saved := by
-        intro peer
-        cases kernel : CellOwners.execute action.action (CellPool.snapshot state.owned.pool task) with
-        | none => simp only [CellPool.executeAt, kernel, Option.map_none] at projected; cases projected
-        | some next =>
-            simp only [CellPool.executeAt, kernel, Option.map_some, Option.some.injEq] at projected
-            rw [← projected]
-            by_cases same : peer = task
-            · subst peer
-              simp only [CellPool.commit, CellPool.payload, ↓reduceIte]
-              exact scalar_kernel_keeps_saved action _ next kernel
-            · simp only [CellPool.commit, ite_eq_right same]
-      exact ⟨refined.2 owned completed, changed_saved_equal_preserves_alignment config state owned valid.2.1 saved,
-        CellPool.actual_task_step_preserves_global_cell_ownership task action.action state.owned.pool owned.pool valid.2.2 projected⟩
+      obtain ⟨counted, saved, well⟩ := scalar_counter_step_preserves_ledger layout state.owned owned task action valid.1 valid.2.2 completed
+      exact ⟨counted, changed_saved_equal_preserves_alignment config state owned valid.2.1 saved, well⟩
 
 inductive Action where
   | localize (place : Place) (value : WeakSlots.Value)

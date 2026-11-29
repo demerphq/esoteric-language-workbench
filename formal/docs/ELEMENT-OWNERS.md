@@ -112,8 +112,9 @@ operations use maintained counters and actual radix/capture lookups.
 
 The initial concrete pool is proved coherent and aligned, and bootstrap gives
 exact counters. The generic finite-schedule result is instantiated from that
-valid state. These are Lean-only async constructions; the Perl evidence remains
-40 live observations and 28 sequential executable comparisons.
+valid state. These are Lean-only async constructions, introducing no Perl
+probe. ARRAY-OWNERS subsequently adds a sequential array destruction comparison;
+see STATUS for the current evidence totals.
 
 ## Costs and the next boundary
 
@@ -136,7 +137,7 @@ a destructor that reads the hash or suspends inside it. That effectful join,
 object generation validity, cycles and resurrection remain open.
 
 Array elements such as `$foo[1]` and mixed paths such as `$foo[1]{bar}[2]`
-remain explicit requirements. The next integration must connect array-shape
-holders and saved signed selectors to this ownership accounting, then compose
-actual mixed-path target capture and heterogeneous restoration order. A generic
-place tag alone does not establish array reindexing or mixed-path semantics.
+remain explicit requirements. ARRAY-OWNERS now connects dense shape holders and
+saved signed selectors to the counters. Actual mixed-path capture, a shared
+typed heap and heterogeneous restoration order remain the next integration.
+A generic place tag alone does not establish mixed-path semantics.

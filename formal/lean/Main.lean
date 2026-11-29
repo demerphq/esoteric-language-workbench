@@ -15,6 +15,7 @@ import PerlLocal.ReentrantExamples
 import PerlLocal.LifetimeExamples
 import PerlLocal.WeakSlotExamples
 import PerlLocal.CellOwnerExamples
+import PerlLocal.ArrayOwnerExamples
 
 open PerlLocal PerlLocal.Examples
 
@@ -122,3 +123,5 @@ def main : IO Unit := do
   IO.print WeakSlotExamples.sameObservations
   IO.print "136-cell-alias-vs-value-owner.pl\n"
   IO.print CellOwnerExamples.observations
+  IO.print "137-array-restoration-ownership.pl\n"
+  IO.print ArrayOwnerExamples.observations

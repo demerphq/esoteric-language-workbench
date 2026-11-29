@@ -53,3 +53,5 @@ import PerlLocal.CounterScopes
 import PerlLocal.CounterScopeExamples
 import PerlLocal.ElementOwners
 import PerlLocal.ElementOwnerExamples
+import PerlLocal.ArrayOwners
+import PerlLocal.ArrayOwnerExamples
