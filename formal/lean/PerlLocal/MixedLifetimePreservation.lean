@@ -1,4 +1,5 @@
 import PerlLocal.MixedLifetimeLaws
+import PerlLocal.CellArenaLaws
 
 /-! Incremental preservation for the joined executor. Finite task/owner folds
 are proof inventories; native commands retain their maintained point counters. -/
@@ -521,6 +522,75 @@ theorem hash_entry_preserves_full_ownership {size : Nat} (cfg : Config)
       rw [← same] at childMember
       exact fresh_location_is_not_an_old_child cfg state valid childMember
     · exact List.all_eq_true.mp valid.separated parent previous
+
+
+theorem actual_detachment_keeps_occupancy_and_exact_delta {size : Nat} (cfg : Config)
+    (state after : State size) (cell : Nat) (old : Option WeakSlots.Value)
+    (valid : CellArenaLaws.Coherent cfg.keys state.cells state.holders)
+    (completed : detach cfg cell state = some (after, old)) :
+    CellArenaLaws.Coherent cfg.keys after.cells after.holders ∧
+    (∀ query, OwnershipCounters.get cfg.keys after.holders query +
+      (if query = cell then 1 else 0) = OwnershipCounters.get cfg.keys state.holders query) ∧
+    (∀ target, CellOwners.cellCount target state.cells = CellOwners.cellCount target after.cells +
+      CellArenaLaws.detachedOwner target old) := by
+  unfold detach at completed
+  simp only [Option.map_eq_some_iff] at completed
+  rcases completed with ⟨result, executed, same⟩
+  cases same
+  refine ⟨CellArenaLaws.successful_release_preserves_occupancy cfg.keys state.holders state.cells cell result valid executed,
+    HolderDetach.successful_detachment_decrements_only_its_cell cfg.keys state.holders cell state.cells CellOwners.lookup
+      (fun storage location => storage.set location none) result executed,
+    ?_⟩
+  intro target
+  have native := CellArenaLaws.detached_payload_accounts_for_the_only_removed_owner cfg.keys state.holders state.cells cell result target executed
+  exact native
+
+theorem plain_release_preserves_occupancy_and_referent_owners {size : Nat} (cfg : Config)
+    (state after : State size) (cell : Nat)
+    (valid : CellArenaLaws.Coherent cfg.keys state.cells state.holders)
+    (completed : releasePlainCell cfg cell state = some after) :
+    CellArenaLaws.Coherent cfg.keys after.cells after.holders ∧
+    (∀ query, OwnershipCounters.get cfg.keys after.holders query +
+      (if query = cell then 1 else 0) = OwnershipCounters.get cfg.keys state.holders query) ∧
+    (∀ target, CellOwners.cellCount target after.cells = CellOwners.cellCount target state.cells) := by
+  unfold releasePlainCell at completed
+  simp only [Bind.bind, Option.bind_eq_some_iff] at completed
+  rcases completed with ⟨⟨next, old⟩, executed, completed⟩
+  have safe := actual_detachment_keeps_occupancy_and_exact_delta cfg state next cell old valid executed
+  cases old with
+  | none =>
+      cases completed
+      exact ⟨safe.1, safe.2.1, fun target => by simpa only [CellArenaLaws.detachedOwner, Nat.add_zero] using (safe.2.2 target).symm⟩
+  | some value =>
+      cases value with
+      | strong target => cases completed
+      | undef | text _ | weak _ =>
+          cases completed
+          refine ⟨safe.1, safe.2.1, ?_⟩
+          intro target
+          simpa only [CellArenaLaws.detachedOwner, WeakSlots.owns, Nat.add_zero] using (safe.2.2 target).symm
+
+theorem plain_batch_preserves_occupancy_counts_and_owners {size : Nat} (cfg : Config)
+    (cells : List Nat) (state after : State size)
+    (valid : CellArenaLaws.Coherent cfg.keys state.cells state.holders)
+    (completed : releasePlainMany cfg cells state = some after) :
+    CellArenaLaws.Coherent cfg.keys after.cells after.holders ∧
+    (∀ query, OwnershipCounters.get cfg.keys after.holders query + OwnershipCounters.occurrences query cells =
+      OwnershipCounters.get cfg.keys state.holders query) ∧
+    (∀ target, CellOwners.cellCount target after.cells = CellOwners.cellCount target state.cells) := by
+  induction cells generalizing state with
+  | nil => cases completed; exact ⟨valid, fun _ => Nat.add_zero _, fun _ => rfl⟩
+  | cons cell rest ih =>
+      simp only [releasePlainMany, Option.bind_eq_some_iff] at completed
+      rcases completed with ⟨next, released, completed⟩
+      have first := plain_release_preserves_occupancy_and_referent_owners cfg state next cell valid released
+      have tail := ih next first.1 completed
+      refine ⟨tail.1, ?_, fun target => (tail.2.2 target).trans (first.2.2 target)⟩
+      intro query
+      have one := first.2.1 query
+      have later := tail.2.1 query
+      simp only [OwnershipCounters.occurrences]
+      omega
 
 
 end PerlLocal.MixedLifetimePreservation

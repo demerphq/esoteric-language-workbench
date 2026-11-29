@@ -1,4 +1,5 @@
 import PerlLocal.MixedLifetimeLaws
+import PerlLocal.MixedLifetimeRelease
 import PerlLocal.CounterReleaseExamples
 
 namespace PerlLocal.MixedLifetimeExamples
@@ -188,6 +189,26 @@ theorem parent_only_domain_rejects_writable_child_capture : ¬ Valid config chil
   have forbidden := valid.separated
   change false = true at forbidden
   cases forbidden
+
+
+theorem actual_final_release_prefix_has_coherent_cells :
+    CellArenaLaws.Coherent config.keys beforeDestroy.cells beforeDestroy.holders := by
+  intro cell
+  rw [actual_saved_and_current_roots_are_counted_before_final_release]
+  rcases cell with _ | (_ | (_ | (_ | (_ | (_ | cell))))) <;> rfl
+
+theorem both_native_release_phases_restore_the_ownership_boundary :
+    MixedLifetimeRelease.Boundary config afterArray := by
+  let observed := observedFinalRelease.getD initial
+  have executed : releaseValue config (.strong config.target) beforeDestroy = some observed := by rfl
+  have first := MixedLifetimeRelease.pending_target_release_restores_ownership_boundary config
+    beforeDestroy observed actual_final_release_prefix_has_coherent_cells
+    actual_saved_and_current_roots_are_counted_before_final_release
+    (by rfl) (by rfl) (by rfl) executed
+  have detached : releasePlainMany config [1,2,3]
+      (setTask observed { observed.tasks observed.selected with view := none }) = some afterArray := by rfl
+  exact (MixedLifetimeRelease.selected_inventory_retirement_restores_boundary config
+    observed afterArray [1,2,3] first.1 (by rfl) detached).1
 
 
 end PerlLocal.MixedLifetimeExamples

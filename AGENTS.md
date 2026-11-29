@@ -310,3 +310,13 @@ and root balances use constructive Fin equality. Hash entry's fresh parent
 cannot be an old child; only its new payload adds a referent owner. Next prove
 array entry, captured writes and both leave variants before deriving a universal
 joined finite-schedule law. Existing closed two-pop checks are not that law.
+CellArenaLaws proves generic HolderDetach occupancy, positive-count totality,
+surviving payloads and actual detached-value owner balance. MixedLifetimeRelease
+proves total plain batches, five-field pending-target Boundary restoration,
+remaining-owner protection and selected-inventory retirement. The Boundary is
+not public Valid: callers still establish frame/depth/domain/role fields. Both
+actual final149 phases instantiate these generic laws. Do not count a returned
+detached payload as an extra independent value owner. To keep the strict audit
+constructive, when omega must close an Exists/record goal from impossible
+arithmetic, first prove `have impossible : False := by omega`, then use
+`False.elim impossible`; implicit contradiction can pull Classical.choice.

@@ -69,3 +69,7 @@ Joined-executor preservation matrix: observer setup, selector switching,
 parent capture and hash entry are universally checked. Array entry, captured
 writes, hash pop and array pop are still open. The two actual cleanup points
 in probe 149 have checked state invariants independently of those generic laws.
+The release machinery now has generic occupancy, total positive-inventory batch
+cleanup, remaining-owner protection and five-field pending-release Boundary
+proofs. Both actual final-pop phases in 149 instantiate them. Enclosing scope
+preservation must still restore all frame and role fields of public Valid.

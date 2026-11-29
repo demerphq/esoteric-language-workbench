@@ -133,3 +133,27 @@ old parent capability or the freshly allocated cell, which cannot be an old
 child because that child was occupied. No runtime capability census is added.
 Array entry, captured writes and both cleanup variants remain to establish
 universal preservation for the complete joined command set.
+
+## Checked pending-release phases
+
+CellArenaLaws factors occupancy under the actual generic holder kernel. It
+proves total release for a positive coherent count, preservation of every
+surviving payload, and that only the actual value returned by final cell
+detachment removes a referent owner. The counter delta is checked at every
+key. It does not dispatch object finalizers or invent an extra strong copy.
+
+MixedLifetimeRelease composes these laws with canonical and private inventory
+cleanup. Every occurrence is charged, including duplicate positions. Batch
+release is total for the stated positive pending inventory of plain cells.
+A remaining global owner prevents destruction and preserves heap/view state.
+A final pending decrement restores the five-field ownership Boundary: exact
+cell counts, occupancy, exact object count, liveness and canonical presence.
+Retiring the selected restored inventory afterward restores that Boundary too.
+
+The actual final pop in 149 now instantiates both generic phase theorems. They
+cover intermediate atomic cleanup states whose counter still accounts for a
+just-popped frame or whose private selection still awaits detachment. Boundary
+is deliberately weaker than public Valid: frame alignment, target tags, scalar
+domain and role separation remain obligations of the enclosing scope proof.
+These results do not yet constitute universal preservation for both leave
+variants, nor general callback/resurrection semantics.

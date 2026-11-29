@@ -220,6 +220,10 @@
 'PerlLocal.CapturedWrites.copying_keeps_hash_owner_metadata' depends on axioms: [propext, Quot.sound]
 'PerlLocal.CapturedWrites.successful_step_preserves_hash_count' depends on axioms: [propext, Quot.sound]
 'PerlLocal.CapturedWrites.finite_execution_preserves_ownership_and_liveness' depends on axioms: [propext, Quot.sound]
+'PerlLocal.CellArenaLaws.successful_release_preserves_occupancy' depends on axioms: [propext, Quot.sound]
+'PerlLocal.CellArenaLaws.positive_holder_release_is_total' depends on axioms: [propext, Quot.sound]
+'PerlLocal.CellArenaLaws.surviving_cell_keeps_its_actual_payload' depends on axioms: [propext, Quot.sound]
+'PerlLocal.CellArenaLaws.detached_payload_accounts_for_the_only_removed_owner' depends on axioms: [propext, Quot.sound]
 'PerlLocal.CellDetachBridge.scalar_release_is_exactly_detach_then_dispatch' depends on axioms: [propext]
 'PerlLocal.CellOwnerExamples.initial_is_coherent' depends on axioms: [propext, Quot.sound]
 'PerlLocal.CellOwnerExamples.base_is_coherent' depends on axioms: [propext, Quot.sound]
@@ -591,6 +595,7 @@
  Quot.sound]
 'PerlLocal.HolderDetach.successful_detachment_has_one_counter_decrement' depends on axioms: [propext, Quot.sound]
 'PerlLocal.HolderDetach.successful_detachment_storage_cases' depends on axioms: [propext, Quot.sound]
+'PerlLocal.HolderDetach.successful_detachment_decrements_only_its_cell' depends on axioms: [propext, Quot.sound]
 'PerlLocal.write_here' depends on axioms: [propext]
 'PerlLocal.write_elsewhere' depends on axioms: [propext]
 'PerlLocal.suspend_keeps_binding' does not depend on any axioms
@@ -684,6 +689,10 @@
  Quot.sound]
 'PerlLocal.MixedLifetimeExamples.sequential_two_pop_execution_matches_probe149' depends on axioms: [propext]
 'PerlLocal.MixedLifetimeExamples.parent_only_domain_rejects_writable_child_capture' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeExamples.actual_final_release_prefix_has_coherent_cells' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeExamples.both_native_release_phases_restore_the_ownership_boundary' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MixedLifetimeLaws.projected_array_frames_count_actual_target_holds' depends on axioms: [propext, Quot.sound]
 'PerlLocal.MixedLifetimeLaws.hash_pop_preserves_the_array_projection' does not depend on any axioms
 'PerlLocal.MixedLifetimeLaws.hash_frame_holds_cell_without_copying_referent' does not depend on any axioms
@@ -727,6 +736,28 @@
 'PerlLocal.MixedLifetimePreservation.fresh_location_is_not_an_old_child' depends on axioms: [propext, Quot.sound]
 'PerlLocal.MixedLifetimePreservation.hash_entry_requires_live_strong_rhs' depends on axioms: [propext, Quot.sound]
 'PerlLocal.MixedLifetimePreservation.hash_entry_preserves_full_ownership' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimePreservation.actual_detachment_keeps_occupancy_and_exact_delta' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimePreservation.plain_release_preserves_occupancy_and_referent_owners' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimePreservation.plain_batch_preserves_occupancy_counts_and_owners' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeRelease.plain_batch_keeps_target_ownership' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeRelease.task_and_canonical_fields_determine_holder_inventory' does not depend on any axioms
+'PerlLocal.MixedLifetimeRelease.removing_canonical_inventory_has_exact_delta' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeRelease.pending_target_release_restores_ownership_boundary' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeRelease.plain_cell_release_is_total_when_held' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeRelease.positive_inventory_member_has_a_holder' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeRelease.plain_batch_is_total_for_its_actual_inventory' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeRelease.pending_target_release_is_total' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeRelease.remaining_global_owner_prevents_destruction' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeRelease.plain_release_keeps_a_remaining_payload' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeRelease.plain_batch_keeps_every_remaining_payload' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeRelease.retiring_selected_inventory_has_exact_root_delta' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeRelease.selected_inventory_retirement_restores_boundary' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MixedOwnerExamples.code_is_injective' depends on axioms: [propext]
 'PerlLocal.MixedOwnerExamples.explicit_mixed_execution_matches_independent_perl' depends on axioms: [propext,
  Quot.sound]

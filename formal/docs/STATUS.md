@@ -11,9 +11,9 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 1205 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 1228 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 251 build jobs,
+are used. `make formal-test formal-oracle formal-review` passes: 258 build jobs,
 53 live mainline Perl 5.44.0 probes and forty-one executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
@@ -407,3 +407,10 @@ liveness and parent/child-role separation are preserved. Native fresh
 publication, target/holder deltas and old-binding holder transfer are derived
 from actual operations. Array entry, writes and both leave variants remain
 before a joined finite-schedule preservation theorem can be claimed.
+
+CellArenaLaws and MixedLifetimeRelease now prove generic scalar occupancy,
+actual detached-payload ownership, surviving-payload preservation, total plain
+batch detachment and pending target-release Boundary restoration. Remaining
+owners prevent destruction. Both phases of the actual final 149 pop instantiate
+these generic laws. The Boundary has five ownership fields; full frame/domain
+Valid preservation still belongs to the enclosing array/hash leave proofs.
