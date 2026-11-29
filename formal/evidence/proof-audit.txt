@@ -1547,7 +1547,19 @@
 'PerlLocal.StructuralArrayLifetimeLaws.actual_clear_preserves_relative_ownership' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.StructuralArrayLifetimeLaws.actual_pop_preserves_relative_ownership' depends on axioms: [propext, Quot.sound]
+'PerlLocal.StructuralArrayLifetimeLaws.sparse_restoration_counts_the_actual_displaced_scalar' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLifetimeLaws.restoration_moves_the_saved_holder_and_queues_the_current_displaced_cell' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLifetimeLaws.actual_resolved_restoration_preserves_relative_ownership' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.StructuralArrayLifetimeLaws.starting_a_child_carries_the_published_outer_context' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLifetimeLaws.dequeue_transfers_exactly_one_actual_head_holder' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLifetimeLaws.actual_dequeue_keeps_the_exact_untouched_tail' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLifetimeLaws.every_child_tick_or_return_keeps_the_entire_outer_context' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.StructuralArrayLifetimeLaws.every_cleanup_step_keeps_the_published_shape_and_restoration_stack' depends on axioms: [propext,
  Quot.sound]

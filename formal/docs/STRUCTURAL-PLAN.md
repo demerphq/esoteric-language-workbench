@@ -222,8 +222,20 @@ transport ownership; they do not execute or verify the subsequent releases.
 
 These results are not universal structural-command/child-preservation
 laws. The remaining proof is an execution invariant preserved by fresh entry,
-restoration,
 actual dequeue, callback start/body/return and resumed queue processing.
+
+Resolved restoration now has a generic sparse-array ownership law. The saved
+frame holder moves into the current numeric position; its actual outgoing
+scalar moves into the cleanup queue. The proof permits identical saved and
+outgoing IDs and positive-index extension through holes. The actual leave
+theorem exports the resulting sequence, popped stack and precise queue, then
+preserves relative ownership. Selector resolution remains a premise, so the
+negative out-of-range behavior in153 is still outside this result.
+
+Dequeue has an exact one-head holder-debt law and preserves the ordered tail.
+Every child tick and child-to-caller return preserves the entire outer context,
+including that queue. These are control and inventory results: shared-heap
+ownership through actual release/dispatch/body/return is the next proof gate.
 
 ## Clear ordering and callback-visible shape remain distinct
 

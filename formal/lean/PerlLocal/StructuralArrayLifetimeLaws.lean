@@ -213,6 +213,86 @@ theorem actual_pop_preserves_relative_ownership (cfg : Config) (before after : S
       rw [sameRuntime]
       exact unchanged_heap_and_root_multiplicity_preserve_relative_ownership cfg _ _ _ ownership transferred
 
+/-- Sparse restoration transfers the saved scalar into the current numeric
+position and removes exactly the scalar currently there. Newly exposed holes
+contribute no holders, and the two identities may coincide. -/
+theorem sparse_restoration_counts_the_actual_displaced_scalar
+    (cells : List (Option Nat)) (index previous query : Nat) :
+    OwnershipCounters.occurrences query
+      ((ArrayLocal.replace
+        (cells ++ List.replicate (index + 1 - cells.length) none) index (some previous)).filterMap id) +
+      OwnershipCounters.occurrences query ((ArrayLocal.getAt cells index).getD none).toList =
+    OwnershipCounters.occurrences query (cells.filterMap id) +
+      OwnershipCounters.occurrences query [previous] := by
+  induction index generalizing cells with
+  | zero =>
+      cases cells with
+      | nil => simp [ArrayLocal.replace,ArrayLocal.getAt,OwnershipCounters.occurrences]
+      | cons head tail =>
+          cases head <;> simp [ArrayLocal.replace,ArrayLocal.getAt,OwnershipCounters.occurrences,
+            id,Nat.add_comm,Nat.add_left_comm]
+  | succ index ih =>
+      cases cells with
+      | nil =>
+          simpa [ArrayLocal.replace,ArrayLocal.getAt,List.replicate_succ,id] using ih []
+      | cons head tail =>
+          have normalized : index + 1 + 1 - (tail.length + 1) = index + 1 - tail.length := by omega
+          cases head <;>
+            simp only [List.length_cons,normalized,List.cons_append,ArrayLocal.replace,
+              ArrayLocal.getAt,List.filterMap_cons,id,
+              OwnershipCounters.occurrences,Nat.add_assoc]
+          all_goals
+            have counted := ih tail
+            simp only [OwnershipCounters.occurrences,Nat.add_zero] at counted
+            omega
+
+theorem restoration_moves_the_saved_holder_and_queues_the_current_displaced_cell
+    (cfg : Config) (state : State) (selector : ArrayLocal.Selector)
+    (previous index : Nat) (rest : List MixedLifetime.Frame)
+    (ready : available state = true) (empty : state.context.releases = [])
+    (frames : state.context.pending = .array state.context.object selector previous :: rest)
+    (resolved : restorationIndex selector state.context.cells.length = some index) :
+    ∃ after, leave cfg state = some after ∧ after.runtime = state.runtime ∧
+      after.context.pending = rest ∧
+      after.context.releases = ((ArrayLocal.getAt state.context.cells index).getD none).toList ∧
+      after.context.cells = ArrayLocal.replace
+        (state.context.cells ++ List.replicate (index + 1 - state.context.cells.length) none)
+        index (some previous) ∧
+      ∀ cell, OwnershipCounters.occurrences cell after.context.roots =
+        OwnershipCounters.occurrences cell state.context.roots := by
+  let after : State := { state with context := { state.context with
+    cells := ArrayLocal.replace
+      (state.context.cells ++ List.replicate (index + 1 - state.context.cells.length) none)
+      index (some previous)
+    pending := rest
+    releases := ((ArrayLocal.getAt state.context.cells index).getD none).toList } }
+  refine ⟨after,?_,rfl,rfl,rfl,rfl,?_⟩
+  · simp only [leave,ready,↓reduceIte,frames,resolved,Bind.bind,Option.bind_some]
+    rfl
+  · intro cell
+    have transferred := sparse_restoration_counts_the_actual_displaced_scalar state.context.cells index previous cell
+    simp only [OwnershipCounters.occurrences,Nat.add_zero] at transferred
+    simp only [after,Context.roots,frames,empty,List.map_cons,MixedLifetime.Frame.cell,
+      List.append_nil,CounterRelease.occurrences_append,OwnershipCounters.occurrences]
+    omega
+
+theorem actual_resolved_restoration_preserves_relative_ownership (cfg : Config)
+    (before after : State) (selector : ArrayLocal.Selector) (previous index : Nat)
+    (rest : List MixedLifetime.Frame)
+    (ownership : FramedOwnership cfg.child before.context.roots before.runtime)
+    (ready : available before = true) (empty : before.context.releases = [])
+    (frames : before.context.pending = .array before.context.object selector previous :: rest)
+    (resolved : restorationIndex selector before.context.cells.length = some index)
+    (completed : leave cfg before = some after) :
+    FramedOwnership cfg.child after.context.roots after.runtime := by
+  obtain ⟨published,actual,sameRuntime,_stack,_queue,_shape,transferred⟩ :=
+    restoration_moves_the_saved_holder_and_queues_the_current_displaced_cell
+      cfg before selector previous index rest ready empty frames resolved
+  have same : published = after := Option.some.inj (actual.symm.trans completed)
+  subst published
+  rw [sameRuntime]
+  exact unchanged_heap_and_root_multiplicity_preserve_relative_ownership cfg _ _ _ ownership transferred
+
 theorem starting_a_child_carries_the_published_outer_context (cfg : Config) (context : Context)
     (runtime : MixedLifetimeFinalization.Runtime 1) (after : Execution)
     (completed : enterRuntime cfg context runtime = some after) : contextOf after = context := by
@@ -222,6 +302,38 @@ theorem starting_a_child_carries_the_published_outer_context (cfg : Config) (con
     rcases completed with ⟨cursor,started,same⟩
     cases same; rfl
   · cases completed; rfl
+
+theorem dequeue_transfers_exactly_one_actual_head_holder (context : Context)
+    (head : Nat) (tail : List Nat) (queued : context.releases = head :: tail) (cell : Nat) :
+    OwnershipCounters.occurrences cell context.roots =
+      OwnershipCounters.occurrences cell ({ context with releases := tail } : Context).roots +
+        (if cell = head then 1 else 0) := by
+  simp only [Context.roots,queued,CounterRelease.occurrences_append,OwnershipCounters.occurrences]
+  omega
+
+theorem actual_dequeue_keeps_the_exact_untouched_tail (cfg : Config) (before : State)
+    (head : Nat) (tail : List Nat) (after : Execution)
+    (queued : before.context.releases = head :: tail)
+    (completed : StructuralArrayLifetime.step cfg (.ready before) = some after) :
+    contextOf after = { before.context with releases := tail } := by
+  simp only [StructuralArrayLifetime.step,queued,Bind.bind,Option.bind_eq_some_iff] at completed
+  obtain ⟨runtime,_released,entered⟩ := completed
+  exact starting_a_child_carries_the_published_outer_context cfg _ runtime after entered
+
+theorem every_child_tick_or_return_keeps_the_entire_outer_context (cfg : Config)
+    (context : Context) (cursor : MixedLifetimeCallbackCursor.Cursor 1) (after : Execution)
+    (completed : StructuralArrayLifetime.step cfg (.callback context cursor) = some after) :
+    contextOf after = context := by
+  cases flag : cursor.done with
+  | true =>
+      simp only [StructuralArrayLifetime.step,flag,↓reduceIte] at completed
+      cases completed
+      rfl
+  | false =>
+      simp only [StructuralArrayLifetime.step,flag,Bool.false_eq_true,↓reduceIte,Option.map_eq_some_iff] at completed
+      obtain ⟨next,_ticked,same⟩ := completed
+      cases same
+      rfl
 
 theorem every_cleanup_step_keeps_the_published_shape_and_restoration_stack (cfg : Config)
     (before after : Execution) (completed : StructuralArrayLifetime.step cfg before = some after) :
