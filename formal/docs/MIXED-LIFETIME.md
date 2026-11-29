@@ -197,8 +197,34 @@ Both 149 and 150 now instantiate that generic law. The checked schedules admit
 arbitrary finite task counts and explicit selection changes; they do not prove
 native concurrent atomicity.
 
-Success is an explicit premise. A malformed pending selector can satisfy Valid
-and still be unsupported by leave. Reachable selector validity and total unwind
-need a separate proof. Fixed lengths, plain children, one tracked array and a
+Successful schedules have an explicit success premise. A malformed pending
+selector can satisfy Valid and still be unsupported by leave. The separate
+reachable-selector and total-unwind layer below discharges this gap for the
+present fixed-shape executor. Fixed lengths, plain children, one tracked array and a
 retained containing hash remain the bounded domain. Structural edits, general
 objects, effectful callbacks and source elaboration remain open.
+
+## Reachable selectors and complete unwind
+
+MixedLifetimeSelectors retains the actual resolveIndex equation from entry.
+Its separate Safe predicate says every pending array frame resolves against
+its task's current private shape. Every successful admitted command preserves
+Safe alongside Valid. Array replacement keeps length; hash cleanup and parent
+writes cannot change selectors or their private shape. Retirement at depth
+zero cannot discard the view of an older array frame.
+
+MixedLifetimeTotality proves that every nonempty Valid+Safe selected stack can
+pop. Positive holder counts make actual detachment total; canonical and private
+inventories remain occupied and plain, including duplicate positions. Pending
+target release therefore completes whether it is the last global owner or not.
+Each pop keeps the selected task and decreases its pending length by exactly
+one. Induction then proves complete finite unwind, preserving Valid and Safe.
+
+The composed theorem starts with empty stacks and a valid shared heap, runs
+any successful admitted program, then guarantees that its selected task can
+unwind completely. An explicit malformed index-9 construction satisfies Valid
+but violates Safe and cannot pop; the extra premise is necessary.
+
+These are fixed-shape language/provider guarantees, not a proof that arbitrary
+Perl source elaborates successfully. Structural shrinking can require array
+extension or different restoration behavior and needs a new provider contract.

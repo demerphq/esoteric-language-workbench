@@ -92,3 +92,5 @@ import PerlLocal.MixedLifetimeWeakExamples
 import PerlLocal.MixedLifetimeArrayEntry
 import PerlLocal.MixedLifetimeArrayExit
 import PerlLocal.MixedLifetimeSchedules
+import PerlLocal.MixedLifetimeSelectors
+import PerlLocal.MixedLifetimeTotality

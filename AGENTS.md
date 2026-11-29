@@ -335,3 +335,10 @@ selectors. Next retain actual resolveIndex evidence and prove reachable-selector
 safety/total unwind, then extend structural edits and finalizers. For constructive
 Nat list membership, install local BEq/ReflBEq/LawfulBEq rather than importing
 Std order-derived equality instances, which can introduce Classical.choice.
+MixedLifetimeSelectors proves Safe preservation alongside Valid. Entry exposes
+its actual resolveIndex equation; fixed-length replacement preserves pending
+selector reachability. MixedLifetimeTotality proves each nonempty Valid+Safe
+stack pops and full selected-stack unwind terminates with both invariants.
+The composed result starts from empty stacks and a successful admitted program.
+A malformed index9 regression is Valid but unsafe and cannot pop. Do not extend
+this fixed-shape totality theorem to structural shrinking/autovivification.

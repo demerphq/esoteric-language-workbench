@@ -370,3 +370,10 @@ actual source shape, allocation, restoration and native counter operations.
 This establishes composition for the bounded fixed-shape kernel, not general
 Perl fidelity. Total unwind still requires reachable selectors; structural
 mutation and finalizer callbacks must extend the same ownership ledger.
+
+The bounded joined executor now guarantees complete selected-task unwinding
+after any successful admitted program from a valid empty-stack state. Selector
+provenance is a distinct invariant from ownership and is preserved by every
+command. This closes a real cleanup-totality gap without adding runtime root
+scans. Structural resizing must extend the provider semantics rather than
+assuming this fixed-length invariant remains sufficient.

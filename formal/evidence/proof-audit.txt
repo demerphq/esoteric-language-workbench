@@ -824,6 +824,34 @@
 'PerlLocal.MixedLifetimeScopes.hash_pop_keeps_array_child_inventory' depends on axioms: [propext, Quot.sound]
 'PerlLocal.MixedLifetimeScopes.hash_pop_adds_no_parent_capability' depends on axioms: [propext, Quot.sound]
 'PerlLocal.MixedLifetimeScopes.hash_pop_preserves_full_ownership' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeSelectors.replacing_one_safe_task_keeps_all_selectors_safe' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeSelectors.view_and_pending_determine_selector_safety' does not depend on any axioms
+'PerlLocal.MixedLifetimeSelectors.value_release_keeps_task_map_and_selector' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeSelectors.array_entry_preserves_selector_safety' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeSelectors.hash_entry_preserves_selector_safety' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeSelectors.hash_pop_preserves_selector_safety' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeSelectors.array_frame_member_has_positive_hold' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeSelectors.actual_array_pop_has_finished_task_map' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeSelectors.array_pop_preserves_selector_safety' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeSelectors.every_successful_command_preserves_selector_safety' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeSelectors.finite_schedules_preserve_reachable_selectors' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeTotality.in_range_array_selection_is_total' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeTotality.current_root_has_a_payload' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeTotality.retained_canonical_inventory_stays_plain' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeTotality.safe_array_head_can_prepare_exit' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeTotality.array_pop_is_total_for_safe_selectors' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeTotality.hash_pop_is_total' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeTotality.every_nonempty_safe_stack_can_pop' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeTotality.successful_pop_keeps_selected_task' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeTotality.successful_pop_decrements_pending_length' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeTotality.finite_safe_stack_unwinds_completely' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeTotality.empty_stacks_have_safe_selectors' does not depend on any axioms
+'PerlLocal.MixedLifetimeTotality.completed_program_from_empty_stacks_can_always_unwind_selected_task' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeTotality.ownership_alone_does_not_guarantee_executable_selectors' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MixedLifetimeWeakExamples.weak_parent_initialization_is_valid' depends on axioms: [propext, Quot.sound]
 'PerlLocal.MixedLifetimeWeakExamples.entry_through_live_weak_parent_has_valid_ownership' depends on axioms: [propext,
  Quot.sound]

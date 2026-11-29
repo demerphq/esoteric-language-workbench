@@ -11,7 +11,7 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 1297 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 1321 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
 are used. `make formal-test formal-oracle formal-review` passes: 258 build jobs,
 54 live mainline Perl 5.44.0 probes and forty-two executable model comparisons.
@@ -417,7 +417,15 @@ Valid preservation still belongs to the enclosing array/hash leave proofs.
 
 Hash cleanup and captured parent assignment now preserve all eleven joined
 Valid fields for arbitrary admitted states and finite task counts. Array entry, array cleanup and the joined finite-schedule theorem now
-complete this preservation layer; reachable-selector totality is still separate. Probe 150 independently checks weak-parent frame retention;
+complete this preservation layer; reachable-selector safety and complete selected-task unwind are now checked. Probe 150 independently checks weak-parent frame retention;
 its last-owner observation is covered by the generic parent-write law and
 closed entry/exit ownership certificates. FINALIZATION-PLAN records a proposed
 read-only invocation-cell/ticket protocol; it is not a proved callback layer.
+
+Reachable-selector safety now accompanies full ownership through admitted
+finite schedules. From valid states with initially empty stacks, any completed
+program leaves its selected task able to unwind every pending frame. The proof
+uses actual positive detachment, pending-owner totality, surviving canonical
+and private payloads, unchanged task selection and a decreasing frame count.
+A checked malformed index-9 counterexample shows why ownership validity alone
+was insufficient. Structural resizing remains outside this fixed-shape result.

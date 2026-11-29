@@ -115,7 +115,8 @@ theorem actual_entry_has_one_frame_and_one_fresh_cell {size : Nat} (cfg : Config
     (completed : enterArray cfg selector text state = some after) :
     ∃ cells index previous, shape state state.selected = some cells ∧
       ArrayLocal.getAt cells index = some previous ∧
-      after = installed cfg state cells index previous selector text ∧ state.registry cfg.target = true := by
+      after = installed cfg state cells index previous selector text ∧ state.registry cfg.target = true ∧
+      ArrayLocal.resolveIndex selector cells.length = some index := by
   unfold enterArray at completed
   simp only [Bind.bind, Option.bind_eq_some_iff] at completed
   rcases completed with ⟨value, _, completed⟩
@@ -126,13 +127,13 @@ theorem actual_entry_has_one_frame_and_one_fresh_cell {size : Nat} (cfg : Config
   split at completed
   · rename_i allowed
     simp only [Option.bind_eq_some_iff] at completed
-    rcases completed with ⟨cells, source, index, _, previous, loaded, acquired, acquisition, allocated, freshened, same⟩
+    rcases completed with ⟨cells, source, index, resolved, previous, loaded, acquired, acquisition, allocated, freshened, same⟩
     cases same
     rw [allowed.1] at acquisition
     have acquiredEq := acquisition_changes_only_the_target_counter cfg (admitted cfg state cells) acquired (.strong cfg.target) acquisition
     rw [fresh_cell_is_the_only_storage_publication cfg acquired allocated (.text text) freshened, acquiredEq]
     rcases admission_changes_only_holder_table cfg state cells with ⟨table, tableEq⟩
-    refine ⟨cells, index, previous, source, loaded, ?_, ?_⟩
+    refine ⟨cells, index, previous, source, loaded, ?_, ?_, resolved⟩
     · unfold installed
       rw [tableEq, allowed.1]
       rfl
@@ -260,7 +261,7 @@ theorem array_entry_preserves_full_ownership {size : Nat} (cfg : Config)
     (state after : State size) (selector : ArrayLocal.Selector) (text : String)
     (valid : Valid cfg state) (completed : enterArray cfg selector text state = some after) : Valid cfg after := by
   rcases actual_entry_has_one_frame_and_one_fresh_cell cfg state after selector text completed with
-    ⟨cells, index, previous, source, loaded, resultEq, alive⟩
+    ⟨cells, index, previous, source, loaded, resultEq, alive, _⟩
   subst after
   let next := prepare cfg state cells index previous selector
   let result := installed cfg state cells index previous selector text
