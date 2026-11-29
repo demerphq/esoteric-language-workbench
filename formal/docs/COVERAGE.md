@@ -59,7 +59,7 @@ sequential behavior.
 
 All 57 committed probes have exact source/executable digests, stdout/stderr
 bytes and status in `evidence/perl-5.44.0.json`. Cases 001-004, 103, 107,
-113-131 and 134-150 have forty-two executable Lean observation comparisons;
+113-131 and 134-150 and 152 have forty-three executable Lean observation comparisons;
 that number is deliberately not reported as fifty-seven formalized target classes.
 
 ## Scope comes from the language, not an arbitrary list of builtins
@@ -109,10 +109,10 @@ that the corresponding provider meets them.
 The installed public POD for these versions was read as language documentation.
 It was not followed into runtime source or XS internals.
 
-Structural/finalizer acceptance evidence 151-153 is oracle-only. Probe 151
+Structural acceptance evidence 151 and 153 remains oracle-only. Finalizer
+probe 152 now has an elaborated joined execution comparison. Probe 151
 rejects stale owning array bases and discarded pushes, and observes positive
 restoration with holes. Probe 152 distinguishes invocation argument-cell and
 value rescue lifetimes, including read-only behavior. Probe 153 records a
-negative-selector/cleared-array retention quirk through END. None is currently
-counted as a Lean executable comparison. See STRUCTURAL-PLAN and
+negative-selector/cleared-array retention quirk through END. Only 152 is currently counted as a Lean executable comparison. See STRUCTURAL-PLAN and
 FINALIZATION-PLAN for proposed integration and unproved obligations.

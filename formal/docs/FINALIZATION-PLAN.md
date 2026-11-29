@@ -1,9 +1,11 @@
 # Planning: effectful automatic finalization
 
-This is a proposed next-layer protocol, not a proved extension of the current
-callback-free release theorems. Astra independently checked the language
-controls below on ordinary Perl 5.44.0 during planning. A joined executor must still be added before claiming formal coverage.
-The tracked probe below now records the argument-cell observations.
+This protocol now has a joined execution layer and the concrete checked
+observations described below. It does not yet have universal callback-step
+preservation or source-level exception/cancellation semantics. Astra independently checked the language
+controls below on ordinary Perl 5.44.0 during planning. The joined executor below now records the argument-cell observations.
+Keep its generic laws and concrete certificates distinct from unproved
+arbitrary callback composition.
 The observations concern ordinary execution before global destruction.
 
 ## One ticket per automatic episode
@@ -88,4 +90,47 @@ and weakening errors, local slot rebinding, referent mutation and the escaped
 cell's persistent read-only status. It clears @_ before the during snapshot
 and retains no extra strong argument-cell temporary. The three rows distinguish
 an invocation-held real cell from a body-only pin or a duplicated payload.
-This is independent oracle evidence, not yet a Lean execution comparison.
+The joined layer now has an elaborated Lean observation comparison.
+It is not a source-parser or Perl-exception refinement.
+
+## Joined runtime and checked boundaries
+
+MixedLifetimeFinalization starts from the actual final ARRAY pop in 150. The
+same radix release operation consumes the frame owner. Its last-owner branch
+creates a ticket before weak retirement or child detachment. Fresh allocation
+puts the strong argument value in the existing scalar arena. Invocation,
+argument-array entries and saved argument-local cells have explicit additional
+continuation roots. Ticket metadata and weak observers own no values.
+
+Clearing @_ detaches argument holders while the invocation root retains the
+same scalar. Value rescue creates a task value register and one object owner;
+cell rescue creates a captured-cell holder and no duplicate payload. Read-only
+checks use the actual target scalar on argument and escaped-capture writes.
+Local argument rebinding selects a fresh cell and transfers the saved holder;
+clearing @_ inside that local still restores the saved cell into missing slot
+zero. Referent text mutation updates the actual restored array child.
+
+Return removes argument and invocation holders while the ticket remains
+active, suppressing duplicate automatic dispatch. It then distinguishes rescue
+from death, retires weak identity/children when necessary and finishes the
+saved private-view cleanup. Releasing either rescue uses that same dispatcher
+and creates a second automatic episode. The invocation-cell weak observer and
+stored object weak observer exhibit the distinct outcomes recorded in 152.
+
+Generic laws prove actual last-owner entry, preservation of the releasing view
+and weak identity at entry, one fresh read-only argument, ticket freshness
+under FreshHistory, no automatic redispatch while active, write rejection by
+scalar identity, and holder-preserving restoration into a missing argument
+slot. Eighteen actual callback boundaries satisfy exact all-Nat cell holder
+counts, occupancy, object owners, liveness and canonical presence. The no-rescue
+execution preserves the atomic 150 guest observations and old cells, with one
+extra invocation tombstone. This is a concrete refinement certificate.
+
+The 152 comparison elaborates the same observation controls onto the actual
+150 trigger and restored array; it is not identical source execution. Read-only
+failure is Option rejection, not a proved Perl exception. Identity-only suspend
+proves an inert pause, not a callback instruction cursor or peer-run/resume.
+Universal supported-prefix ownership, ticket/continuation alignment, generic
+no-rescue refinement, explicit nested DESTROY calls, exceptions and cancellation
+remain open. List arenas, read-only inventories and history lists have explicit
+traversal costs and monotone allocation; they are not native storage bounds.

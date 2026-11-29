@@ -377,3 +377,11 @@ provenance is a distinct invariant from ownership and is preserved by every
 command. This closes a real cleanup-totality gap without adding runtime root
 scans. Structural resizing must extend the provider semantics rather than
 assuming this fixed-length invariant remains sufficient.
+
+Effectful finalization now has an actual entry at the joined last-owner release.
+The read-only invocation scalar is an ordinary occupied strong-reference cell;
+its independent invocation and argument holders do not multiply object owners.
+Return drops internal holders before deciding external rescue, and an active
+ticket prevents automatic replay. Value/cell rescue later reuses the dispatcher
+for another episode. This supplies a concrete foundation for structural child
+release, not yet universal callback preservation or parallel finalization.

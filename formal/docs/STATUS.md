@@ -11,10 +11,10 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 1321 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 1340 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
 are used. `make formal-test formal-oracle formal-review` passes: 258 build jobs,
-57 live mainline Perl 5.44.0 probes and forty-two executable model comparisons.
+57 live mainline Perl 5.44.0 probes and forty-three executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
 Astra-high accepted the writable-parent milestone and independently reproduced
@@ -429,3 +429,14 @@ uses actual positive detachment, pending-owner totality, surviving canonical
 and private payloads, unchanged task selection and a decreasing frame count.
 A checked malformed index-9 counterexample shows why ownership validity alone
 was insufficient. Structural resizing remains outside this fixed-shape result.
+
+The finalizer layer now enters from the actual 150 last-frame release, using
+its shared scalar arena and counters. An explicit ticket defers weak retirement
+and child/private-view cleanup. A real read-only invocation cell explains the
+three rescue outcomes in 152, including @_ clearing inside local $_[0], referent
+mutation and a second episode through the same dispatcher. Generic entry,
+freshness, active-ticket, missing-slot restoration and read-only laws accompany
+18 concrete boundary ownership certificates. The no-rescue case observationally
+refines atomic 150, allowing its extra allocation tombstone. Universal callback
+prefix preservation and a real callback cursor remain next; exceptions,
+cancellation and arbitrary object children are still open.

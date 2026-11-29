@@ -26,6 +26,7 @@ import PerlLocal.SharedParentViewExamples
 import PerlLocal.WritableParentViewExamples
 import PerlLocal.MixedLifetimeExamples
 import PerlLocal.MixedLifetimeWeakExamples
+import PerlLocal.MixedLifetimeFinalizationExamples
 
 open PerlLocal PerlLocal.Examples
 
@@ -161,3 +162,5 @@ def main : IO Unit := do
   IO.print MixedLifetimeExamples.observations149
   IO.print "150-weak-parent-frame-lifetime.pl\n"
   IO.print MixedLifetimeWeakExamples.observations150
+  IO.print "152-automatic-finalizer-argument-owners.pl\n"
+  IO.print MixedLifetimeFinalizationExamples.observations152

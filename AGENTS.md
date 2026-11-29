@@ -350,3 +350,13 @@ remains live through END, then DESTROY during shutdown. Treat that as a versione
 fidelity decision, not a proved normal release or permission for hidden owners.
 Probe 152 clears @_ with no extra strong argument-cell temporary and records invocation
 cell retention, value/cell rescue, read-only errors, local rebinding and referent mutation.
+MixedLifetimeFinalization enters at actual final ARRAY pop150, uses the same
+arena/counters and adds explicit continuation-owned invocation/argument/local
+roots. Ticket metadata is nonowning. Rescue values live in task copies; cell
+rescues in actual captured registers. Return drops internal roots while active
+suppresses duplicate dispatch; both rescue drops create ticket1 via the same
+dispatcher. Readonly uses scalar identity; missing argument slot0 restores its
+saved holder after @_ clearing. Probe152 compares elaborated observations, not
+identical parsed source/Perl exceptions;18 actual Ownership certificates are
+concrete, not universal callback-prefix preservation. Next add real callback
+cursor + ticket/task/view/roots invariant. suspend=id is only inert pause.

@@ -86,4 +86,13 @@ STRUCTURAL-PLAN. Positive restoration can recreate holes after array clearing;
 negative out-of-range restoration has a separately observed 5.44 lifetime
 quirk that remains an explicit fidelity question. Probe 152 tracks automatic
 argument-cell ownership/read-only controls for the proposed finalizer layer.
-These three probes are independent acceptance evidence, not new formal coverage.
+Probes 151 and 153 remain oracle-only. Probe 152 now has a joined
+finalizer execution comparison and exact concrete ownership certificates.
+
+The joined finalizer checkpoint uses the existing last-owner release and heap,
+with real invocation/argument/local roots, read-only scalar identity and actual
+rescue releases. Probe 152 now compares its observations. Next establish a
+public callback instruction cursor, ticket/releasing-task/view alignment and
+prefix ownership preservation; an identity pause alone cannot prevent body
+instruction replay on resume. Structural deletion should then use that same
+release path before persistent storage optimization and peer visibility work.

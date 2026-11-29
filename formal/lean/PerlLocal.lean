@@ -94,3 +94,6 @@ import PerlLocal.MixedLifetimeArrayExit
 import PerlLocal.MixedLifetimeSchedules
 import PerlLocal.MixedLifetimeSelectors
 import PerlLocal.MixedLifetimeTotality
+import PerlLocal.MixedLifetimeFinalization
+import PerlLocal.MixedLifetimeFinalizationLaws
+import PerlLocal.MixedLifetimeFinalizationExamples

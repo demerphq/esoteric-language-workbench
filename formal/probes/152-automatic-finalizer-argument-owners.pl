@@ -15,7 +15,7 @@ use builtin qw(weaken);
             my $weakened = eval { weaken($_[0]); 1 };
             my $weaken_readonly = !$weakened && $@ =~ /read-only/;
             $_[0][0] = 'changed';
-            { local $_[0] = 'local'; print "local=$_[0] "; }
+            { local $_[0] = 'local'; print "local=$_[0] "; @_ = (); }
             print 'readonly=', $assign_readonly ? 1 : 0, '/', $weaken_readonly ? 1 : 0,
               '/', $_[0][0], ' ';
         }

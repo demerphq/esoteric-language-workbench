@@ -728,6 +728,33 @@
  Quot.sound]
 'PerlLocal.MixedLifetimeExamples.both_native_release_phases_restore_the_ownership_boundary' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MixedLifetimeFinalizationExamples.callback_entry_comes_from_the_actual_final_array_pop' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeFinalizationExamples.clearing_arguments_keeps_the_actual_invocation_scalar' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeFinalizationExamples.no_rescue_retires_scalar_and_object_after_return' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeFinalizationExamples.value_rescue_expires_only_the_argument_scalar' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeFinalizationExamples.readonly_is_scalar_identity_and_local_rebinding_is_distinct' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeFinalizationExamples.cell_rescue_retains_the_one_actual_readonly_scalar' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeFinalizationExamples.dropping_rescues_reenters_the_same_dispatcher_with_a_new_ticket' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeFinalizationExamples.no_rescue_refines_the_existing_atomic_execution' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeFinalizationExamples.every_executed_callback_boundary_has_exact_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeFinalizationExamples.actual_callback_ownership_matches_probe152' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeFinalizationLaws.suspension_preserves_the_exact_continuation' does not depend on any axioms
+'PerlLocal.MixedLifetimeFinalizationLaws.active_ticket_prevents_automatic_redispatch' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeFinalizationLaws.successful_episode_publishes_one_fresh_readonly_argument' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeFinalizationLaws.fresh_episode_does_not_reuse_a_prior_ticket' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeFinalizationLaws.actual_argument_assignment_checks_scalar_identity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeFinalizationLaws.escaped_argument_assignment_checks_the_same_scalar_identity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeFinalizationLaws.callback_entry_requires_an_actual_last_owner_decrement' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeFinalizationLaws.actual_final_dispatch_keeps_releasing_view_and_weak_identity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeFinalizationLaws.restoring_a_missing_argument_transfers_its_existing_saved_holder' depends on axioms: [propext]
 'PerlLocal.MixedLifetimeLaws.projected_array_frames_count_actual_target_holds' depends on axioms: [propext, Quot.sound]
 'PerlLocal.MixedLifetimeLaws.hash_pop_preserves_the_array_projection' does not depend on any axioms
 'PerlLocal.MixedLifetimeLaws.hash_frame_holds_cell_without_copying_referent' does not depend on any axioms
