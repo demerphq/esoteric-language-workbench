@@ -94,3 +94,9 @@ recreate holes after clearing; negative out-of-range restoration has a 5.44
 retention-through-END quirk requiring an explicit fidelity decision. See
 STRUCTURAL-PLAN. Source elaboration, general graphs, exceptions/cancellation,
 provider coverage and native parallel/cost obligations remain as above.
+
+Callback accounting before return is now universal: each supported successful
+body instruction, actual tick and successful scheduler prefix ending before
+return preserves Ownership. Next transport full alignment and the admitted/
+plain-child domain, then prove return totality and generic no-rescue refinement.
+The target-only foreign-child counterexample makes the domain premise explicit.

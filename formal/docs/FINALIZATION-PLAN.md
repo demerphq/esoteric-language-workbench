@@ -172,3 +172,34 @@ PublishedHistory separately requires distinct dispatched IDs and membership of
 the active ticket at the frontier. FreshHistory alone only bounds prior IDs;
 it is not by itself a uniqueness or active-ticket publication theorem.
 Actual histories and public cursor boundaries check both predicates.
+
+## Universal accounting before callback return
+
+MixedLifetimeCallbackPreservation now proves all nine supported nonreturn
+instructions preserve the five-field Ownership boundary for arbitrary admitted
+successful states. Argument observation adds no owner. A value rescue adds its
+actual copied referent occurrence; cell rescue adds one holder. Local argument
+entry allocates a plain cell and moves the old argument holder into saved state.
+Exit restores that identity, including missing slot zero, then drops the actual
+displaced holder. Clearing arguments and dropping rescues release their actual
+payload through the active-ticket dispatcher. Plain referent text assignment
+preserves occupied-cell and object counts, including overwriting a weak value.
+
+The active dispatcher changes only the object counter and consumes the actual
+payload debt. A removed cell holder is a distinct debt from a detached scalar's
+strong reference value; neither becomes an extra independent copy. The shared
+arena proof tracks exact counts at every Nat key. No root reconstruction enters
+the operational path.
+
+The instruction laws compose through actual cursor ticks and arbitrary
+successful scheduler prefixes ending before return. Actual value-rescue and
+local-clear prefixes instantiate that universal result. This extends the
+concrete ownership certificates but does not yet prove full WellFormed
+preservation, normal return totality or arbitrary callback source elaboration.
+
+A checked foreign-child counterexample satisfies target-only Ownership and
+still cannot return: this bounded finalizer cannot detach a strong foreign
+child as if it were plain text. The next phase must carry admitted payload,
+plain canonical/private/saved-child domain and role separation alongside
+ticket/continuation alignment. General recursive object graphs require a
+wider dispatcher, rather than weakening that domain premise.

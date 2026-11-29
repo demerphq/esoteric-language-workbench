@@ -393,3 +393,11 @@ consume each completed position once. The concrete rescue programs use it.
 Generic callback entry also restores exact ownership from the zero-owner
 boundary. Arbitrary body-step preservation and parallel peer execution remain
 separate obligations; an inert identity pause would not establish these laws.
+
+Resumable callbacks now preserve exact cell/object accounting through arbitrary
+successful scheduler prefixes before return, using the same arena and active
+release dispatcher. Cell identity aliases and independent copied values have
+different checked counter deltas. This establishes accounting across actual
+pauses; it does not yet establish full callback-domain preservation or return.
+The foreign-child counterexample requires a separate supported payload domain
+until recursive multi-object destruction is joined.

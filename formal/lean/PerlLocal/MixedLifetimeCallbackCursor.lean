@@ -1,4 +1,4 @@
-import PerlLocal.MixedLifetimeFinalizationExamples
+import PerlLocal.MixedLifetimeFinalizationLaws
 
 /-! A public callback instruction cursor. Scheduler pauses retain the next
 instruction and all runtime roots; successful ticks consume one instruction.

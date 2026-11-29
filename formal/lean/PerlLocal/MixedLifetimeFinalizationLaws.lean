@@ -1,4 +1,5 @@
 import PerlLocal.MixedLifetimeFinalization
+import PerlLocal.MixedLifetimePreservation
 
 namespace PerlLocal.MixedLifetimeFinalizationLaws
 open MixedLifetime MixedLifetimeFinalization

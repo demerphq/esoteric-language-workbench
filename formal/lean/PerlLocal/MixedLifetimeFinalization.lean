@@ -1,4 +1,4 @@
-import PerlLocal.MixedLifetimeTotality
+import PerlLocal.MixedLifetime
 
 /-! Effectful finalization starts at an actual counter decrement in the joined
 heap. Invocation/argument roots are explicit continuation-owned cell holders;
@@ -226,7 +226,7 @@ def writeReferentText (cfg : Config) (index : Nat) (text : String)
     let old ← CellOwners.lookup runtime.memory.cells cell
     if writable runtime cell then
     match old with
-    | .text _ | .undef =>
+    | .text _ | .undef | .weak _ =>
         some { runtime with memory := { runtime.memory with cells := runtime.memory.cells.set cell (some (.text text)) } }
     | _ => none
     else none

@@ -11,9 +11,9 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 1367 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 1390 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 297 build jobs,
+are used. `make formal-test formal-oracle formal-review` passes: 294 build jobs,
 57 live mainline Perl 5.44.0 probes and forty-three executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
@@ -459,3 +459,12 @@ after rescue/argument clearing is checked. PublishedHistory additionally checks
 dispatched-ID uniqueness and active-ticket publication; the older frontier-bound
 predicate alone was weaker. The no-replay claim is about the authoritative
 state-threaded scheduler, not arbitrary reuse of historical mathematical states.
+
+All supported nonreturn callback instructions now preserve five-field Ownership
+universally on success. Actual ticks and arbitrary successful scheduler prefixes
+ending before return inherit that result; concrete rescue/local-clear prefixes
+instantiate it. The shared proofs distinguish removed-holder debt from the
+actual detached referent value. Plain referent writes also admit weak old values.
+Runtime and generic proof imports now avoid concrete test modules. Full public
+alignment/domain preservation and callback return remain next. A checked foreign
+strong-child regression shows target accounting alone cannot guarantee return.

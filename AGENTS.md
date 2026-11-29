@@ -375,3 +375,11 @@ reinitialization from their current runtime. Historical immutable proof states
 are not independent execution handles. PublishedHistory requires Nodup dispatch
 IDs plus active membership/latest frontier; FreshHistory alone only bounds IDs.
 Actual restart-after-rescue/argument-clear controls reject start at position0.
+CallbackPreservation now proves all supported successful nonreturn instructions,
+actual ticks and successful scheduler prefixes ending before return preserve
+five-field Ownership. Concrete rescue/local-clear prefixes instantiate it.
+This is not full WellFormed/domain preservation or total return. foreignChild
+formally satisfies target-only Ownership while return fails on a foreign strong
+child. Next transport admitted payload/plain canonical/private/saved-child domain
+and role separation with ticket/view/invocation alignment, then return totality.
+Runtime/generic proofs now import their actual dependencies, not test modules.

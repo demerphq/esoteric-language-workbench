@@ -741,6 +741,51 @@
 'PerlLocal.MixedLifetimeCallbackCursorExamples.resumed_prefixes_and_completed_cursors_keep_the_full_boundary' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackCursorExamples.executing_value_rescue_cannot_be_restarted_at_instruction_zero' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeCallbackCursorExamples.actual_rescue_prefixes_instantiate_universal_callback_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackCursorExamples.target_ownership_alone_does_not_guarantee_total_callback_return' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackPreservation.active_dispatch_changes_only_the_object_counter' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackPreservation.task_and_canonical_inventory_determine_extended_roots' does not depend on any axioms
+'PerlLocal.MixedLifetimeCallbackPreservation.active_cell_release_restores_exact_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackPreservation.task_update_with_the_same_roots_keeps_global_inventory' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackPreservation.rescuing_an_actual_argument_value_preserves_exact_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackPreservation.capture_register_adds_one_actual_cell_holder' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackPreservation.rescuing_an_actual_argument_cell_preserves_exact_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackPreservation.observing_the_actual_argument_adds_no_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackPreservation.local_argument_rebinding_preserves_exact_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackPreservation.active_cell_release_changes_only_memory' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackPreservation.removing_an_argument_publishes_one_holder_debt' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackPreservation.clearing_argument_holders_preserves_exact_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackPreservation.dropping_a_rescued_value_preserves_active_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackPreservation.dropping_a_rescued_cell_preserves_active_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackPreservation.leaving_an_argument_local_preserves_active_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackPreservation.replacing_an_actual_plain_payload_with_text_preserves_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackPreservation.actual_referent_text_mutation_preserves_exact_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackPreservation.every_supported_body_instruction_preserves_accounted_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackPreservation.actual_callback_ticks_before_return_preserve_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackPreservation.scheduler_traces_keep_completed_callbacks_complete' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackPreservation.every_successful_callback_prefix_before_return_preserves_ownership' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MixedLifetimeExamples.both_actual_pops_complete' depends on axioms: [propext]
 'PerlLocal.MixedLifetimeExamples.saved_parent_cell_mutation_releases_only_its_actual_strong_value' depends on axioms: [propext]
 'PerlLocal.MixedLifetimeExamples.inner_pop_restores_changed_cell_and_leaves_array_frame_alive' depends on axioms: [propext]

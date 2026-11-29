@@ -1,4 +1,6 @@
 import PerlLocal.MixedLifetimeCallbackCursor
+import PerlLocal.MixedLifetimeCallbackPreservation
+import PerlLocal.MixedLifetimeFinalizationExamples
 
 namespace PerlLocal.MixedLifetimeCallbackCursorExamples
 open MixedLifetime MixedLifetimeFinalization MixedLifetimeFinalizationLaws
@@ -128,5 +130,34 @@ theorem executing_value_rescue_cannot_be_restarted_at_instruction_zero :
     start valuePrefix.runtime valueCode = none ∧
     (valuePrefix.runtime.memory.tasks 0).copies = [.strong config.target] ∧
     start cellPrefix.runtime cellCode = none := by exact ⟨rfl,rfl,rfl⟩
+
+
+theorem actual_rescue_prefixes_instantiate_universal_callback_ownership :
+    Ownership config valuePrefix.runtime ∧ Ownership config cellPrefix.runtime := by
+  have starts := all_three_actual_cursors_start_well_formed
+  exact ⟨MixedLifetimeCallbackPreservation.every_successful_callback_prefix_before_return_preserves_ownership
+      config [.tick,.tick] valueStart valuePrefix starts.2.1.ownership (by rfl) (by rfl),
+    MixedLifetimeCallbackPreservation.every_successful_callback_prefix_before_return_preserves_ownership
+      config (List.replicate 4 .tick) cellStart cellPrefix starts.2.2.ownership (by rfl) (by rfl)⟩
+
+
+/-- Target-only accounting intentionally does not classify arbitrary foreign
+object edges. Total return must also require the bounded payload domain. -/
+def foreignChild : Runtime 1 := { entered with memory := { entered.memory with
+  cells := entered.memory.cells.set 2 (some (.strong { index := 32, generation := 1 })) } }
+
+theorem target_ownership_alone_does_not_guarantee_total_callback_return :
+    Ownership config foreignChild ∧ returnFromCallback config foreignChild = none ∧
+      noStrongPayload (CellOwners.lookup foreignChild.memory.cells 2) = false := by
+  have certificate : foreignChild.memory.holders = OwnershipCounters.fromKeys config.keys
+      (MixedLifetimeFinalization.roots foreignChild) := by rfl
+  have counts : ∀ cell, OwnershipCounters.get config.keys foreignChild.memory.holders cell =
+      OwnershipCounters.occurrences cell (MixedLifetimeFinalization.roots foreignChild) := by
+    intro cell
+    rw [certificate, OwnershipCounters.initialized_table_is_exact]
+  refine ⟨⟨counts, ?_, rfl, rfl, rfl⟩, rfl, rfl⟩
+  intro cell
+  rw [counts]
+  rcases cell with _ | (_ | (_ | (_ | (_ | (_ | (_ | cell)))))) <;> rfl
 
 end PerlLocal.MixedLifetimeCallbackCursorExamples
