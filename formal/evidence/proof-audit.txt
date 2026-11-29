@@ -532,6 +532,14 @@
 'PerlLocal.Examples.cancellation_unwinds_only_delivered_task' depends on axioms: [propext]
 'PerlLocal.Examples.naive_global_slot_selects_wrong_value_for_first_task' does not depend on any axioms
 'PerlLocal.Examples.binding_isolation_does_not_imply_shared_reference_value_isolation' does not depend on any axioms
+'PerlLocal.FramedFinalizationReturn.framed_invocation_removal_is_total_and_preserves_ancestor_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.FramedFinalizationReturn.zero_owner_child_completion_is_total_and_keeps_ancestor_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.FramedFinalizationReturn.child_completion_without_private_retirement_preserves_ancestors_with_or_without_rescue' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.FramedFinalizationReturn.retained_parent_payload_is_unchanged_after_framed_child_completion' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.HashAllocation.entry_bound_monotone' depends on axioms: [propext]
 'PerlLocal.HashAllocation.override_bound_monotone' depends on axioms: [propext]
 'PerlLocal.HashAllocation.put_preserves_view_bound' depends on axioms: [propext]
@@ -863,6 +871,8 @@
 'PerlLocal.MixedLifetimeCallbackPreservation.active_dispatch_changes_only_the_object_counter' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackPreservation.task_and_canonical_inventory_determine_extended_roots' does not depend on any axioms
+'PerlLocal.MixedLifetimeCallbackPreservation.framed_active_cell_release_restores_exact_ownership' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MixedLifetimeCallbackPreservation.active_cell_release_restores_exact_ownership' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackPreservation.task_update_with_the_same_roots_keeps_global_inventory' depends on axioms: [propext,
@@ -1355,6 +1365,10 @@
  Quot.sound]
 'PerlLocal.ScalarFinalizationEntryExamples.actual_nested_program_executes_from_parent_store_through_both_returns' depends on axioms: [propext]
 'PerlLocal.ScalarFinalizationEntryExamples.nested_scalar_and_array_lifetimes_match_the_elaborated_probe156' depends on axioms: [propext]
+'PerlLocal.ScalarFinalizationEntryExamples.actual_child_invocation_removal_instantiates_generic_framed_release' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ScalarFinalizationEntryExamples.actual_child_completion_instantiates_generic_framed_retirement' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.ScalarFinalizationFrames.empty_parent_frames_recover_the_existing_public_ownership' depends on axioms: [propext]
 'PerlLocal.ScalarFinalizationFrames.scalar_entry_installs_its_parent_lease_without_resetting_runtime' depends on axioms: [propext,
  Quot.sound]

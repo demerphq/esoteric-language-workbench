@@ -458,3 +458,9 @@ and reaches native Valid. 156 now elaborated model comparison, parent readonly
 argument cell/scalar refs+generation weak registry still omitted. Returned framed
 ownership has concrete all-Nat cert, not universal framed body/return law; next
 prove it. Parent scalar and ARRAY ticket IDs have distinct target kinds.
+FramedFinalizationReturn now proves generic framed actual invocation release
+and completeEpisode totality/ownership with no private-view continuation, both
+zero-owner canonical retirement and rescue. Ancestor multiplicity+occupancy+
+Subheap preserves exact parent payload. Actual156 drop/completion instantiate;
+its cleared body input still has closed certificate. General framed arguments/
+locals/domain/private retirement/full schedules and final scalar release remain.

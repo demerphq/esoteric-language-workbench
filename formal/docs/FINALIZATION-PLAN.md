@@ -412,3 +412,35 @@ resumes parent once and returns, recovering native Valid. Its observations match
 Perl156, but framed child body/return invariants currently have concrete end
 certificates, not universal preservation. Parent scalar argument construction
 and scalar weak generation handling remain open.
+
+## Generic child completion under suspended-parent roots
+
+FramedFinalizationReturn now proves actual invocation-holder removal total
+under ancestor-relative ownership and the supported payload domain. The existing
+active-cell-release core is generalized by ancestor inventory; its old API is
+the empty specialization. No suspended parent root is counted as another child
+value owner.
+
+After internal holders have retired, actual completeEpisode is total and
+preserves framed ownership when its ticket has no private-view retirement.
+At zero owners it retires the actual canonical inventory against native plus
+ancestor holdings, expires the child registry and preserves post-body task
+state/events. If the child was rescued, it keeps the current memory live and
+retires only the automatic ticket. Both outcomes are subheaps. Framed occupancy
+and ancestor multiplicity prove that every retained parent payload remains
+exactly its current value; an occupied undef scalar is not an erased scalar.
+
+The actual156 invocation drop and child completion now instantiate the generic
+results. Its cleared pre-invocation body input still has a closed ownership
+certificate. This does not prove arbitrary framed argument/local/body/domain
+preservation, completion with a private view, or final scalar release generically.
+Those remaining interfaces must be joined before claiming universal nested
+callback schedules or unrestricted object-graph finalization.
+
+Astra accepted this accounting suffix and highlighted the next phase obligation:
+the composed handoff must carry the active ticket's continuation equality with
+runtime.waiting through internal-holder removal. The suffix theorem itself
+currently checks the ticket has no continuation; it is not a replacement for
+that phase invariant. Next derive the cleared argument state generically (with
+repeated holder IDs), transport domain/context, then join start/body/return to
+the saved parent instruction.

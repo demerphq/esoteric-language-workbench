@@ -465,3 +465,10 @@ that preserves the actual store. Both use one shared heap; ancestor root counts
 are projected from stored frames rather than duplicated caches. The original
 ownership contract is the no-ancestor specialization. Generic framed entry is
 proved; general framed body/return preservation is still a separate obligation.
+
+Child completion is now proved with suspended parents still counted, rather
+than projecting prematurely to native ownership. Actual invocation release and
+completion preserve the ancestor-relative boundary, including rescue; the first
+completion theorem excludes private-view retirement. An ancestor lease keeps
+its scalar occupied through child cleanup, and the subheap law preserves that
+scalar's exact post-store value. Native reentry belongs after parent retirement.

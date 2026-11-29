@@ -112,3 +112,4 @@ import PerlLocal.ScalarFinalizationEntry
 import PerlLocal.ScalarFinalizationEntryExamples
 import PerlLocal.ScalarFinalizationFrames
 import PerlLocal.ScalarFinalizationDispatch
+import PerlLocal.FramedFinalizationReturn

@@ -1,5 +1,6 @@
 import PerlLocal.ScalarFinalizationEntry
 import PerlLocal.ScalarFinalizationDispatch
+import PerlLocal.FramedFinalizationReturn
 import PerlLocal.MixedLifetimeWrites
 import PerlLocal.MixedLifetimeExamples
 
@@ -188,5 +189,49 @@ def observations156 : String :=
 
 theorem nested_scalar_and_array_lifetimes_match_the_elaborated_probe156 : observations156 =
     "inside(parentweak=1) parent(binding=original,child=LocalScalarChild) child(parentweak=1) parent-end(childweak=0) after=original/0/0\n" := rfl
+
+def childClearedRuntime : MixedLifetimeFinalization.Runtime 1 :=
+  ((MixedLifetimeCallbackCursor.run config [.tick,.tick] childStart.child).getD childStart.child).runtime
+def childReadyRuntime : MixedLifetimeFinalization.Runtime 1 :=
+  (MixedLifetimeFinalization.dropCell config 6 { childClearedRuntime with invocation := none }).getD runtime
+def childTicket : MixedLifetimeFinalization.Ticket 1 := { identity := 0,task := 0,argument := 6,continuation := none }
+
+theorem actual_child_invocation_removal_instantiates_generic_framed_release :
+    MixedLifetimeFinalizationLaws.FramedOwnership config
+      (ScalarFinalizationFrames.ancestorRoots childStart.parents) childReadyRuntime := by
+  have certificate : childClearedRuntime.memory.holders = OwnershipCounters.fromKeys config.keys
+      (ScalarFinalizationFrames.ancestorRoots childStart.parents ++ MixedLifetimeFinalization.roots childClearedRuntime) := by rfl
+  have counts : ∀ cell, OwnershipCounters.get config.keys childClearedRuntime.memory.holders cell =
+      OwnershipCounters.occurrences cell
+        (ScalarFinalizationFrames.ancestorRoots childStart.parents ++ MixedLifetimeFinalization.roots childClearedRuntime) := by
+    intro cell
+    rw [certificate,OwnershipCounters.initialized_table_is_exact]
+  have owned : MixedLifetimeFinalizationLaws.FramedOwnership config
+      (ScalarFinalizationFrames.ancestorRoots childStart.parents) childClearedRuntime := by
+    refine ⟨counts,?_,rfl,rfl,rfl⟩
+    intro cell
+    rw [counts]
+    rcases cell with _ | (_ | (_ | (_ | (_ | (_ | (_ | cell)))))) <;> rfl
+  have domain : MixedLifetimeCallbackDomain.Domain config childClearedRuntime := ⟨by decide,by decide,by decide,by decide⟩
+  rcases FramedFinalizationReturn.framed_invocation_removal_is_total_and_preserves_ancestor_ownership config childStart.parents
+    childClearedRuntime 6 owned domain (by rfl) (by rfl) with ⟨result,executed,post⟩
+  have same : result = childReadyRuntime := Option.some.inj (executed.symm.trans (by rfl))
+  subst result
+  exact post
+
+theorem actual_child_completion_instantiates_generic_framed_retirement :
+    MixedLifetimeFinalizationLaws.FramedOwnership config
+      (ScalarFinalizationFrames.ancestorRoots childEnd.parents) childEnd.child.runtime ∧
+    CellOwners.lookup childEnd.child.runtime.memory.cells parent.target = some .undef := by
+  have domain : MixedLifetimeCallbackDomain.Domain config childReadyRuntime := ⟨by decide,by decide,by decide,by decide⟩
+  rcases FramedFinalizationReturn.zero_owner_child_completion_is_total_and_keeps_ancestor_ownership config childStart.parents
+    childReadyRuntime childTicket actual_child_invocation_removal_instantiates_generic_framed_release domain
+    (by rfl) (by rfl) (by rfl) (by rfl) (by rfl) (by rfl) with ⟨result,executed,post⟩
+  have same : result = childEnd.child.runtime := Option.some.inj (executed.symm.trans (by rfl))
+  subst result
+  refine ⟨post.1,?_⟩
+  exact FramedFinalizationReturn.retained_parent_payload_is_unchanged_after_framed_child_completion config childStart.parents
+    childReadyRuntime childEnd.child.runtime post.1 post.2.2.2.2.2.1 { parent with next := 1 }
+    (by exact List.mem_cons_self) .undef (by rfl)
 
 end PerlLocal.ScalarFinalizationEntryExamples

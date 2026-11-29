@@ -39,15 +39,15 @@ theorem task_and_canonical_inventory_determine_extended_roots (runtime : Runtime
   simp only [MixedLifetimeFinalization.roots, continuationRoots, MixedLifetime.roots]
   rw [tasks, canonical]
 
-theorem active_cell_release_restores_exact_ownership (cfg : Config)
+theorem framed_active_cell_release_restores_exact_ownership (cfg : Config) (ancestors : List Nat)
     (runtime after : Runtime size) (cell : Nat)
     (memory : CellArenaLaws.Coherent cfg.keys runtime.memory.cells runtime.memory.holders)
     (pending : ∀ query, OwnershipCounters.get cfg.keys runtime.memory.holders query =
-      OwnershipCounters.occurrences query (MixedLifetimeFinalization.roots runtime) + if query = cell then 1 else 0)
+      OwnershipCounters.occurrences query (ancestors ++ MixedLifetimeFinalization.roots runtime) + if query = cell then 1 else 0)
     (objects : OwnershipCounters.get TargetLifetime.encoding runtime.memory.objects () = MixedLifetime.owners cfg runtime.memory)
     (active : runtime.active.isSome = true) (alive : runtime.memory.registry cfg.target = true)
     (canonical : runtime.memory.canonical.isSome = true)
-    (completed : dropCell cfg cell runtime = some after) : Ownership cfg after := by
+    (completed : dropCell cfg cell runtime = some after) : FramedOwnership cfg ancestors after := by
   unfold dropCell at completed
   simp only [Bind.bind, Option.bind_eq_some_iff] at completed
   rcases completed with ⟨⟨detachedMemory, old⟩, detached, completed⟩
@@ -79,7 +79,7 @@ theorem active_cell_release_restores_exact_ownership (cfg : Config)
   refine ⟨?_, safe.1, exactObjects, ?_, ?_⟩
   · intro query
     change OwnershipCounters.get cfg.keys detachedMemory.holders query =
-      OwnershipCounters.occurrences query (MixedLifetimeFinalization.roots staged)
+      OwnershipCounters.occurrences query (ancestors ++ MixedLifetimeFinalization.roots staged)
     rw [sameRoots]
     have before := pending query
     have delta := safe.2.1 query
@@ -91,6 +91,17 @@ theorem active_cell_release_restores_exact_ownership (cfg : Config)
     rw [control.2.2.2.1, control.2.2.1]
     exact canonical.trans alive.symm
 
+
+theorem active_cell_release_restores_exact_ownership (cfg : Config)
+    (runtime after : Runtime size) (cell : Nat)
+    (memory : CellArenaLaws.Coherent cfg.keys runtime.memory.cells runtime.memory.holders)
+    (pending : ∀ query, OwnershipCounters.get cfg.keys runtime.memory.holders query =
+      OwnershipCounters.occurrences query (MixedLifetimeFinalization.roots runtime) + if query = cell then 1 else 0)
+    (objects : OwnershipCounters.get TargetLifetime.encoding runtime.memory.objects () = MixedLifetime.owners cfg runtime.memory)
+    (active : runtime.active.isSome = true) (alive : runtime.memory.registry cfg.target = true)
+    (canonical : runtime.memory.canonical.isSome = true)
+    (completed : dropCell cfg cell runtime = some after) : Ownership cfg after :=
+  framed_active_cell_release_restores_exact_ownership cfg [] runtime after cell memory pending objects active alive canonical completed
 
 theorem task_update_with_the_same_roots_keeps_global_inventory (state : State size)
     (next : MixedLifetime.Task) (same : next.roots = (state.tasks state.selected).roots) :
