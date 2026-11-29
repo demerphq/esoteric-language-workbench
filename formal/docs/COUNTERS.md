@@ -229,3 +229,12 @@ upgrade. `Counted` plus cell coherence does not imply that every live registry
 bit already has a strong owner. No general acquire/drop identity law or
 fresh-generation publication contract follows without additional validity
 conditions.
+
+`OwnerProjection` now proves that fast cell/value release and restricted scalar
+steps commute with attaching arbitrary fixed saved-holder lists, including
+the full Option result, events and counters. A mixed provider can therefore
+keep its aggregate roots in native view/frame structures and project them into
+the scalar ledger only for proof. It must initialize from that projected state
+and apply the release law with the post-restoration roots; bootstrapping an
+empty raw ledger would omit real owners. This lemma alone does not establish
+the mixed provider's root deltas or captured-container lifetime.

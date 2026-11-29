@@ -609,6 +609,12 @@
 'PerlLocal.MixedPaths.mixed_localization_preserves_allocation' depends on axioms: [propext]
 'PerlLocal.MixedPaths.mixed_restoration_does_not_rewalk_path' depends on axioms: [propext]
 'PerlLocal.MixedPaths.arbitrary_switches_preserve_hash_and_array_views' does not depend on any axioms
+'PerlLocal.OwnerProjection.projecting_commit' depends on axioms: [propext, Quot.sound]
+'PerlLocal.OwnerProjection.projecting_pop_capture' depends on axioms: [propext, Quot.sound]
+'PerlLocal.OwnerProjection.projecting_pop_value' depends on axioms: [propext, Quot.sound]
+'PerlLocal.OwnerProjection.release_value_commutes_with_projection' depends on axioms: [propext]
+'PerlLocal.OwnerProjection.release_cell_commutes_with_projection' depends on axioms: [propext, Quot.sound]
+'PerlLocal.OwnerProjection.scalar_step_commutes_with_projection' depends on axioms: [propext, Quot.sound]
 'PerlLocal.OwnershipCounters.acquiring_updates_exactly_one_count' depends on axioms: [propext]
 'PerlLocal.OwnershipCounters.releasing_zero_fails' depends on axioms: [propext]
 'PerlLocal.OwnershipCounters.successful_release_decrements_exactly_one_count' depends on axioms: [propext, Quot.sound]

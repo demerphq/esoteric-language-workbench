@@ -565,6 +565,12 @@ import PerlLocal
 #print axioms PerlLocal.MixedPaths.mixed_localization_preserves_allocation
 #print axioms PerlLocal.MixedPaths.mixed_restoration_does_not_rewalk_path
 #print axioms PerlLocal.MixedPaths.arbitrary_switches_preserve_hash_and_array_views
+#print axioms PerlLocal.OwnerProjection.projecting_commit
+#print axioms PerlLocal.OwnerProjection.projecting_pop_capture
+#print axioms PerlLocal.OwnerProjection.projecting_pop_value
+#print axioms PerlLocal.OwnerProjection.release_value_commutes_with_projection
+#print axioms PerlLocal.OwnerProjection.release_cell_commutes_with_projection
+#print axioms PerlLocal.OwnerProjection.scalar_step_commutes_with_projection
 #print axioms PerlLocal.OwnershipCounters.acquiring_updates_exactly_one_count
 #print axioms PerlLocal.OwnershipCounters.releasing_zero_fails
 #print axioms PerlLocal.OwnershipCounters.successful_release_decrements_exactly_one_count
