@@ -145,3 +145,8 @@ removal can traverse the holder prefix, possibly the entire alias list. This is
 not a constant-time holder-register representation. No constant-time admission,
 native map, whole-operation reclamation or thread synchronization is proved. Commands remain atomic, with no native
 weak-upgrade or concurrent last-owner protocol.
+
+The successor WritableParentView now composes this strong case with occupied
+plain cells, overwrite, actual-copy reinstallation and same-cell assignment.
+See WRITABLE-PARENT-VIEW for the finite writable action set and probe 148;
+different replacement objects, parent-hash teardown and mixed frames remain open.

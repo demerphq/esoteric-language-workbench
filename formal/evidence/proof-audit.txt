@@ -1205,3 +1205,31 @@
 'PerlLocal.WeakSlots.selection_changes_no_weak_liveness_or_raw_frame' does not depend on any axioms
 'PerlLocal.WeakSlots.embedded_value_keeps_its_owner_count' depends on axioms: [propext]
 'PerlLocal.WeakSlots.embedded_owner_list_preserves_multiplicity' depends on axioms: [propext]
+'PerlLocal.WritableParentView.task_steps_preserve_validity' depends on axioms: [propext, Quot.sound]
+'PerlLocal.WritableParentView.plain_write_preserves_ownership' depends on axioms: [propext, Quot.sound]
+'PerlLocal.WritableParentView.writing_copied_value_preserves_ownership' depends on axioms: [propext, Quot.sound]
+'PerlLocal.WritableParentView.self_assignment_is_identity' depends on axioms: [propext, Quot.sound]
+'PerlLocal.WritableParentView.alias_assignment_checks_both_registers_and_is_identity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.WritableParentView.copying_parent_preserves_ownership' depends on axioms: [propext, Quot.sound]
+'PerlLocal.WritableParentView.releasing_alias_preserves_ownership' depends on axioms: [propext, Quot.sound]
+'PerlLocal.WritableParentView.target_count_separates_plain_cell_from_actual_owners' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.WritableParentView.successful_reinstall_adds_exactly_one_owner' depends on axioms: [propext, Quot.sound]
+'PerlLocal.WritableParentView.finite_writable_schedules_preserve_cell_and_view_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.WritableParentViewExamples.initial_is_valid' depends on axioms: [propext, Quot.sound]
+'PerlLocal.WritableParentViewExamples.overwrite_destroys_array_but_keeps_an_occupied_undef_cell' depends on axioms: [propext]
+'PerlLocal.WritableParentViewExamples.occupied_plain_cell_detaches_without_repeating_destruction' depends on axioms: [propext]
+'PerlLocal.WritableParentViewExamples.overwrite_preserves_the_surviving_local_frame' depends on axioms: [propext]
+'PerlLocal.WritableParentViewExamples.frame_exit_restores_before_destruction_with_plain_parent_still_alive' depends on axioms: [propext]
+'PerlLocal.WritableParentViewExamples.reinstall_rejects_pending_donor_local' depends on axioms: [propext]
+'PerlLocal.WritableParentViewExamples.reinstall_uses_actual_unlocalized_copy_and_keeps_alias_count' depends on axioms: [propext]
+'PerlLocal.WritableParentViewExamples.final_reinstalled_parent_observes_the_admitted_committed_view' depends on axioms: [propext]
+'PerlLocal.WritableParentViewExamples.sole_owner_self_assignment_keeps_the_entire_state' depends on axioms: [propext]
+'PerlLocal.WritableParentViewExamples.same_target_copied_assignment_preserves_the_existing_source_view' depends on axioms: [propext]
+'PerlLocal.WritableParentViewExamples.dead_or_missing_donor_and_unauthorized_writes_fail' depends on axioms: [propext]
+'PerlLocal.WritableParentViewExamples.complete_writable_schedules_succeed_and_preserve_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.WritableParentViewExamples.sequential_writable_parent_matches_probe148' depends on axioms: [propext]
+'PerlLocal.WritableParentViewExamples.same_cell_assignment_rejects_foreign_source_or_destination' depends on axioms: [propext]

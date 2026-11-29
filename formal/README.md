@@ -31,7 +31,7 @@ perl formal/tools/oracle.pl check --output formal/evidence/perl-5.44.0.json \
   --perl "$HOME/perl5/perlbrew/perls/perl-5.44.0/bin/perl"
 ```
 
-The thirty-nine executable comparisons cover four elaborations of sequential
+The forty executable comparisons cover four elaborations of sequential
 scalar examples, one nested hash-entry example, two structural-array examples
 and five tied-hash protocols, including nested cleanup failures, plus the lexical
 hash element changing from an array reference to a hash reference and a nested
@@ -52,7 +52,8 @@ teardown, hash-alias/self-assignment/liveness controls and escaped bar-cell
 aliases with direct reads and both cleanup orders, plus writable escaped cells,
 independent copied array values, reinstallation and immediate sole-owner write
 destruction, plus an escaped array-element cell surviving array destruction and shared
-parent-cell aliases dereferencing the caller's localized array view.
+parent-cell aliases dereferencing the caller's localized array view, and
+writable parent overwrite/frame retention/reinstallation/self-assignment.
 The remaining twelve probes document ordinary Perl
 behaviors outside those models.
 Async examples are Lean-checked constructions;
@@ -62,7 +63,7 @@ is generated from the Perl outputs.
 `make formal-test formal-oracle formal-review` runs the Lean build, all-theorem
 axiom audit, independent observation checks and an offline review document.
 Open `build/perl-local-async.html` for the combined readable view. The audit
-covers 1133 named theorems and accepts only Lean's standard `propext` and
+covers 1157 named theorems and accepts only Lean's standard `propext` and
 `Quot.sound` dependencies; no custom axioms or admitted proofs are used.
 
 Effectful callbacks retain their in-flight state across suspension. For every
@@ -196,4 +197,7 @@ parent-edge/mixed-view heap and native storage costs remain open integrations.
 reference to dynamic task views. Reader aliases count as cell holders; actual
 reference copies add array owners. Parent-alias dereference selects the caller's
 local view. Final cell versus task release has explicit, checked finalizer-view
-policies; the writable parent and mixed hash/array cleanup lift remains open.
+policies. `docs/WRITABLE-PARENT-VIEW.md` adds occupied plain contents,
+overwrite-triggered destruction, same-cell assignment and actual-copy
+reinstallation while preserving task-local scopes. Different replacement
+objects, hash teardown and mixed hash/array cleanup remain open.

@@ -78,3 +78,5 @@ import PerlLocal.ViewAdmissionExamples
 import PerlLocal.ViewFraming
 import PerlLocal.SharedParentView
 import PerlLocal.SharedParentViewExamples
+import PerlLocal.WritableParentView
+import PerlLocal.WritableParentViewExamples

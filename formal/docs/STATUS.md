@@ -11,33 +11,40 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 1133 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 1157 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 234 build jobs,
-51 live mainline Perl 5.44.0 probes and thirty-nine executable model comparisons.
+are used. `make formal-test formal-oracle formal-review` passes: 240 build jobs,
+52 live mainline Perl 5.44.0 probes and forty executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
-Astra-high accepted the shared-parent bridge and independently reproduced
+Astra-high accepted the writable-parent milestone and independently reproduced
+all four probe 148 cases. Her two-register assignment review led to checking
+source and destination alias loads separately, with foreign-register controls.
+She also accepted the shared-parent bridge and independently reproduced
 probe 147. Her cross-task release-order concern is resolved by indexed removal
 with exact prefix/suffix preservation and a nonhead peer-release execution.
 List indices still shift and removal traverses its prefix. She also accepted
-the bounded dynamic-admission milestone: authorized fresh views, exact attachment inventories and frame-only active weak upgrade. Her
+the bounded dynamic-admission milestone: authorized fresh
+views, exact attachment inventories and frame-only active weak upgrade. Her
 independent mismatch guard recommendation is now a generic theorem even when
 the unrelated handle is live. She also accepted the shared-view milestone and
-independently reproduced 146. Her requested global-last frame control now verifies that B's
+independently reproduced 146. Her requested global-last frame control verifies
+that B's
 leave restores `peer` before D(peer), weak expiry and final cleanup. Reversing
 release order for divergent views yields actual D(A)/D(B), a proposed async
 policy. She previously approved writable copied values, escaped cells, parent
 cascades and mixed-view components. Probe 140/141 compare unblessed snapshots;
-139 and 142-147 also compare visible array destruction.
+139 and 142-148 also compare visible array destruction.
 The destructor model reads its own selected element only; arbitrary callback
 access to the newly published bar or weak state is not proved. Weak retirement
 and array-child detachment remain one atomic result without a relative
 observable-order law. Source probes use builtin::weaken and actual stored
 captured/weak/copied/path identities. SharedParentView now joins one stored
 strong parent value to real task views without counting reader aliases as
-array owners. Parent-alias dereference uses the caller's active view. The
-writable parent/hash cascade and general mixed task-view graph remain open.
+array owners. Parent-alias dereference uses the caller's active view.
+WritableParentView now supports occupied undef/text, actual-copy reinstallation
+and same-cell assignment. Different replacement objects, parent-hash teardown
+and the general mixed task-view graph remain open.
 The earlier scalar/view models remain reference components.
 No development work was delegated.
 Aggregate-view and general callback ownership composition remain open.
@@ -309,6 +316,11 @@ preserve cell/view ownership; two readers hold one object owner, while an
 independent copy adds one. Both final-task and final-cell release orders succeed
 with different private/source destructor observations. Probe 147 compares
 sequential parent aliases, copied-value local access and destruction.
+WritableParentView adds plain-cell occupancy, overwrite-triggered destruction,
+frame-only retention and checked reinstallation from actual copied values.
+The finite writable action set preserves ownership and supports independent
+alias release, but does not yet acquire new aliases. Probe 148 compares four
+sequential overwrite/frame/reinstallation/assignment executions.
 
 ## Costs and contracts
 
@@ -334,10 +346,12 @@ Blocking denotes unsupported model behavior, not a Perl exception promise.
 
 ## Next proof obligations
 
-1. Extend the checked shared-parent/view bridge to writable scalar contents,
-   parent-hash membership/teardown and the mixed tagged restoration stack. The
-   bounded fixed strong parent slot, reader-versus-copy ownership, caller-view
-   dereference and final-cell/task release are checked. Join the earlier
+1. Extend writable parent/view ownership to different replacement objects,
+   weak RHS normalization, new alias acquisition, parent-hash membership/teardown
+   and the mixed tagged restoration stack. The
+   bounded strong/plain parent storage, reader-versus-copy ownership, caller-view
+   dereference, actual-copy reinstallation, frame-only overwrite retention and
+   final-cell/task release are checked. Join the earlier
    CapturedWrites cascade without duplicating actual stored values or importing
    a source view in place of the caller's local. Generalize beyond text children
    and one target.

@@ -151,3 +151,14 @@ shared-parent executor independently renders selected-view reads and actual
 event deltas. All 51 live observations and 39 executable comparisons pass.
 Divergent async parent/task finalizer views are model policies without a Perl
 async oracle. No interpreter implementation internals were consulted.
+
+Probe 148 is independently authored pure Perl with builtin::weaken. Four cases
+observe actual shared-parent overwrite, occupied undef, a frame retaining an
+array across parent replacement, actual copied-value reinstallation and
+two-alias same-cell assignment. All four were independently reproduced during
+Astra review. The Lean renderer checks both alias registers for assignment and
+uses actual payloads, view reads, liveness and every event interval. The live
+inventory has 52 probes and 40 executable comparisons. Reinstallation's
+unlocalized-donor rule is an async policy; ordinary Perl supplies no oracle
+for selecting between divergent task-relative donor views. No interpreter
+implementation internals were consulted.

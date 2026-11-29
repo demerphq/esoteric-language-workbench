@@ -319,3 +319,19 @@ is a bounded construction, not a general ownership rule for arbitrary shared
 object graphs. The source inventory has real child costs. Writable replacement,
 parent-hash teardown, object-valued children and mixed tagged frames still need
 composition. See SHARED-PARENT-VIEW and probe 147.
+
+WritableParentView now allows occupied undef/text without retaining the old
+array. The actual source-context strong slot and optional plain payload are
+mutually exclusive. Cell holders keep a plain cell alive after its array dies;
+real task copies and frames independently retain their views. Plain overwrite
+can destroy the array during the write; a sole local frame instead restores
+before later destruction. Reinstallation copies a real unlocalized task-owned
+value into a freshly admitted source view, adding one owner and preserving
+alias multiplicity. A bounded same-target scalar identity update validates
+both source and destination; no magical assignment hooks are modeled.
+
+The finite writable proof covers existing aliases and independent release,
+not new alias acquisition. Publication precedes old-owner release, but the
+current destructor does not read the parent, so arbitrary reentrant observation
+is not proved. Different replacement objects, weak normalization, hash teardown
+and mixed frames remain work. See WRITABLE-PARENT-VIEW and probe 148.

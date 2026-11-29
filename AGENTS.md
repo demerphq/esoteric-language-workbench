@@ -260,3 +260,19 @@ release supports independent task release order; removeAlias proves actual
 loaded ownership and exact prefix/suffix preservation. List indices shift and
 removal traverses its prefix; do not claim stable IDs or constant-time release.
 See SHARED-PARENT-VIEW.
+
+WritableParentView extends the shared source slot to mutually exclusive
+occupied undef/text. Reader aliases keep the scalar alive without owning its
+former array. Plain overwrite publishes the payload then releases the actual
+source strong value; frames/copies can retain task-private locals. No callback
+reads the new parent during DESTROY, so publication order is not a reentrant
+observation theorem. Source reinstallation resolves an actual independent
+copy and admits its unlocalized shape, adds one owner, retains the RHS and
+restores caller selection. Pending donor locals reject fresh source admission.
+Same-target identity updates require actual source/destination authority;
+writeAlias checks both registers, not just one same-cell fixture name.
+The finite writable set releases existing aliases but does not acquire new
+ones; different objects, weak RHS, hash teardown, mixed frames and source
+elaboration remain unjoined. Plain register copies are outside its ARRAY-copy
+API. Probe 148 compares four independent pure-Perl sequences. See
+WRITABLE-PARENT-VIEW for the domain and costs.
