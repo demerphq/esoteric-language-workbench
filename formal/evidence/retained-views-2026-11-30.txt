@@ -1,0 +1,27 @@
+Retained-view native experiment, local 2026-11-30 (UTC 2026-11-29)
+Source: formal/experiments/retained_views.rs
+SHA256: 21a2d376fa607c80702d5f3f9cb7dc401e92bc9a5b4eb69af0c1d21c4317166f
+Compiler: rustc 1.99.1 (58cf8f9c3 2026-10-13)
+Host: x86_64-unknown-linux-gnu
+LLVM: 23.1.1
+OS: Linux 7.0.0-43-generic
+CPU: 11th Gen Intel Core i7-1185G7 @ 3.00GHz
+Visible CPUs: 8; no affinity/frequency controls
+Flags: --edition=2024 -O -D warnings
+Tests: --test; 5 passed, 0 failed
+Standard-library only; no Cargo dependencies
+
+retained-views-2026-11-30.csv: 54 configurations, seven selector samples
+per configuration, separate instrumented lookup/edit/release timings
+retained-views-memory-2026-11-30.csv: 18 complete restoration sweeps
+All runtime accounting assertions passed in both executable modes.
+
+The selector is a descriptor/address selection on one worker. Its observed
+per-configuration median spans 1.280-1.482 ns in this run. It is not scheduler
+resume time or a native thread-switch measurement. Trie counters report no
+visits/allocations/releases or payload copies during selection.
+
+After exhaustive local/leave restoration with a retained peer, each touched
+continuation retains a physically independent node tree with identical scalar
+identities. Counts stabilize on a second sweep and return to zero after all
+roots retire. This is an explicit retained-memory cost of the baseline trie.

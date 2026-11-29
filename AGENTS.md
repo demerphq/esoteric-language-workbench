@@ -522,3 +522,11 @@ successful step, inactive input and empty callback internals; no totality or ful
 Domain/layout/phase/body/finish invariant claim. Arbitrary cfg.callback may not
 finish. Next fresh entry/push + reachable phase contract and callback transport;
 159 outer-visible staging and153 unresolved negative selectors remain open.
+Native ordinary-view experiment is formal/experiments/retained_views.rs,
+standalone std Rust, single-worker Rc nodes/cells + COW Arc string backing.
+Five tests include6000 independent map/stack operations and weak-only registry;
+54 selector configs and18 full restoration memory sweeps are recorded. Selection
+is descriptor/address selection, not scheduler resume. No parallel/DESTROY/array
+or Lean backend-refinement claim. Complete local restoration can retain one
+private node tree per task despite equal cells/empty frames; second sweep stable,
+retirement frees all. Keep this cost visible; never restore a stale whole root.

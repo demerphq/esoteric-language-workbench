@@ -17,6 +17,15 @@ are used. `make formal-test formal-oracle formal-review` passes: 355 build jobs,
 64 live mainline Perl 5.44.0 probes and forty-eight executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
+An independent single-worker Rust experiment now checks ordinary retained
+binding views against a map/stack reference over 6,000 operations, plus four
+focused identity/COW/lifetime/storage controls. All five tests pass. The
+54-configuration selector sweep touches no instrumented trie nodes; separate
+18-configuration memory sweeps expose full private node trees after exhaustive
+restoration despite equal bindings. See `NATIVE-VIEWS.md` and the recorded CSVs.
+This is native experimental evidence, not an additional Lean refinement or a
+threaded/Perl-destructor implementation.
+
 Astra-high accepted the writable-parent milestone and independently reproduced
 all four probe 148 cases. Her two-register assignment review led to checking
 source and destination alias loads separately, with foreign-register controls.

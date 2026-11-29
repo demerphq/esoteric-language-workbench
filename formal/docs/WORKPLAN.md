@@ -98,8 +98,10 @@ suffix law, not whole passive-body equivalence to atomic cleanup.
    release back to native Valid. Framed argument-local unwind now removes the
    balanced-locals requirement through actual finish/resumption, including
    clear-while-local and pause in157. General body/private retirement remain;
-   next prove preservation for the new structural adapter and measure persistent
-   view switching;
+   next finish preservation for the new structural adapter. The independent
+   ordinary-view Rust experiment measures retained descriptor selection and
+   separates lookup/edit/retirement, while exposing lost path sharing after
+   restoration; its backend refinement and storage improvements remain open;
    then add scalar argument-reference construction and generation-sensitive
    weak identity. Parent readonly argument creation is not in this witness.
 2. Compare a passive complete callback with atomic cleanup modulo fresh dead

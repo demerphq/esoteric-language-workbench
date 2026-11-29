@@ -522,3 +522,12 @@ fresh readonly invocation argument and active episode. Both expire afterward
 without scanning weak observers. The stored scalar observer is not an owning
 root and can legitimately point at a tombstone. Production ID reuse must pair
 that index with generation/liveness validation rather than reviving the observer.
+
+The native retained-view experiment separates cheap descriptor selection from
+lookup, mutation and retirement costs. Selection touches no trie nodes in its
+instrumented single-worker runs. Exhaustive local restoration also exposes a
+cost absent from a switch-only model: equal binding maps can retain independent
+node trees per task even after all scopes unwind. Scalar identities and payload
+sharing remain correct, but physical path sharing does not automatically return.
+Future storage choices must measure this retained footprint; swapping back a
+whole old root would incorrectly discard unrelated writes. See NATIVE-VIEWS.
