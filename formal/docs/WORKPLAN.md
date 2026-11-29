@@ -64,3 +64,8 @@ sequential oracle evidence, parallel protocol contracts and justified cost
 bounds/native evidence. List any remaining hypotheses honestly. Do not call
 full Perl fidelity or native thread safety proved while the relevant coverage
 rows or protocol obligations are still open.
+
+Joined-executor preservation matrix: observer setup, selector switching,
+parent capture and hash entry are universally checked. Array entry, captured
+writes, hash pop and array pop are still open. The two actual cleanup points
+in probe 149 have checked state invariants independently of those generic laws.

@@ -11,9 +11,9 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 1180 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 1205 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 249 build jobs,
+are used. `make formal-test formal-oracle formal-review` passes: 251 build jobs,
 53 live mainline Perl 5.44.0 probes and forty-one executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
@@ -399,3 +399,11 @@ theorem is claimed.
 WORKPLAN records the user's request to continue through the remaining design
 obligations and the acceptance criteria. Single milestones are checkpoints,
 not completion of the whole framework.
+
+MixedLifetimePreservation checks universal Valid preservation for observer
+setup, selection, parent capture and hash entry. Arbitrary task counts and
+admitted strong/plain RHS values are covered. Full ownership, occupancy,
+liveness and parent/child-role separation are preserved. Native fresh
+publication, target/holder deltas and old-binding holder transfer are derived
+from actual operations. Array entry, writes and both leave variants remain
+before a joined finite-schedule preservation theorem can be claimed.

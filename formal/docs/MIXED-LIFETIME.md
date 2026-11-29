@@ -118,3 +118,18 @@ store a strong array reference and violate the nonstrong-child domain. The
 counterexample is recorded and rejected by Valid. This premise adds no runtime
 child census. A future general child-object kernel must replace this bounded
 domain rather than imposing it on the Perl language.
+
+## Universal preservation progress
+
+MixedLifetimePreservation now proves all Valid fields for observer setup,
+selector switching, parent capture and hash-entry localization, for arbitrary
+admitted states and task counts. This includes the new role separation, not
+just numerical cache balance. Hash entry adds only the new payload owner;
+transferring its old binding cell into the frame adds no referent owner.
+
+The proof derives native fresh allocation and counter updates from actual
+successful operations. It proves that the new parent capability is either an
+old parent capability or the freshly allocated cell, which cannot be an old
+child because that child was occupied. No runtime capability census is added.
+Array entry, captured writes and both cleanup variants remain to establish
+universal preservation for the complete joined command set.

@@ -270,7 +270,7 @@ theorem target_count_separates_plain_cell_from_actual_owners {size : Nat} (cfg :
   | some plain =>
       have before : PlainValid cfg state.shared := by simpa only [Valid, previous] using valid
       rw [before.core.objects, SharedParentView.object_owners_split_cell_from_tasks]
-      simp only [previous, Option.isSome_some, ↓reduceIte, ViewLifetime.Task.owners,
+      simp only [Option.isSome_some, ↓reduceIte, ViewLifetime.Task.owners,
         before.stored, before.frames, List.length_nil, Nat.add_zero]
 
 theorem successful_reinstall_adds_exactly_one_owner {size : Nat} (cfg : Config)

@@ -304,3 +304,9 @@ candidate childCaptureCandidate is now rejected. Do not add a runtime census
 for this capability invariant or describe it as a Perl scalar type restriction.
 The final weak-definedness renderer must use the stored observer handle and
 registry, not just cfg.target's registry bit.
+MixedLifetimePreservation now proves full Valid preservation for observeParent,
+select, captureParent and enterHash at arbitrary task count. Generic measure
+and root balances use constructive Fin equality. Hash entry's fresh parent
+cannot be an old child; only its new payload adds a referent owner. Next prove
+array entry, captured writes and both leave variants before deriving a universal
+joined finite-schedule law. Existing closed two-pop checks are not that law.

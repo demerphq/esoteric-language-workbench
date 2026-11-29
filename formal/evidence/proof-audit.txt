@@ -695,6 +695,38 @@
 'PerlLocal.MixedLifetimeLaws.selection_changes_only_selector' does not depend on any axioms
 'PerlLocal.MixedLifetimeLaws.canonical_inventory_certificate' depends on axioms: [propext, Quot.sound]
 'PerlLocal.MixedLifetimeLaws.writable_parent_capability_excludes_plain_child' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimePreservation.finite_measure_update' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimePreservation.flattened_roots_are_the_sum_of_task_occurrences' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimePreservation.task_update_holder_balance' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimePreservation.task_update_object_balance' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimePreservation.hash_entry_moves_old_cell_without_a_referent_copy' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimePreservation.hash_frame_adds_no_independent_target_hold' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimePreservation.acquisition_changes_only_the_target_counter' depends on axioms: [propext]
+'PerlLocal.MixedLifetimePreservation.fresh_cell_is_the_only_storage_publication' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimePreservation.observing_parent_preserves_validity' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimePreservation.selecting_preserves_validity' depends on axioms: [propext]
+'PerlLocal.MixedLifetimePreservation.capturing_parent_preserves_full_ownership' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimePreservation.acquired_counter_matches_incoming_strong_occurrence' depends on axioms: [propext]
+'PerlLocal.MixedLifetimePreservation.fresh_counter_matches_its_actual_payload' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimePreservation.entering_hash_has_one_actual_allocation' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimePreservation.hash_entry_adds_only_the_new_payload_owner' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimePreservation.hash_entry_keeps_the_object_counter_exact' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimePreservation.hash_entry_keeps_every_cell_holder_count_exact' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimePreservation.acquisition_requires_a_live_matching_target' depends on axioms: [propext]
+'PerlLocal.MixedLifetimePreservation.updated_task_keeps_a_field' depends on axioms: [propext]
+'PerlLocal.MixedLifetimePreservation.hash_entry_keeps_child_role_inventory' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimePreservation.hash_entry_adds_no_parent_capability_except_fresh' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimePreservation.admitted_child_has_an_occupied_payload' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimePreservation.fresh_location_is_not_an_old_child' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimePreservation.hash_entry_requires_live_strong_rhs' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimePreservation.hash_entry_preserves_full_ownership' depends on axioms: [propext, Quot.sound]
 'PerlLocal.MixedOwnerExamples.code_is_injective' depends on axioms: [propext]
 'PerlLocal.MixedOwnerExamples.explicit_mixed_execution_matches_independent_perl' depends on axioms: [propext,
  Quot.sound]
