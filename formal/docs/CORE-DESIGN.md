@@ -440,3 +440,10 @@ displaced by the next restoration. Complete callback schedules preserve the
 public invariant and completed states recover native Valid. Unwind costs one
 real restoration/release per frame within the current atomic finish tick;
 constant-time task switching does not mean constant-time scope cleanup.
+
+Retirement now has a checked noninterference contract over post-callback state:
+release canonical/private holdings, expire the unrescued target, and retain
+all surviving scalar payloads plus ordered events and task state, apart from
+the required view removal. This prevents restoring a stale pre-destructor
+snapshot from erasing guest effects. It is a suffix contract, not full callback
+contextual equivalence; fresh allocation identities still need a simulation.

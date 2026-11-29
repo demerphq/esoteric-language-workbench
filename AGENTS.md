@@ -423,3 +423,18 @@ argument clearing instantiate automatic return/native Valid. Probe154 is an
 independent oracle-only weak original/outer-cell lifetime control. Epilogue is
 one tick, linear in frame count; no suspension-between-pops claim. Next generic
 no-rescue refinement, structural/general graphs and interrupted cleanup remain.
+Astra's next graph gate is probes155-156 (oracle-only): blessed lexical scalar
+identity survives ref release/overwrite; actual hash-local pop restores binding
+before outgoing blessed scalar DESTROY; clearing its child ARRAY invokes nested
+child DESTROY while parent weak remains live. Intercept blessed last-holder
+release before tombstone, account Ref-to-cell in holder ledger, use per-target
+tickets/nested cursor continuation; unblessed must refine HolderDetach. No-rescue
+alone does not imply passive body: dropCapture may remove pre-existing captures.
+Retirement refinement must use post-callback guest state, or explicitly restrict
+to a passive body. Full terminal projection is not future-allocation simulation.
+CallbackRetirement proves actual zero-owner completion preserves post-callback
+payloads/events/task state except deferred view removal, with exact registry
+retirement, unchanged counter table, same-length Subheap and retained caller.
+The152 no-rescue release instantiates it. This is a suffix law, not full passive
+callback/atomic equivalence or future-allocation simulation. WORKPLAN now has
+one current status and explicit next gates instead of stale repeated next steps.

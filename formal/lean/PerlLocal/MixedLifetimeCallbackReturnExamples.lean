@@ -1,4 +1,4 @@
-import PerlLocal.MixedLifetimeCallbackCompletion
+import PerlLocal.MixedLifetimeCallbackRetirement
 import PerlLocal.MixedLifetimeCallbackCursorExamples
 
 namespace PerlLocal.MixedLifetimeCallbackReturnExamples
@@ -6,6 +6,7 @@ open MixedLifetime MixedLifetimeFinalization MixedLifetimeFinalizationLaws
 open MixedLifetimeCallbackCursor MixedLifetimeCallbackCursorExamples
 open MixedLifetimeCallbackReturn MixedLifetimeFinalizationExamples
 open MixedLifetimeCallbackCompletion MixedLifetimeCallbackContext
+open MixedLifetimeCallbackRetirement
 open MixedLifetimeExamples (config)
 set_option maxRecDepth 32768
 set_option maxHeartbeats 3000000
@@ -90,5 +91,25 @@ theorem automatic_local_finish_inherits_generic_schedule_and_native_preservation
   have complete := every_successful_callback_schedule_preserves_the_public_boundary config
     (List.replicate 5 .tick) automaticLocalStart automaticLocalEnd beginning (by rfl)
   exact ⟨complete,completed_public_callback_has_native_ownership_invariants config automaticLocalEnd complete (by rfl)⟩
+
+def noRescueReady : Runtime 1 := (dropCell config 6 { duringNone with invocation := none }).getD initial
+def noRescueTicket : Ticket 1 := { identity := 0, task := 0, argument := 6, continuation := duringNone.waiting }
+
+theorem observed_no_rescue_control_reaches_the_generic_retirement_suffix :
+    NoRescueSuffix config noRescueReady afterNone noRescueTicket := by
+  rcases balanced_callback_can_remove_its_internal_holders config duringNone
+    (every_executed_callback_boundary_has_exact_ownership .duringNone)
+    (actual_boundaries_preserve_argument_and_child_roles .duringNone)
+    (actual_private_views_match_their_retirement_in_both_directions .duringNone)
+    (actual_boundaries_align_ticket_invocation_and_pending_private_retirement .duringNone)
+    (by rfl) (by rfl) with ⟨ticket,cleared,released,active,clearedAll,invocation,dropped,ready⟩
+  have sameTicket : ticket = noRescueTicket := Option.some.inj (active.symm.trans (by rfl))
+  subst ticket
+  have sameCleared : cleared = duringNone := Option.some.inj (clearedAll.symm.trans (by rfl))
+  subst cleared
+  have sameReleased : released = noRescueReady := Option.some.inj (dropped.symm.trans (by rfl))
+  subst released
+  exact actual_zero_owner_completion_preserves_post_callback_guest_effects config noRescueReady afterNone noRescueTicket
+    ready (by rfl) (by rfl)
 
 end PerlLocal.MixedLifetimeCallbackReturnExamples

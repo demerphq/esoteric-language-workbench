@@ -405,6 +405,20 @@
          "source" : "154-finalizer-nested-argument-unwind.pl",
          "stderr_base64" : "",
          "stdout_base64" : "ZHVyaW5nPTEvMS8xLzAKYWZ0ZXI9MC8wLzAK"
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "c0d60faa447b47044629983d05175f958b754b4253c8949911485cb37528f536",
+         "source" : "155-blessed-scalar-and-nested-finalization.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "cmV0YWluZWQ9MS9SZXRhaW5lZEJsZXNzZWRTY2FsYXIgdmFsdWU9Y2hhbmdlZCBEc2NhbGFyKGNoYW5nZWQpIGFmdGVyPTAKdW5hbGlhcz1OZXN0ZWRTY2FsYXJQYXJlbnQgRHBhcmVudChjaGlsZD1OZXN0ZWRTY2FsYXJDaGlsZCkgRGNoaWxkKHBhcmVudD0xKSByZXR1cm5wYXJlbnQoY2hpbGQ9MCkgb3V0c2lkZT0wLzAK"
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "ece0b1882d4c1c2eb06a5fc003001df753a46cdb126d11dd5a919be78f8d73e3",
+         "source" : "156-local-blessed-scalar-nested-finalization.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "aW5zaWRlKHBhcmVudHdlYWs9MSkgcGFyZW50KGJpbmRpbmc9b3JpZ2luYWwsY2hpbGQ9TG9jYWxTY2FsYXJDaGlsZCkgY2hpbGQocGFyZW50d2Vhaz0xKSBwYXJlbnQtZW5kKGNoaWxkd2Vhaz0wKSBhZnRlcj1vcmlnaW5hbC8wLzAK"
       }
    ],
    "format" : 1,

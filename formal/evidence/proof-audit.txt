@@ -901,6 +901,15 @@
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackPreservation.every_successful_callback_prefix_before_return_preserves_ownership' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MixedLifetimeCallbackRetirement.actual_private_retirement_only_releases_its_selected_inventory' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackRetirement.actual_private_retirement_decrements_exactly_its_inventory' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackRetirement.actual_zero_owner_completion_preserves_post_callback_guest_effects' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackRetirement.no_rescue_retirement_expires_the_actual_target_and_retains_surviving_values' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeCallbackRetirement.a_cell_survives_exactly_when_retirement_leaves_a_holder' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MixedLifetimeCallbackReturn.active_admitted_cell_release_is_total' depends on axioms: [propext, Quot.sound]
 'PerlLocal.MixedLifetimeCallbackReturn.clearing_all_admitted_arguments_is_total' depends on axioms: [propext,
  Quot.sound]
@@ -932,6 +941,8 @@
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackReturnExamples.finish_actually_unwinds_nested_locals_after_arguments_were_cleared' depends on axioms: [propext]
 'PerlLocal.MixedLifetimeCallbackReturnExamples.automatic_local_finish_inherits_generic_schedule_and_native_preservation' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackReturnExamples.observed_no_rescue_control_reaches_the_generic_retirement_suffix' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackUnwind.active_argument_local_exit_is_total_and_removes_one_frame' depends on axioms: [propext,
  Quot.sound]

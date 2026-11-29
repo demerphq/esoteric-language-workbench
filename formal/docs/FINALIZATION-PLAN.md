@@ -346,3 +346,49 @@ cleanup depth; this is not a constant-time unwind or a proof of suspension
 between pops. Scheduler switching itself must retain a cursor/root handle
 rather than unwinding scopes. Exceptions, cancellation and interrupted cleanup
 still require explicit continuation policies. Astra accepted this checkpoint.
+
+## Refinement scope before graph composition
+
+No-rescue is not the same as a passive callback: dropCapture can remove a
+pre-existing native capture without rescuing the target, and referent writes
+are intentional guest effects. For general callbacks, retirement must refine
+the suffix on the actual post-callback guest state. First compare a fixed
+passive body (weak observation, argument-only locals/clearing, return and
+scheduler pauses) with atomic cleanup. The observation relation must include
+old scalar lookups/holders, task bindings/views/stacks/captures/copies, canonical
+storage, registry/weak observations, selected task, target count and ordered
+events. Extra append-only dead invocation/local cells may remain with zero
+holders; old read-only membership is unchanged. A terminal comparison is not
+contextual equivalence under future allocation without an ID-renaming simulation.
+
+Probes 155-156 provide the next connected graph gate: a blessed scalar released
+by actual hash-local restoration still owns its ARRAY-valued contents while its
+own destructor runs. Clearing that contents invokes the child destructor inside
+the parent callback, with the parent weak reference still live. See
+STRUCTURAL-PLAN for the required scalar-holder and per-target ticket bridge.
+
+## Checked post-callback retirement suffix
+
+MixedLifetimeCallbackRetirement now proves a generic law for actual
+completeEpisode when ReturnReady has zero target owners. It consumes the
+actual post-callback memory, not an earlier guest snapshot. The returned state
+has Completed; its tasks match the input except the matching deferred view
+removal; its target counter table is unchanged; its registry is exactly the
+input registry with that target retired; canonical storage is absent; and
+ordered events are unchanged. Scalar storage is a same-length subheap:
+every surviving payload is exactly its post-callback value. The selected caller
+is retained. Consequently the target weak identity expires and native ownership
+is zero. The actual 152 no-rescue internal-holder release instantiates this law.
+
+Private retirement has its own generic actual inventory-release law. Together
+these establish noninterference of the retirement suffix with guest writes,
+captures and copies. They do not yet prove whole passive-callback equivalence
+to the earlier atomic executor or ID-renaming simulation for future allocation.
+
+The suffix also proves exact holder deltas for every scalar: final count plus
+its occurrence multiplicity in canonical and private retired inventories equals
+the initial count. Occupancy therefore characterizes survival exactly: retired
+multiplicity must be smaller than the initial holder count. This covers duplicate
+positions without treating their list as a set; the subheap law then identifies
+the exact retained payload. Astra accepted the suffix and recommended the
+connected blessed-scalar release gate before full passive-body simulation.

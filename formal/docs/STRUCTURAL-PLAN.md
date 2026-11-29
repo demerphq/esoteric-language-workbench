@@ -74,3 +74,39 @@ child release with the actual finalizer protocol. Compare the shifted temporary,
 last-owned removed child, escaped saved cell and nested mixed-frame cases.
 Separate any explicitly chosen departure from the observed negative-index
 retention quirk. Preserve the old fixed-shape theorem as a precise subset.
+
+## First connected graph gate: a blessed outgoing scalar
+
+Astra's graph review identified a smaller extension than replacing the whole
+joined executor. Probe 155 records ordinary Perl's blessed scalar identity:
+a lexical scalar remains alive and blessed after its explicit reference is
+released; overwriting its value preserves the scalar identity and DESTROY sees
+the changed value at lexical exit. When it contains a child reference, the
+parent destructor can clear that value. The child destructor runs inside the
+parent callback, while a weak reference to the parent still resolves.
+
+Probe 156 puts this at an actual local hash-entry pop. Its temporary scalar
+contains a blessed ARRAY and is itself blessed via a scalar reference. Pop
+restores the original hash binding before parent DESTROY reads that binding.
+The parent reads its still-present ARRAY value and clears it, invoking the
+child destructor. The child sees the parent weak reference alive. Parent
+resumes once, sees the child weak reference expired, then returns. Finally
+both weak references are expired and the original binding remains restored.
+Both probes are currently oracle-only, not a checked graph executor.
+
+The next graph extension should intercept the existing actual last scalar-holder
+release before tombstoning a blessed cell. Retain the cell's payload through its
+own callback. Distinguish scalar-cell targets from ARRAY targets, and account
+for references to scalar cells in the same cell-holder ledger as lexical,
+container-position, saved-frame and continuation holdings. A second scalar
+alias must not duplicate its one stored outgoing ARRAY owner. The unblessed
+branch must refine today's HolderDetach behavior.
+
+Automatic dispatch suppression must be per target/episode, not a global flag.
+The nested child callback needs a continuation that resumes the parent cursor
+once, preserving the parent's retained scalar, actual argument aliases, read-only
+permissions and weak liveness. Parent payload overwrite must publish undef
+before releasing the child edge, but must not erase the parent scalar merely
+because the last ordinary binding disappeared. Weak observers do not retain
+either target. This gate requires neither XS layout nor a cycle collector, but
+is not yet a design for arbitrary cyclic graphs or concurrent finalization.

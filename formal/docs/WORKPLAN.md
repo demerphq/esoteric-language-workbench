@@ -65,71 +65,46 @@ bounds/native evidence. List any remaining hypotheses honestly. Do not call
 full Perl fidelity or native thread safety proved while the relevant coverage
 rows or protocol obligations are still open.
 
-Current joined-executor checkpoint: all seven successful commands preserve
-full Valid, and finite schedules preserve every completed prefix. Separate
-Safe selector provenance is preserved; from valid empty initial stacks every
-completed admitted program can unwind its selected task completely. This
-remains a fixed-shape, plain-child, retained-containing-hash result.
+## Current checked construction
 
-The finalizer now enters through the actual frame release, uses the shared
-arena/counters and real read-only invocation/argument/local roots, and routes
-rescue drops through the same dispatcher. Probe 152 has an elaborated
-observation comparison and eighteen concrete exact ownership certificates.
-Generic callback-entry ownership is checked independently of those examples.
+All seven joined storage commands preserve full Valid for arbitrary finite
+task counts. Reachable fixed-shape selectors preserve Safe, and admitted
+programs from empty stacks can unwind their selected task completely. The
+containing lexical HASH remains retained; ARRAY children remain nonstrong.
 
-A public callback cursor now carries code, position, ticket and releasing task.
-Successful finite scheduler traces advance exactly by their executed ticks;
-pauses and resumes retain code, roots and next instruction. Actual no-rescue,
-value-rescue and cell-rescue programs exercise it, including pauses after a
-copy and after clearing a localized argument. Actual prefix/end boundaries
-check ownership, ticket/view/invocation alignment and fresh history.
+Finalizers enter at actual last frame release and use the common scalar arena
+and counters. Invocation, argument and argument-local roots are explicit.
+The real callback cursor retains its ticket, instruction position and roots
+across pauses. All supported successful instructions and complete scheduler
+traces preserve full WellFormed. Finish automatically performs finite actual
+argument-local unwind, decides rescue after internal holder release, and
+recovers native Valid. Cleanup runs within one tick and costs per pending frame.
 
-Next prove ownership and alignment for arbitrary supported callback prefixes,
-normal return totality and generic no-rescue observational refinement. Then
-route structural child release through that protocol before optimizing
-persistent storage and defining peer structural visibility.
+Zero-owner retirement now preserves the actual post-callback guest state:
+ordered events, surviving scalar payloads, captures, copies and task state,
+except the required private view removal. Registry retirement, canonical
+removal, unchanged arena length and native ownership are checked. This is a
+suffix law, not whole passive-body equivalence to atomic cleanup.
 
-Structural probes 151 and 153 remain oracle-only. Positive restoration can
-recreate holes after clearing; negative out-of-range restoration has a 5.44
-retention-through-END quirk requiring an explicit fidelity decision. See
-STRUCTURAL-PLAN. Source elaboration, general graphs, exceptions/cancellation,
-provider coverage and native parallel/cost obligations remain as above.
+## Immediate proof and design gates
 
-Callback accounting before return is now universal: each supported successful
-body instruction, actual tick and successful scheduler prefix ending before
-return preserves Ownership. Next transport full alignment and the admitted/
-plain-child domain, then prove return totality and generic no-rescue refinement.
-The target-only foreign-child counterexample makes the domain premise explicit.
+1. Compare a passive complete callback with atomic cleanup modulo fresh dead
+   invocation/local cells and read-only metadata. Compare old guest lookups/
+   holders and current task state; distinguish terminal observations from
+   future-allocation simulation. Preserve intentional effects for general bodies.
+2. Extend actual hash-local pop with a blessed outgoing scalar cell retaining
+   its actual ARRAY-valued payload through parent DESTROY. Probes 155-156 require
+   restored binding visibility, nested child finalization while parent weak
+   remains live, and exactly-once parent resumption. Refine unblessed release
+   to HolderDetach. See STRUCTURAL-PLAN for the connected graph gate.
+3. Join authoritative structural mutation, object-valued children and parent
+   teardown without stale owning bases. Probes 151 and 153 remain oracle-only;
+   negative out-of-range retention needs an explicit fidelity decision.
+4. Complete source aliases/providers, exceptions/cancellation and shared-heap
+   callback continuation composition. Then discharge native storage, costs
+   and parallel ownership/weak-upgrade/message-transfer protocols above.
 
-The public callback boundary now includes payload admission, plain children,
-extended argument/capture-role separation, read-only bounds and bidirectional
-native view retirement. Generic entry/local-entry/domain transport and completed
-native ownership projection are checked. The lost-retirement control is rejected.
-Next transport the stronger domain/alignment through arbitrary body prefixes,
-then prove normal return totality and generic no-rescue observation refinement.
-
-Full public callback-body preservation is now checked through arbitrary
-successful pre-return scheduler prefixes. Next prove normal return with explicit
-argumentFrames = []: total argument clearing, invocation drop, rescue/death
-split, canonical/private retirement and native ownership reentry. Then provide
-actual finite argument-local unwind to discharge that precondition. Generic
-no-rescue observations and the structural/multi-object/parallel work follow.
-
-Balanced normal return is now proved total. Next prove the full public invariant
-for that same returned state and finish tick, then actual finite argument-local
-unwind to remove the balance precondition. ReturnReady retains the active ticket,
-releasing task and private retirement while all internal argument holders are
-removed; completeEpisode then handles both rescue and final retirement.
-
-Full normal-return preservation and actual finish integration are checked.
-Balanced finish is total, and all three 152 controls instantiate generic body
-and finish preservation. Next implement finite actual argument-local unwind
-and join it to finish, removing the balance precondition. Then continue generic
-no-rescue refinement and the structural/general graph obligations above.
-
-Actual finite argument-local unwind now discharges finish's balance premise.
-Full normal finish is total, all successful callback scheduler traces preserve
-WellFormed, and nested local/clear/automatic-return reaches native Valid. The
-cleanup loop is one atomic tick with work proportional to pending frames;
-preemptible cleanup remains separate. Next generic no-rescue refinement and
-structural/general graph composition remain outstanding.
+Probes 152 has an elaborated model comparison; 154-156 are independent
+argument-unwind and graph controls, currently oracle-only. No claim of full
+Perl fidelity, general graph reclamation, native thread safety or cheap spawn
+follows from the current bounded executor.
