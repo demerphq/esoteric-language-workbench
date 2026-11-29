@@ -175,8 +175,9 @@ This does not model the parent's fresh readonly argument cell, ordinary scalar
 reference construction, generation-sensitive scalar weak refs, arbitrary guest
 methods, general nested graphs or exception handling. Scalar parent identities
 and ARRAY tickets belong to distinct target kinds; coincident numeric fixture
-IDs are not one shared automatic episode. Generic framed child body/return
-preservation remains next; concrete end certificates do not prove that law.
+IDs are not one shared automatic episode. Generic no-private framed return and
+default callback body preservation now follow below; arbitrary guest methods
+and ancestor private retirement remain outside those results.
 
 ## Retained outer array with actual child finalization
 
@@ -220,9 +221,9 @@ and preserve every holder's multiplicity and full relative ownership on the
 unchanged heap. Empty pop is an unchanged successful operation. These laws
 transport ownership; they do not execute or verify the subsequent releases.
 
-These results are not universal structural-command/child-preservation
-laws. The remaining proof is an execution invariant preserved by fresh entry,
-actual dequeue, callback start/body/return and resumed queue processing.
+These publication results alone are not universal structural-command preservation.
+The full default cleanup execution invariant is proved below. Publishing guest
+edits into Ready, beyond their ownership projections, remains separate.
 
 Resolved restoration now has a generic sparse-array ownership law. The saved
 frame holder moves into the current numeric position; its actual outgoing
@@ -300,10 +301,9 @@ including pause/resume and finish, retains that boundary, exact registered code
 and absence of private retirement. Body context is exported from the shared
 tick kernel instead of reconstructing its queue/continuation facts separately.
 
-This assumes an established input callback boundary. Establishing it generically
-from an admitted ready dequeue remains open. The structural execution contract
-now carries registered code equality, outer layout/observer bounds and the
-no-private continuation condition. It must
+The input callback boundary is now established generically from an admitted ready
+dequeue. The structural execution contract carries registered code equality,
+outer layout/observer bounds and the no-private continuation condition. It must
 retain A's actual captured identity: layout currently separates it from B and
 checks frame targets, but does not assert equality to `cfg.outer`.
 
@@ -325,12 +325,9 @@ and then `[]`, and only then permit quiescence. The single child event is neithe
 skipped nor replayed. Splice/dequeue ownership, callback execution, ready
 conversion and subsequent release ownership derive from the generic laws.
 
-The ready input and post-callback layout in this example are bounded fixture
-proofs. Callback-entry phase/domain now derive from the general ready-step law.
-The running-schedule invariant wrapper explicitly requires the resulting layout;
-it does not infer layout from ownership. The next step is to establish domain,
-native/ticket alignment and layout through callback transitions, replacing the
-remaining returned-layout assumption. Both tail releases now derive full Valid.
+The admitted ready input is a bounded fixture proof. Callback-entry phase/domain,
+callback layout, ready conversion and both tail releases now derive from generic
+laws. No returned-layout or post-entry phase certificate remains in this example.
 
 ## General ready dequeue establishes the actual next phase
 
@@ -353,9 +350,34 @@ Arena bounds and reduced child roles transport the nonowning observer bound
 without requiring an expired observer to resolve. The two-tail example now
 derives entry phase/domain and both subsequent full ready invariants through
 the generic theorem. Probe160 likewise derives all four full running entry
-states from admitted queued inputs. Generic layout preservation across callback
-body/finish remains the next seam; guest publication to Ready and successful
-execution versus termination remain distinct obligations.
+states from admitted queued inputs. Layout preservation across callback
+body/finish is now generic as described below; guest publication to Ready and
+successful execution versus termination remain distinct obligations.
+
+## Full default cleanup preservation
+
+`FramedFinalizationFootprint` proves that actual active argument clearing,
+argument-local restoration and unwind preserve arena length and restoration
+context. Actual no-private return preserves that length and introduces no new
+child-cell roles. These footprint laws are separate from owner counts: they
+justify bounds for nonowning observers and role separation after cells expire.
+
+`StructuralArrayExecutionPreservation` composes those facts with the framed
+callback contract. Every successful default callback tick preserves full Running,
+including outer layout, allocated observer bounds, code and no-private identity.
+Actual completed-child handoff recovers full Ready with its release tail.
+Every successful structural step and finite driver prefix therefore preserves
+full Valid from an admitted input, using exactly `[observe, clear, finish]`.
+Successful callback schedules with pause/resume preserve the same full Running
+contract. No admitted endpoint is assumed.
+
+The two-tail execution now derives callback layout without a fixture premise.
+All four probe160 removals derive complete Ready from their actual driver
+traces, including expired scalar observers. The next progress theorem must
+start from Ready: arbitrary Valid Running can legitimately be paused, at an
+unavailable instruction, or outside a reachable default entry shape. Finite
+default drain totality and guest publication to Ready are still separate from
+this successful-execution preservation result.
 
 ## Clear ordering and callback-visible shape remain distinct
 

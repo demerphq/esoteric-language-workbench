@@ -97,8 +97,8 @@ suffix law, not whole passive-body equivalence to atomic cleanup.
    now generic, as are domain/native transport and final singleton parent
    release back to native Valid. Framed argument-local unwind now removes the
    balanced-locals requirement through actual finish/resumption, including
-   clear-while-local and pause in157. General body/private retirement remain;
-   next finish preservation for the new structural adapter. The independent
+   clear-while-local and pause in157. General body/private retirement remain.
+   The structural adapter now has full default cleanup preservation. The independent
    ordinary-view Rust experiment measures retained descriptor selection and
    separates lookup/edit/retirement, while exposing lost path sharing after
    restoration; its backend refinement and storage improvements remain open;
@@ -112,9 +112,11 @@ suffix law, not whole passive-body equivalence to atomic cleanup.
    child dispatch, push/shift/pop, holes, scalar captures and duplicate positions.
    Generic pop/splice/clear publication, resolved sparse restoration and actual
    successful ready-step release/dispatch and fresh text entry/push now preserve
-   relative ownership. Prove the domain/layout/phase invariant through callback
-   bodies and finish beyond those ownership laws,
-   then widen object-valued children/parent teardown and peer policies.153's
+   relative ownership. Actual ready dequeue, default callback body/finish and
+   resumed cleanup now preserve full domain/layout/phase invariants across
+   successful steps, driver prefixes and callback schedules. Prove finite drain
+   totality from Ready, then guest publication into Ready; widen object-valued
+   children/parent teardown and peer policies afterward.153's
    negative retention and159's callback-visible outer lengths remain explicit
    open fidelity boundaries.
 4. Complete source aliases/providers, exceptions/cancellation and shared-heap

@@ -1,10 +1,9 @@
-import PerlLocal.StructuralArrayDequeuePhase
+import PerlLocal.StructuralArrayExecutionPreservation
 import PerlLocal.StructuralArrayLifetimeExamples
 
 /-! The default callback returns while two real scalar holders remain queued.
 The ready input is a bounded admitted fixture; actual entry capabilities,
-callback execution, return-to-ready and both tail releases use generic laws.
-Post-callback layout remains a separate fixture check. -/
+callback execution/layout, return-to-ready and both tail releases use generic laws. -/
 namespace PerlLocal.StructuralArrayQueueExamples
 open StructuralArrayLifetime StructuralArrayLifetimeLaws
 open MixedLifetimeFinalizationLaws MixedLifetimeCallbackCursor
@@ -79,10 +78,11 @@ theorem the_entered_callback_has_the_admitted_framed_boundary :
 
 theorem actual_suspended_callback_returns_with_its_two_element_tail_owned :
     Running config queuedContext returned ∧ Valid config readyAfterCallback := by
-  have post := StructuralArrayCallbackPhase.every_successful_default_callback_schedule_preserves_the_framed_boundary
-    config queuedContext commands enteredCursor returned the_entered_callback_has_the_admitted_framed_boundary rfl rfl rfl
-  have running : Running config queuedContext returned :=
-    ⟨post.1,post.2.1,post.2.2,⟨by decide,by decide,by decide,by decide,by decide⟩⟩
+  have initialRunning := StructuralArrayDequeuePhase.actual_ready_cleanup_step_preserves_the_full_execution_invariant
+    config staged entered actual_splice_has_an_admitted_ready_input rfl
+  change Running config queuedContext enteredCursor at initialRunning
+  have running := StructuralArrayExecutionPreservation.every_successful_default_callback_schedule_preserves_full_running
+    config queuedContext commands enteredCursor returned initialRunning rfl rfl
   exact ⟨running,(actual_completed_child_returns_to_ready_with_its_entire_tail config queuedContext returned
     readyAfterCallback running rfl rfl).1⟩
 

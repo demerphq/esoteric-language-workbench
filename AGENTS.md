@@ -575,3 +575,12 @@ ReturnedLayout remains supplied: next prove callback child subset + nonshrinking
 arena, transport Layout and remove that premise, then actualstep/drive Valid.
 Current strict1672/366/64/48 passes; source guest publication→Ready and termination
 are separate. Native experimental evidence remains singleworker only.
+Full default cleanup preservation now composes actual Ready dequeue, registered
+observe/clear/finish, no-private return and resumed tail. New Footprint kernels
+preserve arena length and reduce child roles, transporting Layout/expiredobserver
+bounds without endpoint assumptions. All successful steps/driveprefixes and
+pause/resume callback schedules preserve full Valid/Running for exact defaultcode.
+Queue example returnedLayout fixture removed; allfour160 completeReady derives
+from realdrive. Next total finite finish from Ready (notarbitrary Valid Running:
+maypaused, badPC/end ormissingargs), <=5steps/head, then guestpublication→Ready.
+Strict1685/372/64/48 passes. General guest callbacks/graphs/peers/153/159 stayopen.

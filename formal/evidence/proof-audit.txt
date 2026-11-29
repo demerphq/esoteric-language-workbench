@@ -544,6 +544,16 @@
  Quot.sound]
 'PerlLocal.FramedFinalizationBody.framed_argument_clear_is_total_and_preserves_the_running_phase' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.FramedFinalizationFootprint.active_argument_clear_preserves_context_and_arena_length' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.FramedFinalizationFootprint.active_argument_leave_preserves_context_and_arena_length' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.FramedFinalizationFootprint.active_argument_unwind_preserves_context_and_arena_length' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.FramedFinalizationFootprint.no_private_normal_return_preserves_arena_length_and_reduces_child_roles' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.FramedFinalizationFootprint.no_private_unwinding_return_preserves_arena_length_and_reduces_child_roles' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.FramedFinalizationHandoff.actual_completion_without_private_retirement_keeps_runtime_sidecars' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.FramedFinalizationHandoff.actual_completion_without_private_retirement_preserves_guest_storage' depends on axioms: [propext,
@@ -1569,6 +1579,20 @@
 'PerlLocal.StructuralArrayExecutionInvariant.inactive_ready_cleanup_is_guest_quiescent_exactly_when_its_queue_is_empty' depends on axioms: [propext]
 'PerlLocal.StructuralArrayExecutionInvariant.successful_default_callback_schedule_preserves_running_with_admitted_layout' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.StructuralArrayExecutionPreservation.unchanged_outer_context_preserves_layout_under_reduced_children_and_monotone_arena' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayExecutionPreservation.actual_default_callback_tick_preserves_arena_length_and_reduces_child_roles' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayExecutionPreservation.actual_default_callback_tick_preserves_full_running' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayExecutionPreservation.actual_default_callback_step_preserves_the_full_execution_invariant' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayExecutionPreservation.actual_default_cleanup_step_preserves_the_full_execution_invariant' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayExecutionPreservation.every_successful_default_cleanup_prefix_preserves_the_full_execution_invariant' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayExecutionPreservation.every_successful_default_callback_schedule_preserves_full_running' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.StructuralArrayLifetimeExamples.actual_shift_and_exit_restore_against_the_current_sequence' depends on axioms: [propext]
 'PerlLocal.StructuralArrayLifetimeExamples.actual_pop_dispatches_the_saved_child_and_preserves_the_moved_temporary' depends on axioms: [propext]
 'PerlLocal.StructuralArrayLifetimeExamples.an_outer_container_alias_adds_no_child_owner_or_positional_inventory' depends on axioms: [propext]
@@ -1669,6 +1693,8 @@
 'PerlLocal.StructuralArrayWeakExamples.all_four_queued_removals_are_admitted_ready_inputs' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.StructuralArrayWeakExamples.all_four_actual_entries_establish_the_full_running_invariant' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayWeakExamples.all_four_complete_removals_return_to_the_full_ready_invariant' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.StructuralArrayWeakExamples.scalar_and_referent_weak_observations_match_elaborated_probe160' depends on axioms: [propext]
 'PerlLocal.Switching.selection_keeps_all_views' does not depend on any axioms
