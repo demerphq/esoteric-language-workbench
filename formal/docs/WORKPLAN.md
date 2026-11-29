@@ -91,9 +91,10 @@ suffix law, not whole passive-body equivalence to atomic cleanup.
 1. Generalize nested child body/return preservation under projected ancestor
    roots. The actual hash-pop/scalar-store/child-call/parent-resume execution
    now matches 156, with generic framed entry, invocation release and child
-   completion when no private retirement is pending. The cleared body input
-   still uses a concrete certificate. Prove the whole composition for arbitrary
-   admitted states, including arguments/locals, domain and private retirement;
+   completion when no private retirement is pending. Argument clearing now has
+   generic totality, ownership/domain and phase preservation, including repeated
+   aliases. Prove complete relative return/resumption and generic final parent
+   release, then extend locals, general body instructions and private retirement;
    then add scalar argument-reference construction and generation-sensitive
    weak identity. Parent readonly argument creation is not in this witness.
 2. Compare a passive complete callback with atomic cleanup modulo fresh dead

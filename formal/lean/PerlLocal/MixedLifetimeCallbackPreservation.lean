@@ -304,9 +304,9 @@ theorem removing_an_argument_publishes_one_holder_debt (runtime : Runtime size)
     CounterRelease.occurrences_append, OwnershipCounters.occurrences]
   omega
 
-theorem clearing_argument_holders_preserves_exact_ownership (cfg : Config)
-    (fuel : Nat) (runtime after : Runtime size) (valid : Ownership cfg runtime)
-    (active : runtime.active.isSome = true) (completed : clearArguments cfg fuel runtime = some after) : Ownership cfg after := by
+theorem framed_clearing_argument_holders_preserves_exact_ownership (cfg : Config) (ancestors : List Nat)
+    (fuel : Nat) (runtime after : Runtime size) (valid : FramedOwnership cfg ancestors runtime)
+    (active : runtime.active.isSome = true) (completed : clearArguments cfg fuel runtime = some after) : FramedOwnership cfg ancestors after := by
   induction fuel generalizing runtime with
   | zero =>
       simp only [clearArguments] at completed
@@ -322,15 +322,26 @@ theorem clearing_argument_holders_preserves_exact_ownership (cfg : Config)
           let staged : Runtime size := { runtime with arguments := rest }
           have alive : runtime.memory.registry cfg.target = true := valid.live.trans (decide_eq_true (Or.inr active))
           have pending : ∀ query, OwnershipCounters.get cfg.keys staged.memory.holders query =
-              OwnershipCounters.occurrences query (MixedLifetimeFinalization.roots staged) + if query = cell then 1 else 0 := by
+              OwnershipCounters.occurrences query (ancestors ++ MixedLifetimeFinalization.roots staged) + if query = cell then 1 else 0 := by
             intro query
-            exact (valid.counted query).trans (removing_an_argument_publishes_one_holder_debt runtime cell rest arguments query).symm
-          have nextValid := active_cell_release_restores_exact_ownership cfg staged next cell valid.occupied pending valid.objects
+            have counted := valid.counted query
+            have delta := removing_an_argument_publishes_one_holder_debt runtime cell rest arguments query
+            rw [CounterRelease.occurrences_append] at counted ⊢
+            change OwnershipCounters.get cfg.keys runtime.memory.holders query = _
+            change OwnershipCounters.occurrences query (MixedLifetimeFinalization.roots staged) +
+              (if query = cell then 1 else 0) = OwnershipCounters.occurrences query (MixedLifetimeFinalization.roots runtime) at delta
+            omega
+          have nextValid := framed_active_cell_release_restores_exact_ownership cfg ancestors staged next cell valid.occupied pending valid.objects
             active alive (valid.canonical.trans alive) released
           rcases active_cell_release_changes_only_memory cfg staged next cell active released with ⟨memory, same⟩
           have nextActive : next.active.isSome = true := by rw [same]; exact active
           exact ih next nextValid nextActive completed
 
+
+theorem clearing_argument_holders_preserves_exact_ownership (cfg : Config)
+    (fuel : Nat) (runtime after : Runtime size) (valid : Ownership cfg runtime)
+    (active : runtime.active.isSome = true) (completed : clearArguments cfg fuel runtime = some after) : Ownership cfg after :=
+  framed_clearing_argument_holders_preserves_exact_ownership cfg [] fuel runtime after valid active completed
 
 theorem dropping_a_rescued_value_preserves_active_ownership (cfg : Config)
     (runtime after : Runtime size) (valid : Ownership cfg runtime)

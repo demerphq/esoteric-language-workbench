@@ -464,3 +464,10 @@ zero-owner canonical retirement and rescue. Ancestor multiplicity+occupancy+
 Subheap preserves exact parent payload. Actual156 drop/completion instantiate;
 its cleared body input still has closed certificate. General framed arguments/
 locals/domain/private retirement/full schedules and final scalar release remain.
+FramedFinalizationBody now proves actual argument clear total + framed ownership,
+domain/context/readonly + Aligned(ticket.cont=waiting)/NativeAlignment. Repeated
+argument IDs count multiplicity. Old [] helpers are corollaries.156 cleared-state
+ownership/domain now derive from actual start/observe/clear; ready Domain from
+actual invocation removal, no former closed intermediate certs. Initial Domain
+still fixture fact. Next relative return-ready/actual finish/resume and generic
+singleton cleared-parent lease release →native Valid; permit surviving aliases.

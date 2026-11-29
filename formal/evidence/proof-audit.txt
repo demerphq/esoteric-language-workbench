@@ -532,6 +532,12 @@
 'PerlLocal.Examples.cancellation_unwinds_only_delivered_task' depends on axioms: [propext]
 'PerlLocal.Examples.naive_global_slot_selects_wrong_value_for_first_task' does not depend on any axioms
 'PerlLocal.Examples.binding_isolation_does_not_imply_shared_reference_value_isolation' does not depend on any axioms
+'PerlLocal.FramedFinalizationBody.actual_framed_argument_clear_preserves_ownership_domain_and_context' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.FramedFinalizationBody.actual_framed_argument_clear_preserves_the_running_phase' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.FramedFinalizationBody.framed_argument_clear_is_total_and_preserves_the_running_phase' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.FramedFinalizationReturn.framed_invocation_removal_is_total_and_preserves_ancestor_ownership' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.FramedFinalizationReturn.zero_owner_child_completion_is_total_and_keeps_ancestor_ownership' depends on axioms: [propext,
@@ -754,12 +760,18 @@
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackContext.guarded_assignment_preserves_every_readonly_payload' depends on axioms: [propext]
 'PerlLocal.MixedLifetimeCallbackContext.unchanged_context_preserves_native_view_alignment' does not depend on any axioms
+'PerlLocal.MixedLifetimeCallbackContext.framed_retained_invocation_root_preserves_its_actual_readonly_value' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MixedLifetimeCallbackContext.retained_invocation_root_preserves_its_actual_readonly_value' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackContext.framed_retained_body_context_preserves_ticket_alignment' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackContext.retained_body_context_preserves_ticket_alignment' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackContext.native_detachment_keeps_arena_length' depends on axioms: [propext, Quot.sound]
 'PerlLocal.MixedLifetimeCallbackContext.native_detachment_keeps_runtime_restoration_context' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackContext.framed_active_cell_release_preserves_the_callback_context' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackContext.active_cell_release_preserves_the_callback_context' depends on axioms: [propext,
  Quot.sound]
@@ -786,6 +798,8 @@
 'PerlLocal.MixedLifetimeCallbackContext.actual_argument_capture_preserves_context_and_domain' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackContext.removing_argument_head_preserves_the_supported_domain' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackContext.framed_actual_argument_clearing_preserves_context_and_domain' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackContext.actual_argument_clearing_preserves_context_and_domain' depends on axioms: [propext,
  Quot.sound]
@@ -849,9 +863,13 @@
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackCursorExamples.actual_rescue_prefixes_instantiate_full_body_preservation' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MixedLifetimeCallbackDomain.framed_retained_extended_root_has_an_actual_payload' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MixedLifetimeCallbackDomain.retained_extended_root_has_an_actual_payload' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackDomain.a_plain_child_is_inside_the_existing_arena' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackDomain.framed_erasure_preserves_the_supported_callback_domain' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackDomain.erasure_preserves_the_supported_callback_domain' depends on axioms: [propext,
  Quot.sound]
@@ -891,6 +909,8 @@
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackPreservation.removing_an_argument_publishes_one_holder_debt' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MixedLifetimeCallbackPreservation.framed_clearing_argument_holders_preserves_exact_ownership' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MixedLifetimeCallbackPreservation.clearing_argument_holders_preserves_exact_ownership' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackPreservation.dropping_a_rescued_value_preserves_active_ownership' depends on axioms: [propext,
@@ -921,6 +941,8 @@
 'PerlLocal.MixedLifetimeCallbackRetirement.a_cell_survives_exactly_when_retirement_leaves_a_holder' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackReturn.active_admitted_cell_release_is_total' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeCallbackReturn.framed_clearing_all_admitted_arguments_is_total' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MixedLifetimeCallbackReturn.clearing_all_admitted_arguments_is_total' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackReturn.active_argument_clear_changes_only_arguments_and_memory' depends on axioms: [propext,
@@ -1365,6 +1387,8 @@
  Quot.sound]
 'PerlLocal.ScalarFinalizationEntryExamples.actual_nested_program_executes_from_parent_store_through_both_returns' depends on axioms: [propext]
 'PerlLocal.ScalarFinalizationEntryExamples.nested_scalar_and_array_lifetimes_match_the_elaborated_probe156' depends on axioms: [propext]
+'PerlLocal.ScalarFinalizationEntryExamples.actual_child_argument_clear_uses_generic_framed_body_preservation' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.ScalarFinalizationEntryExamples.actual_child_invocation_removal_instantiates_generic_framed_release' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.ScalarFinalizationEntryExamples.actual_child_completion_instantiates_generic_framed_retirement' depends on axioms: [propext,

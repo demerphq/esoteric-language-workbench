@@ -472,3 +472,10 @@ completion preserve the ancestor-relative boundary, including rescue; the first
 completion theorem excludes private-view retirement. An ancestor lease keeps
 its scalar occupied through child cleanup, and the subheap law preserves that
 scalar's exact post-store value. Native reentry belongs after parent retirement.
+
+Argument-array clearing now preserves the ancestor-relative running contract,
+including repeated scalar aliases and the active ticket's deferred retirement
+identity. It does not treat @_ as a set or release a payload once per alias.
+The model derives the child's pre-return state through actual operations; a
+separate relative ready state is needed after invocation removal, when running
+argument alignment no longer applies.

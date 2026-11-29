@@ -1,6 +1,7 @@
 import PerlLocal.ScalarFinalizationEntry
 import PerlLocal.ScalarFinalizationDispatch
 import PerlLocal.FramedFinalizationReturn
+import PerlLocal.FramedFinalizationBody
 import PerlLocal.MixedLifetimeWrites
 import PerlLocal.MixedLifetimeExamples
 
@@ -196,23 +197,29 @@ def childReadyRuntime : MixedLifetimeFinalization.Runtime 1 :=
   (MixedLifetimeFinalization.dropCell config 6 { childClearedRuntime with invocation := none }).getD runtime
 def childTicket : MixedLifetimeFinalization.Ticket 1 := { identity := 0,task := 0,argument := 6,continuation := none }
 
+theorem actual_child_argument_clear_uses_generic_framed_body_preservation :
+    MixedLifetimeFinalizationLaws.FramedOwnership config
+      (ScalarFinalizationFrames.ancestorRoots childStart.parents) childClearedRuntime ∧
+    MixedLifetimeCallbackDomain.Domain config childClearedRuntime := by
+  have enteredOwned := actual_child_entry_counts_both_parent_lease_and_new_argument_holders
+  have startOwned : MixedLifetimeFinalizationLaws.FramedOwnership config
+      (ScalarFinalizationFrames.ancestorRoots childStart.parents) childStart.child.runtime :=
+    ⟨enteredOwned.counted,enteredOwned.occupied,enteredOwned.objects,enteredOwned.live,enteredOwned.canonical⟩
+  let observed := (MixedLifetimeFinalization.observeArgument childStart.child.runtime).getD childStart.child.runtime
+  have observedOwned := ScalarFinalizationFrames.actual_argument_observation_preserves_ancestor_relative_ownership config childStart.parents
+    childStart.child.runtime observed startOwned (by rfl)
+  have startDomain : MixedLifetimeCallbackDomain.Domain config childStart.child.runtime := ⟨by decide,by decide,by decide,by decide⟩
+  have observedDomain := (MixedLifetimeCallbackContext.actual_argument_observation_preserves_context_and_domain config
+    childStart.child.runtime observed startDomain (by rfl)).2.2
+  have post := FramedFinalizationBody.actual_framed_argument_clear_preserves_ownership_domain_and_context config childStart.parents
+    observed childClearedRuntime observedOwned observedDomain (by rfl) (by rfl)
+  exact ⟨post.1,post.2.1⟩
+
 theorem actual_child_invocation_removal_instantiates_generic_framed_release :
     MixedLifetimeFinalizationLaws.FramedOwnership config
       (ScalarFinalizationFrames.ancestorRoots childStart.parents) childReadyRuntime := by
-  have certificate : childClearedRuntime.memory.holders = OwnershipCounters.fromKeys config.keys
-      (ScalarFinalizationFrames.ancestorRoots childStart.parents ++ MixedLifetimeFinalization.roots childClearedRuntime) := by rfl
-  have counts : ∀ cell, OwnershipCounters.get config.keys childClearedRuntime.memory.holders cell =
-      OwnershipCounters.occurrences cell
-        (ScalarFinalizationFrames.ancestorRoots childStart.parents ++ MixedLifetimeFinalization.roots childClearedRuntime) := by
-    intro cell
-    rw [certificate,OwnershipCounters.initialized_table_is_exact]
-  have owned : MixedLifetimeFinalizationLaws.FramedOwnership config
-      (ScalarFinalizationFrames.ancestorRoots childStart.parents) childClearedRuntime := by
-    refine ⟨counts,?_,rfl,rfl,rfl⟩
-    intro cell
-    rw [counts]
-    rcases cell with _ | (_ | (_ | (_ | (_ | (_ | (_ | cell)))))) <;> rfl
-  have domain : MixedLifetimeCallbackDomain.Domain config childClearedRuntime := ⟨by decide,by decide,by decide,by decide⟩
+  have owned := actual_child_argument_clear_uses_generic_framed_body_preservation.1
+  have domain := actual_child_argument_clear_uses_generic_framed_body_preservation.2
   rcases FramedFinalizationReturn.framed_invocation_removal_is_total_and_preserves_ancestor_ownership config childStart.parents
     childClearedRuntime 6 owned domain (by rfl) (by rfl) with ⟨result,executed,post⟩
   have same : result = childReadyRuntime := Option.some.inj (executed.symm.trans (by rfl))
@@ -223,7 +230,12 @@ theorem actual_child_completion_instantiates_generic_framed_retirement :
     MixedLifetimeFinalizationLaws.FramedOwnership config
       (ScalarFinalizationFrames.ancestorRoots childEnd.parents) childEnd.child.runtime ∧
     CellOwners.lookup childEnd.child.runtime.memory.cells parent.target = some .undef := by
-  have domain : MixedLifetimeCallbackDomain.Domain config childReadyRuntime := ⟨by decide,by decide,by decide,by decide⟩
+  have stagedDomain := MixedLifetimeCallbackReturn.invocation_removal_keeps_the_supported_domain config childClearedRuntime 6
+    actual_child_argument_clear_uses_generic_framed_body_preservation.2 (by rfl)
+  have context := MixedLifetimeCallbackContext.framed_active_cell_release_preserves_the_callback_context config
+    (ScalarFinalizationFrames.ancestorRoots childStart.parents) { childClearedRuntime with invocation := none }
+    childReadyRuntime 6 (by rfl) (by rfl)
+  have domain := context.2.2.2 stagedDomain actual_child_invocation_removal_instantiates_generic_framed_release
   rcases FramedFinalizationReturn.zero_owner_child_completion_is_total_and_keeps_ancestor_ownership config childStart.parents
     childReadyRuntime childTicket actual_child_invocation_removal_instantiates_generic_framed_release domain
     (by rfl) (by rfl) (by rfl) (by rfl) (by rfl) (by rfl) with ⟨result,executed,post⟩

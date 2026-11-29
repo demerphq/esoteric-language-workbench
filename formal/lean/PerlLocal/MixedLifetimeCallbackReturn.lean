@@ -68,8 +68,8 @@ theorem active_admitted_cell_release_is_total (cfg : Config) (runtime : Runtime 
               cases last <;> simp only [Bool.false_eq_true, ↓reduceIte, active]
 
 
-theorem clearing_all_admitted_arguments_is_total (cfg : Config) (fuel : Nat)
-    (before : Runtime size) (ownership : Ownership cfg before) (domain : Domain cfg before)
+theorem framed_clearing_all_admitted_arguments_is_total (cfg : Config) (ancestors : List Nat) (fuel : Nat)
+    (before : Runtime size) (ownership : FramedOwnership cfg ancestors before) (domain : Domain cfg before)
     (active : before.active.isSome = true) (length : before.arguments.length = fuel) :
     ∃ after, clearArguments cfg fuel before = some after := by
   induction fuel generalizing before with
@@ -85,21 +85,26 @@ theorem clearing_all_admitted_arguments_is_total (cfg : Config) (fuel : Nat)
           let staged : Runtime size := { before with arguments := rest }
           have root : cell ∈ MixedLifetimeFinalization.roots before := List.mem_append.mpr (Or.inr
             (List.mem_append.mpr (Or.inl (List.mem_append.mpr (Or.inr (by rw [arguments]; exact List.mem_cons_self))))))
-          rcases retained_extended_root_has_an_actual_payload cfg before ownership cell root with ⟨value, loaded⟩
+          rcases framed_retained_extended_root_has_an_actual_payload cfg ancestors before ownership cell root with ⟨value, loaded⟩
           have positive : 0 < OwnershipCounters.get cfg.keys before.memory.holders cell :=
             of_decide_eq_true ((ownership.occupied cell).symm.trans (by rw [loaded]; rfl))
           rcases active_admitted_cell_release_is_total cfg staged cell ownership.occupied positive ownership.objects domain.admitted active with
             ⟨next, released⟩
           have pending : ∀ query, OwnershipCounters.get cfg.keys staged.memory.holders query =
-              OwnershipCounters.occurrences query (MixedLifetimeFinalization.roots staged) + if query = cell then 1 else 0 := by
+              OwnershipCounters.occurrences query (ancestors ++ MixedLifetimeFinalization.roots staged) + if query = cell then 1 else 0 := by
             intro query
-            exact (ownership.counted query).trans
-              (MixedLifetimeCallbackPreservation.removing_an_argument_publishes_one_holder_debt before cell rest arguments query).symm
+            have counted := ownership.counted query
+            have delta := MixedLifetimeCallbackPreservation.removing_an_argument_publishes_one_holder_debt before cell rest arguments query
+            rw [CounterRelease.occurrences_append] at counted ⊢
+            change OwnershipCounters.get cfg.keys before.memory.holders query = _
+            change OwnershipCounters.occurrences query (MixedLifetimeFinalization.roots staged) +
+              (if query = cell then 1 else 0) = OwnershipCounters.occurrences query (MixedLifetimeFinalization.roots before) at delta
+            omega
           have alive : before.memory.registry cfg.target = true := ownership.live.trans (decide_eq_true (Or.inr active))
-          have nextOwnership := MixedLifetimeCallbackPreservation.active_cell_release_restores_exact_ownership cfg staged next cell ownership.occupied
+          have nextOwnership := MixedLifetimeCallbackPreservation.framed_active_cell_release_restores_exact_ownership cfg ancestors staged next cell ownership.occupied
             pending ownership.objects active alive (ownership.canonical.trans alive) released
           have stagedFacts := removing_argument_head_preserves_the_supported_domain cfg before cell rest domain arguments
-          have native := active_cell_release_preserves_the_callback_context cfg staged next cell active released
+          have native := framed_active_cell_release_preserves_the_callback_context cfg ancestors staged next cell active released
           have nextDomain := native.2.2.2 stagedFacts.2.2 nextOwnership
           have nextActive : next.active.isSome = true := by rw [native.1.active]; exact active
           rcases MixedLifetimeCallbackPreservation.active_cell_release_changes_only_memory cfg staged next cell active released with ⟨memory, same⟩
@@ -114,6 +119,12 @@ theorem clearing_all_admitted_arguments_is_total (cfg : Config) (fuel : Nat)
           rw [released]
           exact completed
 
+
+theorem clearing_all_admitted_arguments_is_total (cfg : Config) (fuel : Nat)
+    (before : Runtime size) (ownership : Ownership cfg before) (domain : Domain cfg before)
+    (active : before.active.isSome = true) (length : before.arguments.length = fuel) :
+    ∃ after, clearArguments cfg fuel before = some after :=
+  framed_clearing_all_admitted_arguments_is_total cfg [] fuel before ownership domain active length
 
 theorem active_argument_clear_changes_only_arguments_and_memory (cfg : Config) (fuel : Nat)
     (before after : Runtime size) (active : before.active.isSome = true)

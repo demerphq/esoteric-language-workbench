@@ -444,3 +444,23 @@ currently checks the ticket has no continuation; it is not a replacement for
 that phase invariant. Next derive the cleared argument state generically (with
 repeated holder IDs), transport domain/context, then join start/body/return to
 the saved parent instruction.
+
+## Generic argument clearing retains the running phase
+
+FramedFinalizationBody now proves the actual argument-clear loop total under
+suspended-parent ownership and the admitted domain. Every argument occurrence
+contributes one holder, including repeated IDs. The generalized core proofs
+preserve FramedOwnership, Domain, Context and read-only support. They retain
+Aligned, including ticket.continuation = runtime.waiting, and NativeAlignment;
+completed clearing leaves arguments empty. The existing no-parent interfaces
+are corollaries of these generalized proofs.
+
+Probe156's cleared ownership/domain now derive from actual start, weak argument
+observation and generic clearing. Invocation-removal domain derives from the
+actual staged root change and framed cell-release transport. The former closed
+pre-invocation ownership/domain certificates have been removed from this proof
+path. The initial supported Domain is still a fixture fact. Astra accepted the
+checkpoint. Next join balanced no-private return to the saved parent instruction
+using a relative ready record after invocation removal, then prove final cleared
+parent-lease release recovers native validity whether or not other aliases keep
+that undef scalar alive. General framed locals/private retirement remain open.

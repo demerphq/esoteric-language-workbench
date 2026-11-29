@@ -11,9 +11,9 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 1526 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 1538 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 331 build jobs,
+are used. `make formal-test formal-oracle formal-review` passes: 334 build jobs,
 60 live mainline Perl 5.44.0 probes and forty-four executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 

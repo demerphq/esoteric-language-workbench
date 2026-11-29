@@ -18,18 +18,23 @@ structure Domain (cfg : Config) (runtime : Runtime size) : Prop where
     (childCells runtime.memory).all (fun child => decide (parent ≠ child))) = true
   readonlyBounded : runtime.readonly.all (fun cell => decide (cell < runtime.memory.cells.length)) = true
 
-theorem retained_extended_root_has_an_actual_payload (cfg : Config) (runtime : Runtime size)
-    (valid : Ownership cfg runtime) (cell : Nat) (member : cell ∈ MixedLifetimeFinalization.roots runtime) :
+theorem framed_retained_extended_root_has_an_actual_payload (cfg : Config) (ancestors : List Nat) (runtime : Runtime size)
+    (valid : FramedOwnership cfg ancestors runtime) (cell : Nat) (member : cell ∈ MixedLifetimeFinalization.roots runtime) :
     ∃ value, CellOwners.lookup runtime.memory.cells cell = some value := by
   have nonzero : OwnershipCounters.occurrences cell (MixedLifetimeFinalization.roots runtime) ≠ 0 := by
     intro zero
     exact (OwnershipCounters.occurrences_zero_iff_absent cell (MixedLifetimeFinalization.roots runtime)).mp zero member
   have positive : 0 < OwnershipCounters.get cfg.keys runtime.memory.holders cell := by
-    rw [valid.counted,List.nil_append]; omega
+    rw [valid.counted,CounterRelease.occurrences_append]; omega
   have occupied := (valid.occupied cell).trans (decide_eq_true positive)
   cases loaded : CellOwners.lookup runtime.memory.cells cell with
   | none => rw [loaded] at occupied; cases occupied
   | some value => exact ⟨value, rfl⟩
+
+theorem retained_extended_root_has_an_actual_payload (cfg : Config) (runtime : Runtime size)
+    (valid : Ownership cfg runtime) (cell : Nat) (member : cell ∈ MixedLifetimeFinalization.roots runtime) :
+    ∃ value, CellOwners.lookup runtime.memory.cells cell = some value :=
+  framed_retained_extended_root_has_an_actual_payload cfg [] runtime valid cell member
 
 theorem a_plain_child_is_inside_the_existing_arena (cfg : Config) (runtime : Runtime size)
     (valid : Domain cfg runtime) (cell : Nat) (member : cell ∈ childCells runtime.memory) :
@@ -39,8 +44,8 @@ theorem a_plain_child_is_inside_the_existing_arena (cfg : Config) (runtime : Run
   | none => rw [loaded] at plain; cases plain
   | some value => exact CellOwners.occupied_location_is_within_table _ cell value loaded
 
-theorem erasure_preserves_the_supported_callback_domain (cfg : Config)
-    (before after : Runtime size) (valid : Domain cfg before) (ownership : Ownership cfg after)
+theorem framed_erasure_preserves_the_supported_callback_domain (cfg : Config) (ancestors : List Nat)
+    (before after : Runtime size) (valid : Domain cfg before) (ownership : FramedOwnership cfg ancestors after)
     (subheap : CellArenaLaws.Subheap before.memory.cells after.memory.cells)
     (parents : ∀ cell, cell ∈ parentRoles after → cell ∈ parentRoles before)
     (children : ∀ cell, cell ∈ childCells after.memory → cell ∈ childCells before.memory)
@@ -51,7 +56,7 @@ theorem erasure_preserves_the_supported_callback_domain (cfg : Config)
     intro cell member
     have root : cell ∈ MixedLifetimeFinalization.roots after := List.mem_append.mpr (Or.inl
       (MixedLifetimeScopes.child_role_is_a_retained_cell_root after.memory cell member))
-    rcases retained_extended_root_has_an_actual_payload cfg after ownership cell root with ⟨value, loaded⟩
+    rcases framed_retained_extended_root_has_an_actual_payload cfg ancestors after ownership cell root with ⟨value, loaded⟩
     have old := subheap cell value loaded
     have plain := List.all_eq_true.mp valid.children cell (children cell member)
     rw [old] at plain
@@ -67,6 +72,15 @@ theorem erasure_preserves_the_supported_callback_domain (cfg : Config)
     have old : cell < before.memory.cells.length := of_decide_eq_true
       (List.all_eq_true.mp valid.readonlyBounded cell (readonly cell member))
     exact decide_eq_true (Nat.lt_of_lt_of_le old length)
+
+theorem erasure_preserves_the_supported_callback_domain (cfg : Config)
+    (before after : Runtime size) (valid : Domain cfg before) (ownership : Ownership cfg after)
+    (subheap : CellArenaLaws.Subheap before.memory.cells after.memory.cells)
+    (parents : ∀ cell, cell ∈ parentRoles after → cell ∈ parentRoles before)
+    (children : ∀ cell, cell ∈ childCells after.memory → cell ∈ childCells before.memory)
+    (readonly : ∀ cell, cell ∈ after.readonly → cell ∈ before.readonly)
+    (length : before.memory.cells.length ≤ after.memory.cells.length) : Domain cfg after :=
+  framed_erasure_preserves_the_supported_callback_domain cfg [] before after valid ownership subheap parents children readonly length
 
 theorem fresh_scalar_publication_preserves_the_supported_domain (cfg : Config)
     (before after : Runtime size) (value : WeakSlots.Value) (valid : Domain cfg before)

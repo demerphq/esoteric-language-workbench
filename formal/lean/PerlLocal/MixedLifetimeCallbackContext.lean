@@ -111,21 +111,28 @@ theorem unchanged_context_preserves_native_view_alignment (cfg : Config)
     rw [context.waiting, view, depth]
     exact valid.views who
 
-theorem retained_invocation_root_preserves_its_actual_readonly_value (cfg : Config)
-    (before after : Runtime size) (cell : Nat) (ownership : Ownership cfg after)
+theorem framed_retained_invocation_root_preserves_its_actual_readonly_value (cfg : Config) (ancestors : List Nat)
+    (before after : Runtime size) (cell : Nat) (ownership : FramedOwnership cfg ancestors after)
     (invocation : after.invocation = some cell) (sealedCell : writable before cell = false)
     (loaded : CellOwners.lookup before.memory.cells cell = some (.strong cfg.target))
     (support : ReadonlySupport before after) : CellOwners.lookup after.memory.cells cell = some (.strong cfg.target) := by
   have root : cell ∈ MixedLifetimeFinalization.roots after :=
     List.mem_append.mpr (Or.inr (List.mem_append.mpr (Or.inl (List.mem_append.mpr
       (Or.inl (by rw [invocation]; exact List.mem_cons_self))))))
-  rcases retained_extended_root_has_an_actual_payload cfg after ownership cell root with ⟨value, actual⟩
+  rcases framed_retained_extended_root_has_an_actual_payload cfg ancestors after ownership cell root with ⟨value, actual⟩
   rcases support cell sealedCell with unchanged | retired
   · exact unchanged.trans loaded
   · rw [retired] at actual; cases actual
 
-theorem retained_body_context_preserves_ticket_alignment (cfg : Config)
-    (before after : Runtime size) (context : Context before after) (ownership : Ownership cfg after)
+theorem retained_invocation_root_preserves_its_actual_readonly_value (cfg : Config)
+    (before after : Runtime size) (cell : Nat) (ownership : Ownership cfg after)
+    (invocation : after.invocation = some cell) (sealedCell : writable before cell = false)
+    (loaded : CellOwners.lookup before.memory.cells cell = some (.strong cfg.target))
+    (support : ReadonlySupport before after) : CellOwners.lookup after.memory.cells cell = some (.strong cfg.target) :=
+  framed_retained_invocation_root_preserves_its_actual_readonly_value cfg [] before after cell ownership invocation sealedCell loaded support
+
+theorem framed_retained_body_context_preserves_ticket_alignment (cfg : Config) (ancestors : List Nat)
+    (before after : Runtime size) (context : Context before after) (ownership : FramedOwnership cfg ancestors after)
     (support : ReadonlySupport before after) (active : before.active.isSome = true)
     (valid : Aligned cfg before) : Aligned cfg after := by
   cases ticketEq : before.active with
@@ -137,13 +144,19 @@ theorem retained_body_context_preserves_ticket_alignment (cfg : Config)
       simp only [Aligned, afterTicket]
       refine ⟨previous.1.trans context.selected.symm, context.invocation.trans previous.2.1, ?_, ?_,
         previous.2.2.2.2.1.trans context.waiting.symm, ?_⟩
-      · exact retained_invocation_root_preserves_its_actual_readonly_value cfg before after ticket.argument ownership
+      · exact framed_retained_invocation_root_preserves_its_actual_readonly_value cfg ancestors before after ticket.argument ownership
           (context.invocation.trans previous.2.1) previous.2.2.2.1 previous.2.2.1 support
       · simpa only [writable, context.readonly] using previous.2.2.2.1
       · intro pending continuation
         have old := previous.2.2.2.2.2 pending continuation
         exact ⟨old.1, (context_keeps_each_task_view before after context ticket.task).trans old.2⟩
 
+
+theorem retained_body_context_preserves_ticket_alignment (cfg : Config)
+    (before after : Runtime size) (context : Context before after) (ownership : Ownership cfg after)
+    (support : ReadonlySupport before after) (active : before.active.isSome = true)
+    (valid : Aligned cfg before) : Aligned cfg after :=
+  framed_retained_body_context_preserves_ticket_alignment cfg [] before after context ownership support active valid
 
 theorem native_detachment_keeps_arena_length (cfg : Config)
     (state after : State size) (cell : Nat) (old : Option WeakSlots.Value)
@@ -166,11 +179,11 @@ theorem native_detachment_keeps_runtime_restoration_context (cfg : Config)
   intro who
   rw [control.1]
 
-theorem active_cell_release_preserves_the_callback_context (cfg : Config)
+theorem framed_active_cell_release_preserves_the_callback_context (cfg : Config) (ancestors : List Nat)
     (before after : Runtime size) (cell : Nat) (active : before.active.isSome = true)
     (completed : dropCell cfg cell before = some after) :
     Context before after ∧ ReadonlySupport before after ∧ after.memory.cells.length = before.memory.cells.length ∧
-      (Domain cfg before → Ownership cfg after → Domain cfg after) := by
+      (Domain cfg before → FramedOwnership cfg ancestors after → Domain cfg after) := by
   unfold dropCell at completed
   simp only [Bind.bind, Option.bind_eq_some_iff] at completed
   rcases completed with ⟨⟨memory, old⟩, detached, completed⟩
@@ -194,7 +207,7 @@ theorem active_cell_release_preserves_the_callback_context (cfg : Config)
       nativeContext.registry,nativeContext.canonical,nativeContext.tasks⟩
   refine ⟨context, erasure_preserves_every_readonly_payload before _ subheap, length, ?_⟩
   intro domain ownership
-  apply erasure_preserves_the_supported_callback_domain cfg before _ domain ownership subheap
+  apply framed_erasure_preserves_the_supported_callback_domain cfg ancestors before _ domain ownership subheap
   · intro location member
     simp only [parentRoles, parentCells, continuationRoots, staged] at member ⊢
     rw [nativeControl.1] at member
@@ -207,6 +220,13 @@ theorem active_cell_release_preserves_the_callback_context (cfg : Config)
     exact member
   · exact Nat.le_of_eq length.symm
 
+
+theorem active_cell_release_preserves_the_callback_context (cfg : Config)
+    (before after : Runtime size) (cell : Nat) (active : before.active.isSome = true)
+    (completed : dropCell cfg cell before = some after) :
+    Context before after ∧ ReadonlySupport before after ∧ after.memory.cells.length = before.memory.cells.length ∧
+      (Domain cfg before → Ownership cfg after → Domain cfg after) :=
+  framed_active_cell_release_preserves_the_callback_context cfg [] before after cell active completed
 
 theorem actual_referent_text_write_preserves_context_and_domain (cfg : Config)
     (before after : Runtime size) (index : Nat) (text : String) (domain : Domain cfg before)
@@ -414,8 +434,8 @@ theorem removing_argument_head_preserves_the_supported_domain (cfg : Config)
   simp only [parentRoles, continuationRoots, staged, arguments, CounterRelease.occurrences_append, OwnershipCounters.occurrences]
   omega
 
-theorem actual_argument_clearing_preserves_context_and_domain (cfg : Config)
-    (fuel : Nat) (before after : Runtime size) (ownership : Ownership cfg before)
+theorem framed_actual_argument_clearing_preserves_context_and_domain (cfg : Config) (ancestors : List Nat)
+    (fuel : Nat) (before after : Runtime size) (ownership : FramedOwnership cfg ancestors before)
     (domain : Domain cfg before) (active : before.active.isSome = true)
     (completed : clearArguments cfg fuel before = some after) :
     Context before after ∧ ReadonlySupport before after ∧ Domain cfg after := by
@@ -436,14 +456,19 @@ theorem actual_argument_clearing_preserves_context_and_domain (cfg : Config)
           let staged : Runtime size := { before with arguments := rest }
           have stagedFacts := removing_argument_head_preserves_the_supported_domain cfg before cell rest domain arguments
           have pending : ∀ query, OwnershipCounters.get cfg.keys staged.memory.holders query =
-              OwnershipCounters.occurrences query (MixedLifetimeFinalization.roots staged) + if query = cell then 1 else 0 := by
+              OwnershipCounters.occurrences query (ancestors ++ MixedLifetimeFinalization.roots staged) + if query = cell then 1 else 0 := by
             intro query
-            exact (ownership.counted query).trans
-              (MixedLifetimeCallbackPreservation.removing_an_argument_publishes_one_holder_debt before cell rest arguments query).symm
+            have counted := ownership.counted query
+            have delta := MixedLifetimeCallbackPreservation.removing_an_argument_publishes_one_holder_debt before cell rest arguments query
+            rw [CounterRelease.occurrences_append] at counted ⊢
+            change OwnershipCounters.get cfg.keys before.memory.holders query = _
+            change OwnershipCounters.occurrences query (MixedLifetimeFinalization.roots staged) +
+              (if query = cell then 1 else 0) = OwnershipCounters.occurrences query (MixedLifetimeFinalization.roots before) at delta
+            omega
           have alive : before.memory.registry cfg.target = true := ownership.live.trans (decide_eq_true (Or.inr active))
-          have nextOwnership := MixedLifetimeCallbackPreservation.active_cell_release_restores_exact_ownership cfg staged next cell
+          have nextOwnership := MixedLifetimeCallbackPreservation.framed_active_cell_release_restores_exact_ownership cfg ancestors staged next cell
             ownership.occupied pending ownership.objects active alive (ownership.canonical.trans alive) released
-          have native := active_cell_release_preserves_the_callback_context cfg staged next cell active released
+          have native := framed_active_cell_release_preserves_the_callback_context cfg ancestors staged next cell active released
           have prefixContext := context_transitive before staged next stagedFacts.1 native.1
           have prefixSupport := readonly_support_transitive before staged next rfl stagedFacts.2.1 native.2.1
           have nextDomain := native.2.2.2 stagedFacts.2.2 nextOwnership
@@ -452,6 +477,13 @@ theorem actual_argument_clearing_preserves_context_and_domain (cfg : Config)
           exact ⟨context_transitive before next after prefixContext suffix.1,
             readonly_support_transitive before next after prefixContext.readonly prefixSupport suffix.2.1, suffix.2.2⟩
 
+
+theorem actual_argument_clearing_preserves_context_and_domain (cfg : Config)
+    (fuel : Nat) (before after : Runtime size) (ownership : Ownership cfg before)
+    (domain : Domain cfg before) (active : before.active.isSome = true)
+    (completed : clearArguments cfg fuel before = some after) :
+    Context before after ∧ ReadonlySupport before after ∧ Domain cfg after :=
+  framed_actual_argument_clearing_preserves_context_and_domain cfg [] fuel before after ownership domain active completed
 
 theorem removing_capture_cannot_add_native_parent_roles (state : State size)
     (cell : Nat) (rest : List Nat) (captured : (state.tasks state.selected).captured = cell :: rest)
