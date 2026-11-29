@@ -117,3 +117,6 @@ import PerlLocal.FramedFinalizationBody
 import PerlLocal.FramedFinalizationHandoff
 import PerlLocal.ScalarFinalizationExit
 import PerlLocal.ScalarFinalizationLocalExamples
+import PerlLocal.StructuralArrayLifetime
+import PerlLocal.StructuralArrayLifetimeLaws
+import PerlLocal.StructuralArrayLifetimeExamples

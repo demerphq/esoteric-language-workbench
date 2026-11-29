@@ -98,21 +98,25 @@ suffix law, not whole passive-body equivalence to atomic cleanup.
    release back to native Valid. Framed argument-local unwind now removes the
    balanced-locals requirement through actual finish/resumption, including
    clear-while-local and pause in157. General body/private retirement remain;
-   next prioritize a source structural join and measured persistent-view switching;
+   next prove preservation for the new structural adapter and measure persistent
+   view switching;
    then add scalar argument-reference construction and generation-sensitive
    weak identity. Parent readonly argument creation is not in this witness.
 2. Compare a passive complete callback with atomic cleanup modulo fresh dead
    invocation/local cells and read-only metadata. Compare old guest lookups/
    holders and current task state; distinguish terminal observations from
    future-allocation simulation. Preserve intentional effects for general bodies.
-3. Join authoritative structural mutation, object-valued children and parent
-   teardown without stale owning bases. Probes 151 and 153 remain oracle-only;
-   negative out-of-range retention needs an explicit fidelity decision.
+3. The retained single-task structural adapter now matches151/158 with actual
+   child dispatch, push/shift/pop, holes, scalar captures and duplicate positions.
+   Prove its opcode/dequeue/callback preservation beyond concrete certificates,
+   then widen object-valued children/parent teardown and peer policies.153's
+   negative retention and159's callback-visible outer lengths remain explicit
+   open fidelity boundaries.
 4. Complete source aliases/providers, exceptions/cancellation and shared-heap
    callback continuation composition. Then discharge native storage, costs
    and parallel ownership/weak-upgrade/message-transfer protocols above.
 
-Probes 152 and 156-157 have elaborated model comparisons; 154-155 remain independent
+Probes 151-152,156-158 have elaborated model comparisons;153-155 and159 remain independent
 oracle-only argument-unwind and graph controls. No claim of full
 Perl fidelity, general graph reclamation, native thread safety or cheap spawn
 follows from the current bounded executor.

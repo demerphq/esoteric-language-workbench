@@ -495,3 +495,15 @@ pause/resume derives both returns/nativeValid via generic laws, elaborated compa
 Next structural151 current-sequence/displaced-cell ownership + actual child
 callback, then measured persistent view switching. Ancestor private retirement,
 general scalar references/parent args/generations and native parallel remain.
+StructuralArrayLifetime now joins one retained A authoritative optional-cell
+sequence/tagged frames/owning cleanup queue with actual B dispatcher+existing VM
+cursor over one heap. B canonical holds B label only, no A shadow.151+158 now
+elaborated comparisons incl real D, push, shifted temp, holes, capture/refalias
+multiplicity.23 boundaries all-Nat Owned+Domain/layout checked, not universal
+structural opcode preservation. Generic alias/shift-queue/root-resolution/cleanup
+shape laws checked; raw-root finalizer kernels factored once, Parent wrappers.
+Clear queue reverse positions vs forward prefix splice corrected after review.
+159 oracle-only: clearD c,b,a sees A length3 each; spliceD a,b,c sees3,3,0; end0.
+Published-A law is executor/B-label-only, not arbitrary A-inspecting callbacks.
+Next reachable invariant +publication/dequeue/B-call/return preservation, then
+measured view selector; A lifecycle, peers, negative153/mutation159 fidelity open.

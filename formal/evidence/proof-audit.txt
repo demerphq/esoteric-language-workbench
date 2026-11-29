@@ -542,14 +542,24 @@
  Quot.sound]
 'PerlLocal.FramedFinalizationHandoff.actual_completion_without_private_retirement_preserves_guest_storage' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.FramedFinalizationHandoff.raw_actual_relative_ready_completion_preserves_domain_and_native_alignment' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.FramedFinalizationHandoff.actual_relative_ready_completion_preserves_domain_and_native_alignment' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.FramedFinalizationHandoff.raw_balanced_child_return_without_private_retirement_is_total' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.FramedFinalizationHandoff.balanced_child_return_without_private_retirement_is_total' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.FramedFinalizationHandoff.balanced_unwinding_return_is_the_balanced_native_return' depends on axioms: [propext]
+'PerlLocal.FramedFinalizationHandoff.raw_actual_balanced_child_return_preserves_domain_and_native_alignment' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.FramedFinalizationHandoff.actual_balanced_child_return_preserves_domain_and_native_alignment' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.FramedFinalizationHandoff.raw_actual_unwinding_child_return_preserves_domain_and_native_alignment' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.FramedFinalizationHandoff.actual_unwinding_child_return_preserves_domain_and_native_alignment' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.FramedFinalizationHandoff.raw_child_return_with_argument_unwind_preserves_framed_ownership' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.FramedFinalizationHandoff.child_return_with_argument_unwind_preserves_framed_ownership' depends on axioms: [propext,
  Quot.sound]
@@ -561,7 +571,11 @@
  Quot.sound]
 'PerlLocal.FramedFinalizationReturn.framed_invocation_removal_is_total_and_preserves_ancestor_ownership' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.FramedFinalizationReturn.raw_zero_owner_child_completion_is_total_and_keeps_ancestor_ownership' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.FramedFinalizationReturn.zero_owner_child_completion_is_total_and_keeps_ancestor_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.FramedFinalizationReturn.raw_child_completion_without_private_retirement_preserves_ancestors_with_or_without_rescue' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.FramedFinalizationReturn.child_completion_without_private_retirement_preserves_ancestors_with_or_without_rescue' depends on axioms: [propext,
  Quot.sound]
@@ -1495,6 +1509,33 @@
 'PerlLocal.SharedParentViewExamples.peer_first_release_schedule_succeeds_and_preserves_ownership' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.SharedParentViewExamples.releasing_foreign_or_missing_alias_register_is_rejected' depends on axioms: [propext]
+'PerlLocal.StructuralArrayLifetimeExamples.actual_shift_and_exit_restore_against_the_current_sequence' depends on axioms: [propext]
+'PerlLocal.StructuralArrayLifetimeExamples.actual_pop_dispatches_the_saved_child_and_preserves_the_moved_temporary' depends on axioms: [propext]
+'PerlLocal.StructuralArrayLifetimeExamples.an_outer_container_alias_adds_no_child_owner_or_positional_inventory' depends on axioms: [propext]
+'PerlLocal.StructuralArrayLifetimeExamples.push_survives_local_exit_and_positive_restoration_recreates_actual_holes' depends on axioms: [propext]
+'PerlLocal.StructuralArrayLifetimeExamples.whole_clear_releases_reverse_positions_but_prefix_splice_releases_forward' depends on axioms: [propext]
+'PerlLocal.StructuralArrayLifetimeExamples.actual_scalar_alias_and_duplicate_positions_retain_one_payload_owner' depends on axioms: [propext]
+'PerlLocal.StructuralArrayLifetimeExamples.every_actual_structural_boundary_has_exact_shared_heap_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLifetimeExamples.every_executed_structural_boundary_has_admitted_child_and_outer_roles' depends on axioms: [propext]
+'PerlLocal.StructuralArrayLifetimeExamples.structural_ownership_matches_the_elaborated_probe151' depends on axioms: [propext]
+'PerlLocal.StructuralArrayLifetimeExamples.scalar_alias_holdings_match_the_elaborated_probe158' depends on axioms: [propext]
+'PerlLocal.StructuralArrayLifetimeExamples.the_actual_final_callback_keeps_the_published_outer_array' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLifetimeLaws.actual_outer_holdings_resolve_in_the_same_shared_arena' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLifetimeLaws.outer_aliases_preserve_the_same_positional_inventory_and_child_heap' does not depend on any axioms
+'PerlLocal.StructuralArrayLifetimeLaws.outer_aliases_preserve_relative_ownership' depends on axioms: [propext]
+'PerlLocal.StructuralArrayLifetimeLaws.removing_a_head_moves_its_actual_holder_into_the_cleanup_queue' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLifetimeLaws.a_published_head_removal_still_has_exact_relative_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLifetimeLaws.starting_a_child_carries_the_published_outer_context' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLifetimeLaws.every_cleanup_step_keeps_the_published_shape_and_restoration_stack' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLifetimeLaws.every_completed_cleanup_prefix_keeps_the_published_outer_state' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.Switching.selection_keeps_all_views' does not depend on any axioms
 'PerlLocal.Switching.selection_keeps_pending_cleanups' does not depend on any axioms
 'PerlLocal.Switching.selection_runs_no_provider_callbacks' does not depend on any axioms

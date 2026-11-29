@@ -501,3 +501,14 @@ pausing with local frames still live. Finish restores those frames before child
 internal ownership retires, then returns to the parent and ordinary native
 accounting. Cleanup remains proportional to pending scopes within one tick;
 frame retention during task switching does not perform that cleanup.
+
+Structural mutation now has a connected single-task executor with actual child
+finalization: A's current positions, saved cells and outgoing release queue are
+authoritative holders over one arena. B owns its own fields, not a shadow of A.
+Shifted temporaries, pushed tails, restored holes and escaped/duplicate scalar
+aliases have checked executions and ownership at each selected boundary.
+Object aliases do not multiply positional inventories. Queued cleanup carries
+unconsumed scalar holders across a child callback. Universal structural-action
+preservation is still pending. Ordinary clear/splice callback-visible outer
+lengths in159 differ from the adapter's published-sequence policy, so arbitrary
+callback access to that outer shape remains an explicit fidelity boundary.

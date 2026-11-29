@@ -1,6 +1,7 @@
 import PerlLocal.Examples
 import PerlLocal.ScalarFinalizationEntryExamples
 import PerlLocal.ScalarFinalizationLocalExamples
+import PerlLocal.StructuralArrayLifetimeExamples
 import PerlLocal.HashLocal
 import PerlLocal.ArrayLocal
 import PerlLocal.TiedHash
@@ -164,9 +165,13 @@ def main : IO Unit := do
   IO.print MixedLifetimeExamples.observations149
   IO.print "150-weak-parent-frame-lifetime.pl\n"
   IO.print MixedLifetimeWeakExamples.observations150
+  IO.print "151-structural-local-owning-edges.pl\n"
+  IO.print StructuralArrayLifetimeExamples.observations151
   IO.print "152-automatic-finalizer-argument-owners.pl\n"
   IO.print MixedLifetimeFinalizationExamples.observations152
   IO.print "156-local-blessed-scalar-nested-finalization.pl\n"
   IO.print ScalarFinalizationEntryExamples.observations156
   IO.print "157-nested-child-argument-local-unwind.pl\n"
   IO.print ScalarFinalizationLocalExamples.observations157
+  IO.print "158-structural-scalar-alias-holders.pl\n"
+  IO.print StructuralArrayLifetimeExamples.observations158

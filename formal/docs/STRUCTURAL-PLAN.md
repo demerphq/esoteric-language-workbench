@@ -1,10 +1,12 @@
-# Planning: authoritative structural array storage
+# Authoritative structural array storage
 
-This chapter records acceptance evidence and proposed design constraints.
-It is not a proved extension of MixedLifetime. That executor admits only
+This chapter records acceptance evidence, a new bounded structural adapter and
+remaining design constraints. The original MixedLifetime executor admits only
 length-preserving local replacement and restores its selected private view
 before releasing a frame owner. Its canonical inventory and disposable private
 view cannot be generalized to arbitrary structural mutation without redesign.
+The new adapter below uses an actual authoritative sequence and shared arena;
+universal preservation for all its structural commands is not yet established.
 
 ## Observations that separate plausible designs
 
@@ -175,3 +177,62 @@ methods, general nested graphs or exception handling. Scalar parent identities
 and ARRAY tickets belong to distinct target kinds; coincident numeric fixture
 IDs are not one shared automatic episode. Generic framed child body/return
 preservation remains next; concrete end certificates do not prove that law.
+
+## Retained outer array with actual child finalization
+
+StructuralArrayLifetime now implements one retained outer ARRAY A over the
+existing shared arena and a tracked ARRAY child B. A has one authoritative
+optional-cell sequence, captured identity, tagged restoration frames and an
+explicit queue of outgoing scalar holders. B's canonical sequence holds only
+B's own plain fields, including the label its destructor observes. There is
+no owning shadow canonical sequence for A. Strong B payloads in A cells own B
+once per occupied scalar, irrespective of aliases to A or its scalar cells.
+
+Local entry moves the selected holder into the saved frame and publishes one
+fresh temporary. Shift/splice/pop publish their actual current sequence and
+queue the removed positions. Local exit resolves its captured signed selector
+against that current sequence and releases its actual displaced occupant.
+Positive restoration can append real holes before reinstalling the saved cell.
+Queued references are continuation holders: they remain counted while earlier
+releases invoke callbacks. A callback execution stores the outer context once
+and the existing child cursor/runtime once, with one shared heap. The common
+no-private finalizer contracts are factored over projected roots; scalar-parent
+interfaces remain corollaries.
+
+Probe151 now has an elaborated comparison through the real child dispatcher,
+including D(removed), D(saved), surviving tail push and positive-hole restoration.
+The decisive shift trace restores [temp,saved]; pop dispatches saved, returns
+with temp intact, and clears the child weak identity. Probe158 separately checks
+an escaped element reference and experimental reference aliasing of two array
+positions to the same scalar. The last actual scalar holder controls destruction;
+two aliased positions do not duplicate that scalar's one stored B owner.
+
+Twenty-three actual boundaries have all-Nat exact ownership certificates plus
+admitted child-domain, A/B separation, retained A, captured frame-target and
+outer-vs-B-child role checks. These include publication queues and callback
+entry. Generic laws establish alias invariance, transfer of the shifted head
+into the queue, retained-root resolution and preservation of the published
+shape/stack/object/alias count through actual cleanup steps and finite prefixes.
+These certificates are not universal structural-command/child-preservation
+laws. The remaining proof is an execution invariant preserved by publication,
+actual dequeue, callback start/body/return and resumed queue processing.
+
+## Clear ordering and callback-visible shape remain distinct
+
+Review found a source-visible release-order distinction and corrected the
+adapter: whole clear queues positions high-to-low, while void prefix splice
+queues them low-to-high. Holes contribute no scalar holder. The independent
+probe159 records a separate ordinary5.44 observation through a surviving alias
+of A. With three distinct children, clear prints D(c)/3 D(b)/3 D(a)/3, followed
+by length0. Prefix splice prints D(a)/3 D(b)/3 D(c)/0, followed by length0.
+The numbers are the outer length seen inside each destructor. These observations
+are retained without inferring interpreter implementation mechanisms.
+
+The adapter currently publishes A's changed sequence before processing its
+queue; its admitted destructor body observes B's own label. The generic frozen-
+published-shape law describes that executor. It does not prove ordinary Perl
+equivalence for arbitrary destructors inspecting A during clear or splice.
+Probe159 remains oracle-only and this mutation-staging contract remains open;
+no silent architectural departure or unsupported callback is counted as fidelity.
+The retained A contract also does not prove A finalization, general object
+graphs, peer conflict/rebase, native synchronization or persistent-node costs.

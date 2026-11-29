@@ -426,6 +426,20 @@
          "source" : "157-nested-child-argument-local-unwind.pl",
          "stderr_base64" : "",
          "stdout_base64" : "aW5zaWRlPTEgcGFyZW50PW9yaWdpbmFsIGNoaWxkPTEvMS8wIHJldHVybmVkPTEvMC8wIGFmdGVyPW9yaWdpbmFsLzAvMAo="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "fb47c7d1c0f76839a637cadaf945cc52077273dd7cb638002f1bee36074851b9",
+         "source" : "158-structural-scalar-alias-holders.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "Y2FwdHVyZWQ9bGl2ZS8wIEQoc2F2ZWQpIHJlbGVhc2VkPWdvbmUKZHVwbGljYXRlPWxpdmUvMSBEKHNhdmVkKSByZWxlYXNlZD1nb25lCg=="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "3f62c80cd523498d9d9399846a859fe91c5dc868f1813e12ae01b969a55824f8",
+         "source" : "159-clear-splice-release-order-and-visible-length.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "Y2xlYXIgRChjKS8zIEQoYikvMyBEKGEpLzMgYWZ0ZXI9MApzcGxpY2UgRChhKS8zIEQoYikvMyBEKGMpLzAgYWZ0ZXI9MAo="
       }
    ],
    "format" : 1,
