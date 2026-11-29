@@ -327,3 +327,11 @@ through an actual live weak parent; source scalar aliases count cell holders,
 not duplicate strong values. Expired/mismatched-generation resolution is not
 an autovivification contract. FINALIZATION-PLAN is explicitly planning evidence,
 not a checked effectful callback extension.
+MixedLifetimeArrayEntry/ArrayExit now prove full Valid for actual successful
+array entry/pop. MixedLifetimeSchedules folds all seven actions at arbitrary
+finite task counts and proves valid successful prefixes; 149/150 instantiate
+that fold. Success is a premise: Valid alone permits out-of-range pending
+selectors. Next retain actual resolveIndex evidence and prove reachable-selector
+safety/total unwind, then extend structural edits and finalizers. For constructive
+Nat list membership, install local BEq/ReflBEq/LawfulBEq rather than importing
+Std order-derived equality instances, which can introduce Classical.choice.

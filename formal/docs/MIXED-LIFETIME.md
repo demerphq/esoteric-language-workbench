@@ -131,8 +131,8 @@ The proof derives native fresh allocation and counter updates from actual
 successful operations. It proves that the new parent capability is either an
 old parent capability or the freshly allocated cell, which cannot be an old
 child because that child was occupied. No runtime capability census is added.
-Array entry and array cleanup remain to establish
-universal preservation for the complete joined command set.
+Array entry and cleanup now complete universal preservation for successful
+operations in the joined command set.
 
 ## Checked pending-release phases
 
@@ -155,8 +155,7 @@ cover intermediate atomic cleanup states whose counter still accounts for a
 just-popped frame or whose private selection still awaits detachment. Boundary
 is deliberately weaker than public Valid: frame alignment, target tags, scalar
 domain and role separation remain obligations of the enclosing scope proof.
-Hash cleanup now supplies all remaining public Valid fields; array cleanup
-still needs its enclosing scope proof. General callbacks and resurrection
+Both cleanup variants now supply all remaining public Valid fields. General callbacks and resurrection
 remain outside this release kernel.
 
 ## Generic parent writes and hash cleanup
@@ -176,3 +175,30 @@ observes the restored element and expires both actual weak observations.
 A live handle from another generation cannot supply the tracked target.
 Raw weak assignment operands remain outside this bounded write API; this
 resolution does not prove a native concurrent weak-upgrade protocol.
+
+## Complete successful-schedule preservation
+
+MixedLifetimeArrayEntry joins source-view attachment, fresh text allocation
+and the frame's one target owner. The displaced cell moves into saved state;
+duplicate positions retain their actual holder multiplicity. Fresh allocation
+cannot overlap an old parent capability. Live weak resolution contributes no
+independent persistent value owner.
+
+MixedLifetimeArrayExit restores the saved cell before dropping the displaced
+cell and frame owner. Its intermediate Boundary permits a restored private
+view at depth zero until final observation and inventory retirement complete.
+The full Valid invariant holds afterward, both when peers retain the array
+and when this release destroys it.
+
+MixedLifetimeSchedules supplies seven actual commands and their finite fold.
+Every successful command, every successful finite schedule from Valid, and
+every successful prefix of a completed schedule preserve all eleven fields.
+Both 149 and 150 now instantiate that generic law. The checked schedules admit
+arbitrary finite task counts and explicit selection changes; they do not prove
+native concurrent atomicity.
+
+Success is an explicit premise. A malformed pending selector can satisfy Valid
+and still be unsupported by leave. Reachable selector validity and total unwind
+need a separate proof. Fixed lengths, plain children, one tracked array and a
+retained containing hash remain the bounded domain. Structural edits, general
+objects, effectful callbacks and source elaboration remain open.

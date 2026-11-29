@@ -89,3 +89,6 @@ import PerlLocal.MixedLifetimeRelease
 import PerlLocal.MixedLifetimeScopes
 import PerlLocal.MixedLifetimeWrites
 import PerlLocal.MixedLifetimeWeakExamples
+import PerlLocal.MixedLifetimeArrayEntry
+import PerlLocal.MixedLifetimeArrayExit
+import PerlLocal.MixedLifetimeSchedules

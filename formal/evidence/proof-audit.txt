@@ -681,6 +681,35 @@
 'PerlLocal.MixedExamples.unshift_keeps_allocation_bounds' depends on axioms: [propext]
 'PerlLocal.MixedExamples.topology_change_does_not_retarget_hash_localization' depends on axioms: [propext]
 'PerlLocal.MixedExamples.shape_edit_uses_new_cell_without_copying_old_elements' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeArrayEntry.attach_changes_only_holder_table' does not depend on any axioms
+'PerlLocal.MixedLifetimeArrayEntry.attaching_counts_actual_positions' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeArrayEntry.source_shape_is_an_existing_child_inventory' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeArrayEntry.entry_transfers_displaced_position_into_saved_frame' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeArrayEntry.array_frame_adds_exactly_one_target_owner' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeArrayEntry.admission_changes_only_holder_table' depends on axioms: [Quot.sound]
+'PerlLocal.MixedLifetimeArrayEntry.actual_entry_has_one_frame_and_one_fresh_cell' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeArrayEntry.admission_has_exact_holder_delta' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeArrayEntry.admitted_source_keeps_occupancy' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeArrayEntry.replacement_has_only_old_or_new_members' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeArrayEntry.entry_keeps_parent_capabilities' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeArrayEntry.entry_adds_no_child_capability_except_fresh' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeArrayEntry.hash_saved_cell_is_a_real_frame_root' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeArrayEntry.parent_role_is_a_retained_cell_root' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeArrayEntry.fresh_location_is_not_an_old_parent' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeArrayEntry.array_entry_preserves_full_ownership' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeArrayExit.restoration_transfers_saved_cell_and_leaves_one_outgoing_debt' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeArrayExit.popping_array_frame_removes_exactly_one_object_hold' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeArrayExit.prepared_exit_restores_counted_cells_and_one_pending_owner' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeArrayExit.array_pop_keeps_parent_capabilities' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeArrayExit.array_pop_has_no_new_child_capability' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeArrayExit.finished_array_metadata_restores_full_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeArrayExit.array_pop_preserves_full_ownership' depends on axioms: [propext, Quot.sound]
 'PerlLocal.MixedLifetimeExamples.both_actual_pops_complete' depends on axioms: [propext]
 'PerlLocal.MixedLifetimeExamples.saved_parent_cell_mutation_releases_only_its_actual_strong_value' depends on axioms: [propext]
 'PerlLocal.MixedLifetimeExamples.inner_pop_restores_changed_cell_and_leaves_array_frame_alive' depends on axioms: [propext]
@@ -773,6 +802,15 @@
 'PerlLocal.MixedLifetimeRelease.value_release_only_retires_canonical_inventory' depends on axioms: [propext, Quot.sound]
 'PerlLocal.MixedLifetimeRelease.cell_release_only_retires_canonical_inventory' depends on axioms: [propext, Quot.sound]
 'PerlLocal.MixedLifetimeRelease.staged_value_release_restores_boundary' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeSchedules.every_successful_command_preserves_full_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeSchedules.finite_successful_schedules_preserve_full_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeSchedules.successful_prefix_has_a_valid_shared_heap' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeSchedules.actual_mixed_program_is_an_instance_of_the_schedule_law' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeSchedules.actual_weak_parent_program_is_an_instance_of_the_schedule_law' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MixedLifetimeScopes.hash_pop_transfers_the_saved_holder' depends on axioms: [propext, Quot.sound]
 'PerlLocal.MixedLifetimeScopes.hash_pop_removes_no_independent_object_hold' depends on axioms: [propext, Quot.sound]
 'PerlLocal.MixedLifetimeScopes.hash_pop_restores_ownership_boundary' depends on axioms: [propext, Quot.sound]

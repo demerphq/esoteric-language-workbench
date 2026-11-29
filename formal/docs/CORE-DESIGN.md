@@ -362,3 +362,11 @@ existing local. A live weak parent can establish a frame owner without an
 extra persistent strong value copy (probe 150). Atomic concurrent upgrade and
 effectful finalizers still need their own protocols; FINALIZATION-PLAN gives
 the proposed invocation-cell/ticket design and its unproved obligations.
+
+The joined executor now preserves its full ownership invariant across arbitrary
+successful finite schedules of all seven admitted commands, including each
+successful prefix. Both array entry and exit derive their accounting from the
+actual source shape, allocation, restoration and native counter operations.
+This establishes composition for the bounded fixed-shape kernel, not general
+Perl fidelity. Total unwind still requires reachable selectors; structural
+mutation and finalizer callbacks must extend the same ownership ledger.
