@@ -248,30 +248,35 @@ theorem scheduler_traces_cannot_reinitialize_the_executing_episode (cfg : Config
 
 /-- This is an ownership projection. Runtime read-only attributes remain
 necessary for later guest writes through escaped invocation-cell aliases. -/
+theorem quiescent_runtime_has_native_ownership_invariants (cfg : Config) (runtime : Runtime size)
+    (ownership : Ownership cfg runtime) (domain : MixedLifetimeCallbackDomain.Domain cfg runtime)
+    (native : NativeAlignment cfg runtime) (aligned : Aligned cfg runtime) (active : runtime.active = none) :
+    MixedLifetime.Valid cfg runtime.memory := by
+  have aligned := aligned
+  simp only [Aligned, active] at aligned
+  have roots : MixedLifetimeFinalization.roots runtime = MixedLifetime.roots runtime.memory := by
+    simp only [MixedLifetimeFinalization.roots, continuationRoots, aligned.1, aligned.2.1,
+      aligned.2.2.1, Option.toList_none, List.nil_append, List.append_nil]
+  refine ⟨?_, ownership.occupied, ownership.objects, ?_, ownership.canonical,
+    native.depths, ?_, native.targets, domain.admitted, domain.children, ?_⟩
+  · intro cell
+    have counted := ownership.counted cell
+    rw [roots] at counted
+    exact counted
+  · simpa only [active, Option.isSome_none, Bool.false_eq_true, or_false] using ownership.live
+  · intro who
+    have views := native.views who
+    rw [aligned.2.2.2] at views
+    exact views
+  · apply List.all_eq_true.mpr
+    intro parent member
+    exact List.all_eq_true.mp domain.separated parent (List.mem_append.mpr (Or.inl member))
+
 theorem completed_public_callback_has_native_ownership_invariants (cfg : Config)
     (cursor : Cursor size) (valid : WellFormed cfg cursor) (done : cursor.done = true) :
     MixedLifetime.Valid cfg cursor.runtime.memory := by
   have active := valid.phase
   rw [done] at active
-  change cursor.runtime.active = none at active
-  have aligned := valid.alignment
-  simp only [Aligned, active] at aligned
-  have roots : MixedLifetimeFinalization.roots cursor.runtime = MixedLifetime.roots cursor.runtime.memory := by
-    simp only [MixedLifetimeFinalization.roots, continuationRoots, aligned.1, aligned.2.1,
-      aligned.2.2.1, Option.toList_none, List.nil_append, List.append_nil]
-  refine ⟨?_, valid.ownership.occupied, valid.ownership.objects, ?_, valid.ownership.canonical,
-    valid.native.depths, ?_, valid.native.targets, valid.domain.admitted, valid.domain.children, ?_⟩
-  · intro cell
-    have counted := valid.ownership.counted cell
-    rw [roots] at counted
-    exact counted
-  · simpa only [active, Option.isSome_none, Bool.false_eq_true, or_false] using valid.ownership.live
-  · intro who
-    have views := valid.native.views who
-    rw [aligned.2.2.2] at views
-    exact views
-  · apply List.all_eq_true.mpr
-    intro parent member
-    exact List.all_eq_true.mp valid.domain.separated parent (List.mem_append.mpr (Or.inl member))
+  exact quiescent_runtime_has_native_ownership_invariants cfg cursor.runtime valid.ownership valid.domain valid.native valid.alignment active
 
 end PerlLocal.MixedLifetimeCallbackCursor

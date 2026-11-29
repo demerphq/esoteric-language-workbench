@@ -489,3 +489,25 @@ assumes a successful finishing tick. Balanced locals and no private retirement
 remain preconditions. Astra accepted this checkpoint. Next export domain/native
 alignment through completion and prove generic singleton cleared-parent lease
 release to native Valid, both with another surviving alias and without one.
+
+## Generic scalar exit recovers the complete native boundary
+
+ScalarFinalizationExit now proves the real cleared scalar lease release total
+for a singleton suspended parent with empty child internals. It consumes exactly
+one actual holder, preserves the selected caller, events and runtime sidecars,
+and recovers Domain, NativeAlignment, ordinary Ownership and all native Valid
+fields. A remaining ordinary alias retains exactly the same undef scalar;
+releasing the last holder tombstones it. Occupancy, the exact counter delta and
+Subheap establish both outcomes without assuming that parent return must erase
+the scalar. The existing public completed-cursor projection now specializes a
+shared quiescent-runtime native-boundary theorem.
+
+The no-private child completion has generic storage/control and relative-ready
+Domain/NativeAlignment transport. Probe156 uses those results followed by the
+generic scalar exit; its final closed native-validity certificate is removed.
+Initial supported domain and phase facts remain fixture facts. The source-
+elaborated comparison still omits parent argument-cell/scalar-reference creation
+and scalar generation registry as documented above. Astra accepted the complete
+bounded path. Next frame the existing argument-local unwind kernel, then join
+structural edits that displace different cells and measure persistent-view
+switching. Multi-target finalization and native parallel protocols remain open.

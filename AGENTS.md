@@ -479,3 +479,11 @@ once.156 PC1 handoff now generic. Lower return total, cursor theorem assumes
 successful finish; locals balanced/no private continuation. Next completion domain/
 native transport + generic singleton undef lease release (keep other aliases or
 tombstone last) to native Valid; final fixture certificate still pending removal.
+ScalarFinalizationExit proves singleton cleared-parent drop total→Owned/Domain/
+NativeAlignment/full native Valid; one actual holder removed, same undef under
+surviving alias or tombstone at last, events/caller/sidecars preserved. Generic
+no-private completion now transports Domain/Native.156 final native Valid derives
+through those and exit; final closed certificate removed. Initial supported
+Domain/phase remain fixture facts. Next frame existing argument-local unwind,
+then source structural151 join and measured view switching; general scalar refs/
+parent argument construction, multi-target dispatch and native parallel remain.

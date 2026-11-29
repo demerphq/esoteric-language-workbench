@@ -25,6 +25,70 @@ theorem actual_completion_without_private_retirement_keeps_runtime_sidecars (cfg
     cases completed
     exact ⟨before.memory,rfl⟩
 
+theorem actual_completion_without_private_retirement_preserves_guest_storage (cfg : Config)
+    (before after : Runtime size) (ticket : Ticket size) (continuation : ticket.continuation = none)
+    (completed : completeEpisode cfg ticket before = some after) :
+    after.memory.tasks = before.memory.tasks ∧ after.memory.selected = before.memory.selected ∧
+      (after.memory.canonical = before.memory.canonical ∨ after.memory.canonical = none) ∧
+      CellArenaLaws.Subheap before.memory.cells after.memory.cells ∧
+      after.memory.cells.length = before.memory.cells.length := by
+  simp only [completeEpisode] at completed
+  split at completed
+  · simp only [Bind.bind,Option.bind_eq_some_iff] at completed
+    rcases completed with ⟨children,canonical,memory,released,completed⟩
+    simp only [continuation,finishPrivate] at completed
+    cases completed
+    have control := MixedLifetimeLaws.plain_batch_keeps_control cfg children (retiredCanonical cfg before.memory) memory released
+    exact ⟨control.1,control.2.2.2.2.1,Or.inr control.2.2.2.1,
+      MixedLifetimeRelease.plain_batch_is_a_subheap cfg children (retiredCanonical cfg before.memory) memory released,
+      plain_batch_release_keeps_arena_length cfg children (retiredCanonical cfg before.memory) memory released⟩
+  · simp only [continuation,finishPrivate] at completed
+    cases completed
+    exact ⟨rfl,rfl,Or.inl rfl,fun _ _ loaded => loaded,rfl⟩
+
+theorem actual_relative_ready_completion_preserves_domain_and_native_alignment (cfg : Config)
+    (parents : List (Parent size)) (before after : Runtime size) (ticket : Ticket size)
+    (ready : FramedReturnReady cfg (ancestorRoots parents) before ticket)
+    (continuation : ticket.continuation = none)
+    (ownership : FramedOwnership cfg (ancestorRoots parents) after)
+    (completed : completeEpisode cfg ticket before = some after) : Domain cfg after ∧ NativeAlignment cfg after := by
+  have storage := actual_completion_without_private_retirement_preserves_guest_storage cfg before after ticket continuation completed
+  rcases actual_completion_without_private_retirement_keeps_runtime_sidecars cfg before after ticket continuation completed with
+    ⟨memory,metadata⟩
+  have parentsSame : parentRoles after = parentRoles before := by
+    unfold parentRoles parentCells continuationRoots
+    rw [storage.1,metadata]
+  have domain : Domain cfg after := by
+    apply framed_erasure_preserves_the_supported_callback_domain cfg (ancestorRoots parents) before after ready.domain ownership storage.2.2.2.1
+    · intro cell member; rw [parentsSame] at member; exact member
+    · intro cell member
+      exact MixedLifetimeScopes.retired_canonical_inventory_has_no_new_child_capability before.memory after.memory
+        storage.1 storage.2.2.1 cell member
+    · intro cell member
+      rw [metadata] at member
+      exact member
+    · exact Nat.le_of_eq storage.2.2.2.2.symm
+  have native : NativeAlignment cfg after := by
+    refine ⟨?_,?_,?_⟩
+    · intro who
+      rw [storage.1]; exact ready.native.depths who
+    · intro who frame member
+      rw [storage.1] at member
+      exact ready.native.targets who frame member
+    · intro who
+      have previous := ready.native.views who
+      have waiting : before.waiting = none := ready.continuation.symm.trans continuation
+      rw [waiting] at previous
+      change (match after.waiting with
+        | none => (after.memory.tasks who).view.isSome = decide (0 < (after.memory.tasks who).arrayDepth)
+        | some pending => if who = pending.task then
+            (after.memory.tasks who).arrayDepth = 0 ∧ (after.memory.tasks who).view = some pending.cells
+          else (after.memory.tasks who).view.isSome = decide (0 < (after.memory.tasks who).arrayDepth))
+      have cleared : after.waiting = none := by rw [metadata]
+      rw [cleared,storage.1]
+      exact previous
+  exact ⟨domain,native⟩
+
 theorem balanced_child_return_without_private_retirement_is_total (cfg : Config)
     (parents : List (Parent size)) (before : Runtime size) (ticket : Ticket size)
     (ownership : FramedOwnership cfg (ancestorRoots parents) before) (domain : Domain cfg before)

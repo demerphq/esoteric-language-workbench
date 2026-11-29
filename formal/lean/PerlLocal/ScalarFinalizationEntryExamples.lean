@@ -3,6 +3,7 @@ import PerlLocal.ScalarFinalizationDispatch
 import PerlLocal.FramedFinalizationReturn
 import PerlLocal.FramedFinalizationBody
 import PerlLocal.FramedFinalizationHandoff
+import PerlLocal.ScalarFinalizationExit
 import PerlLocal.MixedLifetimeWrites
 import PerlLocal.MixedLifetimeExamples
 
@@ -141,22 +142,6 @@ theorem completed_child_keeps_exact_framed_ownership_for_the_parent :
   rw [counts]
   rcases cell with _ | (_ | (_ | (_ | (_ | (_ | (_ | cell)))))) <;> rfl
 
-theorem final_parent_return_recovers_native_validity : Valid config finishedRuntime.memory := by
-  have counts := MixedLifetimeLaws.canonical_inventory_certificate config finishedRuntime.memory (by rfl)
-  refine ⟨counts,?_,rfl,rfl,rfl,?_,?_,?_,rfl,rfl,rfl⟩
-  · intro cell
-    rw [counts]
-    rcases cell with _ | (_ | (_ | (_ | (_ | (_ | (_ | cell)))))) <;> rfl
-  · intro who
-    have same : who = (0 : Fin 1) := Fin.ext (by omega)
-    subst who; rfl
-  · intro who
-    have same : who = (0 : Fin 1) := Fin.ext (by omega)
-    subst who; rfl
-  · intro who frame member
-    have same : who = (0 : Fin 1) := Fin.ext (by omega)
-    subst who; cases member
-
 theorem actual_nested_program_executes_from_parent_store_through_both_returns :
     ScalarFinalizationDispatch.run config childCode 6 (.parent parent [] runtime) = some (.done finishedRuntime) := by rfl
 
@@ -287,5 +272,36 @@ theorem actual_finish_and_parent_resumption_instantiate_the_generic_handoff :
     { childStart with child := childBeforeFinish } childEnd.child { parent with next := 1 } [] phase.1 phase.2.1
     phase.2.2.2 phase.2.2.1 (by rfl) noPrivate (by rfl) (by rfl) (by rfl)
   exact ⟨post.1,post.2.1⟩
+
+theorem actual_child_completion_preserves_domain_and_native_alignment :
+    MixedLifetimeCallbackDomain.Domain config childEnd.child.runtime ∧
+      MixedLifetimeCallbackCursor.NativeAlignment config childEnd.child.runtime := by
+  have phase := actual_child_argument_clear_uses_generic_framed_body_preservation
+  rcases MixedLifetimeCallbackReturn.balanced_framed_callback_can_remove_its_internal_holders config
+    (ScalarFinalizationFrames.ancestorRoots childStart.parents) childClearedRuntime phase.1 phase.2.1
+    phase.2.2.2 phase.2.2.1 (by rfl) (by rfl) with ⟨ticket,cleared,released,active,clearedAll,invocation,dropped,ready⟩
+  have sameTicket : ticket = childTicket := Option.some.inj (active.symm.trans (by rfl))
+  subst ticket
+  have sameCleared : cleared = childClearedRuntime := Option.some.inj (clearedAll.symm.trans (by rfl))
+  subst cleared
+  have sameReleased : released = childReadyRuntime := Option.some.inj (dropped.symm.trans (by rfl))
+  subst released
+  exact FramedFinalizationHandoff.actual_relative_ready_completion_preserves_domain_and_native_alignment config childStart.parents
+    childReadyRuntime childEnd.child.runtime childTicket ready (by rfl)
+    actual_finish_and_parent_resumption_instantiate_the_generic_handoff.2 (by rfl)
+
+theorem actual_parent_return_instantiates_generic_native_reentry :
+    ScalarFinalizationExit.Exited config childEnd.child.runtime finishedRuntime { parent with next := 1 } := by
+  have phase := actual_child_completion_preserves_domain_and_native_alignment
+  rcases ScalarFinalizationExit.cleared_singleton_parent_release_is_total_and_recovers_native_validity config { parent with next := 1 }
+    childEnd.child.runtime actual_finish_and_parent_resumption_instantiate_the_generic_handoff.2 phase.1 phase.2
+    (by rfl) (by rfl) (by rfl) (by rfl) (by rfl) actual_child_completion_instantiates_generic_framed_retirement.2 with
+      ⟨after,completed,post⟩
+  have same : after = finishedRuntime := Option.some.inj (completed.symm.trans (by rfl))
+  subst after
+  exact post
+
+theorem final_parent_return_recovers_native_validity : Valid config finishedRuntime.memory :=
+  actual_parent_return_instantiates_generic_native_reentry.valid
 
 end PerlLocal.ScalarFinalizationEntryExamples

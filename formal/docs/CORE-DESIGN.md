@@ -486,3 +486,11 @@ the callback is still running with an argument root. Actual finish and resumptio
 return the one saved parent frame and updated child runtime; the resumed mode
 cannot repeat that child return. Native reentry is still deferred until the
 parent's explicit lease is retired.
+
+The connected nested path now recovers the complete native boundary through a
+generic final scalar-lease release. Return neither unconditionally erases a
+resurrected/aliased scalar nor fabricates a referent event: it removes one holder,
+retains the same undef if another remains, and tombstones only at zero. Child
+completion transports the admitted payload and view contracts needed by that
+exit. This closes one scalar-parent/ARRAY-child lifecycle, not arbitrary graph
+or parallel finalization.

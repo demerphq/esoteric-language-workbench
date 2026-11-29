@@ -540,6 +540,10 @@
  Quot.sound]
 'PerlLocal.FramedFinalizationHandoff.actual_completion_without_private_retirement_keeps_runtime_sidecars' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.FramedFinalizationHandoff.actual_completion_without_private_retirement_preserves_guest_storage' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.FramedFinalizationHandoff.actual_relative_ready_completion_preserves_domain_and_native_alignment' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.FramedFinalizationHandoff.balanced_child_return_without_private_retirement_is_total' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.FramedFinalizationHandoff.balanced_unwinding_return_is_the_balanced_native_return' depends on axioms: [propext]
@@ -840,6 +844,8 @@
 'PerlLocal.MixedLifetimeCallbackCursor.successful_tick_keeps_initialization_consumed' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackCursor.scheduler_traces_cannot_reinitialize_the_executing_episode' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackCursor.quiescent_runtime_has_native_ownership_invariants' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackCursor.completed_public_callback_has_native_ownership_invariants' depends on axioms: [propext,
  Quot.sound]
@@ -1396,8 +1402,6 @@
 'PerlLocal.ScalarFinalizationEntryExamples.actual_child_return_resumes_parent_once_and_parent_return_releases_its_lease' depends on axioms: [propext]
 'PerlLocal.ScalarFinalizationEntryExamples.completed_child_keeps_exact_framed_ownership_for_the_parent' depends on axioms: [propext,
  Quot.sound]
-'PerlLocal.ScalarFinalizationEntryExamples.final_parent_return_recovers_native_validity' depends on axioms: [propext,
- Quot.sound]
 'PerlLocal.ScalarFinalizationEntryExamples.actual_nested_program_executes_from_parent_store_through_both_returns' depends on axioms: [propext]
 'PerlLocal.ScalarFinalizationEntryExamples.nested_scalar_and_array_lifetimes_match_the_elaborated_probe156' depends on axioms: [propext]
 'PerlLocal.ScalarFinalizationEntryExamples.child_start_has_native_view_and_ticket_alignment' depends on axioms: [propext,
@@ -1409,6 +1413,20 @@
 'PerlLocal.ScalarFinalizationEntryExamples.actual_child_completion_instantiates_generic_framed_retirement' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.ScalarFinalizationEntryExamples.actual_finish_and_parent_resumption_instantiate_the_generic_handoff' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ScalarFinalizationEntryExamples.actual_child_completion_preserves_domain_and_native_alignment' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ScalarFinalizationEntryExamples.actual_parent_return_instantiates_generic_native_reentry' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ScalarFinalizationEntryExamples.final_parent_return_recovers_native_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ScalarFinalizationExit.actual_plain_cell_release_is_the_same_finalizer_drop' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ScalarFinalizationExit.cleared_singleton_parent_release_is_total_and_recovers_native_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ScalarFinalizationExit.parent_scalar_survives_exactly_when_another_holder_remains' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ScalarFinalizationExit.parent_release_retains_the_same_undef_or_tombstones_the_last_holder' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.ScalarFinalizationFrames.empty_parent_frames_recover_the_existing_public_ownership' depends on axioms: [propext]
 'PerlLocal.ScalarFinalizationFrames.scalar_entry_installs_its_parent_lease_without_resetting_runtime' depends on axioms: [propext,
