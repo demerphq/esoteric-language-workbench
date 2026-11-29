@@ -227,6 +227,52 @@ theorem observing_the_actual_argument_adds_no_ownership (cfg : Config)
   cases same
   exact ⟨valid.counted, valid.occupied, valid.objects, valid.live, valid.canonical⟩
 
+/-- The shared text-allocation kernel, independent of which actual binding or
+argument operation publishes the fresh holder. Root lists are proof projections. -/
+theorem framed_text_cell_publication_preserves_exact_ownership (cfg : Config)
+    (beforeRoots afterRoots : List Nat) (before after : Runtime size) (text : String)
+    (valid : FramedOwnership cfg beforeRoots before)
+    (memory : after.memory = { before.memory with
+      cells := before.memory.cells ++ [some (.text text)]
+      holders := OwnershipCounters.acquire cfg.keys before.memory.holders before.memory.cells.length })
+    (active : after.active = before.active)
+    (roots : ∀ query, OwnershipCounters.occurrences query (afterRoots ++ MixedLifetimeFinalization.roots after) =
+      OwnershipCounters.occurrences query (beforeRoots ++ MixedLifetimeFinalization.roots before) +
+        if query = before.memory.cells.length then 1 else 0) :
+    FramedOwnership cfg afterRoots after := by
+  have ownersSame : MixedLifetime.owners cfg after.memory = MixedLifetime.owners cfg before.memory := by
+    rw [memory]
+    unfold MixedLifetime.owners
+    rw [CellOwners.table_count_append]
+    simp only [CellOwners.cellCount,WeakSlots.owns,Nat.add_zero]
+  have absent : CellOwners.lookup before.memory.cells before.memory.cells.length = none := by
+    simp only [CellOwners.lookup,List.getElem?_eq_none (Nat.le_refl _),Option.join_none]
+  have zero : OwnershipCounters.get cfg.keys before.memory.holders before.memory.cells.length = 0 := by
+    have notPositive : ¬ 0 < OwnershipCounters.get cfg.keys before.memory.holders before.memory.cells.length :=
+      of_decide_eq_false ((valid.occupied before.memory.cells.length).symm.trans (by rw [absent]; rfl))
+    omega
+  refine ⟨?_,?_,?_,?_,?_⟩
+  · intro query
+    rw [roots,memory]
+    exact (OwnershipCounters.acquiring_updates_exactly_one_count cfg.keys before.memory.holders
+      before.memory.cells.length query).trans (by rw [valid.counted])
+  · intro query
+    rw [memory]
+    change (CellOwners.lookup (before.memory.cells ++ [some (.text text)]) query).isSome =
+      decide (0 < OwnershipCounters.get cfg.keys
+        (OwnershipCounters.acquire cfg.keys before.memory.holders before.memory.cells.length) query)
+    rw [CellOwners.lookup_append_new_cell,OwnershipCounters.acquiring_updates_exactly_one_count]
+    by_cases same : query = before.memory.cells.length
+    · subst query; rw [ite_eq_left rfl,ite_eq_left rfl,zero]; rfl
+    · rw [ite_eq_right same,ite_eq_right same,Nat.add_zero]; exact valid.occupied query
+  · change OwnershipCounters.get TargetLifetime.encoding after.memory.objects () = _
+    rw [ownersSame,memory]
+    exact valid.objects
+  · rw [ownersSame,active,memory]
+    exact valid.live
+  · rw [memory]
+    exact valid.canonical
+
 theorem framed_local_argument_rebinding_preserves_exact_ownership (cfg : Config) (ancestors : List Nat)
     (runtime after : Runtime size) (text : String) (valid : FramedOwnership cfg ancestors runtime)
     (completed : localArgument cfg text runtime = some after) : FramedOwnership cfg ancestors after := by
@@ -252,38 +298,10 @@ theorem framed_local_argument_rebinding_preserves_exact_ownership (cfg : Config)
         simp only [MixedLifetimeFinalization.roots, continuationRoots, result, memory,
           MixedLifetime.roots, arguments, CounterRelease.occurrences_append, OwnershipCounters.occurrences]
         omega
-      have ownersSame : MixedLifetime.owners cfg result.memory = MixedLifetime.owners cfg runtime.memory := by
-        unfold MixedLifetime.owners
-        change CellOwners.cellCount cfg.target (runtime.memory.cells ++ [some (.text text)]) +
-          ViewLifetime.total (fun who => (runtime.memory.tasks who).frameOwners + WeakSlots.count cfg.target (runtime.memory.tasks who).copies) = _
-        rw [CellOwners.table_count_append]
-        simp only [CellOwners.cellCount, WeakSlots.owns, Nat.add_zero]
-      have absent : CellOwners.lookup runtime.memory.cells runtime.memory.cells.length = none := by
-        simp only [CellOwners.lookup, List.getElem?_eq_none (Nat.le_refl _), Option.join_none]
-      have zero : OwnershipCounters.get cfg.keys runtime.memory.holders runtime.memory.cells.length = 0 := by
-        have notPositive : ¬ 0 < OwnershipCounters.get cfg.keys runtime.memory.holders runtime.memory.cells.length :=
-          of_decide_eq_false ((valid.occupied runtime.memory.cells.length).symm.trans (by rw [absent]; rfl))
-        omega
-      refine ⟨?_, ?_, ?_, ?_, valid.canonical⟩
-      · intro query
-        change OwnershipCounters.get cfg.keys (OwnershipCounters.acquire cfg.keys runtime.memory.holders runtime.memory.cells.length) query = _
-        have delta : OwnershipCounters.occurrences query (ancestors ++ MixedLifetimeFinalization.roots result) =
-            OwnershipCounters.occurrences query (ancestors ++ MixedLifetimeFinalization.roots runtime) +
-              if query = runtime.memory.cells.length then 1 else 0 := by
-          simp only [CounterRelease.occurrences_append,roots]
-          omega
-        rw [OwnershipCounters.acquiring_updates_exactly_one_count, valid.counted, delta]
-      · intro query
-        change (CellOwners.lookup (runtime.memory.cells ++ [some (.text text)]) query).isSome =
-          decide (0 < OwnershipCounters.get cfg.keys (OwnershipCounters.acquire cfg.keys runtime.memory.holders runtime.memory.cells.length) query)
-        rw [CellOwners.lookup_append_new_cell, OwnershipCounters.acquiring_updates_exactly_one_count]
-        by_cases same : query = runtime.memory.cells.length
-        · subst query; rw [ite_eq_left rfl, ite_eq_left rfl, zero]; rfl
-        · rw [ite_eq_right same, ite_eq_right same, Nat.add_zero]; exact valid.occupied query
-      · change OwnershipCounters.get TargetLifetime.encoding runtime.memory.objects () = _
-        rw [ownersSame]; exact valid.objects
-      · change runtime.memory.registry cfg.target = decide (0 < MixedLifetime.owners cfg result.memory ∨ runtime.active.isSome = true)
-        rw [ownersSame]; exact valid.live
+      apply framed_text_cell_publication_preserves_exact_ownership cfg ancestors ancestors runtime result text valid rfl rfl
+      intro query
+      simp only [CounterRelease.occurrences_append,roots]
+      omega
 
 
 theorem local_argument_rebinding_preserves_exact_ownership (cfg : Config)

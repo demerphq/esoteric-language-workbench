@@ -111,8 +111,8 @@ suffix law, not whole passive-body equivalence to atomic cleanup.
 3. The retained single-task structural adapter now matches151/158 with actual
    child dispatch, push/shift/pop, holes, scalar captures and duplicate positions.
    Generic pop/splice/clear publication, resolved sparse restoration and actual
-   successful ready-step release/dispatch now preserve relative ownership.
-   Prove fresh entry/push and the domain/layout/phase invariant through callback
+   successful ready-step release/dispatch and fresh text entry/push now preserve
+   relative ownership. Prove the domain/layout/phase invariant through callback
    bodies and finish beyond those ownership laws,
    then widen object-valued children/parent teardown and peer policies.153's
    negative retention and159's callback-visible outer lengths remain explicit

@@ -942,6 +942,8 @@
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackPreservation.observing_the_actual_argument_adds_no_ownership' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MixedLifetimeCallbackPreservation.framed_text_cell_publication_preserves_exact_ownership' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MixedLifetimeCallbackPreservation.framed_local_argument_rebinding_preserves_exact_ownership' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackPreservation.local_argument_rebinding_preserves_exact_ownership' depends on axioms: [propext,
@@ -1552,6 +1554,12 @@
 'PerlLocal.StructuralArrayLifetimeLaws.restoration_moves_the_saved_holder_and_queues_the_current_displaced_cell' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.StructuralArrayLifetimeLaws.actual_resolved_restoration_preserves_relative_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLifetimeLaws.next_scalar_id_is_absent_from_all_retained_structural_and_runtime_roots' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLifetimeLaws.actual_text_push_preserves_relative_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLifetimeLaws.actual_text_local_entry_preserves_relative_ownership' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.StructuralArrayLifetimeLaws.starting_a_child_carries_the_published_outer_context' depends on axioms: [propext,
  Quot.sound]

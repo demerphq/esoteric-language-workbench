@@ -530,3 +530,10 @@ is descriptor/address selection, not scheduler resume. No parallel/DESTROY/array
 or Lean backend-refinement claim. Complete local restoration can retain one
 private node tree per task despite equal cells/empty frames; second sweep stable,
 retirement frees all. Keep this cost visible; never restore a stale whole root.
+Fresh structural text entry/push now preserve relative ownership through shared
+framed_text_cell_publication kernel; existing argument local reuses it. Actual
+slot/frame deltas, append+acquire shape and same active phase are premises
+proved by callers. Fresh arena ID absent from all structural/native owning roots,
+including frames/queues. Nonowning observers still require allocated-ID bound,
+not occupancy. Next Domain/layout/ready-running phase + callback transport;
+source coverage and totality have not broadened.

@@ -257,8 +257,24 @@ This is successful-step ownership preservation, not total execution or the full
 reachable-state invariant. Domain, layout and phase alignment must still be
 transported through release and admitted callback bodies/finish. Arbitrary
 configured callback code can be empty or unable to finish; eventual completion
-needs a terminating admitted program contract. Fresh entry/push preservation
-also remains open. None of these laws settle159's outer-shape observations.
+needs a terminating admitted program contract. None of these laws settle159's
+outer-shape observations.
+
+## Fresh local entry and push
+
+Successful actual text-local entry and push now preserve relative ownership.
+Both use one shared text-allocation theorem: append exactly one occupied scalar,
+acquire its one holder and derive the added occurrence from the operation's
+actual root publication. Existing argument-local rebinding uses the same kernel.
+Entry moves the selected old scalar into the real saved frame; the new holder
+belongs to the fresh text scalar, without duplicating the old payload owner.
+
+Coherent occupancy and exact counts also prove that the next arena ID occurs
+in none of the current structural or native roots, including pending frames
+and cleanup queues. The allocation cannot collide with a frame-only retained
+scalar. This is a freshness theorem about owners; weak observers remain subject
+to their separate allocated-ID bound and may point at tombstones. Domain,
+observer-bound and phase preservation still belong to the reachable invariant.
 
 ## Clear ordering and callback-visible shape remain distinct
 

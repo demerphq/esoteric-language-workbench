@@ -293,6 +293,74 @@ theorem actual_resolved_restoration_preserves_relative_ownership (cfg : Config)
   rw [sameRuntime]
   exact unchanged_heap_and_root_multiplicity_preserve_relative_ownership cfg _ _ _ ownership transferred
 
+theorem next_scalar_id_is_absent_from_all_retained_structural_and_runtime_roots
+    (cfg : Config) (state : State)
+    (ownership : FramedOwnership cfg.child state.context.roots state.runtime) :
+    state.runtime.memory.cells.length ∉ state.context.roots ++ MixedLifetimeFinalization.roots state.runtime := by
+  have absent : CellOwners.lookup state.runtime.memory.cells state.runtime.memory.cells.length = none := by
+    simp only [CellOwners.lookup,List.getElem?_eq_none (Nat.le_refl _),Option.join_none]
+  have notPositive : ¬ 0 < OwnershipCounters.get cfg.child.keys state.runtime.memory.holders state.runtime.memory.cells.length :=
+    of_decide_eq_false ((ownership.occupied state.runtime.memory.cells.length).symm.trans (by rw [absent]; rfl))
+  have zero : OwnershipCounters.occurrences state.runtime.memory.cells.length
+      (state.context.roots ++ MixedLifetimeFinalization.roots state.runtime) = 0 := by
+    have counted := ownership.counted state.runtime.memory.cells.length
+    omega
+  exact (OwnershipCounters.occurrences_zero_iff_absent _ _).mp zero
+
+theorem actual_text_push_preserves_relative_ownership (cfg : Config) (before after : State)
+    (text : String) (ownership : FramedOwnership cfg.child before.context.roots before.runtime)
+    (completed : push cfg text before = some after) :
+    FramedOwnership cfg.child after.context.roots after.runtime := by
+  unfold push at completed
+  split at completed
+  · simp only [Bind.bind,Option.bind_eq_some_iff] at completed
+    obtain ⟨memory,freshened,same⟩ := completed
+    cases same
+    rw [MixedLifetimePreservation.fresh_cell_is_the_only_storage_publication
+      cfg.child before.runtime.memory memory (.text text) freshened]
+    refine MixedLifetimeCallbackPreservation.framed_text_cell_publication_preserves_exact_ownership
+      cfg.child _ _ before.runtime _ text ownership ?_ ?_ ?_
+    all_goals try rfl
+    intro query
+    simp only [Context.roots,List.filterMap_append,List.filterMap_cons,List.filterMap_nil,id,
+      CounterRelease.occurrences_append,OwnershipCounters.occurrences,MixedLifetimeFinalization.roots,
+      MixedLifetimeFinalization.continuationRoots,MixedLifetime.roots]
+    omega
+  · cases completed
+
+theorem actual_text_local_entry_preserves_relative_ownership (cfg : Config) (before after : State)
+    (selector : ArrayLocal.Selector) (text : String)
+    (ownership : FramedOwnership cfg.child before.context.roots before.runtime)
+    (completed : enter cfg selector text before = some after) :
+    FramedOwnership cfg.child after.context.roots after.runtime := by
+  unfold enter at completed
+  split at completed
+  · simp only [Bind.bind,Option.bind_eq_some_iff] at completed
+    obtain ⟨index,resolved,selected,loaded,completed⟩ := completed
+    cases selected with
+    | none => cases completed
+    | some previous =>
+        simp only [Option.bind_eq_some_iff] at completed
+        obtain ⟨value,_occupied,memory,freshened,same⟩ := completed
+        cases same
+        rw [MixedLifetimePreservation.fresh_cell_is_the_only_storage_publication
+          cfg.child before.runtime.memory memory (.text text) freshened]
+        refine MixedLifetimeCallbackPreservation.framed_text_cell_publication_preserves_exact_ownership
+          cfg.child _ _ before.runtime _ text ownership ?_ ?_ ?_
+        all_goals try rfl
+        intro query
+        have bound := ArrayLocal.resolved_index_is_in_range selector before.context.cells.length index resolved
+        have padding : index + 1 - before.context.cells.length = 0 := by omega
+        have replaced := sparse_restoration_counts_the_actual_displaced_scalar
+          before.context.cells index before.runtime.memory.cells.length query
+        simp only [padding,List.replicate_zero,List.append_nil,loaded,Option.getD_some,
+          OwnershipCounters.occurrences,Option.toList_some,Nat.add_zero] at replaced
+        simp only [Context.roots,List.map_cons,MixedLifetime.Frame.cell,
+          CounterRelease.occurrences_append,OwnershipCounters.occurrences,MixedLifetimeFinalization.roots,
+          MixedLifetimeFinalization.continuationRoots,MixedLifetime.roots]
+        omega
+  · cases completed
+
 theorem starting_a_child_carries_the_published_outer_context (cfg : Config) (context : Context)
     (runtime : MixedLifetimeFinalization.Runtime 1) (after : Execution)
     (completed : enterRuntime cfg context runtime = some after) : contextOf after = context := by
