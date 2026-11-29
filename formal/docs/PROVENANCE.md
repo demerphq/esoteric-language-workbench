@@ -109,3 +109,13 @@ fixtures exercise same-object writes, restored weak-cell destruction and
 peer-retained temporaries, resolving actual current/captured locations. They
 introduce no additional Perl probes or executable comparisons and make no claim
 of general source elaboration, native timing or arbitrary destructor behavior.
+
+The two-place element ownership join reuses AggregateViews radix entries and
+HashScopes point restoration, linked at selected-cell identity by an explicit
+key/base bridge. Its independently written Lean fixtures resolve actual view
+and capture accesses. They include old alias edits, peer view separation,
+actual weak-cell observation and release of a buried base cell after its last
+logical holder disappears. These are model-only constructions; the 40 Perl
+observations and 28 sequential comparisons are unchanged. Arrays and mixed
+paths still have separate earlier provider evidence, not a joined ownership
+proof. No interpreter implementation was read.

@@ -214,8 +214,9 @@ shape, absence of stored zero/unreachable keys, memory retention bounds or
 finite-counter overflow safety. Erasing a last-owner key is checked as an
 operation, not a global storage theorem for every admissible input table.
 
-Next, compose scalar ownership with actual aggregate views and reentrant
-callback environments. Persistent backing-node ownership must remain distinct from
+ELEMENT-OWNERS now joins two admitted radix entries and their saved roots to
+these counters. Scaling to arbitrary hashes, array-shape/mixed-path ownership
+and reentrant callback environments remains open. Persistent backing-node ownership must remain distinct from
 logical Perl value ownership. Fresh generation allocation, general destructors,
 resurrection, cyclic graphs and parallel final-owner/weak-read races remain
 separate obligations. No new Perl oracle claim is introduced: the evidence

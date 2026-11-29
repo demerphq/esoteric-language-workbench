@@ -338,6 +338,62 @@
 'PerlLocal.EffectfulUnwind.suspended_terminal_run_has_actual_frame_order' depends on axioms: [propext]
 'PerlLocal.EffectfulUnwind.step_preserves_legacy_hygiene' depends on axioms: [propext]
 'PerlLocal.EffectfulUnwind.run_preserves_legacy_hygiene' depends on axioms: [propext]
+'PerlLocal.ElementOwnerExamples.shared_initial_views_count_the_cell_content_only_once' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ElementOwnerExamples.prelocal_scalar_alias_edits_old_cell_without_retargeting' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ElementOwnerExamples.ordinary_element_assignment_preserves_the_captured_cell' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ElementOwnerExamples.out_of_order_exit_keeps_peer_view_and_unrelated_edit' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ElementOwnerExamples.escaped_temporary_final_release_destroys_once_and_expires_weak' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ElementOwnerExamples.saved_inherited_entry_is_a_real_owner' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ElementOwnerExamples.immutable_base_metadata_does_not_pin_an_unreachable_cell' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ElementOwnerExamples.old_alias_retains_hidden_base_until_its_final_release' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ElementOwnerExamples.initial_view_and_ledger_are_aligned' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ElementOwnerExamples.initial_cells_are_coherent' depends on axioms: [propext]
+'PerlLocal.ElementOwnerExamples.initial_is_valid' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ElementOwnerExamples.finite_element_schedules_from_initial_keep_all_invariants' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ElementOwners.admitted_place_agrees_with_existing_entry' depends on axioms: [propext]
+'PerlLocal.ElementOwners.updated_current_lookup' does not depend on any axioms
+'PerlLocal.ElementOwners.snapshot_after_root_change' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ElementOwners.root_change_counts_actual_occurrences' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ElementOwners.root_change_keeps_content_counts' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ElementOwners.root_change_keeps_cells' does not depend on any axioms
+'PerlLocal.ElementOwners.saved_tail_is_exact' depends on axioms: [propext]
+'PerlLocal.ElementOwners.new_binding_holder_delta' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ElementOwners.new_binding_content_delta' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ElementOwners.put_resolves_updated_current' depends on axioms: [propext]
+'PerlLocal.ElementOwners.aligned_after_scope_update' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ElementOwners.new_binding_keeps_alignment' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ElementOwners.localization_keeps_exact_counters' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ElementOwners.exit_holder_delta' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ElementOwners.exit_keeps_content_counts' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ElementOwners.exit_keeps_alignment' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ElementOwners.holder_count_positive_iff_held' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ElementOwners.coherent_iff_positive_counts' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ElementOwners.localization_preserves_cell_coherence' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ElementOwners.kernel_value_release_keeps_saved' depends on axioms: [propext]
+'PerlLocal.ElementOwners.kernel_cell_release_keeps_saved' depends on axioms: [propext]
+'PerlLocal.ElementOwners.changed_saved_equal_preserves_alignment' depends on axioms: [propext]
+'PerlLocal.ElementOwners.finishing_cell_release_preserves_invariants' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ElementOwners.current_cell_is_occupied' depends on axioms: [propext]
+'PerlLocal.ElementOwners.exit_has_pending_topology' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ElementOwners.exit_restores_and_releases_exactly_one_holder' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ElementOwners.rebind_has_pending_topology' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ElementOwners.rebind_installs_then_releases_old_binding' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ElementOwners.localization_moves_old_binding_and_adds_fresh_cell' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ElementOwners.exit_restores_only_the_saved_raw_entry' depends on axioms: [propext]
+'PerlLocal.ElementOwners.exit_keeps_unrelated_current_override' depends on axioms: [propext]
+'PerlLocal.ElementOwners.scalar_kernel_keeps_saved' depends on axioms: [propext]
+'PerlLocal.ElementOwners.delegate_keeps_all_invariants' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ElementOwners.actual_element_step_keeps_all_invariants' depends on axioms: [propext, Quot.sound]
+'PerlLocal.ElementOwners.arbitrary_element_schedules_keep_view_alignment_and_exact_ownership' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.Examples.scalar_alias_observations' does not depend on any axioms
 'PerlLocal.Examples.dynamic_call_observations' does not depend on any axioms
 'PerlLocal.Examples.exception_restores_binding_and_keeps_effects' does not depend on any axioms

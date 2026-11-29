@@ -125,3 +125,17 @@ the saved identity before releasing the outgoing holder. Count multiplicity even
 when a coherent noncanonical stack restores the same cell. Avoid unqualified
 no-scan/constant-time claims: owner enumeration is removed, but list-backed
 cell length/append and history operations still traverse data.
+
+ElementOwners now joins two admitted radix entries per task to a protected
+Task.saved ledger: two concrete current heads plus one resolved holder per
+element frame. Raw scalar enter/leave cannot operate on that ledger. Raw frame
+data, cached identity and physical backing are not separate logical holders.
+Base metadata is nonowning; inherited selections/saved frames retain its cell,
+but all-task permanent overriding can let it die. No arbitrary reset/erase,
+empty-view spawn or ID reuse is admitted after that death. Structural rebind
+is not ordinary Perl assignment. Keep identity bridges separate from payload,
+source/provider and effectful-destructor refinement. Function task/scope maps
+still lack native lookup/retention bounds; see ELEMENT-OWNERS.
+The required target includes array elements (`$foo[1]`) and mixed paths such as
+`$foo[1]{bar}[2]`. Their existing shape/selector/path models must join lifetime
+accounting; the two-place hash-entry result does not discharge that obligation.

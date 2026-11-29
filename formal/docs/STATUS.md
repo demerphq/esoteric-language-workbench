@@ -11,16 +11,17 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 678 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 725 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 148 build jobs,
+are used. `make formal-test formal-oracle formal-review` passes: 152 build jobs,
 40 live mainline Perl 5.44.0 probes and twenty-eight executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
-Astra-high independently reproduced the checks and accepted all eight bounded
-scalar commands, including writes, restoration-before-release and arbitrary
-mixed schedules. These paths use radix counts without owner enumeration.
-The earlier shared snapshots remain the reference semantics.
+Astra-high reviewed the element-view ownership join, including the logical
+ledger, saved inherited bindings and nonowning base metadata. Her review
+identified a closure-chain cache cost, now removed with a concrete location
+pair, and the actual weak-observer access path, now checked in the fixture.
+The earlier scalar and view models remain reference components.
 No development work was delegated.
 Aggregate-view and general callback ownership composition remain open.
 
@@ -182,6 +183,25 @@ peer temporaries and same-cell restoration multiplicity. This does not join
 aggregate/callback ownership or implement arbitrary destructors. List-backed
 cell length/append and event history remain outside radix bookkeeping bounds.
 
+`ElementOwners` now joins two admitted radix entry keys per fixed task to the
+scalar pool. An exact ordered ledger accounts for both current bindings and
+saved resolved cells; raw base metadata and physical trie nodes add no logical
+owners. Localization moves old current ownership into a frame; exit point-
+restores against the current root before outgoing release; model structural
+rebind releases the prior binding after fresh installation. Restricted scalar
+delegates cannot consume ledger heads. Every supported successful finite
+schedule preserves Counted+Aligned+Coherent. An identity bridge connects the
+admitted encoding to existing AggregateViews.entry; it does not identify both
+payload heaps or prove source elaboration.
+Single-bootstrap witnesses check prelocal aliases, ordinary in-place assignment,
+out-of-order task exit, unrelated edits, peer-held temporaries and actual weak
+observer expiry. Saved inherited frames and old aliases retain a hidden base
+cell; permanent overriding by every task with no holder allows its destruction
+despite unchanged metadata. Costs remain bounded only for the two-head/frame-
+tail update and radix primitives, not function-valued task maps, cell lists or
+native memory. Array shape/mixed-path ownership and destructor code reading
+the restored element remain open; see ELEMENT-OWNERS.
+
 ## Costs and contracts
 
 Selecting retained continuation handles does not walk their views or replay
@@ -206,12 +226,12 @@ Blocking denotes unsupported model behavior, not a Perl exception promise.
 
 ## Next proof obligations
 
-1. Join one ordinary task-relative hash entry to the scalar ownership model.
-   Distinguish fixed-base, saved-entry and live-override obligations from shared
-   physical radix nodes. Check old scalar aliases, peer views, unrelated edits
-   and escaped temporaries across exit and final destruction. Then extend to
-   the other aggregate operations and explicit reentrant callback environments.
-   The full bounded scalar command set has an incremental refinement. Elaborate topic,
+1. Extend the bounded element-view ownership join to array shapes, saved signed
+   selectors and actual mixed hash/array target capture. Preserve old aliases,
+   current-shape restoration and one heterogeneous cleanup order; `$foo[1]`
+   and paths such as `$foo[1]{bar}[2]` are required, not optional extras.
+   Scale beyond two admitted keys and join explicit callback environments
+   without counting physical persistent backing as logical owners. Elaborate topic,
    argument and other aliases without copying their cells. Preserve destruction timing; specify
    destructor calls, resurrection and concurrent last-owner release.
 2. Extend the explicit tied-entry bridge to general lvalue/RHS/source evaluation,

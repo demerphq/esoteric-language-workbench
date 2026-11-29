@@ -85,7 +85,7 @@ clean:
 # Independent ordinary-Perl/Lean study. The calculator remains a reference.
 LAKE ?= lake
 FORMAL_PERL ?= $(HOME)/perl5/perlbrew/perls/perl-5.44.0/bin/perl
-FORMAL_DOCS = formal/README.md formal/docs/LEXICAL-HASH.md formal/docs/MIXED-ARRAYS.md formal/docs/UNWIND.md formal/docs/POOL.md formal/docs/EFFECTFUL-UNWIND.md formal/docs/ENTRY.md formal/docs/REENTRANCY.md formal/docs/CALLBACK-ROOTS.md formal/docs/LIFETIME.md formal/docs/WEAK-SLOTS.md formal/docs/CELL-OWNERS.md formal/docs/CELL-POOL.md formal/docs/COUNTERS.md formal/docs/ALIASES.md formal/docs/CORE-DESIGN.md formal/docs/MODEL.md formal/docs/CALLBACKS.md formal/docs/COVERAGE.md formal/docs/STATUS.md formal/docs/PROVENANCE.md
+FORMAL_DOCS = formal/README.md formal/docs/LEXICAL-HASH.md formal/docs/MIXED-ARRAYS.md formal/docs/UNWIND.md formal/docs/POOL.md formal/docs/EFFECTFUL-UNWIND.md formal/docs/ENTRY.md formal/docs/REENTRANCY.md formal/docs/CALLBACK-ROOTS.md formal/docs/LIFETIME.md formal/docs/WEAK-SLOTS.md formal/docs/CELL-OWNERS.md formal/docs/CELL-POOL.md formal/docs/COUNTERS.md formal/docs/ELEMENT-OWNERS.md formal/docs/ALIASES.md formal/docs/CORE-DESIGN.md formal/docs/MODEL.md formal/docs/CALLBACKS.md formal/docs/COVERAGE.md formal/docs/STATUS.md formal/docs/PROVENANCE.md
 
 .PHONY: formal-proof formal-audit formal-test formal-oracle formal-review
 formal-proof:

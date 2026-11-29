@@ -45,6 +45,7 @@ sequential behavior.
 | Writable saved cells and scalar aliases versus value copies | 134, 136 | Stable-cell contents, actual captured accesses, two-way holder/occupancy invariant, owner-count laws and compared final-state coherence; no full source/task/callback graph refinement |
 | Shared scalar-cell and value ownership | Lean `CellPool` constructions | Current shared cells/registry, exact global snapshot counts, read-only peer summaries, global topology and remaining-owner liveness; no native parallel counters or aggregate/callback ownership composition |
 | Incremental scalar ownership accounting | Lean `OwnershipCounters` / `CounterRelease` / `CounterAcquire` / `CounterScopes` | All eight bounded scalar commands use radix counts without owner enumeration; mixed finite-run reference projection, exact caches/coherence, live/expired weak copying, writes and restoration-before-release; aggregate/callback ownership, source authority, total latency and native synchronization remain open |
+| Element view and lifetime integration | Lean `ElementOwners` | Fixed two-place view/ledger identity, saved inherited roots, finite-schedule exact counters/coherence, old aliases and unrelated edits; metadata alone does not retain cells; array-shape/mixed-path ownership, arbitrary hash size and callbacks remain open |
 | Efficient selector and sparse views | Lean `Switching`, `Views`, `Materialization` | Checked RAM/path bounds and a materialization lower bound; no implementation benchmark |
 
 All 40 committed probes have exact source/executable digests, stdout/stderr

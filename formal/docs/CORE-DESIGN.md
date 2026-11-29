@@ -171,8 +171,27 @@ All finite schedules in the bounded scalar command language refine the
 reference model with exact counters. A positive remaining counter prevents
 retirement; source access authority and strong-generation validity are separate.
 
-The next lifetime boundary is composition with aggregate views and callback
-captures. Radix-node bounds alone do not bound list-backed cell length/append/access, event
+The element-view join now accounts for two current entry obligations per task
+plus saved-frame cell identities. Actual radix resolution must agree with an
+exact ordered scalar ledger. Fixed base metadata is nonowning: a saved inherited
+frame keeps its cell alive, but metadata alone cannot pin it after every task
+permanently rebinds and all aliases disappear. Shared physical nodes and repeated
+logical selections have different ownership consequences. Restoring one key in
+the current view preserves unrelated edits and peer control views.
+
+This is a bounded identity/lifetime join. It uses concrete current-location
+pairs and restricted scalar operations to protect the adapter's ledger. It
+does not compose the old typed-aggregate heap, array shapes, mixed paths or
+effectful destructors. Structural rebind is a model primitive, not ordinary
+Perl assignment through a selected scalar; the latter preserves alias identity.
+See ELEMENT-OWNERS for the universal invariants and composed witnesses.
+
+The next lifetime boundary is array-shape and mixed-path ownership, then
+callback captures. `$foo[1]` and combinations such as `$foo[1]{bar}[2]` are
+part of the target. We must connect saved selectors and actual target capture
+to logical holder transitions, not merely add array place tags. Scaling beyond
+the two admitted keys needs its own representation. Radix-node bounds alone
+do not bound function-valued task/scope map histories, list cell operations, event
 history, task lookup, registry updates, encoding, arithmetic or native races.
 Logical ownership also needs a separate accounting rule for shared persistent
 view backing. See COUNTERS for the algorithm and explicit scope.

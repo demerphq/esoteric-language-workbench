@@ -53,7 +53,7 @@ is generated from the Perl outputs.
 `make formal-test formal-oracle formal-review` runs the Lean build, all-theorem
 axiom audit, independent observation checks and an offline review document.
 Open `build/perl-local-async.html` for the combined readable view. The audit
-covers 678 named theorems and accepts only Lean's standard `propext` and
+covers 725 named theorems and accepts only Lean's standard `propext` and
 `Quot.sound` dependencies; no custom axioms or admitted proofs are used.
 
 Effectful callbacks retain their in-flight state across suspension. For every
@@ -144,3 +144,11 @@ model and keeps both tables exact. Read `docs/COUNTERS.md` for self-assignment,
 restored weak bindings, peer-retained temporaries and the limits of the path
 bounds. Aggregate views, callbacks, source access authority, general object
 graphs and native synchronization remain separate work.
+
+Element views now join scalar ownership in a fixed two-place/task model.
+Localization, point restoration and structural rebind maintain an exact ledger
+of live bindings and saved frames against actual radix lookups. Old aliases
+and escaped temporaries survive appropriately, while hidden base metadata
+does not pin an unneeded cell. Read `docs/ELEMENT-OWNERS.md` for the checked
+identity/lifetime boundary. Array-shape ownership and mixed hash/array paths
+remain explicit next steps; the earlier provider proofs are not yet joined.
