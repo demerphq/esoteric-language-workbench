@@ -447,3 +447,12 @@ all surviving scalar payloads plus ordered events and task state, apart from
 the required view removal. This prevents restoring a stale pre-destructor
 snapshot from erasing guest effects. It is a suffix contract, not full callback
 contextual equivalence; fresh allocation identities still need a simulation.
+
+A blessed scalar cannot use unconditional last-holder tombstoning: its destructor
+must still read and overwrite that exact scalar. The checked hash-pop entry now
+transfers the last binding holder into an explicit target lease after restoring
+the saved hash binding. It retains one child-reference owner without a payload
+copy. Unblessed detachment remains the old kernel. Nested execution will derive
+ancestor roots from stored parent continuations and return the updated shared
+heap to the saved instruction; a target lease and a readonly argument cell
+are distinct ownership roles.

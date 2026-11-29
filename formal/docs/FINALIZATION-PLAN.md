@@ -392,3 +392,12 @@ multiplicity must be smaller than the initial holder count. This covers duplicat
 positions without treating their list as a set; the subheap law then identifies
 the exact retained payload. Astra accepted the suffix and recommended the
 connected blessed-scalar release gate before full passive-body simulation.
+
+ScalarFinalizationEntry now proves the actual restored hash binding precedes
+last-holder blessed scalar entry, retaining actual contents and one child owner.
+Unblessed/nonfinal paths use the original scalar detachment kernel. The explicit
+target lease is not the readonly Perl argument cell. Next compose one saved
+parent frame with the existing child executor using projected ancestor roots,
+then execute the nested child callback and resume the parent once on the same
+heap. Native ownership reentry requires empty ancestors. Probe 156 remains
+oracle-only beyond its checked entry boundary.

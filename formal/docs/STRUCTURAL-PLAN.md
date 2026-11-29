@@ -110,3 +110,32 @@ before releasing the child edge, but must not erase the parent scalar merely
 because the last ordinary binding disappeared. Weak observers do not retain
 either target. This gate requires neither XS layout nor a cycle collector, but
 is not yet a design for arbitrary cyclic graphs or concurrent finalization.
+
+## Checked scalar-entry boundary
+
+ScalarFinalizationEntry now intercepts the actual hash restoration's outgoing
+scalar release. It reuses prepareHashExit, restores the original binding first,
+and, for a blessed scalar at exactly one holder, transfers that holder into an
+explicit Phase.lease instead of tombstoning. The actual payload stays occupied
+and contributes its child owner exactly once. Generic ownership counts native
+roots plus that lease. The unblessed branch exactly refines native detach and
+returns any detached payload debt; it does not yet dispatch that payload or
+prove full unblessed leave equivalence. Blessed nonfinal release also uses the
+existing kernel. No new root is hidden in guest captures.
+
+The connected example uses actual strong-valued hash entry, source undef and
+hash pop. It restores original before exposing cell 5 and its sole live ARRAY
+child to parent execution. Native validity before entry and phase ownership
+are derived from generic preservation laws. This is the entry of probe 156,
+not execution of its nested callbacks. Blessing remains an input predicate;
+ordinary scalar-reference construction, generation-sensitive scalar weak refs
+and blessing updates are not implemented by this phase.
+
+Astra accepted entry and recommended one concrete suspended-parent frame whose
+roots are projected into a parameterized child ownership boundary. Store that
+frame once and update one shared heap. A child return restores the saved parent
+instruction and an ancestor-relative boundary; native reentry is the empty-
+ancestor case. The lease is on the blessed target scalar. It is distinct from
+Perl's fresh readonly argument cell containing a reference to that scalar.
+Before allocating that argument, specify whether the lease moves into its one
+outgoing edge or remains an explicit runtime pin, without double charging it.

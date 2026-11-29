@@ -438,3 +438,12 @@ retirement, unchanged counter table, same-length Subheap and retained caller.
 The152 no-rescue release instantiates it. This is a suffix law, not full passive
 callback/atomic equivalence or future-allocation simulation. WORKPLAN now has
 one current status and explicit next gates instead of stale repeated next steps.
+ScalarFinalizationEntry/Examples now check actual prepareHashExit + blessed-last
+holder transfer into Phase.lease, preserving actual cell contents and one ARRAY
+child owner. Unblessed pop refines detach only; detached payload debt still needs
+dispatch. Nonfinal blessed uses old kernel. Actual enterHash/source undef/pop
+witness restores original binding with live child. Entry only, not full156.
+Phase.lease is the target scalar, not readonly $_[0]. Next derive ancestor roots
+from one saved parent continuation, parameterize child ownership and resume on
+one shared heap; native reentry specializes empty ancestors. No hidden captures
+or second independently mutable ancestor-root inventory.

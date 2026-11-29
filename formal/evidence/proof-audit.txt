@@ -1310,6 +1310,25 @@
 'PerlLocal.ReentrantExamples.paused_nested_throw_resumes_without_replay' depends on axioms: [propext]
 'PerlLocal.ReentrantExamples.older_outer_cleanup_waits_for_nested_catch_and_unwind' depends on axioms: [propext]
 'PerlLocal.ReentrantExamples.unsupported_inner_restoration_retains_outer_occurrence' depends on axioms: [propext]
+'PerlLocal.ScalarFinalizationEntry.unblessed_release_is_exactly_the_existing_detachment' depends on axioms: [propext]
+'PerlLocal.ScalarFinalizationEntry.last_blessed_release_transfers_the_holder_without_erasing_the_value' depends on axioms: [propext]
+'PerlLocal.ScalarFinalizationEntry.nonfinal_blessed_release_uses_the_existing_detachment' depends on axioms: [propext]
+'PerlLocal.ScalarFinalizationEntry.unblessed_hash_pop_refines_actual_native_scalar_detachment' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ScalarFinalizationEntry.actual_hash_pop_publishes_the_restored_binding_before_scalar_entry' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ScalarFinalizationEntry.moving_the_last_binding_holder_into_the_target_lease_preserves_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ScalarFinalizationEntry.scalar_entry_keeps_the_current_payload_and_the_single_child_owner' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ScalarFinalizationEntryExamples.initial_scalar_and_array_ownership_is_valid' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ScalarFinalizationEntryExamples.actual_source_clear_leaves_only_the_local_scalar_payload_owner' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ScalarFinalizationEntryExamples.actual_local_pop_enters_parent_with_restored_binding_and_live_child' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ScalarFinalizationEntryExamples.parent_target_lease_is_an_actual_counted_holder_without_copying_its_child' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.SharedParentView.removing_alias_loads_and_consumes_one_register' depends on axioms: [propext, Quot.sound]
 'PerlLocal.SharedParentView.removing_alias_preserves_every_other_register' depends on axioms: [propext, Quot.sound]
 'PerlLocal.SharedParentView.selecting_preserves_core' depends on axioms: [propext, Quot.sound]

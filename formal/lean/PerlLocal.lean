@@ -108,3 +108,5 @@ import PerlLocal.MixedLifetimeCallbackUnwind
 import PerlLocal.MixedLifetimeCallbackCompletion
 import PerlLocal.MixedLifetimeCallbackRetirement
 import PerlLocal.MixedLifetimeCallbackReturnExamples
+import PerlLocal.ScalarFinalizationEntry
+import PerlLocal.ScalarFinalizationEntryExamples
