@@ -511,3 +511,27 @@ and scalar generation registry as documented above. Astra accepted the complete
 bounded path. Next frame the existing argument-local unwind kernel, then join
 structural edits that displace different cells and measure persistent-view
 switching. Multi-target finalization and native parallel protocols remain open.
+
+## Ancestor-framed automatic argument-local unwind
+
+The existing local-entry/exit and finite unwind kernels are now parameterized
+by ancestor roots. Their empty-context APIs remain corollaries. A saved argument
+holder transfers back into a missing slot after @_ clearing, and every actual
+pop decreases the frame count while preserving ownership, domain, readonly
+support and callback context. No separate child cleanup interpreter is added.
+
+The actual no-private child returnWithArgumentUnwind is total with arbitrary
+pending argument locals. Actual finish and saved-parent resumption no longer
+require balanced locals. Generic domain/native transport follows the real
+unwind and relative ready completion, supporting the final scalar-exit theorem.
+Probe157 independently combines an outer hash-local blessed scalar, nested ARRAY
+child destruction, local $_[0], argument clearing and return. The VM example
+pauses with the saved original still pending, restores it through the actual
+epilogue, completes both returns and derives native Valid through generic laws.
+The elaborated comparison reads actual weak argument/scalar/object observations,
+argument length and restored binding. Astra accepted the checkpoint.
+
+Private-view retirement under ancestor roots, arbitrary nested guest methods,
+parent argument-cell/reference construction, scalar weak generations and native
+parallel execution remain separate. Next connect structural array edits to
+actual child dispatch and measure view-switch/storage costs.

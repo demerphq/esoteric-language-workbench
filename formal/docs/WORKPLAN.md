@@ -95,9 +95,10 @@ suffix law, not whole passive-body equivalence to atomic cleanup.
    generic totality, ownership/domain and phase preservation, including repeated
    aliases. Balanced no-private relative return/actual finish/resumption are
    now generic, as are domain/native transport and final singleton parent
-   release back to native Valid. Next extend framed argument-local unwind,
-   general body instructions and private retirement. Then prioritize a source
-   structural join and measured persistent-view switching;
+   release back to native Valid. Framed argument-local unwind now removes the
+   balanced-locals requirement through actual finish/resumption, including
+   clear-while-local and pause in157. General body/private retirement remain;
+   next prioritize a source structural join and measured persistent-view switching;
    then add scalar argument-reference construction and generation-sensitive
    weak identity. Parent readonly argument creation is not in this witness.
 2. Compare a passive complete callback with atomic cleanup modulo fresh dead
@@ -111,7 +112,7 @@ suffix law, not whole passive-body equivalence to atomic cleanup.
    callback continuation composition. Then discharge native storage, costs
    and parallel ownership/weak-upgrade/message-transfer protocols above.
 
-Probes 152 and 156 have elaborated model comparisons; 154-155 remain independent
+Probes 152 and 156-157 have elaborated model comparisons; 154-155 remain independent
 oracle-only argument-unwind and graph controls. No claim of full
 Perl fidelity, general graph reclamation, native thread safety or cheap spawn
 follows from the current bounded executor.

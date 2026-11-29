@@ -227,9 +227,9 @@ theorem observing_the_actual_argument_adds_no_ownership (cfg : Config)
   cases same
   exact ⟨valid.counted, valid.occupied, valid.objects, valid.live, valid.canonical⟩
 
-theorem local_argument_rebinding_preserves_exact_ownership (cfg : Config)
-    (runtime after : Runtime size) (text : String) (valid : Ownership cfg runtime)
-    (completed : localArgument cfg text runtime = some after) : Ownership cfg after := by
+theorem framed_local_argument_rebinding_preserves_exact_ownership (cfg : Config) (ancestors : List Nat)
+    (runtime after : Runtime size) (text : String) (valid : FramedOwnership cfg ancestors runtime)
+    (completed : localArgument cfg text runtime = some after) : FramedOwnership cfg ancestors after := by
   cases arguments : runtime.arguments with
   | nil => simp only [localArgument, arguments] at completed; cases completed
   | cons previous rest =>
@@ -244,7 +244,7 @@ theorem local_argument_rebinding_preserves_exact_ownership (cfg : Config)
         memory
         arguments := runtime.memory.cells.length :: rest
         argumentFrames := previous :: runtime.argumentFrames }
-      change Ownership cfg result
+      change FramedOwnership cfg ancestors result
       have roots : ∀ query, OwnershipCounters.occurrences query (MixedLifetimeFinalization.roots result) =
           OwnershipCounters.occurrences query (MixedLifetimeFinalization.roots runtime) +
             if query = runtime.memory.cells.length then 1 else 0 := by
@@ -267,8 +267,12 @@ theorem local_argument_rebinding_preserves_exact_ownership (cfg : Config)
       refine ⟨?_, ?_, ?_, ?_, valid.canonical⟩
       · intro query
         change OwnershipCounters.get cfg.keys (OwnershipCounters.acquire cfg.keys runtime.memory.holders runtime.memory.cells.length) query = _
-        simp only [List.nil_append]
-        rw [OwnershipCounters.acquiring_updates_exactly_one_count, valid.counted, List.nil_append, roots]
+        have delta : OwnershipCounters.occurrences query (ancestors ++ MixedLifetimeFinalization.roots result) =
+            OwnershipCounters.occurrences query (ancestors ++ MixedLifetimeFinalization.roots runtime) +
+              if query = runtime.memory.cells.length then 1 else 0 := by
+          simp only [CounterRelease.occurrences_append,roots]
+          omega
+        rw [OwnershipCounters.acquiring_updates_exactly_one_count, valid.counted, delta]
       · intro query
         change (CellOwners.lookup (runtime.memory.cells ++ [some (.text text)]) query).isSome =
           decide (0 < OwnershipCounters.get cfg.keys (OwnershipCounters.acquire cfg.keys runtime.memory.holders runtime.memory.cells.length) query)
@@ -281,6 +285,11 @@ theorem local_argument_rebinding_preserves_exact_ownership (cfg : Config)
       · change runtime.memory.registry cfg.target = decide (0 < MixedLifetime.owners cfg result.memory ∨ runtime.active.isSome = true)
         rw [ownersSame]; exact valid.live
 
+
+theorem local_argument_rebinding_preserves_exact_ownership (cfg : Config)
+    (runtime after : Runtime size) (text : String) (valid : Ownership cfg runtime)
+    (completed : localArgument cfg text runtime = some after) : Ownership cfg after :=
+  framed_local_argument_rebinding_preserves_exact_ownership cfg [] runtime after text valid completed
 
 theorem active_cell_release_changes_only_memory (cfg : Config)
     (runtime after : Runtime size) (cell : Nat) (active : runtime.active.isSome = true)
@@ -417,9 +426,9 @@ theorem dropping_a_rescued_cell_preserves_active_ownership (cfg : Config)
       exact active_cell_release_restores_exact_ownership cfg staged after cell valid.occupied pending objects active alive
         (valid.canonical.trans alive) completed
 
-theorem leaving_an_argument_local_preserves_active_ownership (cfg : Config)
-    (runtime after : Runtime size) (valid : Ownership cfg runtime)
-    (active : runtime.active.isSome = true) (completed : leaveArgument cfg runtime = some after) : Ownership cfg after := by
+theorem framed_leaving_an_argument_local_preserves_active_ownership (cfg : Config) (ancestors : List Nat)
+    (runtime after : Runtime size) (valid : FramedOwnership cfg ancestors runtime)
+    (active : runtime.active.isSome = true) (completed : leaveArgument cfg runtime = some after) : FramedOwnership cfg ancestors after := by
   cases saved : runtime.argumentFrames with
   | nil =>
       cases arguments : runtime.arguments <;> simp only [leaveArgument, arguments, saved] at completed <;> cases completed
@@ -436,18 +445,26 @@ theorem leaving_an_argument_local_preserves_active_ownership (cfg : Config)
           simp only [leaveArgument, arguments, saved] at completed
           let staged : Runtime size := { runtime with arguments := previous :: remaining, argumentFrames := rest }
           have pending : ∀ query, OwnershipCounters.get cfg.keys staged.memory.holders query =
-              OwnershipCounters.occurrences query (MixedLifetimeFinalization.roots staged) + if query = outgoing then 1 else 0 := by
+              OwnershipCounters.occurrences query (ancestors ++ MixedLifetimeFinalization.roots staged) + if query = outgoing then 1 else 0 := by
             intro query
             have gap : OwnershipCounters.occurrences query (MixedLifetimeFinalization.roots staged) + (if query = outgoing then 1 else 0) =
                 OwnershipCounters.occurrences query (MixedLifetimeFinalization.roots runtime) := by
               simp only [MixedLifetimeFinalization.roots, continuationRoots, staged, arguments, saved,
                 CounterRelease.occurrences_append, OwnershipCounters.occurrences]
               omega
-            exact (valid.counted query).trans gap.symm
+            have counted := valid.counted query
+            rw [CounterRelease.occurrences_append] at counted ⊢
+            change OwnershipCounters.get cfg.keys runtime.memory.holders query = _
+            omega
           have alive : runtime.memory.registry cfg.target = true := valid.live.trans (decide_eq_true (Or.inr active))
-          exact active_cell_release_restores_exact_ownership cfg staged after outgoing valid.occupied pending valid.objects active alive
+          exact framed_active_cell_release_restores_exact_ownership cfg ancestors staged after outgoing valid.occupied pending valid.objects active alive
             (valid.canonical.trans alive) completed
 
+
+theorem leaving_an_argument_local_preserves_active_ownership (cfg : Config)
+    (runtime after : Runtime size) (valid : Ownership cfg runtime)
+    (active : runtime.active.isSome = true) (completed : leaveArgument cfg runtime = some after) : Ownership cfg after :=
+  framed_leaving_an_argument_local_preserves_active_ownership cfg [] runtime after valid active completed
 
 theorem replacing_an_actual_plain_payload_with_text_preserves_ownership (cfg : Config)
     (runtime : Runtime size) (cell : Nat) (old : WeakSlots.Value) (text : String)

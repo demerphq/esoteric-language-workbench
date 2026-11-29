@@ -528,11 +528,11 @@ theorem actual_rescued_cell_drop_preserves_context_and_domain (cfg : Config)
         readonly_support_transitive before staged after rfl (fun _ _ => Or.inl rfl) native.2.1,
         native.2.2.2 stagedDomain afterOwnership⟩
 
-theorem actual_argument_local_exit_preserves_context_and_domain (cfg : Config)
-    (before after : Runtime size) (ownership : Ownership cfg before) (domain : Domain cfg before)
+theorem framed_actual_argument_local_exit_preserves_context_and_domain (cfg : Config) (ancestors : List Nat)
+    (before after : Runtime size) (ownership : FramedOwnership cfg ancestors before) (domain : Domain cfg before)
     (active : before.active.isSome = true) (completed : leaveArgument cfg before = some after) :
     Context before after ∧ ReadonlySupport before after ∧ Domain cfg after := by
-  have afterOwnership := MixedLifetimeCallbackPreservation.leaving_an_argument_local_preserves_active_ownership cfg before after ownership active completed
+  have afterOwnership := MixedLifetimeCallbackPreservation.framed_leaving_an_argument_local_preserves_active_ownership cfg ancestors before after ownership active completed
   cases saved : before.argumentFrames with
   | nil =>
       cases arguments : before.arguments <;> simp only [leaveArgument, arguments, saved] at completed <;> cases completed
@@ -559,11 +559,17 @@ theorem actual_argument_local_exit_preserves_context_and_domain (cfg : Config)
             apply occurrence_budget_cannot_introduce_a_role (parentRoles before) _ query ?_ member
             simp only [parentRoles, continuationRoots, staged, arguments, saved, CounterRelease.occurrences_append, OwnershipCounters.occurrences]
             omega
-          have native := active_cell_release_preserves_the_callback_context cfg staged after outgoing active completed
+          have native := framed_active_cell_release_preserves_the_callback_context cfg ancestors staged after outgoing active completed
           exact ⟨context_transitive before staged after stagedContext native.1,
             readonly_support_transitive before staged after rfl (fun _ _ => Or.inl rfl) native.2.1,
             native.2.2.2 stagedDomain afterOwnership⟩
 
+
+theorem actual_argument_local_exit_preserves_context_and_domain (cfg : Config)
+    (before after : Runtime size) (ownership : Ownership cfg before) (domain : Domain cfg before)
+    (active : before.active.isSome = true) (completed : leaveArgument cfg before = some after) :
+    Context before after ∧ ReadonlySupport before after ∧ Domain cfg after :=
+  framed_actual_argument_local_exit_preserves_context_and_domain cfg [] before after ownership domain active completed
 
 theorem every_supported_body_instruction_preserves_context_and_domain (cfg : Config)
     (instruction : Instruction) (before after : Runtime size)

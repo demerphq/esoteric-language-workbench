@@ -487,3 +487,11 @@ through those and exit; final closed certificate removed. Initial supported
 Domain/phase remain fixture facts. Next frame existing argument-local unwind,
 then source structural151 join and measured view switching; general scalar refs/
 parent argument construction, multi-target dispatch and native parallel remain.
+Framed local entry/exit/finite unwind now reuse existing core parameterized by
+ancestor roots (old [] corollaries). No-private child return/actual finish/resume
+no longer require balanced argument locals. Generic Domain/Native transport goes
+through real unwind. New157 independent local child argument/clear/return + VM
+pause/resume derives both returns/nativeValid via generic laws, elaborated compare.
+Next structural151 current-sequence/displaced-cell ownership + actual child
+callback, then measured persistent view switching. Ancestor private retirement,
+general scalar references/parent args/generations and native parallel remain.

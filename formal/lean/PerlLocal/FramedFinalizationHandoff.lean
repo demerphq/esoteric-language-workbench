@@ -126,11 +126,66 @@ theorem balanced_unwinding_return_is_the_balanced_native_return (cfg : Config) (
     (frames : runtime.argumentFrames = []) : returnWithArgumentUnwind cfg runtime = returnFromCallback cfg runtime := by
   simp only [returnWithArgumentUnwind,frames,List.length_nil,unwindArgumentLocals,↓reduceIte,Bind.bind,Option.bind_some]
 
-theorem actual_balanced_child_finish_keeps_framed_ownership (cfg : Config)
+theorem actual_balanced_child_return_preserves_domain_and_native_alignment (cfg : Config)
+    (parents : List (Parent size)) (before after : Runtime size) (ticket : Ticket size)
+    (ownership : FramedOwnership cfg (ancestorRoots parents) before) (domain : Domain cfg before)
+    (native : NativeAlignment cfg before) (aligned : Aligned cfg before)
+    (active : before.active = some ticket) (continuation : ticket.continuation = none)
+    (frames : before.argumentFrames = []) (owned : FramedOwnership cfg (ancestorRoots parents) after)
+    (completed : returnFromCallback cfg before = some after) : Domain cfg after ∧ NativeAlignment cfg after := by
+  have activeFlag : before.active.isSome = true := by rw [active]; rfl
+  rcases balanced_framed_callback_can_remove_its_internal_holders cfg (ancestorRoots parents) before
+    ownership domain native aligned activeFlag frames with ⟨actual,cleared,released,ticketEq,clearedAll,invocation,dropped,ready⟩
+  have sameTicket : actual = ticket := Option.some.inj (ticketEq.symm.trans active)
+  subst actual
+  have returned := completed
+  simp only [returnFromCallback,active,frames,↓reduceIte,Bind.bind,clearedAll,Option.bind_some,invocation,dropped] at returned
+  exact actual_relative_ready_completion_preserves_domain_and_native_alignment cfg parents released after ticket ready continuation owned returned
+
+theorem actual_unwinding_child_return_preserves_domain_and_native_alignment (cfg : Config)
+    (parents : List (Parent size)) (before after : Runtime size) (ticket : Ticket size)
+    (ownership : FramedOwnership cfg (ancestorRoots parents) before) (domain : Domain cfg before)
+    (native : NativeAlignment cfg before) (aligned : Aligned cfg before)
+    (active : before.active = some ticket) (continuation : ticket.continuation = none)
+    (owned : FramedOwnership cfg (ancestorRoots parents) after)
+    (completed : returnWithArgumentUnwind cfg before = some after) : Domain cfg after ∧ NativeAlignment cfg after := by
+  have activeFlag : before.active.isSome = true := by rw [active]; rfl
+  rcases MixedLifetimeCallbackUnwind.framed_finite_actual_argument_unwind_is_total_and_preserves_the_callback cfg
+    (ancestorRoots parents) before.argumentFrames.length before ownership domain activeFlag rfl with
+      ⟨restored,unwound,restoredOwned,admitted,context,support,empty⟩
+  have returned := completed
+  simp only [returnWithArgumentUnwind,Bind.bind,unwound,Option.bind_some] at returned
+  have restoredNative := unchanged_context_preserves_native_view_alignment cfg before restored context native
+  have restoredAligned := framed_retained_body_context_preserves_ticket_alignment cfg (ancestorRoots parents)
+    before restored context restoredOwned support activeFlag aligned
+  exact actual_balanced_child_return_preserves_domain_and_native_alignment cfg parents restored after ticket restoredOwned admitted
+    restoredNative restoredAligned (context.active.trans active) continuation empty owned returned
+
+theorem child_return_with_argument_unwind_preserves_framed_ownership (cfg : Config)
+    (parents : List (Parent size)) (before : Runtime size) (ticket : Ticket size)
+    (ownership : FramedOwnership cfg (ancestorRoots parents) before) (domain : Domain cfg before)
+    (native : NativeAlignment cfg before) (aligned : Aligned cfg before)
+    (active : before.active = some ticket) (continuation : ticket.continuation = none) :
+    ∃ after, returnWithArgumentUnwind cfg before = some after ∧
+      FramedOwnership cfg (ancestorRoots parents) after ∧ after.active = none := by
+  have activeFlag : before.active.isSome = true := by rw [active]; rfl
+  rcases MixedLifetimeCallbackUnwind.framed_finite_actual_argument_unwind_is_total_and_preserves_the_callback cfg
+    (ancestorRoots parents) before.argumentFrames.length before ownership domain activeFlag rfl with
+      ⟨restored,unwound,owned,admitted,context,support,empty⟩
+  have restoredNative := unchanged_context_preserves_native_view_alignment cfg before restored context native
+  have restoredAligned := framed_retained_body_context_preserves_ticket_alignment cfg (ancestorRoots parents)
+    before restored context owned support activeFlag aligned
+  have restoredActive : restored.active = some ticket := context.active.trans active
+  rcases balanced_child_return_without_private_retirement_is_total cfg parents restored ticket owned admitted
+    restoredNative restoredAligned restoredActive continuation empty with ⟨after,completed,owned,finished,metadata⟩
+  refine ⟨after,?_,owned,finished⟩
+  simp only [returnWithArgumentUnwind,Bind.bind,unwound,Option.bind_some]
+  exact completed
+
+theorem actual_child_finish_keeps_framed_ownership (cfg : Config)
     (parents : List (Parent size)) (cursor after : Cursor size)
     (ownership : FramedOwnership cfg (ancestorRoots parents) cursor.runtime) (domain : Domain cfg cursor.runtime)
     (native : NativeAlignment cfg cursor.runtime) (aligned : Aligned cfg cursor.runtime)
-    (frames : cursor.runtime.argumentFrames = [])
     (noPrivate : ∀ ticket, cursor.runtime.active = some ticket → ticket.continuation = none)
     (finished : after.done = true) (completed : tick cfg cursor = some after) :
     FramedOwnership cfg (ancestorRoots parents) after.runtime ∧ after.runtime.active = none := by
@@ -146,19 +201,27 @@ theorem actual_balanced_child_finish_keeps_framed_ownership (cfg : Config)
       change instruction.isFinish = true at finished
       cases instruction <;> first | cases finished | skip
       change returnWithArgumentUnwind cfg cursor.runtime = some runtime at executed
-      rw [balanced_unwinding_return_is_the_balanced_native_return cfg cursor.runtime frames] at executed
-      rcases balanced_child_return_without_private_retirement_is_total cfg parents cursor.runtime ticket ownership domain
-        native aligned active (noPrivate ticket active) frames with ⟨expected,returned,owned,inactive,metadata⟩
+      rcases child_return_with_argument_unwind_preserves_framed_ownership cfg parents cursor.runtime ticket ownership domain
+        native aligned active (noPrivate ticket active) with ⟨expected,returned,owned,inactive⟩
       have sameRuntime : expected = runtime := Option.some.inj (returned.symm.trans executed)
       subst runtime
       exact ⟨⟨owned.counted,owned.occupied,owned.objects,owned.live,owned.canonical⟩,inactive⟩
     · cases completed
 
+theorem actual_balanced_child_finish_keeps_framed_ownership (cfg : Config)
+    (parents : List (Parent size)) (cursor after : Cursor size)
+    (ownership : FramedOwnership cfg (ancestorRoots parents) cursor.runtime) (domain : Domain cfg cursor.runtime)
+    (native : NativeAlignment cfg cursor.runtime) (aligned : Aligned cfg cursor.runtime)
+    (_frames : cursor.runtime.argumentFrames = [])
+    (noPrivate : ∀ ticket, cursor.runtime.active = some ticket → ticket.continuation = none)
+    (finished : after.done = true) (completed : tick cfg cursor = some after) :
+    FramedOwnership cfg (ancestorRoots parents) after.runtime ∧ after.runtime.active = none :=
+  actual_child_finish_keeps_framed_ownership cfg parents cursor after ownership domain native aligned noPrivate finished completed
+
 theorem actual_finished_child_resumes_the_saved_parent_with_framed_ownership (cfg : Config)
     (nested : Nested size) (after : Cursor size) (parent : Parent size) (older : List (Parent size))
     (ownership : nested.Owned cfg) (domain : Domain cfg nested.child.runtime)
     (native : NativeAlignment cfg nested.child.runtime) (aligned : Aligned cfg nested.child.runtime)
-    (frames : nested.child.runtime.argumentFrames = [])
     (noPrivate : ∀ ticket, nested.child.runtime.active = some ticket → ticket.continuation = none)
     (saved : nested.parents = parent :: older) (finished : after.done = true)
     (completed : tick cfg nested.child = some after) :
@@ -166,8 +229,8 @@ theorem actual_finished_child_resumes_the_saved_parent_with_framed_ownership (cf
       some (.parent parent older after.runtime) ∧
       FramedOwnership cfg (ancestorRoots (parent :: older)) after.runtime ∧
       ScalarFinalizationDispatch.resumeParent (.parent parent older after.runtime) = none := by
-  have post := actual_balanced_child_finish_keeps_framed_ownership cfg nested.parents nested.child after ownership domain
-    native aligned frames noPrivate finished completed
+  have post := actual_child_finish_keeps_framed_ownership cfg nested.parents nested.child after ownership domain
+    native aligned noPrivate finished completed
   have inactive : after.runtime.active.isSome = false := by rw [post.2]; rfl
   have resumed := ScalarFinalizationDispatch.parent_resumption_consumes_the_child_control_once
     { nested with child := after } parent older finished inactive saved

@@ -419,6 +419,13 @@
          "source" : "156-local-blessed-scalar-nested-finalization.pl",
          "stderr_base64" : "",
          "stdout_base64" : "aW5zaWRlKHBhcmVudHdlYWs9MSkgcGFyZW50KGJpbmRpbmc9b3JpZ2luYWwsY2hpbGQ9TG9jYWxTY2FsYXJDaGlsZCkgY2hpbGQocGFyZW50d2Vhaz0xKSBwYXJlbnQtZW5kKGNoaWxkd2Vhaz0wKSBhZnRlcj1vcmlnaW5hbC8wLzAK"
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "afd1be41c36805bd231bd4405074574e0c3df4183a36c20880f5729f514e3265",
+         "source" : "157-nested-child-argument-local-unwind.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "aW5zaWRlPTEgcGFyZW50PW9yaWdpbmFsIGNoaWxkPTEvMS8wIHJldHVybmVkPTEvMC8wIGFmdGVyPW9yaWdpbmFsLzAvMAo="
       }
    ],
    "format" : 1,

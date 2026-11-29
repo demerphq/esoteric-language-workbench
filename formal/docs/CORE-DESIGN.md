@@ -494,3 +494,10 @@ retains the same undef if another remains, and tombstones only at zero. Child
 completion transports the admitted payload and view contracts needed by that
 exit. This closes one scalar-parent/ARRAY-child lifecycle, not arbitrary graph
 or parallel finalization.
+
+The same argument-local unwind now works while an ancestor destructor is
+suspended. Parent roots and pending retirement identity survive clearing @_ and
+pausing with local frames still live. Finish restores those frames before child
+internal ownership retires, then returns to the parent and ordinary native
+accounting. Cleanup remains proportional to pending scopes within one tick;
+frame retention during task switching does not perform that cleanup.

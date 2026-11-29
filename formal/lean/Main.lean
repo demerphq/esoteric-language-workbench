@@ -1,5 +1,6 @@
 import PerlLocal.Examples
 import PerlLocal.ScalarFinalizationEntryExamples
+import PerlLocal.ScalarFinalizationLocalExamples
 import PerlLocal.HashLocal
 import PerlLocal.ArrayLocal
 import PerlLocal.TiedHash
@@ -167,3 +168,5 @@ def main : IO Unit := do
   IO.print MixedLifetimeFinalizationExamples.observations152
   IO.print "156-local-blessed-scalar-nested-finalization.pl\n"
   IO.print ScalarFinalizationEntryExamples.observations156
+  IO.print "157-nested-child-argument-local-unwind.pl\n"
+  IO.print ScalarFinalizationLocalExamples.observations157

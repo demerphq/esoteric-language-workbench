@@ -270,7 +270,7 @@ theorem actual_finish_and_parent_resumption_instantiate_the_generic_handoff :
     subst ticket; rfl
   have post := FramedFinalizationHandoff.actual_finished_child_resumes_the_saved_parent_with_framed_ownership config
     { childStart with child := childBeforeFinish } childEnd.child { parent with next := 1 } [] phase.1 phase.2.1
-    phase.2.2.2 phase.2.2.1 (by rfl) noPrivate (by rfl) (by rfl) (by rfl)
+    phase.2.2.2 phase.2.2.1 noPrivate (by rfl) (by rfl) (by rfl)
   exact ⟨post.1,post.2.1⟩
 
 theorem actual_child_completion_preserves_domain_and_native_alignment :
