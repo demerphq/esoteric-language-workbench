@@ -165,6 +165,17 @@ def writeArgument (cfg : Config) (slot : Nat) (value : WeakSlots.Value)
     dispatch cfg old { runtime with memory := { acquired with cells := acquired.cells.set cell (some value) } }
   else none
 
+/-- Internal arguments have already retired while the ticket stayed active.
+Decide rescue before canonical and deferred private-view retirement. -/
+def completeEpisode (cfg : Config) (ticket : Ticket size) (runtime : Runtime size) : Option (Runtime size) := do
+    let finished := { runtime with active := none, awaitingStart := false, waiting := ticket.continuation }
+    if OwnershipCounters.get TargetLifetime.encoding runtime.memory.objects () = 0 then
+      let children ← runtime.memory.canonical
+      let detached ← releasePlainMany cfg children { runtime.memory with
+        canonical := none, registry := WeakSlots.retire runtime.memory.registry cfg.target }
+      finishPrivate cfg { finished with memory := detached }
+    else finishPrivate cfg finished
+
 /-- Callback return drops internal argument and invocation holders while the
 automatic ticket is active. Only then can external rescue be distinguished. -/
 def returnFromCallback (cfg : Config) (runtime : Runtime size) : Option (Runtime size) := do
@@ -174,13 +185,7 @@ def returnFromCallback (cfg : Config) (runtime : Runtime size) : Option (Runtime
   let cell ← cleared.invocation
   if cell = ticket.argument then
     let released ← dropCell cfg cell { cleared with invocation := none }
-    let finished := { released with active := none, awaitingStart := false, waiting := ticket.continuation }
-    if OwnershipCounters.get TargetLifetime.encoding released.memory.objects () = 0 then
-      let children ← released.memory.canonical
-      let detached ← releasePlainMany cfg children { released.memory with
-        canonical := none, registry := WeakSlots.retire released.memory.registry cfg.target }
-      finishPrivate cfg { finished with memory := detached }
-    else finishPrivate cfg finished
+    completeEpisode cfg ticket released
   else none
 
 /-- Enter from the actual joined ARRAY cleanup operation. The saved private

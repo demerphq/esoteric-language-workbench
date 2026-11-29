@@ -401,3 +401,11 @@ exact frames/views/depth and ticket/task/registry/canonical metadata. Actual pau
 prefixes instantiate the full theorem. Finish is excluded; next normal return
 with argumentFrames=[] then actual finite local unwind. Current cursor is
 straight-line: monotone PC is not a general guest-loop restriction.
+CallbackReturn now proves actual normal return total under supported Ownership,
+Domain, NativeAlignment, Aligned, active ticket and argumentFrames=[] assumptions.
+Actual argument/holder removal leads to ReturnReady (no internal roots, active
+body pin, caller+retirement preserved), then real completeEpisode handles rescue
+or zero-owner canonical cleanup and matching private retirement. Three152 controls
+instantiate totality;149 comparison is final ARRAY pop after HASH restoration.
+This is existence, not full post-return WellFormed yet. Next prove returned public
+boundary + finish integration, then actual finite argument-local unwind.

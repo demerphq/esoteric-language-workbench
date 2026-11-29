@@ -11,9 +11,9 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 1443 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 1461 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 298 build jobs,
+are used. `make formal-test formal-oracle formal-review` passes: 302 build jobs,
 57 live mainline Perl 5.44.0 probes and forty-three executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
@@ -486,3 +486,12 @@ argument's actual strong payload. Exact view/frame metadata, extended roles,
 payload domain and ticket history are transported together. Both paused rescue
 prefixes instantiate the generic theorem. Normal return with balanced argument
 locals and then finite local unwind are the immediate next obligations.
+
+Normal callback return is now total with explicitly balanced argument locals.
+The proof removes actual arguments and invocation holders before deciding
+rescue, retains caller/retirement identity in ReturnReady, and completes both
+canonical and private cleanup branches. completeEpisode is the real shared
+runtime suffix. All three return controls instantiate totality; 149's final
+array pop after hash restoration agrees with atomic observations apart from
+its invocation tombstone. Full post-return WellFormed preservation, finish
+integration and finite argument-local unwind remain next.

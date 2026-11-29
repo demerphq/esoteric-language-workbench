@@ -114,3 +114,9 @@ argumentFrames = []: total argument clearing, invocation drop, rescue/death
 split, canonical/private retirement and native ownership reentry. Then provide
 actual finite argument-local unwind to discharge that precondition. Generic
 no-rescue observations and the structural/multi-object/parallel work follow.
+
+Balanced normal return is now proved total. Next prove the full public invariant
+for that same returned state and finish tick, then actual finite argument-local
+unwind to remove the balance precondition. ReturnReady retains the active ticket,
+releasing task and private retirement while all internal argument holders are
+removed; completeEpisode then handles both rescue and final retirement.

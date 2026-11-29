@@ -103,3 +103,5 @@ import PerlLocal.MixedLifetimeFinalizationOwnership
 import PerlLocal.MixedLifetimeCallbackPreservation
 import PerlLocal.MixedLifetimeCallbackDomain
 import PerlLocal.MixedLifetimeCallbackContext
+import PerlLocal.MixedLifetimeCallbackReturn
+import PerlLocal.MixedLifetimeCallbackReturnExamples

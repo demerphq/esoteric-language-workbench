@@ -876,6 +876,33 @@
  Quot.sound]
 'PerlLocal.MixedLifetimeCallbackPreservation.every_successful_callback_prefix_before_return_preserves_ownership' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MixedLifetimeCallbackReturn.active_admitted_cell_release_is_total' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeCallbackReturn.clearing_all_admitted_arguments_is_total' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackReturn.active_argument_clear_changes_only_arguments_and_memory' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackReturn.removing_invocation_publishes_one_actual_holder_debt' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackReturn.retained_invocation_can_be_dropped_at_return' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackReturn.invocation_removal_keeps_the_supported_domain' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackReturn.balanced_callback_can_remove_its_internal_holders' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackReturn.matching_private_retirement_is_total' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeCallbackReturn.plain_cell_release_keeps_arena_length' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeCallbackReturn.plain_batch_release_keeps_arena_length' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeCallbackReturn.empty_internal_roots_leave_native_inventory' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeCallbackReturn.ordinary_boundary_with_empty_internal_roots_has_exact_ownership' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeCallbackReturn.ready_cell_counts_are_the_native_inventory' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeCallbackReturn.zero_owner_ready_can_retire_its_canonical_inventory' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackReturn.ready_episode_completion_is_total' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeCallbackReturn.normal_callback_return_is_total_when_argument_locals_are_balanced' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackReturnExamples.all_observed_return_controls_instantiate_normal_return_totality' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeCallbackReturnExamples.finalization_joins_the_array_pop_after_parent_restoration' depends on axioms: [propext]
 'PerlLocal.MixedLifetimeExamples.both_actual_pops_complete' depends on axioms: [propext]
 'PerlLocal.MixedLifetimeExamples.saved_parent_cell_mutation_releases_only_its_actual_strong_value' depends on axioms: [propext]
 'PerlLocal.MixedLifetimeExamples.inner_pop_restores_changed_cell_and_leaves_array_frame_alive' depends on axioms: [propext]

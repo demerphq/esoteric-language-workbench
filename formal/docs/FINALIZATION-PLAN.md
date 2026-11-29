@@ -267,3 +267,33 @@ position theorem does not prohibit intentional repeated instructions in future
 guest loops; richer control flow needs a continuation-preservation formulation.
 Peer execution against a changing shared heap and native parallel arbitration
 remain separate from this pause/resume scheduler.
+
+## Total normal return with balanced argument locals
+
+MixedLifetimeCallbackReturn now proves that the actual returnFromCallback
+operation succeeds when its supported input has argumentFrames = []. It first
+derives total cell release from a positive coherent holder count, exact object
+accounting and admitted payloads. Actual argument removal supplies the holder
+debt. Clearing every remaining argument is total and changes only memory and
+argument entries; the invocation root remains independently retained.
+
+Dropping that invocation root then produces ReturnReady: the automatic ticket
+still retains the body, all internal holders are gone, and guest owners can be
+zero. The record retains the actual releasing task and matching retirement
+continuation. Only at this boundary does completeEpisode distinguish rescue
+from death. That helper is called by the real return operation, not a separate
+comparison executor.
+
+At zero owners, canonical retirement is total and restores ordinary ownership,
+payload domain and native view metadata while clearing weak identity. At
+remaining owners, weak identity stays live. Matching private-view retirement
+then succeeds in both cases, charging its actual positional holdings. All
+three 152 return controls instantiate this totality result. The final array
+pop after the inner hash restoration in 149 also follows this finalizer path
+and agrees with its atomic observations modulo the fresh invocation tombstone.
+
+This theorem establishes existence of a successful normal return. The next
+proof must preserve the full public boundary for that returned state and join
+it to finish. An actual finite argument-local unwind can later remove the
+balance precondition. Exceptions, cancellation and preemptible cleanup phases
+are not inferred from this normal-return theorem.

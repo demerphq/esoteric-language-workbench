@@ -415,3 +415,10 @@ schedules. Retained invocation roots prevent premature loss of the original
 argument; escaped old cells may retire normally. This is a maintained-state
 contract suitable for suspended callbacks, with return and parallel execution
 still separate transitions to prove.
+
+Normal return now has a constructive completion guarantee for balanced argument
+locals. It releases actual internal holders before testing rescue and retains
+one explicit return-phase ticket/context through zero-owner cleanup. The same
+native completion helper handles both outcomes. Full post-return invariant
+preservation and finite local unwinding are the next proofs; this is not yet
+an exception, cancellation or parallel-finalization guarantee.
