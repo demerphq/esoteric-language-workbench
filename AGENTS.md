@@ -360,3 +360,18 @@ saved holder after @_ clearing. Probe152 compares elaborated observations, not
 identical parsed source/Perl exceptions;18 actual Ownership certificates are
 concrete, not universal callback-prefix preservation. Next add real callback
 cursor + ticket/task/view/roots invariant. suspend=id is only inert pause.
+MixedLifetimeCallbackCursor now carries real code/next-position/ticket/task.
+Ticks consume exactly one position; successful scheduler traces advance by
+actual tick count. Paused/done cursors reject ticks; pause/resume retain runtime
+roots and next instruction. Actual three programs execute through it, including
+pauses after rescue and cleared local argument. WellFormed joins Ownership,
+Aligned, FreshHistory, code bounds and phase; starts/prefixes/ends have concrete
+certificates, administrative preservation is generic. FinalizationOwnership
+proves generic entry from zero-owner boundary. Next prove arbitrary supported
+body-step ownership/alignment, return totality and generic no-rescue refinement.
+Cursor start now consumes Runtime.awaitingStart, published only at beginEpisode;
+return clears it and ticks keep it consumed. Successful scheduler traces reject
+reinitialization from their current runtime. Historical immutable proof states
+are not independent execution handles. PublishedHistory requires Nodup dispatch
+IDs plus active membership/latest frontier; FreshHistory alone only bounds IDs.
+Actual restart-after-rescue/argument-clear controls reject start at position0.

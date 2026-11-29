@@ -385,3 +385,11 @@ Return drops internal holders before deciding external rescue, and an active
 ticket prevents automatic replay. Value/cell rescue later reuses the dispatcher
 for another episode. This supplies a concrete foundation for structural child
 release, not yet universal callback preservation or parallel finalization.
+
+A resumable finalizer needs an actual next-instruction cursor in addition to
+its root inventory and automatic ticket. The joined cursor now proves that
+administrative pauses preserve that state and successful scheduler traces
+consume each completed position once. The concrete rescue programs use it.
+Generic callback entry also restores exact ownership from the zero-owner
+boundary. Arbitrary body-step preservation and parallel peer execution remain
+separate obligations; an inert identity pause would not establish these laws.

@@ -128,9 +128,47 @@ extra invocation tombstone. This is a concrete refinement certificate.
 
 The 152 comparison elaborates the same observation controls onto the actual
 150 trigger and restored array; it is not identical source execution. Read-only
-failure is Option rejection, not a proved Perl exception. Identity-only suspend
-proves an inert pause, not a callback instruction cursor or peer-run/resume.
-Universal supported-prefix ownership, ticket/continuation alignment, generic
+failure is Option rejection, not a proved Perl exception. Identity-only suspend proves only an inert pause. The explicit cursor
+below now establishes next-instruction resume. Universal supported-prefix
+ownership and preservation of ticket/continuation alignment, generic
 no-rescue refinement, explicit nested DESTROY calls, exceptions and cancellation
 remain open. List arenas, read-only inventories and history lists have explicit
 traversal costs and monotone allocation; they are not native storage bounds.
+
+## Explicit callback cursor
+
+MixedLifetimeCallbackCursor carries actual instruction code, the next position,
+automatic ticket identity and releasing task. A paused or completed cursor
+cannot execute. Pause/resume retain code, position and the entire rooted
+runtime. Every successful tick advances exactly once; every successful finite
+scheduler trace advances by its count of actual ticks and keeps the same code,
+ticket and task. This rules out replay of a completed source position within
+the admitted scheduler protocol. It does not prove parallel peer execution.
+
+The three observation programs now execute through that cursor. Pausing after
+value rescue resumes at clearing, leaving one copy; pausing after local argument
+clearing resumes at saved-slot restoration. Completed callbacks cannot reenter
+through another tick. WellFormed combines Ownership, ticket/invocation/view
+alignment, fresh history, code bounds and active/completed phase. Actual starts,
+selected suspended prefixes and ends have checked certificates; pause/resume
+preserve WellFormed generically. Universal body-step preservation is still open.
+
+MixedLifetimeFinalizationOwnership separately proves generic callback-entry
+ownership from the actual zero-owner release boundary: two scalar holders,
+one occupied strong payload, exact all-key counters and current weak identity.
+Its premise describes the transient debt-free last-release boundary; arbitrary
+raw calls to beginEpisode are not a source execution theorem.
+
+Cursor initialization also consumes an explicit awaiting-start marker published
+by the real episode entry. Executing cursors keep that marker consumed, and
+successful scheduler traces cannot initialize another cursor from their current
+runtime. Repeated start after value rescue or localized argument clearing is
+rejected. The scheduler retains the current cursor rather than reconstructing
+it from a ticket. As with all state-transition theorems here, this assumes one
+authoritative current state; historical immutable states are proof values,
+not independently executable worker handles.
+
+PublishedHistory separately requires distinct dispatched IDs and membership of
+the active ticket at the frontier. FreshHistory alone only bounds prior IDs;
+it is not by itself a uniqueness or active-ticket publication theorem.
+Actual histories and public cursor boundaries check both predicates.

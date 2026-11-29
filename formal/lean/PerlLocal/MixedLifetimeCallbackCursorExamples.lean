@@ -1,0 +1,132 @@
+import PerlLocal.MixedLifetimeCallbackCursor
+
+namespace PerlLocal.MixedLifetimeCallbackCursorExamples
+open MixedLifetime MixedLifetimeFinalization MixedLifetimeFinalizationLaws
+open MixedLifetimeCallbackCursor
+open MixedLifetimeExamples (config)
+open MixedLifetimeFinalizationExamples
+local instance natEquality : BEq Nat := ⟨fun left right => decide (left = right)⟩
+local instance natEqualityReflexive : ReflBEq Nat where
+  rfl := by intro value; exact decide_eq_true rfl
+local instance natEqualityLawful : LawfulBEq Nat where
+  rfl := by intro value; exact decide_eq_true rfl
+  eq_of_beq := by intro left right same; exact of_decide_eq_true same
+
+set_option maxRecDepth 32768
+set_option maxHeartbeats 3000000
+
+theorem actual_boundaries_align_ticket_invocation_and_pending_private_retirement (checkpoint : Checkpoint) :
+    Aligned config (atCheckpoint checkpoint) := by
+  cases checkpoint
+  all_goals first
+  | exact ⟨rfl,rfl,rfl,rfl⟩
+  | (refine ⟨rfl,rfl,rfl,rfl,rfl,?_⟩
+     intro pending same
+     cases same <;> exact ⟨rfl,rfl⟩)
+
+theorem actual_boundaries_have_fresh_automatic_history (checkpoint : Checkpoint) :
+    FreshHistory (atCheckpoint checkpoint) := by
+  have certificate : (atCheckpoint checkpoint).dispatched.all
+      (fun identity => decide (identity < (atCheckpoint checkpoint).nextTicket)) = true := by
+    cases checkpoint <;> rfl
+  intro identity member
+  exact of_decide_eq_true (List.all_eq_true.mp certificate identity member)
+
+theorem actual_histories_publish_unique_active_tickets (checkpoint : Checkpoint) :
+    PublishedHistory (atCheckpoint checkpoint) := by
+  cases checkpoint
+  all_goals first
+  | (change ([0] : List Nat).Nodup ∧ (0 ∈ [0] ∧ 0 + 1 = 1); decide)
+  | (change ([0] : List Nat).Nodup ∧ True; decide)
+  | (change ([0,1] : List Nat).Nodup ∧ (1 ∈ [0,1] ∧ 1 + 1 = 2); decide)
+  | (change ([0,1] : List Nat).Nodup ∧ True; decide)
+
+def fallback : Cursor 1 := { runtime := initial, code := [], ticket := 0, task := 0 }
+def noRescueCode : List Instruction := [.observe, .clear, .finish]
+def valueCode : List Instruction := [.observe, .copy, .clear, .finish]
+def cellCode : List Instruction := [.observe, .write 2 "changed", .local "local", .clear,
+  .leave, .capture, .clear, .finish]
+
+def noRescueStart := (start entered noRescueCode).getD fallback
+def valueStart := (start entered valueCode).getD fallback
+def cellStart := (start entered cellCode).getD fallback
+
+def noRescueEnd := (MixedLifetimeCallbackCursor.run config (List.replicate 3 .tick) noRescueStart).getD fallback
+def valuePrefix := (MixedLifetimeCallbackCursor.run config [.tick, .tick] valueStart).getD fallback
+def valueEnd := (MixedLifetimeCallbackCursor.run config [.pause, .resume, .tick, .tick] valuePrefix).getD fallback
+def cellPrefix := (MixedLifetimeCallbackCursor.run config (List.replicate 4 .tick) cellStart).getD fallback
+def cellEnd := (MixedLifetimeCallbackCursor.run config [.pause, .resume, .tick, .tick, .tick, .tick] cellPrefix).getD fallback
+
+theorem observed_programs_enter_the_actual_callback_cursor :
+    start entered noRescueCode = some noRescueStart ∧ start entered valueCode = some valueStart ∧
+    start entered cellCode = some cellStart := by exact ⟨rfl,rfl,rfl⟩
+
+theorem pausing_after_value_rescue_resumes_at_clear_without_another_copy :
+    MixedLifetimeCallbackCursor.run config [.tick, .tick] valueStart = some valuePrefix ∧
+    valuePrefix.next = 2 ∧ (valuePrefix.runtime.memory.tasks 0).copies = [.strong config.target] ∧
+    tick config (pause valuePrefix) = none ∧
+    MixedLifetimeCallbackCursor.run config [.pause, .resume, .tick, .tick] valuePrefix = some valueEnd ∧
+    valueEnd.next = 4 ∧ valueEnd.done = true ∧ valueEnd.runtime = afterValue ∧
+    (valueEnd.runtime.memory.tasks 0).copies = [.strong config.target] := by
+  exact ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩
+
+theorem pausing_after_local_argument_clear_resumes_at_its_restoration :
+    MixedLifetimeCallbackCursor.run config (List.replicate 4 .tick) cellStart = some cellPrefix ∧
+    cellPrefix.next = 4 ∧ cellPrefix.runtime = { localizedCleared with awaitingStart := false } ∧
+    tick config (pause cellPrefix) = none ∧
+    MixedLifetimeCallbackCursor.run config [.pause, .resume, .tick, .tick, .tick, .tick] cellPrefix = some cellEnd ∧
+    cellEnd.next = 8 ∧ cellEnd.done = true ∧ cellEnd.runtime = afterCell := by
+  exact ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩
+
+theorem no_rescue_cursor_reaches_the_atomic_observation_refinement :
+    MixedLifetimeCallbackCursor.run config (List.replicate 3 .tick) noRescueStart = some noRescueEnd ∧
+    noRescueEnd.runtime = afterNone ∧ noRescueEnd.done = true ∧
+    tick config (MixedLifetimeCallbackCursor.resume (pause noRescueEnd)) = none := by exact ⟨rfl,rfl,rfl,rfl⟩
+
+theorem all_three_actual_cursors_start_well_formed :
+    WellFormed config noRescueStart ∧ WellFormed config valueStart ∧ WellFormed config cellStart := by
+  have ownership := every_executed_callback_boundary_has_exact_ownership .entered
+  have aligned := actual_boundaries_align_ticket_invocation_and_pending_private_retirement .entered
+  have history := actual_boundaries_have_fresh_automatic_history .entered
+  have publication := actual_histories_publish_unique_active_tickets .entered
+  exact ⟨actual_start_establishes_the_public_callback_boundary config entered noRescueCode noRescueStart ownership aligned history publication (by rfl),
+    actual_start_establishes_the_public_callback_boundary config entered valueCode valueStart ownership aligned history publication (by rfl),
+    actual_start_establishes_the_public_callback_boundary config entered cellCode cellStart ownership aligned history publication (by rfl)⟩
+
+
+theorem concrete_runtime_boundary_supplies_cursor_ownership (cursor : Cursor 1) (checkpoint : Checkpoint)
+    (runtime : cursor.runtime = { atCheckpoint checkpoint with awaitingStart := false }) (position : cursor.next ≤ cursor.code.length)
+    (phase : if cursor.done then cursor.runtime.active = none else
+      ∃ ticket, cursor.runtime.active = some ticket ∧ ticket.identity = cursor.ticket ∧ ticket.task = cursor.task) :
+    WellFormed config cursor := by
+  have ownership := every_executed_callback_boundary_has_exact_ownership checkpoint
+  have aligned := actual_boundaries_align_ticket_invocation_and_pending_private_retirement checkpoint
+  have history := actual_boundaries_have_fresh_automatic_history checkpoint
+  have publication := actual_histories_publish_unique_active_tickets checkpoint
+  have ownershipMarked : Ownership config { atCheckpoint checkpoint with awaitingStart := false } :=
+    ⟨ownership.counted, ownership.occupied, ownership.objects, ownership.live, ownership.canonical⟩
+  have alignedMarked : Aligned config { atCheckpoint checkpoint with awaitingStart := false } := aligned
+  have historyMarked : FreshHistory { atCheckpoint checkpoint with awaitingStart := false } := history
+  have publicationMarked : PublishedHistory { atCheckpoint checkpoint with awaitingStart := false } := publication
+  rw [← runtime] at ownershipMarked alignedMarked historyMarked publicationMarked
+  exact ⟨ownershipMarked, alignedMarked, historyMarked, publicationMarked, position, phase, by rw [runtime]⟩
+
+theorem resumed_prefixes_and_completed_cursors_keep_the_full_boundary :
+    WellFormed config valuePrefix ∧ WellFormed config cellPrefix ∧
+      WellFormed config noRescueEnd ∧ WellFormed config valueEnd ∧ WellFormed config cellEnd := by
+  refine ⟨?_,?_,?_,?_,?_⟩
+  · apply concrete_runtime_boundary_supplies_cursor_ownership valuePrefix .valueRescued (by rfl) (by decide)
+    exact ⟨{ identity := 0, task := 0, argument := 6, continuation := some { task := 0, cells := [2,3,4] } },rfl,rfl,rfl⟩
+  · apply concrete_runtime_boundary_supplies_cursor_ownership cellPrefix .localizedCleared (by rfl) (by decide)
+    exact ⟨{ identity := 0, task := 0, argument := 6, continuation := some { task := 0, cells := [2,3,4] } },rfl,rfl,rfl⟩
+  · exact concrete_runtime_boundary_supplies_cursor_ownership noRescueEnd .afterNone (by rfl) (by decide) (by rfl)
+  · exact concrete_runtime_boundary_supplies_cursor_ownership valueEnd .afterValue (by rfl) (by decide) (by rfl)
+  · exact concrete_runtime_boundary_supplies_cursor_ownership cellEnd .afterCell (by rfl) (by decide) (by rfl)
+
+
+theorem executing_value_rescue_cannot_be_restarted_at_instruction_zero :
+    start valuePrefix.runtime valueCode = none ∧
+    (valuePrefix.runtime.memory.tasks 0).copies = [.strong config.target] ∧
+    start cellPrefix.runtime cellCode = none := by exact ⟨rfl,rfl,rfl⟩
+
+end PerlLocal.MixedLifetimeCallbackCursorExamples

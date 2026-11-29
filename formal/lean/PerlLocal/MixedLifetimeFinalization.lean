@@ -20,6 +20,7 @@ structure Runtime (size : Nat) where
   memory : State size
   active : Option (Ticket size) := none
   nextTicket : Nat := 0
+  awaitingStart : Bool := false
   invocation : Option Nat := none
   arguments : List Nat := []
   argumentFrames : List Nat := []
@@ -81,7 +82,7 @@ def beginEpisode (cfg : Config) (runtime : Runtime size) : Option (Runtime size)
       memory := { allocated with
         holders := OwnershipCounters.acquire cfg.keys allocated.holders argument
         events := memory.events ++ [.destroy cfg.target observed] }
-      active := some ticket, nextTicket := runtime.nextTicket + 1
+      active := some ticket, nextTicket := runtime.nextTicket + 1, awaitingStart := true
       invocation := some argument, arguments := [argument]
       readonly := argument :: runtime.readonly
       dispatched := runtime.dispatched ++ [ticket.identity] }
@@ -173,7 +174,7 @@ def returnFromCallback (cfg : Config) (runtime : Runtime size) : Option (Runtime
   let cell ← cleared.invocation
   if cell = ticket.argument then
     let released ← dropCell cfg cell { cleared with invocation := none }
-    let finished := { released with active := none, waiting := ticket.continuation }
+    let finished := { released with active := none, awaitingStart := false, waiting := ticket.continuation }
     if OwnershipCounters.get TargetLifetime.encoding released.memory.objects () = 0 then
       let children ← released.memory.canonical
       let detached ← releasePlainMany cfg children { released.memory with

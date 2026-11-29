@@ -65,34 +65,32 @@ bounds/native evidence. List any remaining hypotheses honestly. Do not call
 full Perl fidelity or native thread safety proved while the relevant coverage
 rows or protocol obligations are still open.
 
-Joined-executor preservation matrix: observer setup, selector switching,
-parent capture, hash entry, array entry, captured writes and both pops are
-universally checked for successful operations. Their finite-schedule fold also
-preserves the complete invariant, including every successful prefix. The two actual cleanup points
-in probe 149 have checked state invariants independently of those generic laws.
-The release machinery now has generic occupancy, total positive-inventory batch
-cleanup, remaining-owner protection and five-field pending-release Boundary
-proofs. Both actual final-pop phases in 149 instantiate them. Enclosing scope
-preservation must still restore all frame and role fields of public Valid.
+Current joined-executor checkpoint: all seven successful commands preserve
+full Valid, and finite schedules preserve every completed prefix. Separate
+Safe selector provenance is preserved; from valid empty initial stacks every
+completed admitted program can unwind its selected task completely. This
+remains a fixed-shape, plain-child, retained-containing-hash result.
 
-Finalizer planning now has an explicit ticket/argument-cell proposal in
-FINALIZATION-PLAN. Automatic argument cells are read-only and have an invocation
-holder independent of mutable @_ entries. Ordinary strong ownership then
-explains value rescue versus escaped-cell rescue. This planning evidence is
-not yet a tracked oracle comparison or a proved callback implementation.
+The finalizer now enters through the actual frame release, uses the shared
+arena/counters and real read-only invocation/argument/local roots, and routes
+rescue drops through the same dispatcher. Probe 152 has an elaborated
+observation comparison and eighteen concrete exact ownership certificates.
+Generic callback-entry ownership is checked independently of those examples.
 
-Structural acceptance evidence is now tracked in probes 151 and 153 and
-STRUCTURAL-PLAN. Positive restoration can recreate holes after array clearing;
-negative out-of-range restoration has a separately observed 5.44 lifetime
-quirk that remains an explicit fidelity question. Probe 152 tracks automatic
-argument-cell ownership/read-only controls for the proposed finalizer layer.
-Probes 151 and 153 remain oracle-only. Probe 152 now has a joined
-finalizer execution comparison and exact concrete ownership certificates.
+A public callback cursor now carries code, position, ticket and releasing task.
+Successful finite scheduler traces advance exactly by their executed ticks;
+pauses and resumes retain code, roots and next instruction. Actual no-rescue,
+value-rescue and cell-rescue programs exercise it, including pauses after a
+copy and after clearing a localized argument. Actual prefix/end boundaries
+check ownership, ticket/view/invocation alignment and fresh history.
 
-The joined finalizer checkpoint uses the existing last-owner release and heap,
-with real invocation/argument/local roots, read-only scalar identity and actual
-rescue releases. Probe 152 now compares its observations. Next establish a
-public callback instruction cursor, ticket/releasing-task/view alignment and
-prefix ownership preservation; an identity pause alone cannot prevent body
-instruction replay on resume. Structural deletion should then use that same
-release path before persistent storage optimization and peer visibility work.
+Next prove ownership and alignment for arbitrary supported callback prefixes,
+normal return totality and generic no-rescue observational refinement. Then
+route structural child release through that protocol before optimizing
+persistent storage and defining peer structural visibility.
+
+Structural probes 151 and 153 remain oracle-only. Positive restoration can
+recreate holes after clearing; negative out-of-range restoration has a 5.44
+retention-through-END quirk requiring an explicit fidelity decision. See
+STRUCTURAL-PLAN. Source elaboration, general graphs, exceptions/cancellation,
+provider coverage and native parallel/cost obligations remain as above.

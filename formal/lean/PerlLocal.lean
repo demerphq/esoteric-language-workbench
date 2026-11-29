@@ -97,3 +97,6 @@ import PerlLocal.MixedLifetimeTotality
 import PerlLocal.MixedLifetimeFinalization
 import PerlLocal.MixedLifetimeFinalizationLaws
 import PerlLocal.MixedLifetimeFinalizationExamples
+import PerlLocal.MixedLifetimeCallbackCursor
+import PerlLocal.MixedLifetimeCallbackCursorExamples
+import PerlLocal.MixedLifetimeFinalizationOwnership

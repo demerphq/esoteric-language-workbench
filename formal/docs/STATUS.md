@@ -11,9 +11,9 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 1340 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 1367 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 258 build jobs,
+are used. `make formal-test formal-oracle formal-review` passes: 297 build jobs,
 57 live mainline Perl 5.44.0 probes and forty-three executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
@@ -438,5 +438,24 @@ mutation and a second episode through the same dispatcher. Generic entry,
 freshness, active-ticket, missing-slot restoration and read-only laws accompany
 18 concrete boundary ownership certificates. The no-rescue case observationally
 refines atomic 150, allowing its extra allocation tombstone. Universal callback
-prefix preservation and a real callback cursor remain next; exceptions,
+prefix ownership remains next; an explicit callback cursor now prevents
+completed-instruction replay across pauses; exceptions,
 cancellation and arbitrary object children are still open.
+
+The callback now has actual instruction code and position. A successful tick
+consumes exactly one position; finite scheduler traces advance by actual ticks,
+while pause/resume preserve the rooted runtime and ticket. Concrete programs
+resume after copy and after local argument clearing without replay. Public
+WellFormed boundaries combine ownership, invocation/read-only provenance,
+releasing task/private view, history and cursor phase; actual starts/prefixes/
+ends are checked, and administrative pauses preserve them generically. Generic
+callback-entry ownership is also proved. Arbitrary body-step preservation and
+normal callback return totality remain the immediate next obligations.
+
+Episode entry now publishes an awaiting-start marker. Cursor initialization
+consumes it, ticks retain its consumed state, and successful scheduler traces
+reject reinitialization from their current runtime. Concrete attempted restart
+after rescue/argument clearing is checked. PublishedHistory additionally checks
+dispatched-ID uniqueness and active-ticket publication; the older frontier-bound
+predicate alone was weaker. The no-replay claim is about the authoritative
+state-threaded scheduler, not arbitrary reuse of historical mathematical states.
