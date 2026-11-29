@@ -553,3 +553,13 @@ exports actual Context; old public API projects. Next one structural Execution
 invariant: establish entry from admitted ready, translate done+Aligned to ready,
 retain ordered nonempty tail (ready != guest-quiescent), Layout/observer/code/
 capturedA. Two-element tail witness should continue cleanup after childreturn.
+Structural Execution now has one Valid sum: Ready inactive+Aligned+Owned+Domain+
+Native/history/registration/Layout (queue may nonempty), Running full framed
+boundary+codecfg+waitingnone+Layout. Actual done callbackstep ->Ready keepswhole
+context; guestquiescent iffqueueempty. Two-tail example actual splice->D->pause/
+resume/finish->ready[3,4]->[4]->[] derives ownership generically. Initial phase/
+Domain and returnedLayout still fixture proofs; lasttwo drops Accounted only.
+Running schedule wrapper explicitly assumes postLayout. Next generic Ready
+entry/normal dequeue capability/phase/Layout bridge. Avoid claiming whole Valid
+preservation until those assumptions are derived. Explicit List.mem_cons_self
+avoids Nat ordered-BEq's Classical.choice in singleton publication membership.

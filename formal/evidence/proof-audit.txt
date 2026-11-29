@@ -1544,6 +1544,10 @@
  Quot.sound]
 'PerlLocal.StructuralArrayCallbackPhase.every_successful_default_callback_schedule_preserves_the_framed_boundary' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.StructuralArrayExecutionInvariant.actual_completed_child_returns_to_ready_with_its_entire_tail' depends on axioms: [propext]
+'PerlLocal.StructuralArrayExecutionInvariant.inactive_ready_cleanup_is_guest_quiescent_exactly_when_its_queue_is_empty' depends on axioms: [propext]
+'PerlLocal.StructuralArrayExecutionInvariant.successful_default_callback_schedule_preserves_running_with_admitted_layout' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.StructuralArrayLifetimeExamples.actual_shift_and_exit_restore_against_the_current_sequence' depends on axioms: [propext]
 'PerlLocal.StructuralArrayLifetimeExamples.actual_pop_dispatches_the_saved_child_and_preserves_the_moved_temporary' depends on axioms: [propext]
 'PerlLocal.StructuralArrayLifetimeExamples.an_outer_container_alias_adds_no_child_owner_or_positional_inventory' depends on axioms: [propext]
@@ -1620,6 +1624,16 @@
  Quot.sound]
 'PerlLocal.StructuralArrayLifetimeLaws.every_completed_cleanup_prefix_keeps_the_published_outer_state' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.StructuralArrayQueueExamples.initial_inventory_has_exact_ownership' depends on axioms: [propext, Quot.sound]
+'PerlLocal.StructuralArrayQueueExamples.actual_splice_and_dequeue_derive_callback_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayQueueExamples.the_entered_callback_has_the_admitted_framed_boundary' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayQueueExamples.actual_suspended_callback_returns_with_its_two_element_tail_owned' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayQueueExamples.both_actual_tail_releases_preserve_shared_heap_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayQueueExamples.returning_to_ready_does_not_skip_or_replay_the_actual_tail' depends on axioms: [propext]
 'PerlLocal.StructuralArrayWeakExamples.actual_removals_watch_the_selected_scalar_and_enter_real_child_callbacks' depends on axioms: [propext]
 'PerlLocal.StructuralArrayWeakExamples.removed_scalar_expires_before_live_referent_finalization_then_both_are_gone' depends on axioms: [propext]
 'PerlLocal.StructuralArrayWeakExamples.scalar_observation_and_finalization_keep_exact_ownership' depends on axioms: [propext,

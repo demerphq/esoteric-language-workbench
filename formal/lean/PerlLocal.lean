@@ -120,5 +120,7 @@ import PerlLocal.ScalarFinalizationLocalExamples
 import PerlLocal.StructuralArrayLifetime
 import PerlLocal.StructuralArrayLifetimeLaws
 import PerlLocal.StructuralArrayCallbackPhase
+import PerlLocal.StructuralArrayExecutionInvariant
+import PerlLocal.StructuralArrayQueueExamples
 import PerlLocal.StructuralArrayLifetimeExamples
 import PerlLocal.StructuralArrayWeakExamples

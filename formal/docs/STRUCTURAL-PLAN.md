@@ -301,12 +301,37 @@ and absence of private retirement. Body context is exported from the shared
 tick kernel instead of reconstructing its queue/continuation facts separately.
 
 This assumes an established input callback boundary. Establishing it generically
-from an admitted ready dequeue and composing the completed cursor back into the
-ready executor with a possibly nonempty queue remain open. The eventual
-structural invariant must also carry registered code equality,
-outer layout/observer bounds and the no-private continuation condition. It must
+from an admitted ready dequeue remains open. The structural execution contract
+now carries registered code equality, outer layout/observer bounds and the
+no-private continuation condition. It must
 retain A's actual captured identity: layout currently separates it from B and
 checks frame targets, but does not assert equality to `cfg.outer`.
+
+## Ready cleanup and guest quiescence differ
+
+`StructuralArrayExecutionInvariant.Valid` now matches the actual execution sum:
+Ready has inactive, empty callback internals, exact ownership, domain/native
+alignment, history, registration and outer layout; Running has the full framed
+cursor boundary, registered code, no private retirement and current outer layout.
+A completed child converts to Ready through the actual executor step with its
+entire context and release tail unchanged. Ready does not require an empty
+queue. Guest quiescence holds exactly when that queue is empty.
+
+The new queue example starts with one tracked child and two plain scalar tail
+elements. Real splice queues `[1,3,4]`; real dequeue enters the child with tail
+`[3,4]`. After observe, pause, resume, clear and finish, actual return-to-ready
+still owns `[3,4]` and is not quiescent. Subsequent actual releases produce `[4]`
+and then `[]`, and only then permit quiescence. The single child event is neither
+skipped nor replayed. Splice/dequeue ownership, callback execution, ready
+conversion and subsequent release ownership derive from the generic laws.
+
+Initial callback phase/domain facts and post-callback layout in this example
+are bounded fixture proofs. They are not a general ready-to-running proof.
+The running-schedule invariant wrapper explicitly requires the resulting layout;
+it does not infer layout from ownership. The next step is to establish domain,
+native/ticket alignment and layout through arbitrary admitted dequeue and
+callback transitions, replacing those fixture assumptions. The two tail releases
+currently derive Accounted, not the full Valid contract.
 
 ## Clear ordering and callback-visible shape remain distinct
 
