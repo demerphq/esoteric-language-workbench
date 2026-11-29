@@ -80,3 +80,10 @@ FINALIZATION-PLAN. Automatic argument cells are read-only and have an invocation
 holder independent of mutable @_ entries. Ordinary strong ownership then
 explains value rescue versus escaped-cell rescue. This planning evidence is
 not yet a tracked oracle comparison or a proved callback implementation.
+
+Structural acceptance evidence is now tracked in probes 151 and 153 and
+STRUCTURAL-PLAN. Positive restoration can recreate holes after array clearing;
+negative out-of-range restoration has a separately observed 5.44 lifetime
+quirk that remains an explicit fidelity question. Probe 152 tracks automatic
+argument-cell ownership/read-only controls for the proposed finalizer layer.
+These three probes are independent acceptance evidence, not new formal coverage.

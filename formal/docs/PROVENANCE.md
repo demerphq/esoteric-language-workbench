@@ -170,3 +170,11 @@ array copy conceals frame-only retention. The weak observer is seeded from the
 actual parent value. The model renders both cleanup intervals and checks exact
 ownership at the intermediate state, not merely the final text. All 53 live
 probes and 41 comparisons pass. No interpreter implementation was consulted.
+
+Probes 151-153 are independently authored ordinary-Perl programs, run against
+the designated installed Perl 5.44.0. They exercise structural deletion/local
+restoration, automatic DESTROY argument-cell lifetime/read-only behavior and
+negative-selector retention after array clearing. They use builtin weaken and
+public language behavior; no interpreter C/XS/header internals were inspected.
+Their exact source/executable identities and stream/status bytes are captured
+in the committed oracle evidence. These controls are not Lean comparisons.

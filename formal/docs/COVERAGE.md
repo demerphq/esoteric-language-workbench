@@ -57,10 +57,10 @@ sequential behavior.
 | Joined mixed cleanup after saved-parent mutation | 149 plus Lean MixedLifetime | Actual cell identities and target holds in one heap/stack; intermediate and final ownership, captured target despite now-text parent, restored selection retained for final observation; universal full ownership preservation for successful finite schedules; no structural-edit/arbitrary-graph lift yet |
 | Efficient selector and sparse views | Lean `Switching`, `Views`, `Materialization` | Checked RAM/path bounds and a materialization lower bound; no implementation benchmark |
 
-All 54 committed probes have exact source/executable digests, stdout/stderr
+All 57 committed probes have exact source/executable digests, stdout/stderr
 bytes and status in `evidence/perl-5.44.0.json`. Cases 001-004, 103, 107,
 113-131 and 134-150 have forty-two executable Lean observation comparisons;
-that number is deliberately not reported as fifty-four formalized target classes.
+that number is deliberately not reported as fifty-seven formalized target classes.
 
 ## Scope comes from the language, not an arbitrary list of builtins
 
@@ -108,3 +108,11 @@ that the corresponding provider meets them.
 
 The installed public POD for these versions was read as language documentation.
 It was not followed into runtime source or XS internals.
+
+Structural/finalizer acceptance evidence 151-153 is oracle-only. Probe 151
+rejects stale owning array bases and discarded pushes, and observes positive
+restoration with holes. Probe 152 distinguishes invocation argument-cell and
+value rescue lifetimes, including read-only behavior. Probe 153 records a
+negative-selector/cleared-array retention quirk through END. None is currently
+counted as a Lean executable comparison. See STRUCTURAL-PLAN and
+FINALIZATION-PLAN for proposed integration and unproved obligations.

@@ -377,6 +377,27 @@
          "source" : "150-weak-parent-frame-lifetime.pl",
          "stderr_base64" : "",
          "stdout_base64" : "aW49dGVtcC90ZW1wIEQob2xkKSBhZnRlcj1nb25lL2dvbmUK"
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "5a3c798894048413cf738a25bea5eb207c33be3a8cb46d56a90a6c03daf296f8",
+         "source" : "151-structural-local-owning-edges.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "RChyZW1vdmVkKSBzcGxpY2U9Z29uZS8xCnB1c2g9YSxiLGMsZApzaGlmdD10ZW1wLHNhdmVkIEQoc2F2ZWQpIHNhdmVkPWdvbmUvdGVtcApleHRlbmQ9My9ob2xlLGhvbGUscHJlc2VudC9jCg=="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "3faa541feeaca8cd182e9c78ba91cfadcb13ac42ec3bf07f73dd4f052fcaa745",
+         "source" : "152-automatic-finalizer-argument-owners.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "bm9uZSBEMSBkdXJpbmc9MS8xIGFmdGVyPTAvMCByZWxlYXNlZD0wLzAvMQp2YWx1ZSBEMSBkdXJpbmc9MS8xIGFmdGVyPTAvMSBEMiByZWxlYXNlZD0wLzAvMgpjZWxsIEQxIGxvY2FsPWxvY2FsIHJlYWRvbmx5PTEvMS9jaGFuZ2VkIGR1cmluZz0xLzEgYWZ0ZXI9MS8xIGVzY2FwZWQtcmVhZG9ubHk9MSBEMiByZWxlYXNlZD0wLzAvMgo="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "7708193d0ddca22706e981269c5740d5536a64a6510938ff3f19668c75ab74b4",
+         "source" : "153-negative-selector-cleared-array-lifetime.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "cG9zaXRpdmU9Mi9saXZlIEQocG9zaXRpdmUpIGNsZWFyZWQ9Z29uZQpuZWdhdGl2ZT0wL2xpdmUgY2xlYXJlZD1saXZlCm91dD1saXZlCmVuZD1saXZlCkQobmVnYXRpdmUpIA=="
       }
    ],
    "format" : 1,

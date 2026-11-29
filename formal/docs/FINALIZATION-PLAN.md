@@ -2,8 +2,8 @@
 
 This is a proposed next-layer protocol, not a proved extension of the current
 callback-free release theorems. Astra independently checked the language
-controls below on ordinary Perl 5.44.0 during planning. Dedicated tracked probes
-and a joined executor must still be added before claiming formal coverage.
+controls below on ordinary Perl 5.44.0 during planning. A joined executor must still be added before claiming formal coverage.
+The tracked probe below now records the argument-cell observations.
 The observations concern ordinary execution before global destruction.
 
 ## One ticket per automatic episode
@@ -80,3 +80,12 @@ zero-owner equivalence; that optimization is not part of the current counters.
 
 Destructor exceptions, cancellation while a callback is suspended, arbitrary
 closure roots, cycles and global destruction remain explicit obligations.
+
+## Tracked evidence
+
+Probe 152 now records the three argument-owner controls, read-only assignment
+and weakening errors, local slot rebinding, referent mutation and the escaped
+cell's persistent read-only status. It clears @_ before the during snapshot
+and retains no extra strong argument-cell temporary. The three rows distinguish
+an invocation-held real cell from a body-only pin or a duplicated payload.
+This is independent oracle evidence, not yet a Lean execution comparison.

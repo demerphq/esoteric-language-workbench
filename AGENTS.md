@@ -342,3 +342,11 @@ stack pops and full selected-stack unwind terminates with both invariants.
 The composed result starts from empty stacks and a successful admitted program.
 A malformed index9 regression is Valid but unsafe and cannot pop. Do not extend
 this fixed-shape totality theorem to structural shrinking/autovivification.
+Probes 151-153 are oracle-only structural/finalizer controls. Positive restoration
+can recreate holes after clearing; shifted temporaries can survive their local
+and stale owning bases must not retain saved objects after real deletion.
+Negative -2 local over a cleared array in 5.44 leaves length 0 while saved weak
+remains live through END, then DESTROY during shutdown. Treat that as a versioned quirk/open
+fidelity decision, not a proved normal release or permission for hidden owners.
+Probe 152 clears @_ with no extra strong argument-cell temporary and records invocation
+cell retention, value/cell rescue, read-only errors, local rebinding and referent mutation.
