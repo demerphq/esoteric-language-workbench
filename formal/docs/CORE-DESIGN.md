@@ -335,3 +335,22 @@ not new alias acquisition. Publication precedes old-owner release, but the
 current destructor does not read the parent, so arbitrary reentrant observation
 is not proved. Different replacement objects, weak normalization, hash teardown
 and mixed frames remain work. See WRITABLE-PARENT-VIEW and probe 148.
+
+MixedLifetime now combines hash-entry cells, array children, escaped old-cell
+writes and one tagged restoration stack on one authoritative heap. A hash frame
+retains a cell; only an array frame adds an independent target hold. Actual
+intermediate ownership checks show that the array can survive solely through
+its frame after the old hash cell is overwritten. Keep the restored private
+selection through last-owner observation; only then detach its child inventory.
+149 checks the two real pops. Universal preservation of this joined executor
+remains separate from the earlier bounded finite-schedule results.
+
+Source-compatible structural mutation is an architectural obligation, not just
+an allocation optimization. A disposable private shape loses pushes performed
+inside local. A stale owning canonical shape delays destruction of a removed
+child. Maintain an authoritative structural representation with task-relative
+localization records and explicit task/object association lifetime, then define
+how peer structural edits interact with those records. Object-indexed association
+cleanup belongs to destruction costs, never scheduler-switch materialization.
+The current joined slice excludes structural edits and strong object children.
+See MIXED-LIFETIME and WORKPLAN.

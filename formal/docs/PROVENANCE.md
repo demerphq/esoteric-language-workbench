@@ -162,3 +162,11 @@ inventory has 52 probes and 40 executable comparisons. Reinstallation's
 unlocalized-donor rule is an async policy; ordinary Perl supplies no oracle
 for selecting between divergent task-relative donor views. No interpreter
 implementation internals were consulted.
+
+Probe 149 is independently authored pure Perl; Astra reproduced the same
+case before implementation. One retained lexical hash holds the original array;
+an escaped entry-cell alias mutates the saved cell, and no independent strong
+array copy conceals frame-only retention. The weak observer is seeded from the
+actual parent value. The model renders both cleanup intervals and checks exact
+ownership at the intermediate state, not merely the final text. All 53 live
+probes and 41 comparisons pass. No interpreter implementation was consulted.

@@ -670,6 +670,31 @@
 'PerlLocal.MixedExamples.unshift_keeps_allocation_bounds' depends on axioms: [propext]
 'PerlLocal.MixedExamples.topology_change_does_not_retarget_hash_localization' depends on axioms: [propext]
 'PerlLocal.MixedExamples.shape_edit_uses_new_cell_without_copying_old_elements' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeExamples.both_actual_pops_complete' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeExamples.saved_parent_cell_mutation_releases_only_its_actual_strong_value' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeExamples.inner_pop_restores_changed_cell_and_leaves_array_frame_alive' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeExamples.outer_pop_uses_captured_array_and_restores_before_final_destruction' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeExamples.initial_ownership_is_valid' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeExamples.ownership_before_mixed_cleanup_is_valid' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeExamples.ownership_after_first_actual_pop_is_valid' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeExamples.ownership_after_second_actual_pop_is_valid' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeExamples.final_release_argument_retains_the_actual_restored_selection' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeExamples.final_observation_precedes_private_child_detachment' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeExamples.actual_saved_and_current_roots_are_counted_before_final_release' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeExamples.sequential_two_pop_execution_matches_probe149' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeExamples.parent_only_domain_rejects_writable_child_capture' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeLaws.projected_array_frames_count_actual_target_holds' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeLaws.hash_pop_preserves_the_array_projection' does not depend on any axioms
+'PerlLocal.MixedLifetimeLaws.hash_frame_holds_cell_without_copying_referent' does not depend on any axioms
+'PerlLocal.MixedLifetimeLaws.scalar_detachment_keeps_control' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeLaws.plain_release_keeps_control' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeLaws.plain_batch_keeps_control' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeLaws.final_release_observes_actual_selected_restoration' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MixedLifetimeLaws.selection_changes_only_selector' does not depend on any axioms
+'PerlLocal.MixedLifetimeLaws.canonical_inventory_certificate' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MixedLifetimeLaws.writable_parent_capability_excludes_plain_child' depends on axioms: [propext, Quot.sound]
 'PerlLocal.MixedOwnerExamples.code_is_injective' depends on axioms: [propext]
 'PerlLocal.MixedOwnerExamples.explicit_mixed_execution_matches_independent_perl' depends on axioms: [propext,
  Quot.sound]

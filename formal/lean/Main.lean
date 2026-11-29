@@ -24,6 +24,7 @@ import PerlLocal.CapturedWriteExamples
 import PerlLocal.ViewLifetimeExamples
 import PerlLocal.SharedParentViewExamples
 import PerlLocal.WritableParentViewExamples
+import PerlLocal.MixedLifetimeExamples
 
 open PerlLocal PerlLocal.Examples
 
@@ -155,3 +156,5 @@ def main : IO Unit := do
   IO.print SharedParentViewExamples.observations147
   IO.print "148-writable-shared-parent-view.pl\n"
   IO.print WritableParentViewExamples.observations148
+  IO.print "149-mixed-cell-identity-final-frame.pl\n"
+  IO.print MixedLifetimeExamples.observations149

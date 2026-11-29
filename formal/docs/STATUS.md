@@ -11,10 +11,10 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 1157 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 1180 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 240 build jobs,
-52 live mainline Perl 5.44.0 probes and forty executable model comparisons.
+are used. `make formal-test formal-oracle formal-review` passes: 249 build jobs,
+53 live mainline Perl 5.44.0 probes and forty-one executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
 Astra-high accepted the writable-parent milestone and independently reproduced
@@ -34,7 +34,7 @@ leave restores `peer` before D(peer), weak expiry and final cleanup. Reversing
 release order for divergent views yields actual D(A)/D(B), a proposed async
 policy. She previously approved writable copied values, escaped cells, parent
 cascades and mixed-view components. Probe 140/141 compare unblessed snapshots;
-139 and 142-148 also compare visible array destruction.
+139 and 142-149 also compare visible array destruction.
 The destructor model reads its own selected element only; arbitrary callback
 access to the newly published bar or weak state is not proved. Weak retirement
 and array-child detachment remain one atomic result without a relative
@@ -44,7 +44,10 @@ strong parent value to real task views without counting reader aliases as
 array owners. Parent-alias dereference uses the caller's active view.
 WritableParentView now supports occupied undef/text, actual-copy reinstallation
 and same-cell assignment. Different replacement objects, parent-hash teardown
-and the general mixed task-view graph remain open.
+and the general mixed task-view graph remain open. MixedLifetime now joins
+one hash entry and array target on one scalar table and tagged stack; actual
+saved-cell mutation and both cleanup points have complete checked invariants.
+The joined command set still needs universal preservation.
 The earlier scalar/view models remain reference components.
 No development work was delegated.
 Aggregate-view and general callback ownership composition remain open.
@@ -321,6 +324,13 @@ frame-only retention and checked reinstallation from actual copied values.
 The finite writable action set preserves ownership and supports independent
 alias release, but does not yet acquire new aliases. Probe 148 compares four
 sequential overwrite/frame/reinstallation/assignment executions.
+MixedLifetime adds one authoritative scalar heap and mixed pending stack with
+no permanent ARRAY pin. A hash frame transfers its saved cell holder without
+copying the referent. The array frame survives an actual escaped-parent write;
+the first pop restores the mutated cell, and the second uses the captured
+array target and retains the restored selection through final observation.
+149 compares the execution; initial, pre-cleanup and both actual post-pop states
+have checked exact counters, occupancy, liveness, frame/depth and domain laws.
 
 ## Costs and contracts
 
@@ -346,7 +356,11 @@ Blocking denotes unsupported model behavior, not a Perl exception promise.
 
 ## Next proof obligations
 
-1. Extend writable parent/view ownership to different replacement objects,
+1. Prove universal preservation for the joined MixedLifetime command set and
+   define authoritative ordinary structural edits/local overlays. Do not
+   discard pushes on scope exit or retain removed blessed children through an
+   obsolete owning base. The two actual mixed pops and selected-view final
+   observation are checked. Extend writable parent/view ownership to different replacement objects,
    weak RHS normalization, new alias acquisition, parent-hash membership/teardown
    and the mixed tagged restoration stack. The
    bounded strong/plain parent storage, reader-versus-copy ownership, caller-view
@@ -381,3 +395,7 @@ See MODEL/COVERAGE for the complete distinction between observed behavior,
 assumptions, checked laws and exclusions. POOL, UNWIND and EFFECTFUL-UNWIND
 describe the current integration boundaries. No complete full-Perl/async-local
 theorem is claimed.
+
+WORKPLAN records the user's request to continue through the remaining design
+obligations and the acceptance criteria. Single milestones are checkpoints,
+not completion of the whole framework.

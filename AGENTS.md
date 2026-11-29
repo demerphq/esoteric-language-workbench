@@ -276,3 +276,31 @@ ones; different objects, weak RHS, hash teardown, mixed frames and source
 elaboration remain unjoined. Plain register copies are outside its ARRAY-copy
 API. Probe 148 compares four independent pure-Perl sequences. See
 WRITABLE-PARENT-VIEW for the domain and costs.
+
+MixedLifetime is the new joined executor: one generic scalar table, one holder
+table/target counter/registry, retained lexical HASH and one tagged pending
+stack. Actual hash localization transfers the old cell holder into its frame;
+it does not add a separate referent owner. Array frames hold captured target
+handle/selector/old child and add one target owner. Never rewalk the now-mutated
+parent at cleanup. prepareArrayExit retains the actual restored private view
+through releaseValue's final observation, then detaches it; canonical fallback
+must not mask a missing restoration. Probe 149 and complete before/between/after
+ownership checks cover both actual pops. The all-Nat inventory certificate is
+proof-only; do not rebuild roots in runtime release paths. Generic final selected
+observation and projection laws are checked, but universal joined-command
+preservation is still next. No structural edits or strong array children yet.
+A disposable private snapshot loses pushes during local; an owning stale base
+pins removed blessed children. Define authoritative ordinary structural edits
+plus local overlays/association lifetime before claiming those cases. See
+MIXED-LIFETIME and WORKPLAN. The user requested sustained completion work;
+commit/push verified checkpoints and continue, not a final answer per milestone.
+Run git push as a standalone command so its approved prefix can be recognized;
+a multi-command cell can fail under restricted SSH/network execution.
+MixedLifetime.Valid additionally separates proof-only parentCells (bindings,
+saved hash cells, writable parent captures) from childCells (canonical/private
+array positions and saved array children). Otherwise a valid child alias can
+write a strong reference and break the bounded child-domain premise; regression
+candidate childCaptureCandidate is now rejected. Do not add a runtime census
+for this capability invariant or describe it as a Perl scalar type restriction.
+The final weak-definedness renderer must use the stored observer handle and
+registry, not just cfg.target's registry bit.

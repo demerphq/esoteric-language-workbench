@@ -80,3 +80,6 @@ import PerlLocal.SharedParentView
 import PerlLocal.SharedParentViewExamples
 import PerlLocal.WritableParentView
 import PerlLocal.WritableParentViewExamples
+import PerlLocal.MixedLifetime
+import PerlLocal.MixedLifetimeLaws
+import PerlLocal.MixedLifetimeExamples

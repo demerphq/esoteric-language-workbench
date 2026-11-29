@@ -363,6 +363,13 @@
          "source" : "148-writable-shared-parent-view.pl",
          "stderr_base64" : "",
          "stdout_base64" : "RChvbGQpIGNsZWFyPXVuZGVmL3VuZGVmIHdlYWs9Z29uZSBkb25lCmZyYW1lPXJlcGxhY2VtZW50L3RlbXAgRChvbGQpIGFmdGVyPXJlcGxhY2VtZW50L2dvbmUgZG9uZQpyZWluc3RhbGw9Y29tbWl0dGVkL2NvbW1pdHRlZCBEKGNvbW1pdHRlZCkgZG9uZT1nb25lCnNlbGY9YXJyYXkvbGl2ZSBEKG9sZCkgZG9uZT1nb25lCg=="
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "f368c4eb367dcf1e692ff9edf7ee391b6968fb33e726aeb7c6e26ad0315928d7",
+         "source" : "149-mixed-cell-identity-final-frame.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "aW49aW5uZXIvY2hhbmdlZC9vdXRlciBtaWRkbGU9Y2hhbmdlZC9vdXRlciBEKG9sZCkgYWZ0ZXI9Y2hhbmdlZC9nb25lCg=="
       }
    ],
    "format" : 1,
