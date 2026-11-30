@@ -415,3 +415,9 @@ Complete target-swap Valid preservation passes2187 declaration audits/551 build
 jobs/69 live probes/53 comparisons. Astra-high accepted. All seven fields are
 preserved; active-row inventory uses permutation while dispatch and return
 chronology stay fixed. Public either-target trace transfer is next.
+
+Either-target original-state public execution and its observed request
+capability pass2191 declaration audits/553 build jobs/69 live probes/53
+comparisons. Astra-high accepted the2190 trace and requested the additional
+observed capsule fact; the strengthened result passes the subsequent complete
+strict run. Peer availability is separate. No new oracle/native evidence.

@@ -781,3 +781,8 @@ transfer of the generic guest execution to either logical target.
 Complete Valid symmetry now checks, including episode-inventory permutation
 and unchanged chronological dispatch/return order. Next the original-state
 public execution theorem for either target, reusing the first-target result.
+
+Either-target actual public pop/start/three-tick execution now derives complete
+Valid at every original-state boundary and the observed running PC-1 request
+capability. Peer availability remains separate. Next current-state async-step
+preservation and the peer-return composition, then native overlap.

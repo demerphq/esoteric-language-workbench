@@ -283,3 +283,9 @@ dispatch/return history, then transfer the generic guest execution theorem.
 Complete Valid symmetry now checks. Next expose an original-state either-target
 trace of actual public pop, registration and three ticks with all phase states
 Valid, transferring the existing first-target proof by involution.
+
+The either-target original-state public execution now checks, including the
+actual observed running PC-1 capsule/ticket/invocation capability. Next generic
+CURRENT-state request, reply, idle-peer resume and PC-specific callback-step
+Valid preservation, then peer-return composition and supported interleavings.
+Only then widen native overlap; do not recompute old-entry snapshots on resume.

@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 2187 named declarations, 551 build jobs, 69 live Perl
+Latest strict checkpoint: 2191 named declarations, 553 build jobs, 69 live Perl
 probes and 53 executable comparisons. Both the axiom audit and live oracle pass.
 See ASYNC-FINALIZERS for the current async construction and its limits.
 
@@ -363,6 +363,13 @@ records retain identity/task/order. Local constructive Nat equality keeps the
 axiom audit within budget. Next original-state either-target actual public pop,
 registration/three-tick trace and all phase Valid, using existing first-target
 source theorem and state/config involution, not a duplicate proof stack.
+MultiTargetDefaultGuest now derives ORIGINAL-state public pop/start/three-tick
+trace and all5phase Valid for EITHER target via firstproof+symmetry/involution.
+ObservedContinuation exposes actual running PC1 target/ticket/invocation/args,
+registered/unpaused/selected and associated=true. Peer availability stays a
+separate condition (foreign answered capsules are valid). Next CURRENT-state
+Valid-preserving request/reply/idle-peer resume and PC-specific ticks, then
+.peer source release and supported interleaving composition, then native overlap.
 Close guest control before generalizing target/return-site or native overlap.
 These helpers describe uninterrupted execution, not restoring old snapshots
 after peer interleavings. Retained weak handles still observe undef when their target

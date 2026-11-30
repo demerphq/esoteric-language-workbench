@@ -236,3 +236,8 @@ execution and complete new two-target Valid at every callback boundary from the
 original source. Shared canonical children, readonly invocation payloads and
 expired nonowning observers are covered. Target/return-site generalization and
 arbitrary async-operation preservation remain separate next steps.
+
+The complete actual public default guest trace now applies to either target in
+the original heap, with all phase states Valid and an explicit observed PC-1
+request capability. Generic preservation across actual async request, reply and
+resume operations is the next composition boundary.

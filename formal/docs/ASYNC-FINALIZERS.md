@@ -681,3 +681,18 @@ membership survive without equating its row-enumeration order. Dispatched
 history remains unchanged and returned records retain chronology. Next expose
 the actual complete default guest trace for either target in the original state,
 using involution and these operation/invariant equations for the second case.
+
+`MultiTargetDefaultGuest` now states the public result for EITHER target in the
+original unswapped state: successful actual pop, registration and three ticks,
+with complete Valid at all five actual boundary states. The second-target case
+transfers the first-target proof by exact operation correspondence and whole
+state/config involution. Neither an endpoint certificate nor future helper
+success is an admission premise.
+
+The observed state additionally exposes its real running PC-1 capsule for the
+released target, original ticket and invocation cell, actual argument list,
+registered/unpaused flags, selected task and current-heap association. This is
+the starting capability for requestPeer. Peer availability stays separate:
+another valid task can still hold an answered capsule. Next prove real async
+request/reply/guarded-resume and callback steps preserve Valid directly from the
+CURRENT state, then compose the peer-return path before widening native overlap.

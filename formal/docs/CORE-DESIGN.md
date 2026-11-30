@@ -814,3 +814,10 @@ Complete Valid now survives logical target renaming. A permutation accounts for
 active-row enumeration, preserving unique episode publication without imposing
 completion order. Next state the actual complete guest trace for either target
 directly in the original heap, transferring the existing first-target proof.
+
+The complete public default guest trace now follows for either target directly
+in the original heap. Its observed phase exposes the actual running PC-1
+capsule, ticket, invocation and current association needed to request a peer.
+Peer availability is independent. The next gate is current-state async-step
+preservation: legitimate peer work may change storage and advance the frontier
+before the original callback resumes.
