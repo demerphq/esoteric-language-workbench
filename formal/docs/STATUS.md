@@ -759,3 +759,8 @@ and actual cleanup, with separate scalar-holder/strong-owner admission facts.
 Shared canonical children stay occupied through remaining holders; expired
 observers need allocated IDs only. This closes the generic uninterrupted first-
 target/guest-return path, not arbitrary async-step or parallel preservation.
+
+Target symmetry now checks actual owner-counter operations and the entire
+referent-dispatch Option result, including failure, together with complete
+storage ownership and physical observations. Public allocation/entry and whole
+Valid symmetry remain before full guest-execution transfer to either target.

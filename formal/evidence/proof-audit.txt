@@ -1696,6 +1696,27 @@
  Quot.sound]
 'PerlLocal.MultiTargetSingletonRetirement.retained_weak_handle_and_expired_visible_value_are_distinct' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MultiTargetSymmetry.swapping_target_names_twice_is_identity' does not depend on any axioms
+'PerlLocal.MultiTargetSymmetry.swapping_owner_subtrees_twice_is_identity' does not depend on any axioms
+'PerlLocal.MultiTargetSymmetry.relabeled_full_handle_resolution_keeps_physical_identity' depends on axioms: [propext]
+'PerlLocal.MultiTargetSymmetry.owner_lookup_commutes_with_logical_target_swap' does not depend on any axioms
+'PerlLocal.MultiTargetSymmetry.owner_put_commutes_with_logical_target_swap' does not depend on any axioms
+'PerlLocal.MultiTargetSymmetry.owner_compaction_commutes_with_subtree_swap' depends on axioms: [propext]
+'PerlLocal.MultiTargetSymmetry.owner_erasure_commutes_with_logical_target_swap' depends on axioms: [propext]
+'PerlLocal.MultiTargetSymmetry.owner_acquisition_commutes_with_logical_target_swap' depends on axioms: [propext]
+'PerlLocal.MultiTargetSymmetry.whole_owner_release_commutes_including_failure' depends on axioms: [propext]
+'PerlLocal.MultiTargetSymmetry.whole_referent_dispatch_commutes_including_failure' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSymmetry.swapping_request_tags_preserves_every_physical_capability' does not depend on any axioms
+'PerlLocal.MultiTargetSymmetry.swapping_return_sites_twice_is_identity' does not depend on any axioms
+'PerlLocal.MultiTargetSymmetry.swapping_callback_modes_twice_is_identity' does not depend on any axioms
+'PerlLocal.MultiTargetSymmetry.swapping_capsules_twice_is_identity_and_keeps_control' depends on axioms: [propext]
+'PerlLocal.MultiTargetSymmetry.swapping_task_tags_keeps_its_exact_owning_roots' depends on axioms: [propext]
+'PerlLocal.MultiTargetSymmetry.swapping_rows_keeps_every_global_root_multiplicity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSymmetry.relabeling_keeps_current_weak_and_scalar_observations' depends on axioms: [propext]
+'PerlLocal.MultiTargetSymmetry.logical_target_relabeling_preserves_complete_storage_ownership' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.NegativeLocalRetentionExamples.actual_initial_heap_and_observer_are_admitted' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.NegativeLocalRetentionExamples.admitted_body_step_derives_validity' depends on axioms: [propext, Quot.sound]

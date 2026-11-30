@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 2127 named declarations, 541 build jobs, 69 live Perl
+Latest strict checkpoint: 2145 named declarations, 543 build jobs, 69 live Perl
 probes and 53 executable comparisons. Both the axiom audit and live oracle pass.
 See ASYNC-FINALIZERS for the current async construction and its limits.
 
@@ -334,6 +334,12 @@ endpoint validity or future helper success premise. Prefix theorem conditional
 Drain applies only to returned. This closes the generic uninterrupted FIRST
 target/GUEST return default path. Next target/return-site generalization and
 actual async-operation preservation/totality, then native overlap.
+MultiTargetSymmetry now exchanges logical target names/owner subtrees and
+capsule/request/return tags, preserving physical handles/payloads/arena/holders.
+Actual keyed owner operations and whole ReferentDispatch.release Options commute
+including failures. Exact task roots/global multiplicities and full Ownership
+survive; canonical enumeration reverses. Next actual fresh/begin and remaining
+Valid symmetry, then transfer the first-target public proof rather than duplicate.
 Close guest control before generalizing target/return-site or native overlap.
 These helpers describe uninterrupted execution, not restoring old snapshots
 after peer interleavings. Retained weak handles still observe undef when their target

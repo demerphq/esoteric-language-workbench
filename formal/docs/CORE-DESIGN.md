@@ -787,3 +787,9 @@ Shared canonical children retain actual owning support, while expired argument
 observers need only remain allocated IDs. The next composition boundary is
 target/return-site generalization and real async-step preservation, not another
 finite topology or an assumption that uninterrupted helpers cover interleavings.
+
+Logical target symmetry now covers actual owner-counter mutation/release and
+whole referent dispatch, plus complete storage ownership. Physical handles and
+scalar payloads stay fixed; only logical row/key/control tags change. Canonical
+enumeration may reverse while holder multiplicities remain equal. Allocation,
+entry and whole Valid symmetry are still needed for full execution transfer.

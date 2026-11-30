@@ -628,3 +628,20 @@ This closes the generic uninterrupted FIRST-target/GUEST-return default path.
 It does not prove arbitrary interleavings, arbitrary callback code or general
 thread-pool scheduling. Next generalize the target and return-site seam, then
 prove preservation for actual async operations before widening native overlap.
+
+## Target symmetry of the shared storage and dispatch kernel
+
+`MultiTargetSymmetry` exchanges logical first/second names while preserving
+physical handles, scalar payloads, invocation control, task IDs and frontiers.
+Only owner-table root subtrees are exchanged; the scalar-holder table and arena
+remain shared. Actual owner lookup/mutation/release and the entire keyed
+referent-dispatch Option result commute with this renaming, including missing
+handles, underflow, nonfinal release, suppression and episode-entry decisions.
+
+The proof-level state renaming updates row names and target tags in capsules,
+requests, peer work and return records. Exact task roots and every global root
+multiplicity remain equal, although canonical enumeration order reverses.
+Complete storage ownership, weak observations and readonly status are preserved.
+Next carry this symmetry through actual allocation/entry and the remaining
+Valid fields before transferring the full public guest theorem to either target.
+Kernel symmetry alone is not yet that complete execution transfer.

@@ -262,3 +262,8 @@ first-target/guest-return path, including shared canonical children and expired
 observer allocation. Next target/return-site generalization and actual async
 operation preservation/totality, then native overlap. Existing phase helpers
 must never restore old storage after a peer step.
+
+Logical target symmetry now checks owner counters, whole referent dispatch,
+control-tag renaming and complete Ownership without changing physical handles.
+Next actual allocation/entry and remaining Valid symmetry, then transfer the
+existing generic guest execution instead of duplicating its theorem stack.

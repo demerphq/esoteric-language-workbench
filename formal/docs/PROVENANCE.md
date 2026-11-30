@@ -387,3 +387,9 @@ certificate or future helper success is admitted. Both canonical lists and
 shared children are covered, while nonowning observers require allocated IDs
 only. This is the uninterrupted first-target/guest path; async operation and
 general parallel preservation remain separate. No new oracle/native evidence.
+
+Logical target storage/dispatch symmetry passes2145 declaration audits/543
+build jobs/69 live probes/53 comparisons. Whole keyed release/dispatch Options
+commute, including failures, while physical handles and scalar payloads stay
+fixed. Complete Ownership and root multiplicities are preserved; full public
+execution/Valid transfer remains open. No new oracle/native evidence is added.
