@@ -373,11 +373,39 @@ contract. No admitted endpoint is assumed.
 
 The two-tail execution now derives callback layout without a fixture premise.
 All four probe160 removals derive complete Ready from their actual driver
-traces, including expired scalar observers. The next progress theorem must
-start from Ready: arbitrary Valid Running can legitimately be paused, at an
-unavailable instruction, or outside a reachable default entry shape. Finite
-default drain totality and guest publication to Ready are still separate from
-this successful-execution preservation result.
+traces, including expired scalar observers. Progress starts from Ready:
+arbitrary Valid Running can legitimately be paused, at an unavailable
+instruction, or outside a reachable default entry shape. Guest publication
+to Ready remains separate; finite drain totality is now checked below.
+
+## Finite default cleanup drains from Ready
+
+`StructuralArrayCleanupTotality.actual_finish_is_total_from_admitted_ready`
+proves that the actual convenience `finish` returns a full Ready state with an
+empty queue. The input is admitted Ready and the exact default callback code.
+No successful-execution or admitted endpoint premise remains in this theorem.
+
+Queue membership supplies a positive scalar-holder count. The shared admitted
+detachment kernel supplies the distinct object-reference count when a strong
+payload detaches. Registry liveness and empty callback internals permit the real
+episode allocation; actual registration provides PC0, an unpaused unfinished
+cursor and nonempty arguments. Actual observe, clear and finish then succeed,
+followed by one completed-cursor handoff. The tail retains full Ready and is
+strictly shorter, so induction drains it. Driver-fuel composition and quiescent
+idling show the existing convenience fuel is sufficient, including an empty
+initial queue and unused extra fuel.
+
+The bound is at most five outer executor steps per queued holder: dequeue,
+three callback ticks and handoff; noncallback release uses one. This is not a
+primitive-work or wall-clock bound. Argument/local cleanup and canonical-field
+retirement can perform internal loops within an instruction. No scheduling
+fairness is assumed inside the synchronous driver, and paused arbitrary cursors
+or nonterminating general guest destructors have no progress claim here.
+
+All four probe160 final ready-state proofs now use actual finish totality and
+the returned state identity, rather than a hardcoded successful driver trace.
+The next composition is admitted guest-command publication into Ready, followed
+by this total drain, without broadening structural or callback fidelity.
 
 ## Clear ordering and callback-visible shape remain distinct
 

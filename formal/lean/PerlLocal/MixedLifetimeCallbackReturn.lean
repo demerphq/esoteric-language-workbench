@@ -6,8 +6,51 @@ namespace PerlLocal.MixedLifetimeCallbackReturn
 open MixedLifetime MixedLifetimeFinalization MixedLifetimeFinalizationLaws
 open MixedLifetimeCallbackDomain MixedLifetimeCallbackContext MixedLifetimeCallbackCursor
 
+/-- Detachment totality is independent of whether the ensuing object release
+will start a callback. A strong outgoing payload is admitted and has a count. -/
+theorem admitted_positive_cell_detachment_is_total (cfg : Config) (runtime : Runtime size) (cell : Nat)
+    (memory : CellArenaLaws.Coherent cfg.keys runtime.memory.cells runtime.memory.holders)
+    (positive : 0 < OwnershipCounters.get cfg.keys runtime.memory.holders cell)
+    (objects : OwnershipCounters.get TargetLifetime.encoding runtime.memory.objects () = MixedLifetime.owners cfg runtime.memory)
+    (admitted : runtime.memory.cells.all (fun entry => match entry with
+      | some (.strong target) => decide (target = cfg.target) | _ => true) = true) :
+    ∃ detachedMemory old, detach cfg cell runtime.memory = some (detachedMemory,old) ∧
+      ∀ target, old = some (.strong target) → target = cfg.target ∧
+        0 < OwnershipCounters.get TargetLifetime.encoding detachedMemory.objects () := by
+  rcases CellArenaLaws.positive_holder_release_is_total cfg.keys runtime.memory.holders runtime.memory.cells cell memory positive with
+    ⟨result,kernel⟩
+  let detachedMemory : State size := { runtime.memory with cells := result.storage,holders := result.holders }
+  have native : detach cfg cell runtime.memory = some (detachedMemory,result.detached) := by
+    change (CellArenaLaws.kernel cfg.keys runtime.memory.holders cell runtime.memory.cells).map _ = _
+    rw [kernel]; rfl
+  have control := MixedLifetimeLaws.scalar_detachment_keeps_control cfg cell runtime.memory detachedMemory result.detached native
+  have safe := MixedLifetimePreservation.actual_detachment_keeps_occupancy_and_exact_delta cfg runtime.memory detachedMemory cell result.detached memory native
+  refine ⟨detachedMemory,result.detached,native,?_⟩
+  intro target outgoing
+  have stored : CellOwners.lookup runtime.memory.cells cell = some (.strong target) := by
+    have storage := HolderDetach.successful_detachment_storage_cases cfg.keys runtime.memory.holders cell runtime.memory.cells CellOwners.lookup
+      (fun cells location => cells.set location none) result kernel
+    rcases storage with retained | ⟨value,returned,loaded,_⟩
+    · rw [outgoing] at retained; cases retained.1
+    · rw [outgoing] at returned
+      cases returned; exact loaded
+  have allowed := CellArenaLaws.all_cells_implies_payload_lookup runtime.memory.cells _ admitted cell (.strong target) stored
+  change decide (target = cfg.target) = true at allowed
+  have correct := of_decide_eq_true allowed
+  refine ⟨correct,?_⟩
+  subst target
+  have ownerGap : MixedLifetime.owners cfg runtime.memory = MixedLifetime.owners cfg detachedMemory + 1 := by
+    have cells := safe.2.2 cfg.target
+    rw [outgoing] at cells
+    simp only [CellArenaLaws.detachedOwner,WeakSlots.owns,↓reduceIte] at cells
+    unfold MixedLifetime.owners
+    rw [control.1]
+    omega
+  rw [control.2.1,objects]
+  omega
+
 /-- A positive coherent cell holder can always be released during an active
-episode when all stored strong payloads use the admitted target dispatcher. -/
+ episode when all stored strong payloads use the admitted target dispatcher. -/
 theorem active_admitted_cell_release_is_total (cfg : Config) (runtime : Runtime size) (cell : Nat)
     (memory : CellArenaLaws.Coherent cfg.keys runtime.memory.cells runtime.memory.holders)
     (positive : 0 < OwnershipCounters.get cfg.keys runtime.memory.holders cell)
@@ -15,58 +58,31 @@ theorem active_admitted_cell_release_is_total (cfg : Config) (runtime : Runtime 
     (admitted : runtime.memory.cells.all (fun entry => match entry with
       | some (.strong target) => decide (target = cfg.target) | _ => true) = true)
     (active : runtime.active.isSome = true) : ∃ after, dropCell cfg cell runtime = some after := by
-  rcases CellArenaLaws.positive_holder_release_is_total cfg.keys runtime.memory.holders runtime.memory.cells cell memory positive with
-    ⟨result, kernel⟩
-  let detachedMemory : State size := { runtime.memory with cells := result.storage, holders := result.holders }
-  have native : detach cfg cell runtime.memory = some (detachedMemory, result.detached) := by
-    change (CellArenaLaws.kernel cfg.keys runtime.memory.holders cell runtime.memory.cells).map _ = _
-    rw [kernel]; rfl
-  have control := MixedLifetimeLaws.scalar_detachment_keeps_control cfg cell runtime.memory detachedMemory result.detached native
-  have safe := MixedLifetimePreservation.actual_detachment_keeps_occupancy_and_exact_delta cfg runtime.memory detachedMemory cell result.detached memory native
-  have releasedCell : dropCell cfg cell runtime = (match result.detached with
-      | none => some { runtime with memory := detachedMemory }
-      | some value => dispatch cfg value { runtime with memory := detachedMemory }) := by
-    simp only [dropCell, Bind.bind, native, Option.bind_some]
-    rfl
-  cases old : result.detached with
-  | none => exact ⟨{ runtime with memory := detachedMemory }, by rw [releasedCell, old]⟩
+  obtain ⟨memory,old,detached,supported⟩ := admitted_positive_cell_detachment_is_total cfg runtime cell memory positive objects admitted
+  have releasedCell : dropCell cfg cell runtime = (match old with
+      | none => some { runtime with memory }
+      | some value => dispatch cfg value { runtime with memory }) := by
+    simp only [dropCell,Bind.bind,detached,Option.bind_some]
+    cases old <;> rfl
+  cases old with
+  | none => exact ⟨_,by rw [releasedCell]⟩
   | some value =>
       cases value with
-      | undef | text _ | weak _ => exact ⟨{ runtime with memory := detachedMemory }, by rw [releasedCell, old]; rfl⟩
+      | undef | text _ | weak _ => exact ⟨_,by rw [releasedCell]; rfl⟩
       | strong target =>
-          have stored : CellOwners.lookup runtime.memory.cells cell = some (.strong target) := by
-            have storage := HolderDetach.successful_detachment_storage_cases cfg.keys runtime.memory.holders cell runtime.memory.cells CellOwners.lookup
-              (fun cells location => cells.set location none) result kernel
-            rcases storage with retained | ⟨value, returned, loaded, _⟩
-            · rw [old] at retained; cases retained.1
-            · rw [old] at returned
-              cases returned; exact loaded
-          have allowed := CellArenaLaws.all_cells_implies_payload_lookup runtime.memory.cells _ admitted cell (.strong target) stored
-          change decide (target = cfg.target) = true at allowed
-          have correct := of_decide_eq_true allowed
+          obtain ⟨correct,positive⟩ := supported target rfl
           subst target
-          have ownerGap : MixedLifetime.owners cfg runtime.memory = MixedLifetime.owners cfg detachedMemory + 1 := by
-            have cells := safe.2.2 cfg.target
-            rw [old] at cells
-            simp only [CellArenaLaws.detachedOwner, WeakSlots.owns, ↓reduceIte] at cells
-            unfold MixedLifetime.owners
-            rw [control.1]
-            omega
-          have objectPositive : 0 < OwnershipCounters.get TargetLifetime.encoding detachedMemory.objects () := by
-            rw [control.2.1, objects]
-            omega
-          cases released : OwnershipCounters.release TargetLifetime.encoding detachedMemory.objects () with
+          cases released : OwnershipCounters.release TargetLifetime.encoding memory.objects () with
           | none =>
-              have zero := (OwnershipCounters.release_fails_exactly_at_zero TargetLifetime.encoding detachedMemory.objects ()).mp released
+              have zero := (OwnershipCounters.release_fails_exactly_at_zero TargetLifetime.encoding memory.objects ()).mp released
               have impossible : False := by omega
               exact False.elim impossible
           | some pair =>
-              rcases pair with ⟨counter,last⟩
-              refine ⟨{ runtime with memory := { detachedMemory with objects := counter } }, ?_⟩
-              rw [releasedCell, old]
-              simp only [dispatch, ↓reduceIte, Bind.bind, released, Option.bind_some]
-              cases last <;> simp only [Bool.false_eq_true, ↓reduceIte, active]
-
+              obtain ⟨counter,last⟩ := pair
+              refine ⟨{ runtime with memory := { memory with objects := counter } },?_⟩
+              rw [releasedCell]
+              simp only [dispatch,↓reduceIte,Bind.bind,released,Option.bind_some]
+              cases last <;> simp only [Bool.false_eq_true,↓reduceIte,active]
 
 theorem framed_clearing_all_admitted_arguments_is_total (cfg : Config) (ancestors : List Nat) (fuel : Nat)
     (before : Runtime size) (ownership : FramedOwnership cfg ancestors before) (domain : Domain cfg before)

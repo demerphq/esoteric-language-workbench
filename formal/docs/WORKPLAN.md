@@ -114,8 +114,9 @@ suffix law, not whole passive-body equivalence to atomic cleanup.
    successful ready-step release/dispatch and fresh text entry/push now preserve
    relative ownership. Actual ready dequeue, default callback body/finish and
    resumed cleanup now preserve full domain/layout/phase invariants across
-   successful steps, driver prefixes and callback schedules. Prove finite drain
-   totality from Ready, then guest publication into Ready; widen object-valued
+   successful steps, driver prefixes and callback schedules. Finite default
+   drain is now total from Ready with at most five outer steps per queued holder.
+   Prove guest publication into Ready next; widen object-valued
    children/parent teardown and peer policies afterward.153's
    negative retention and159's callback-visible outer lengths remain explicit
    open fidelity boundaries.

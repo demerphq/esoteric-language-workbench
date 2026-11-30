@@ -124,6 +124,7 @@ import PerlLocal.StructuralArrayExecutionInvariant
 import PerlLocal.StructuralArrayDequeuePhase
 import PerlLocal.FramedFinalizationFootprint
 import PerlLocal.StructuralArrayExecutionPreservation
+import PerlLocal.StructuralArrayCleanupTotality
 import PerlLocal.StructuralArrayQueueExamples
 import PerlLocal.StructuralArrayLifetimeExamples
 import PerlLocal.StructuralArrayWeakExamples

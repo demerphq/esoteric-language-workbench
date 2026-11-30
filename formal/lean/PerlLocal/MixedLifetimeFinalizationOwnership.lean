@@ -25,6 +25,14 @@ def opened (cfg : Config) (runtime : Runtime size) : Runtime size :=
     readonly := argument :: runtime.readonly
     dispatched := runtime.dispatched ++ [runtime.nextTicket] }
 
+theorem available_live_episode_entry_is_total (cfg : Config) (runtime : Runtime size)
+    (inactive : runtime.active = none) (invocation : runtime.invocation = none)
+    (arguments : runtime.arguments = []) (frames : runtime.argumentFrames = [])
+    (alive : runtime.memory.registry cfg.target = true) :
+    beginEpisode cfg runtime = some (opened cfg runtime) := by
+  simp only [beginEpisode,inactive,invocation,arguments,frames,Option.isSome_none,Bool.false_eq_true,
+    ne_eq,not_true_eq_false,or_self,↓reduceIte,fresh,acquireValue,alive,and_self,Bind.bind,Option.bind_some,opened]
+
 theorem actual_episode_has_the_concrete_ownership_publication (cfg : Config)
     (runtime after : Runtime size) (completed : beginEpisode cfg runtime = some after) : after = opened cfg runtime := by
   unfold beginEpisode at completed

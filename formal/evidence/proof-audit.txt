@@ -1024,6 +1024,8 @@
 'PerlLocal.MixedLifetimeCallbackRetirement.no_rescue_retirement_expires_the_actual_target_and_retains_surviving_values' depends on axioms: [propext]
 'PerlLocal.MixedLifetimeCallbackRetirement.a_cell_survives_exactly_when_retirement_leaves_a_holder' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MixedLifetimeCallbackReturn.admitted_positive_cell_detachment_is_total' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MixedLifetimeCallbackReturn.active_admitted_cell_release_is_total' depends on axioms: [propext, Quot.sound]
 'PerlLocal.MixedLifetimeCallbackReturn.framed_clearing_all_admitted_arguments_is_total' depends on axioms: [propext,
  Quot.sound]
@@ -1114,9 +1116,13 @@
  Quot.sound]
 'PerlLocal.MixedLifetimeFinalizationLaws.callback_entry_requires_an_actual_last_owner_decrement' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MixedLifetimeFinalizationLaws.inactive_cell_release_entering_a_callback_has_an_actual_episode' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MixedLifetimeFinalizationLaws.actual_final_dispatch_keeps_releasing_view_and_weak_identity' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MixedLifetimeFinalizationLaws.restoring_a_missing_argument_transfers_its_existing_saved_holder' depends on axioms: [propext]
+'PerlLocal.MixedLifetimeFinalizationOwnership.available_live_episode_entry_is_total' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MixedLifetimeFinalizationOwnership.actual_episode_has_the_concrete_ownership_publication' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MixedLifetimeFinalizationOwnership.callback_entry_owns_two_cell_holders_but_one_payload' depends on axioms: [propext,
@@ -1561,6 +1567,24 @@
 'PerlLocal.StructuralArrayCallbackPhase.actual_default_tick_preserves_boundary_code_and_no_private_retirement' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.StructuralArrayCallbackPhase.every_successful_default_callback_schedule_preserves_the_framed_boundary' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayCleanupTotality.actual_ready_head_release_is_total' depends on axioms: [propext, Quot.sound]
+'PerlLocal.StructuralArrayCleanupTotality.actual_episode_registers_a_fresh_unpaused_cursor_at_zero' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayCleanupTotality.actual_ready_cleanup_step_is_total_with_fresh_entry' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayCleanupTotality.retained_nonempty_argument_observation_is_total' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayCleanupTotality.available_instruction_tick_is_total' depends on axioms: [propext, Quot.sound]
+'PerlLocal.StructuralArrayCleanupTotality.fresh_default_callback_returns_to_ready_in_four_steps' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayCleanupTotality.one_actual_head_finishes_within_five_steps' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayCleanupTotality.driver_is_idle_after_quiescence' depends on axioms: [propext]
+'PerlLocal.StructuralArrayCleanupTotality.driver_fuel_composes' depends on axioms: [propext]
+'PerlLocal.StructuralArrayCleanupTotality.finite_ready_drain_exists_with_five_steps_per_holder' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayCleanupTotality.actual_finish_is_total_from_admitted_ready' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.StructuralArrayDequeuePhase.dropping_a_queue_head_retains_only_preexisting_structural_roots' depends on axioms: [propext]
 'PerlLocal.StructuralArrayDequeuePhase.queue_head_removal_preserves_layout_under_reduced_children_and_monotone_arena' depends on axioms: [propext,

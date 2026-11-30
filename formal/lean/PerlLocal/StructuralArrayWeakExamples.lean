@@ -1,5 +1,5 @@
 import PerlLocal.StructuralArrayLifetimeExamples
-import PerlLocal.StructuralArrayExecutionPreservation
+import PerlLocal.StructuralArrayCleanupTotality
 
 /-! A stored weak observer of the removed scalar is distinct from the weak
 referent observer and the finalizer's newly allocated readonly argument. -/
@@ -120,11 +120,14 @@ theorem all_four_actual_entries_establish_the_full_running_invariant (removal : 
 
 theorem all_four_complete_removals_return_to_the_full_ready_invariant (removal : Removal) :
     StructuralArrayExecutionInvariant.Ready config (finished removal) := by
-  have trace : drive config 12 (.ready (staged removal)) = some (.ready (finished removal)) := by
-    cases removal <;> rfl
-  exact StructuralArrayExecutionPreservation.every_successful_default_cleanup_prefix_preserves_the_full_execution_invariant
-    config 12 (.ready (staged removal)) (.ready (finished removal))
-    (all_four_queued_removals_are_admitted_ready_inputs removal) rfl trace
+  obtain ⟨actual,completed,ready,_empty⟩ := StructuralArrayCleanupTotality.actual_finish_is_total_from_admitted_ready
+    config (staged removal) (all_four_queued_removals_are_admitted_ready_inputs removal) rfl
+  have same : finished removal = actual := by
+    unfold finished
+    rw [completed]
+    rfl
+  rw [same]
+  exact ready
 
 private def bit (value : Bool) : String := if value then "1" else "0"
 private def event (state : State) : String := String.join (state.runtime.memory.events.map fun event =>

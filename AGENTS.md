@@ -584,3 +584,13 @@ Queue example returnedLayout fixture removed; allfour160 completeReady derives
 from realdrive. Next total finite finish from Ready (notarbitrary Valid Running:
 maypaused, badPC/end ormissingargs), <=5steps/head, then guestpublication→Ready.
 Strict1685/372/64/48 passes. General guest callbacks/graphs/peers/153/159 stayopen.
+Finite actualfinish now total from admitted Ready+exactdefaultcode. Sharedpositive
+admitted detachment gives scalar vsobject counts separately; liveemptybegin and
+actualstart give FreshEntry PC0/unpaused/unfinished/nonemptyargs. Actualthree
+instructions+handoff Ready, tailstrictlyshorter; drivefuelcomposes/idles atquiet.
+<=5 outersteps/queuedholder (one fornoncallback); no primitive/time bound because
+instruction-internal argument/canonical cleanup canloop. Existingfinishfuel enough.
+No fairness orprogressforarbitrarypaused/badPC Running/generalguestDESTROY. Four160
+finalReady now usesfinishTotal ratherthanliteraldrivertrace. Next single admitted
+guest-command publication→Ready then totaldrain; capture/drop/native sharing/source
+coverage mustremain explicit. Strict1699/375/64/48 passes, Astra accepted.

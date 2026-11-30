@@ -131,6 +131,29 @@ theorem callback_entry_requires_an_actual_last_owner_decrement {size : Nat} (cfg
         exact ⟨correct, last.2.2.mp rfl, counter, released, completed⟩
   · cases completed
 
+theorem inactive_cell_release_entering_a_callback_has_an_actual_episode {size : Nat} (cfg : Config)
+    (before after : Runtime size) (cell : Nat) (inactive : before.active.isSome = false)
+    (entered : after.active.isSome = true) (completed : dropCell cfg cell before = some after) :
+    ∃ staged, beginEpisode cfg staged = some after := by
+  unfold dropCell at completed
+  simp only [Bind.bind,Option.bind_eq_some_iff] at completed
+  obtain ⟨⟨memory,old⟩,_detached,completed⟩ := completed
+  cases old with
+  | none =>
+      cases completed
+      rw [inactive] at entered
+      cases entered
+  | some value =>
+      cases value with
+      | undef | text _ | weak _ =>
+          cases completed
+          rw [inactive] at entered
+          cases entered
+      | strong target =>
+          obtain ⟨_correct,_one,counter,_released,began⟩ :=
+            callback_entry_requires_an_actual_last_owner_decrement cfg { before with memory } after target inactive entered completed
+          exact ⟨_,began⟩
+
 theorem actual_final_dispatch_keeps_releasing_view_and_weak_identity {size : Nat} (cfg : Config)
     (runtime after : Runtime size) (target : WeakSlots.Handle)
     (inactive : runtime.active.isSome = false) (entered : after.active.isSome = true)
