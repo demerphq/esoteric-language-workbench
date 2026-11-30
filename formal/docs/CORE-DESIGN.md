@@ -725,3 +725,10 @@ is needed: lookup failure/coherence gives zero at the frontier, then actual
 allocation gives two holders of one strong payload. The generic footprint also
 frames unrelated rows and tasks. Uniqueness of ticket history and total canonical
 retirement remain separate from this storage theorem.
+
+The generic original-source proof now reaches clear with one real invocation
+holder and one actual strong payload owner. Ticket, readonly argument identity,
+observer and complete scalar coherence follow real entry/body effects. This
+removes per-instruction holder assumptions for the uninterrupted default tape.
+Canonical retirement still needs the source inventory for all duplicate child
+positions and independent peer holders.

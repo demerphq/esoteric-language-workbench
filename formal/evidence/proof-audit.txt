@@ -1499,6 +1499,20 @@
 'PerlLocal.MultiTargetSingletonFinish.default_finish_correspondence' depends on axioms: [propext, Quot.sound]
 'PerlLocal.MultiTargetSingletonFinish.default_finish_opcode_commutes_and_records_actual_return' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MultiTargetSingletonInitialBody.actual_entry_supplies_the_readonly_argument_and_association' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonInitialBody.actual_entry_registers_the_default_callback' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonInitialBody.actual_registered_callback_observes_its_fresh_argument' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonInitialBody.actual_default_clear_derives_its_single_remaining_holder' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonInitialBody.uninterrupted_default_body_keeps_argument_identity_and_roots' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonInitialBody.actual_default_clear_keeps_complete_scalar_coherence' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonInitialBody.owned_public_release_runs_the_default_body_without_losing_invocation' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MultiTargetSingletonPop.actual_public_pop_decomposes_at_its_release_input' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetSingletonPop.public_pop_has_the_reference_scalar_release_result' depends on axioms: [propext,

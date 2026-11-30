@@ -474,3 +474,19 @@ multiplicities derived from original ownership, including duplicate positions.
 Fresh ticket history is an independent control condition and does not follow
 from scalar/object ownership alone. Astra-high accepted the coherent-source
 entry theorem and these limits.
+
+The arbitrary-source construction now continues through actual registration,
+observation and clear. Read-only status and the actual target ticket/association
+come from the real entry. Registration and observation retain the derived two
+holders; actual clear establishes one remaining invocation holder. Full scalar
+coherence survives, the argument observer resolves, and both the maintained
+target count and actual strong-payload count remain one. The public-source
+composition assumes no intermediate count or validity certificate.
+
+These are uninterrupted default-body equations. Their proof descriptions of
+successive states do not store an old heap in a runtime capsule or authorize
+resuming against a snapshot after peer execution. Generic async interleaving
+preservation remains distinct. Fresh ticket history also remains independent.
+Next total canonical retirement must count every list occurrence, retain any
+peer/other-target holders, and preserve their actual payloads after the invocation
+is removed. Distinct child IDs are not an admissibility requirement.

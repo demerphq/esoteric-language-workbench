@@ -215,3 +215,8 @@ two holders, one real payload owner and scalar coherence from original global
 ownership. Next carry read-only/ticket facts through registration and observation,
 derive clear's remaining holder, then derive total plain canonical retirement
 from source inventory (including duplicates). Keep history freshness independent.
+
+Original-source ownership now composes through uninterrupted registration,
+observe and clear, deriving the remaining invocation holder, live observer,
+scalar coherence and one actual/cached payload owner. Next total canonical
+retirement with duplicate positions and peer/other-target retained holders.

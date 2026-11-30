@@ -330,3 +330,9 @@ Generic coherent-source public entry passes2043 declaration audits/519 jobs/
 and source actual payload-owner count independently establish the two last
 releases; fresh count and target liveness are derived. No new oracle evidence,
 full control-history proof or generic successful-retirement claim is added.
+
+Generic original-source entry/registration/observe/clear passes2050 declaration
+audits/521 build jobs/69 live probes/53 comparisons. Astra-high accepted the
+composition. Actual ticket/readonly capability and holder2→2→1 are derived;
+full global-root/control-history preservation and retirement totality remain
+separate. No new oracle observation is added.
