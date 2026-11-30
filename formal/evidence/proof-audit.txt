@@ -1439,6 +1439,21 @@
  Quot.sound]
 'PerlLocal.MultiTargetCurrentClear.valid_current_one_position_capsule_derives_actual_clear_and_remaining_alias_count' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MultiTargetCurrentClear.current_clear_removes_exactly_one_actual_argument_root' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetCurrentClear.current_clear_keeps_complete_storage_ownership_with_additional_aliases' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetCurrentClear.current_clear_preserves_the_complete_domain_without_adding_parent_roles' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetCurrentClear.current_cleared_capsule_has_its_complete_contract' depends on axioms: [propext]
+'PerlLocal.MultiTargetCurrentClear.current_clear_preserves_complete_validity_with_additional_aliases' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetCurrentClear.actual_one_position_tick_preserves_complete_current_state_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetCurrentClear.every_valid_running_one_position_capsule_has_a_successful_valid_actual_clear' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetCurrentClear.actual_clear_carries_observed_invocation_identity_and_liveness' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MultiTargetDefaultGuest.relabeling_keeps_the_actual_observed_request_continuation' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetDefaultGuest.relabeling_a_complete_public_trace_preserves_actual_execution_and_validity' depends on axioms: [propext,

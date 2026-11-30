@@ -449,3 +449,9 @@ Astra-high accepted the2245 body and requested explicit observed identity;
 the strengthened body and derived clear count prefix pass the subsequent run.
 Full clear Valid and current finish alias branches remain open. No new oracle
 or native parallel evidence is added.
+
+Current clear complete Valid preservation/totality with extra aliases passes
+2259 declaration audits/569 build jobs/69 live probes/53 comparisons.
+Astra-high accepted. Actual global/parent-root removal matches maintained
+counter decrement, retaining invocation and extra aliases. Observer liveness
+explicitly requires actual invocation identity. No new oracle/native evidence.

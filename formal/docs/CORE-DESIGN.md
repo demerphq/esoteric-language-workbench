@@ -846,3 +846,8 @@ either return site. Actual PC0 establishes observer/invocation identity, which
 Valid's allocation bound alone does not. PC1 clear now derives at-least-two
 support and actual extra+2 to extra+1 execution from current roots; full clear
 root/counter closure and both PC2 alias branches remain next.
+
+Full current clear Valid and totality now follow from actual root/counter
+multiplicity with extra aliases retained. Finish must next distinguish live
+invocation scalar, expired invocation with another target owner, and full target
+retirement. Observer conclusions require explicit identity carried from PC0.

@@ -775,3 +775,19 @@ extra: the real clear opcode leaves extra+1 holders and the strong scalar
 occupied, without changing the task observer ID. No exact2 or successful-clear
 premise is assumed in the public-source wrapper. Next match its root/counter
 deltas for full clear Valid, then prove both PC2 alias-survival/detach branches.
+
+Current PC1 clear now preserves complete Valid and is total from the original
+current Valid state for either target/return site, with arbitrary additional
+scalar aliases. The all-cell actual-root delta and actual nonfinal counter
+decrement agree on one removed argument occurrence. Scalar occupancy and both
+target owners remain exact; the smaller parent inventory keeps role separation.
+The invocation scalar stays occupied with extra+1 holders. Actual observer
+liveness follows only with the PC0-established observer/invocation identity,
+which clear explicitly preserves. Astra-high accepted.
+
+Next PC2 must expose three outcomes: another scalar holder keeps invocation
+and target alive; final invocation detachment with another strong payload keeps
+only the target alive; absence of both runs canonical cleanup and retires the
+target. Each consumes its current capsule once and returns to its actual guest
+or matching peer continuation. Scalar-holder counts and payload owners remain
+different quantities throughout these cases.

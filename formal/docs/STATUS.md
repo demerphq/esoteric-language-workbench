@@ -807,3 +807,7 @@ with explicit actual observer/invocation identity and child peer-link framing.
 Current PC1 clear derives real extra+2 to extra+1 execution from original roots,
 retaining the strong scalar and extra aliases. Next full clear Valid and both
 current PC2 finish branches; raw observer bounds do not identify invocation.
+
+Current clear full Valid and totality now check with extra aliases. Next PC2's
+three outcomes: surviving invocation scalar, expired invocation with another
+strong target owner, and full canonical retirement, each with actual return.

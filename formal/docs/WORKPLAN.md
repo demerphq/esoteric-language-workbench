@@ -313,3 +313,8 @@ its successful extra+2 to extra+1 count transition from actual roots. Next full
 clear root/counter/domain closure, then current finish with surviving scalar
 aliases versus actual last-holder detachment. Carry observer identity explicitly
 for expiration/liveness conclusions; bounded raw IDs alone are insufficient.
+
+Full current clear Valid and totality now check. Next PC2's three outcomes:
+surviving scalar alias; final invocation detach with another strong payload
+owner; complete canonical retirement. All must consume the current capsule once
+and perform the actual guest/peer return. Carry actual observer identity.
