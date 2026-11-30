@@ -455,3 +455,10 @@ Current clear complete Valid preservation/totality with extra aliases passes
 Astra-high accepted. Actual global/parent-root removal matches maintained
 counter decrement, retaining invocation and extra aliases. Observer liveness
 explicitly requires actual invocation identity. No new oracle/native evidence.
+
+Current PC2 admission, three exhaustive ownership cases and consumed-prefix
+return seams pass 2278 declaration audits/573 build jobs/69 live probes/53
+comparisons. Actual return is total from saved authority and repays one guard
+removal ticket debt; roots protect foreign strong readonly arguments. These
+conditional internal seams do not yet establish public finish preservation or
+derive per-branch prefix ownership. No new oracle/native evidence is added.

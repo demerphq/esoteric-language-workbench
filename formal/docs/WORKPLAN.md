@@ -318,3 +318,9 @@ Full current clear Valid and totality now check. Next PC2's three outcomes:
 surviving scalar alias; final invocation detach with another strong payload
 owner; complete canonical retirement. All must consume the current capsule once
 and perform the actual guest/peer return. Carry actual observer identity.
+
+PC2 admission/case splitting and shared consumed-prefix return/accounting now
+check. Next derive complete Valid closure from the footprint and derived prefix
+ownership, then derive both from each of the three actual finish storage paths.
+Do not expose consumed-prefix state as a suspension boundary or infer foreign
+argument survival from request matching alone.

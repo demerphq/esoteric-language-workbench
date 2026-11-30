@@ -791,3 +791,31 @@ only the target alive; absence of both runs canonical cleanup and retires the
 target. Each consumes its current capsule once and returns to its actual guest
 or matching peer continuation. Scalar-holder counts and payload owners remain
 different quantities throughout these cases.
+
+`MultiTargetFinishSource` now derives PC2 readiness and three exhaustive
+ownership cases from the CURRENT valid running capsule. The invocation root
+supplies at least one scalar holder; its actual strong payload supplies at least
+one target owner. No observer identity or fresh uninterrupted counts are assumed.
+
+`MultiTargetFinishPrefix` defines an internal consumed-prefix footprint for
+invocation/canonical cleanup. It preserves foreign tasks/rows, current context,
+readonly IDs, selection and frontiers, while allowing only payload removal,
+canonical removal and consumption of the finishing capsule/guard. This prefix
+is NOT a suspension boundary: its removed guard still owes one return ticket.
+The actual return restores the original episode inventory up to permutation,
+without changing dispatch/return chronology.
+
+Saved return authority is extracted before removing the actual capsule. Guest
+return requires the actual empty work slot. Peer return requires the same
+awaitingChild request, a distinct waiting owner and a distinct guarded target.
+The footprint preserves that match. Actual completeReturn is then total and
+advances only this work to afterPop on CURRENT storage. Derived prefix ownership
+protects every foreign invocation through its real roots; subheap preservation
+identifies its original strong payload and readonly scalar. Request matching
+alone would not supply that storage fact. Return preserves all owning roots and
+storage, hence derived prefix ownership. Astra-high reviewed the design.
+
+These are reusable finish seams, not yet a public finish theorem. The three
+actual storage branches must still derive the footprint and ownership; complete
+Valid closure and interrupted execution composition remain next. Internal raw
+completeReturn is not a replay-protected public operation.

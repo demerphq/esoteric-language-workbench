@@ -811,3 +811,8 @@ current PC2 finish branches; raw observer bounds do not identify invocation.
 Current clear full Valid and totality now check with extra aliases. Next PC2's
 three outcomes: surviving invocation scalar, expired invocation with another
 strong target owner, and full canonical retirement, each with actual return.
+
+Current PC2 readiness, exhaustive ownership cases and shared consumed-prefix
+return laws now check. Saved authority yields actual guest/peer return totality,
+foreign roots protect strong arguments, and actual return repays exactly one
+ticket debt. Per-branch footprint/ownership and full finish Valid remain open.

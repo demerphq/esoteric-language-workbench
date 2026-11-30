@@ -1475,6 +1475,42 @@
  Quot.sound]
 'PerlLocal.MultiTargetFinalizationLaws.drop_retains_the_existing_capsule_or_installs_the_supplied_return_site' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MultiTargetFinishPrefix.consumed_prefix_preserves_every_actual_peer_work_record' depends on axioms: [propext]
+'PerlLocal.MultiTargetFinishPrefix.consumed_prefix_keeps_every_remaining_parent_root_in_the_source' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishPrefix.consumed_prefix_keeps_every_remaining_canonical_child_in_the_source' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishPrefix.current_foreign_invocation_roots_protect_the_actual_strong_payload' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishPrefix.actual_running_child_supplies_its_saved_return_authority' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishPrefix.consumed_current_state_retains_the_actual_saved_return_authority' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishPrefix.saved_return_authority_makes_actual_complete_return_total' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishPrefix.actual_consumed_current_state_returns_without_historical_storage' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishPrefix.consumed_guard_removal_leaves_exactly_one_ticket_debt' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishPrefix.actual_return_publishes_precisely_the_consumed_ticket' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishPrefix.consumed_return_recovers_complete_episode_publication' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishPrefix.consumed_return_preserves_current_storage_and_every_owning_root' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishPrefix.consumed_return_preserves_derived_prefix_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishSource.valid_running_two_position_capsule_is_ready_for_actual_finish' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishSource.ready_finish_has_the_actual_guard_and_strong_readonly_invocation' depends on axioms: [propext]
+'PerlLocal.MultiTargetFinishSource.occupied_strong_scalar_has_a_positive_actual_payload_owner_count' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishSource.actual_invocation_root_supplies_at_least_one_holder' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishSource.ready_current_two_position_tick_is_exactly_the_actual_finish_operation' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishSource.ready_current_finish_has_three_exhaustive_ownership_cases' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MultiTargetGuestControl.actual_entry_records_one_new_ticket_and_keeps_request_metadata' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetGuestControl.actual_plain_cleanup_keeps_the_allocated_arena_length' depends on axioms: [propext,

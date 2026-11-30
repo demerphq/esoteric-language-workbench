@@ -851,3 +851,10 @@ Full current clear Valid and totality now follow from actual root/counter
 multiplicity with extra aliases retained. Finish must next distinguish live
 invocation scalar, expired invocation with another target owner, and full target
 retirement. Observer conclusions require explicit identity carried from PC0.
+
+Current finish now has derived readiness and three exhaustive ownership cases.
+A shared internal return seam preserves the actual parked owner/guard/request
+and protects its strong argument via rooted ownership, not matching alone.
+Consumed guard removal leaves one ticket debt until actual return publication;
+that gap cannot suspend. Return uses current storage and preserves every owning
+root. Actual storage branches and full finish validity remain to be connected.
