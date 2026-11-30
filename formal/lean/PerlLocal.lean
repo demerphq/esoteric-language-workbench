@@ -133,6 +133,9 @@ import PerlLocal.TaskStructuralViewExamples
 import PerlLocal.StructuralArrayTaskFraming
 import PerlLocal.TaskStructuralCleanup
 import PerlLocal.TaskStructuralCleanupExamples
+import PerlLocal.TaskStructuralPublication
+import PerlLocal.TaskStructuralProgram
+import PerlLocal.TaskStructuralProgramExamples
 import PerlLocal.StructuralArrayQueueExamples
 import PerlLocal.StructuralArrayLifetimeExamples
 import PerlLocal.StructuralArrayWeakExamples

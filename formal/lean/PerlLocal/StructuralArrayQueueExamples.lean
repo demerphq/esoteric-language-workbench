@@ -42,12 +42,12 @@ theorem initial_inventory_has_exact_ownership :
 
 theorem actual_splice_and_dequeue_derive_callback_ownership :
     Accounted config entered := by
-  have queued := actual_prefix_splice_preserves_relative_ownership config 3 initial staged
+  have queued := actual_prefix_splice_preserves_relative_ownership (retained := []) config 3 initial staged
     initial_inventory_has_exact_ownership rfl rfl rfl
   exact actual_ready_cleanup_step_preserves_shared_heap_ownership config staged entered queued rfl rfl rfl rfl rfl
 
 theorem actual_splice_has_an_admitted_ready_input : Ready config staged := by
-  have owned := actual_prefix_splice_preserves_relative_ownership config 3 initial staged
+  have owned := actual_prefix_splice_preserves_relative_ownership (retained := []) config 3 initial staged
     initial_inventory_has_exact_ownership rfl rfl rfl
   refine ⟨owned,⟨by decide,by decide,by decide,by decide⟩,?_,?_,rfl,rfl,?_,?_,
     ⟨by decide,by decide,by decide,by decide,by decide⟩⟩

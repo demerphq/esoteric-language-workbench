@@ -69,19 +69,17 @@ theorem focusing_a_task_preserving_commit_recovers_the_entire_returned_state
     focus (commit before after) = after := by
   simp only [focus,commit,selected,↓reduceIte]
 
-theorem actual_protected_drain_recomposes_full_pool_readiness
+theorem actual_focused_publication_recomposes_full_pool_readiness
     (cfg : Config) (before : Pool) (after : State 2) (valid : ReadyPool cfg before)
-    (ready : Ready cfg after (peerRoots before)) (empty : after.context.releases = [])
+    (ready : Ready cfg after (peerRoots before))
     (footprint : Footprint before.runtime after.runtime) :
-    ReadyPool cfg (commit before after) ∧
-      ((focus (commit before after)).context.releases = []) ∧
-      Owned cfg (commit before after) := by
+    ReadyPool cfg (commit before after) ∧ Owned cfg (commit before after) := by
   have focused := focusing_a_task_preserving_commit_recovers_the_entire_returned_state before after footprint.selected
   have ambient := committing_a_task_preserving_result_keeps_actual_peer_roots before after footprint.selected
   have readyAfter : Ready cfg (focus (commit before after)) (peerRoots (commit before after)) := by
     rw [focused,ambient]
     exact ready
-  refine ⟨⟨readyAfter,?_,?_⟩,?_,?_⟩
+  refine ⟨⟨readyAfter,?_,?_⟩,?_⟩
   · intro who
     by_cases selected : who = before.runtime.memory.selected
     · subst who
@@ -96,8 +94,18 @@ theorem actual_protected_drain_recomposes_full_pool_readiness
     rw [footprint.selected] at unselected
     rw [selected_commit_preserves_every_unselected_context before after who unselected]
     exact valid.peerQuiet who unselected
-  · rw [focused]; exact empty
   · exact (global_ownership_is_focused_ownership_with_actual_peer_occurrences cfg _).mpr readyAfter.ownership
+
+theorem actual_protected_drain_recomposes_full_pool_readiness
+    (cfg : Config) (before : Pool) (after : State 2) (valid : ReadyPool cfg before)
+    (ready : Ready cfg after (peerRoots before)) (empty : after.context.releases = [])
+    (footprint : Footprint before.runtime after.runtime) :
+    ReadyPool cfg (commit before after) ∧
+      ((focus (commit before after)).context.releases = []) ∧ Owned cfg (commit before after) := by
+  have post := actual_focused_publication_recomposes_full_pool_readiness cfg before after valid ready footprint
+  refine ⟨post.1,?_,post.2⟩
+  rw [focusing_a_task_preserving_commit_recovers_the_entire_returned_state before after footprint.selected]
+  exact empty
 
 theorem admitted_pool_cleanup_is_total_without_enumerating_peer_roots_at_release
     (cfg : Config) (before : Pool) (valid : ReadyPool cfg before)
@@ -115,5 +123,46 @@ theorem admitted_pool_cleanup_is_total_without_enumerating_peer_roots_at_release
   · simp only [drain,completed,Option.map_some]
   · intro who unselected
     exact selected_commit_preserves_every_unselected_context before finished who unselected
+
+theorem admitted_quiescent_switch_is_total_and_preserves_full_pool_readiness
+    (cfg : Config) (who : Fin 2) (before : Pool) (valid : ReadyPool cfg before)
+    (quiet : (focus before).context.releases = []) :
+    ∃ after, TaskStructuralViews.select who before = some after ∧ ReadyPool cfg after ∧
+      (focus after).context.releases = [] ∧ Owned cfg after ∧
+      after.runtime.memory.selected = who ∧ after.contexts = before.contexts := by
+  have allQuiet : ∀ task, (before.contexts task).releases = [] := by
+    intro task
+    by_cases selected : task = before.runtime.memory.selected
+    · subst task; exact quiet
+    · exact valid.peerQuiet task selected
+  let after : Pool := { before with runtime := { before.runtime with
+    memory := MixedLifetime.select who before.runtime.memory } }
+  have inactive : before.runtime.active = none := valid.focused.inactive
+  have switched : TaskStructuralViews.select who before = some after := by
+    simp only [TaskStructuralViews.select,inactive,Option.isSome_none,
+      Bool.false_eq_true,show (before.contexts before.runtime.memory.selected).releases = [] from quiet,
+      ne_self_iff_false,or_self,↓reduceIte]
+    simp only [after,inactive]
+  have ownedBefore : Owned cfg before :=
+    (global_ownership_is_focused_ownership_with_actual_peer_occurrences cfg before).mpr valid.focused.ownership
+  have owned := pure_switch_preserves_global_projected_ownership cfg who before after ownedBefore switched
+  have focusedOwned := (global_ownership_is_focused_ownership_with_actual_peer_occurrences cfg after).mp owned
+  have layouts : ∀ task, AdmittedLayout cfg { context := after.contexts task,runtime := after.runtime } := by
+    intro task
+    have old := valid.layouts task
+    exact ⟨old.distinct,old.retained,old.frames,old.separated,old.observerBounded⟩
+  have ready : ReadyPool cfg after := by
+    refine ⟨?_,layouts,fun task _ => allQuiet task⟩
+    refine ⟨focusedOwned,?_,?_,?_,valid.focused.inactive,
+      valid.focused.registered,valid.focused.history,valid.focused.publication,layouts _⟩
+    · have old := valid.focused.domain
+      exact ⟨old.admitted,old.children,old.separated,old.readonlyBounded⟩
+    · have old := valid.focused.native
+      exact ⟨old.depths,old.targets,old.views⟩
+    · have aligned := valid.focused.alignment
+      change MixedLifetimeCallbackCursor.Aligned cfg.child after.runtime
+      simp only [MixedLifetimeCallbackCursor.Aligned,focus,inactive,after] at aligned ⊢
+      exact aligned
+  exact ⟨after,switched,ready,allQuiet who,owned,rfl,rfl⟩
 
 end PerlLocal.TaskStructuralCleanup

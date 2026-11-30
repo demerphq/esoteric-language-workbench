@@ -11,9 +11,9 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 1764 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 1775 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 391 build jobs,
+are used. `make formal-test formal-oracle formal-review` passes: 397 build jobs,
 64 live mainline Perl 5.44.0 probes and forty-eight executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
@@ -31,7 +31,13 @@ recomposes full two-task ReadyPool and global ownership from actual peer
 structural roots. Two initial-heap controls distinguish shared scalar holders
 from independent strong payloads and derive endpoint readiness through the
 generic theorem. Next compose switching and guest publication with this pool
-boundary. One active callback record remains an explicit restriction.
+boundary. That composition now checks: successful SV1 guest publication has
+total protected cleanup, quiescent selection preserves full ReadyPool, and
+finite admitted guest/select programs return quiescent ReadyPool with exact
+ownership. The entire ten-action SV1 example derives that endpoint from one
+admitted initial heap, without intermediate readiness fixtures. One active
+callback record remains an explicit restriction. Next investigate the ordinary
+Perl fidelity boundaries153/159 before generalizing graph destruction.
 
 An independent single-worker Rust experiment now checks ordinary retained
 binding views against a map/stack reference over 6,000 operations, plus four

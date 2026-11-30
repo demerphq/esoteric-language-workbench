@@ -555,3 +555,11 @@ Global ownership follows from both real context inventories and native roots,
 without a release-time census. This supplies a pool cleanup boundary; multi-task
 guest publication and switch composition must establish it before running the
 driver. It does not introduce simultaneously active callback records.
+
+Selected guest publication and quiescent switching now preserve that pool
+boundary. Finite admitted programs compose both with total protected cleanup;
+the whole SV1 interleaving derives its final invariant from one initial heap.
+This closes the bounded structural composition gate without selecting default
+cross-task language semantics. Before widening graph teardown, ordinary Perl's
+negative-selector retention and callback-visible clear/splice structure still
+need faithful mutation-staging contracts (153/159).

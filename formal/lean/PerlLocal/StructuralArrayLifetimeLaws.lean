@@ -22,7 +22,7 @@ structure AdmittedLayout (cfg : Config) (state : State size) : Prop where
     | none => true
     | some cell => decide (cell < state.runtime.memory.cells.length)) = true
 
-theorem actual_outer_holdings_resolve_in_the_same_shared_arena (cfg : Config) (state : State)
+theorem actual_outer_holdings_resolve_in_the_same_shared_arena (cfg : Config) (state : State size)
     (ownership : FramedOwnership cfg.child state.context.roots state.runtime)
     (cell : Nat) (member : cell ∈ state.context.roots) :
     ∃ value, CellOwners.lookup state.runtime.memory.cells cell = some value := by
@@ -37,13 +37,13 @@ theorem actual_outer_holdings_resolve_in_the_same_shared_arena (cfg : Config) (s
   | none => rw [loaded] at occupied; cases occupied
   | some value => exact ⟨value,rfl⟩
 
-theorem outer_aliases_preserve_the_same_positional_inventory_and_child_heap (state : State) :
+theorem outer_aliases_preserve_the_same_positional_inventory_and_child_heap (state : State size) :
     (aliasOuter state).context.roots = state.context.roots ∧
       (aliasOuter state).runtime = state.runtime ∧
       (aliasOuter state).context.object = state.context.object := ⟨rfl,rfl,rfl⟩
 
 theorem weak_scalar_observation_selects_a_real_slot_without_acquiring_ownership (index : Nat)
-    (before after : State) (completed : observeScalar index before = some after) :
+    (before after : State size) (completed : observeScalar index before = some after) :
     ∃ cell, ArrayLocal.getAt before.context.cells index = some (some cell) ∧
       after.context.scalarObserver = some cell ∧ after.runtime = before.runtime ∧
       after.context.roots = before.context.roots := by
@@ -60,12 +60,12 @@ theorem weak_scalar_observation_selects_a_real_slot_without_acquiring_ownership 
         exact ⟨cell,position,rfl,rfl,rfl⟩
   · cases completed
 
-theorem outer_aliases_preserve_relative_ownership (cfg : Config) (state : State)
-    (ownership : FramedOwnership cfg.child state.context.roots state.runtime) :
-    FramedOwnership cfg.child (aliasOuter state).context.roots (aliasOuter state).runtime := ownership
+theorem outer_aliases_preserve_relative_ownership {retained : List Nat} (cfg : Config) (state : State size)
+    (ownership : FramedOwnership cfg.child (retained ++ state.context.roots) state.runtime) :
+    FramedOwnership cfg.child (retained ++ (aliasOuter state).context.roots) (aliasOuter state).runtime := ownership
 
 theorem removing_a_head_moves_its_actual_holder_into_the_cleanup_queue (cfg : Config)
-    (state : State) (head : Option Nat) (tail : List (Option Nat))
+    (state : State size) (head : Option Nat) (tail : List (Option Nat))
     (ready : available state = true) (empty : state.context.releases = []) (cells : state.context.cells = head :: tail) :
     shift cfg state = some { state with context := { state.context with cells := tail,releases := head.toList } } ∧
       (∀ cell, OwnershipCounters.occurrences cell
@@ -77,16 +77,15 @@ theorem removing_a_head_moves_its_actual_holder_into_the_cleanup_queue (cfg : Co
     cases head <;> simp only [Context.roots,cells,empty,List.filterMap_cons,id,Option.toList_none,Option.toList_some,
       List.append_nil,CounterRelease.occurrences_append,OwnershipCounters.occurrences] <;> omega
 
-theorem a_published_head_removal_still_has_exact_relative_ownership (cfg : Config)
-    (state : State) (head : Option Nat) (tail : List (Option Nat))
-    (ownership : FramedOwnership cfg.child state.context.roots state.runtime)
+theorem a_published_head_removal_still_has_exact_relative_ownership {retained : List Nat} (cfg : Config)
+    (state : State size) (head : Option Nat) (tail : List (Option Nat))
+    (ownership : FramedOwnership cfg.child (retained ++ state.context.roots) state.runtime)
     (ready : available state = true) (empty : state.context.releases = []) (cells : state.context.cells = head :: tail) :
-    FramedOwnership cfg.child ({ state.context with cells := tail,releases := head.toList } : Context).roots state.runtime := by
+    FramedOwnership cfg.child (retained ++ ({ state.context with cells := tail,releases := head.toList } : Context).roots) state.runtime := by
   have transfer := (removing_a_head_moves_its_actual_holder_into_the_cleanup_queue cfg state head tail ready empty cells).2
   refine ⟨?_,ownership.occupied,ownership.objects,ownership.live,ownership.canonical⟩
   intro cell
-  rw [CounterRelease.occurrences_append,transfer,← CounterRelease.occurrences_append]
-  exact ownership.counted cell
+  simpa only [CounterRelease.occurrences_append,transfer] using ownership.counted cell
 
 /-- Root inventory is a specification projection: reordering actual holders
 changes cleanup order, but never their multiplicity. -/
@@ -99,19 +98,18 @@ theorem occurrences_ignore_permutation (cell : Nat) (first last : List Nat)
   | swap first second rest => simp only [OwnershipCounters.occurrences]; omega
   | trans _ _ ihFirst ihLast => exact ihFirst.trans ihLast
 
-theorem unchanged_heap_and_root_multiplicity_preserve_relative_ownership
-    (cfg : Config) (before after : Context) (runtime : MixedLifetimeFinalization.Runtime 1)
-    (ownership : FramedOwnership cfg.child before.roots runtime)
+theorem unchanged_heap_and_root_multiplicity_preserve_relative_ownership {retained : List Nat}
+    (cfg : Config) (before after : Context) (runtime : MixedLifetimeFinalization.Runtime size)
+    (ownership : FramedOwnership cfg.child (retained ++ before.roots) runtime)
     (transferred : ∀ cell, OwnershipCounters.occurrences cell after.roots =
       OwnershipCounters.occurrences cell before.roots) :
-    FramedOwnership cfg.child after.roots runtime := by
+    FramedOwnership cfg.child (retained ++ after.roots) runtime := by
   refine ⟨?_,ownership.occupied,ownership.objects,ownership.live,ownership.canonical⟩
   intro cell
-  rw [CounterRelease.occurrences_append,transferred,← CounterRelease.occurrences_append]
-  exact ownership.counted cell
+  simpa only [CounterRelease.occurrences_append,transferred] using ownership.counted cell
 
 theorem prefix_splice_moves_every_removed_holder_to_its_forward_queue
-    (cfg : Config) (count : Nat) (state : State)
+    (cfg : Config) (count : Nat) (state : State size)
     (ready : available state = true) (empty : state.context.releases = []) :
     ∃ after, splicePrefix cfg count state = some after ∧ after.runtime = state.runtime ∧
       after.context.cells = state.context.cells.drop count ∧ after.context.releases = (state.context.cells.take count).filterMap id ∧
@@ -127,7 +125,7 @@ theorem prefix_splice_moves_every_removed_holder_to_its_forward_queue
   simp only [Context.roots,empty,List.append_nil,CounterRelease.occurrences_append]
   omega
 
-theorem clear_moves_every_holder_to_its_reverse_queue (cfg : Config) (state : State)
+theorem clear_moves_every_holder_to_its_reverse_queue (cfg : Config) (state : State size)
     (ready : available state = true) (empty : state.context.releases = []) :
     ∃ after, clear cfg state = some after ∧ after.runtime = state.runtime ∧
       after.context.cells = [] ∧ after.context.releases = state.context.cells.reverse.filterMap id ∧
@@ -155,7 +153,7 @@ theorem removeLast_returns_the_actual_front_and_last (cells : List α) (front : 
           cases same
           simpa only [List.cons_append] using congrArg (List.cons head) (ih _ removed)
 
-theorem pop_moves_the_actual_last_holder_to_its_queue (cfg : Config) (state : State)
+theorem pop_moves_the_actual_last_holder_to_its_queue (cfg : Config) (state : State size)
     (front : List (Option Nat)) (last : Option Nat)
     (ready : available state = true) (empty : state.context.releases = [])
     (removed : removeLast state.context.cells = some (front,last)) :
@@ -170,11 +168,11 @@ theorem pop_moves_the_actual_last_holder_to_its_queue (cfg : Config) (state : St
     List.filterMap_cons,List.filterMap_nil,id,Option.toList_none,Option.toList_some,
     List.append_nil,CounterRelease.occurrences_append,OwnershipCounters.occurrences] <;> omega
 
-theorem actual_prefix_splice_preserves_relative_ownership (cfg : Config) (count : Nat)
-    (before after : State) (ownership : FramedOwnership cfg.child before.context.roots before.runtime)
+theorem actual_prefix_splice_preserves_relative_ownership {retained : List Nat} (cfg : Config) (count : Nat)
+    (before after : State size) (ownership : FramedOwnership cfg.child (retained ++ before.context.roots) before.runtime)
     (ready : available before = true) (empty : before.context.releases = [])
     (completed : splicePrefix cfg count before = some after) :
-    FramedOwnership cfg.child after.context.roots after.runtime := by
+    FramedOwnership cfg.child (retained ++ after.context.roots) after.runtime := by
   obtain ⟨published,actual,sameRuntime,_shape,_queue,transferred⟩ :=
     prefix_splice_moves_every_removed_holder_to_its_forward_queue cfg count before ready empty
   have same : published = after := Option.some.inj (actual.symm.trans completed)
@@ -182,11 +180,11 @@ theorem actual_prefix_splice_preserves_relative_ownership (cfg : Config) (count 
   rw [sameRuntime]
   exact unchanged_heap_and_root_multiplicity_preserve_relative_ownership cfg _ _ _ ownership transferred
 
-theorem actual_clear_preserves_relative_ownership (cfg : Config) (before after : State)
-    (ownership : FramedOwnership cfg.child before.context.roots before.runtime)
+theorem actual_clear_preserves_relative_ownership {retained : List Nat} (cfg : Config) (before after : State size)
+    (ownership : FramedOwnership cfg.child (retained ++ before.context.roots) before.runtime)
     (ready : available before = true) (empty : before.context.releases = [])
     (completed : clear cfg before = some after) :
-    FramedOwnership cfg.child after.context.roots after.runtime := by
+    FramedOwnership cfg.child (retained ++ after.context.roots) after.runtime := by
   obtain ⟨published,actual,sameRuntime,_shape,_queue,transferred⟩ :=
     clear_moves_every_holder_to_its_reverse_queue cfg before ready empty
   have same : published = after := Option.some.inj (actual.symm.trans completed)
@@ -194,11 +192,11 @@ theorem actual_clear_preserves_relative_ownership (cfg : Config) (before after :
   rw [sameRuntime]
   exact unchanged_heap_and_root_multiplicity_preserve_relative_ownership cfg _ _ _ ownership transferred
 
-theorem actual_pop_preserves_relative_ownership (cfg : Config) (before after : State)
-    (ownership : FramedOwnership cfg.child before.context.roots before.runtime)
+theorem actual_pop_preserves_relative_ownership {retained : List Nat} (cfg : Config) (before after : State size)
+    (ownership : FramedOwnership cfg.child (retained ++ before.context.roots) before.runtime)
     (ready : available before = true) (empty : before.context.releases = [])
     (completed : pop cfg before = some after) :
-    FramedOwnership cfg.child after.context.roots after.runtime := by
+    FramedOwnership cfg.child (retained ++ after.context.roots) after.runtime := by
   cases removed : removeLast before.context.cells with
   | none =>
       simp only [pop,ready,↓reduceIte,removed] at completed
@@ -247,7 +245,7 @@ theorem sparse_restoration_counts_the_actual_displaced_scalar
             omega
 
 theorem restoration_moves_the_saved_holder_and_queues_the_current_displaced_cell
-    (cfg : Config) (state : State) (selector : ArrayLocal.Selector)
+    (cfg : Config) (state : State size) (selector : ArrayLocal.Selector)
     (previous index : Nat) (rest : List MixedLifetime.Frame)
     (ready : available state = true) (empty : state.context.releases = [])
     (frames : state.context.pending = .array state.context.object selector previous :: rest)
@@ -260,7 +258,7 @@ theorem restoration_moves_the_saved_holder_and_queues_the_current_displaced_cell
         index (some previous) ∧
       ∀ cell, OwnershipCounters.occurrences cell after.context.roots =
         OwnershipCounters.occurrences cell state.context.roots := by
-  let after : State := { state with context := { state.context with
+  let after : State size := { state with context := { state.context with
     cells := ArrayLocal.replace
       (state.context.cells ++ List.replicate (index + 1 - state.context.cells.length) none)
       index (some previous)
@@ -276,15 +274,15 @@ theorem restoration_moves_the_saved_holder_and_queues_the_current_displaced_cell
       List.append_nil,CounterRelease.occurrences_append,OwnershipCounters.occurrences]
     omega
 
-theorem actual_resolved_restoration_preserves_relative_ownership (cfg : Config)
-    (before after : State) (selector : ArrayLocal.Selector) (previous index : Nat)
+theorem actual_resolved_restoration_preserves_relative_ownership {retained : List Nat} (cfg : Config)
+    (before after : State size) (selector : ArrayLocal.Selector) (previous index : Nat)
     (rest : List MixedLifetime.Frame)
-    (ownership : FramedOwnership cfg.child before.context.roots before.runtime)
+    (ownership : FramedOwnership cfg.child (retained ++ before.context.roots) before.runtime)
     (ready : available before = true) (empty : before.context.releases = [])
     (frames : before.context.pending = .array before.context.object selector previous :: rest)
     (resolved : restorationIndex selector before.context.cells.length = some index)
     (completed : leave cfg before = some after) :
-    FramedOwnership cfg.child after.context.roots after.runtime := by
+    FramedOwnership cfg.child (retained ++ after.context.roots) after.runtime := by
   obtain ⟨published,actual,sameRuntime,_stack,_queue,_shape,transferred⟩ :=
     restoration_moves_the_saved_holder_and_queues_the_current_displaced_cell
       cfg before selector previous index rest ready empty frames resolved
@@ -294,7 +292,7 @@ theorem actual_resolved_restoration_preserves_relative_ownership (cfg : Config)
   exact unchanged_heap_and_root_multiplicity_preserve_relative_ownership cfg _ _ _ ownership transferred
 
 theorem next_scalar_id_is_absent_from_all_retained_structural_and_runtime_roots
-    (cfg : Config) (state : State)
+    (cfg : Config) (state : State size)
     (ownership : FramedOwnership cfg.child state.context.roots state.runtime) :
     state.runtime.memory.cells.length ∉ state.context.roots ++ MixedLifetimeFinalization.roots state.runtime := by
   have absent : CellOwners.lookup state.runtime.memory.cells state.runtime.memory.cells.length = none := by
@@ -307,10 +305,10 @@ theorem next_scalar_id_is_absent_from_all_retained_structural_and_runtime_roots
     omega
   exact (OwnershipCounters.occurrences_zero_iff_absent _ _).mp zero
 
-theorem actual_text_push_preserves_relative_ownership (cfg : Config) (before after : State)
-    (text : String) (ownership : FramedOwnership cfg.child before.context.roots before.runtime)
+theorem actual_text_push_preserves_relative_ownership {retained : List Nat} (cfg : Config) (before after : State size)
+    (text : String) (ownership : FramedOwnership cfg.child (retained ++ before.context.roots) before.runtime)
     (completed : push cfg text before = some after) :
-    FramedOwnership cfg.child after.context.roots after.runtime := by
+    FramedOwnership cfg.child (retained ++ after.context.roots) after.runtime := by
   unfold push at completed
   split at completed
   · simp only [Bind.bind,Option.bind_eq_some_iff] at completed
@@ -328,11 +326,11 @@ theorem actual_text_push_preserves_relative_ownership (cfg : Config) (before aft
     omega
   · cases completed
 
-theorem actual_text_local_entry_preserves_relative_ownership (cfg : Config) (before after : State)
+theorem actual_text_local_entry_preserves_relative_ownership {retained : List Nat} (cfg : Config) (before after : State size)
     (selector : ArrayLocal.Selector) (text : String)
-    (ownership : FramedOwnership cfg.child before.context.roots before.runtime)
+    (ownership : FramedOwnership cfg.child (retained ++ before.context.roots) before.runtime)
     (completed : enter cfg selector text before = some after) :
-    FramedOwnership cfg.child after.context.roots after.runtime := by
+    FramedOwnership cfg.child (retained ++ after.context.roots) after.runtime := by
   unfold enter at completed
   split at completed
   · simp only [Bind.bind,Option.bind_eq_some_iff] at completed

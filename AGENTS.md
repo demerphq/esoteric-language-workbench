@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 1764 named theorems, 391 build jobs, 64 live Perl
+Latest strict checkpoint: 1775 named theorems, 397 build jobs, 64 live Perl
 probes, 48 executable model comparisons. Astra accepted guest publication and
 program composition. See STATUS/WORKPLAN for current verification and gates.
 
@@ -227,8 +227,15 @@ and reduced child roles. Protected drain recomposes full ReadyPool, exact global
 ownership and unchanged peer contexts. Peer reads may change through shared
 payload/registry updates. Two initial-heap controls derive endpoints generically:
 same scalar peer prevents detachment; independent strong peer prevents finality.
-Next compose switch and guest publication with ReadyPool. Object-A association
-lifetime and parallel publication remain separate.
+SV1 guest publication and quiescent switches now preserve full ReadyPool.
+Finite dynamically admitted guest/select programs have total protected cleanup;
+the ten-action original SV1 witness derives its endpoint from only initial
+ReadyPool. Admission checks publication support, not finish or endpoint facts.
+Plain-write storage lemmas do not bypass real loaded-slot/readonly guards.
+ReadyPool is a storage/phase boundary and does not assert every object=cfg.outer.
+Next investigate153/159 sequential fidelity with independent probes and explicit
+mutation staging before general graph widening. Object-A association lifetime
+and parallel publication remain separate.
 Structural State/Execution operations now accept a runtime task count with
 default one; full readiness/drain proofs now accept generic size and ambient roots.
 SV1 uses real Runtime 2 ticket/caller identity. Switch only at guest-quiescent

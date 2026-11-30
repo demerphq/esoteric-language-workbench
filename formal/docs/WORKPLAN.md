@@ -123,7 +123,10 @@ suffix law, not whole passive-body equivalence to atomic cleanup.
    saved-cell writes and last-releaser attribution. Focused cleanup now lifts
    over actual ambient peer-root occurrences and generic task count; its actual
    footprint recomposes protected ReadyPool and keeps the releasing task.
-   Next compose switching and guest publication with this boundary, then widen
+   Switching and guest publication now compose with this boundary, and finite
+   admitted interleavings return quiescent ReadyPool. The ten-action SV1 witness
+   derives its endpoint from one admitted initial heap. Next investigate153/159's
+   sequential fidelity contracts before widening
    object-valued children/parent teardown and peer policies.153's
    negative retention and159's callback-visible outer lengths remain explicit
    open fidelity boundaries.

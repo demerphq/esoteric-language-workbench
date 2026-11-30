@@ -174,3 +174,35 @@ boundary and switch/readiness composition remain next obligations; the current
 totality theorem starts from an admitted ReadyPool rather than assuming its
 endpoint. Outer-A lifetime, general graph teardown and native synchronization
 remain separate.
+
+## Composed guest interleavings
+
+Guest publication and quiescent switching now establish that boundary.
+`TaskStructuralPublication` reuses the generalized focused publication proofs
+for localization, shift, restoration, pop, push and observation, and adds the
+actual guarded plain-scalar write. Its footprint preserves selected identity,
+arena bounds and peer roles. A successful actual publication has total protected
+cleanup returning full ReadyPool and ownership, with every peer context intact.
+The lower storage lemma for plain text assignment does not grant arbitrary
+source write permission: the real operation still loads its current slot,
+checks the actual payload and enforces readonly status.
+
+Quiescent selection is total from ReadyPool plus an empty selected queue. The
+peerQuiet field supplies empty destination queues; proof re-projection moves
+the new peer's actual occurrences into the ambient prefix. Selection preserves
+full readiness and ownership without changing stored contexts or replaying
+locals. No assumption that both objects equal `cfg.outer` is introduced.
+
+`TaskStructuralProgram` executes finite guest/select lists. Dynamic admission
+checks only actual guest publication support at successive states; it assumes
+neither cleanup success nor endpoint validity. From one quiescent ReadyPool,
+every admitted finite interleaving is total and returns quiescent ReadyPool with
+exact ownership. Switch success follows from that invariant, not an admission
+premise. Commands remain the bounded SV1 API, not a textual Perl parser.
+
+The ten-action original SV1 witness now derives its final ReadyPool through
+this theorem from one admitted initial heap. It includes shared saved-cell
+mutation, moved temporary survival and task-1 final release. The older closed
+checkpoints still expose individual observations but are no longer needed as
+intermediate readiness assumptions for the composed program. Cleanup runs in
+a protected interval; parallel independent callbacks remain outside this model.

@@ -1850,9 +1850,13 @@
  Quot.sound]
 'PerlLocal.TaskStructuralCleanup.committing_a_task_preserving_result_keeps_actual_peer_roots' depends on axioms: [propext]
 'PerlLocal.TaskStructuralCleanup.focusing_a_task_preserving_commit_recovers_the_entire_returned_state' depends on axioms: [propext]
+'PerlLocal.TaskStructuralCleanup.actual_focused_publication_recomposes_full_pool_readiness' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.TaskStructuralCleanup.actual_protected_drain_recomposes_full_pool_readiness' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.TaskStructuralCleanup.admitted_pool_cleanup_is_total_without_enumerating_peer_roots_at_release' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.TaskStructuralCleanup.admitted_quiescent_switch_is_total_and_preserves_full_pool_readiness' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.TaskStructuralCleanupExamples.both_initial_peer_controls_have_exact_global_ownership' depends on axioms: [propext,
  Quot.sound]
@@ -1862,6 +1866,23 @@
  Quot.sound]
 'PerlLocal.TaskStructuralCleanupExamples.peer_alias_of_the_same_scalar_prevents_detachment' depends on axioms: [propext]
 'PerlLocal.TaskStructuralCleanupExamples.peer_independent_payload_permits_detachment_but_prevents_finalization' depends on axioms: [propext]
+'PerlLocal.TaskStructuralProgram.admitted_finite_interleaving_is_total_and_preserves_full_pool_readiness' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.TaskStructuralProgramExamples.initial_two_task_language_heap_is_admitted_ready' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.TaskStructuralProgramExamples.full_interleaving_has_actual_guest_publication_support' depends on axioms: [propext]
+'PerlLocal.TaskStructuralProgramExamples.full_shared_runtime_interleaving_derives_its_final_ready_pool' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.TaskStructuralPublication.plain_scalar_text_assignment_preserves_focused_readiness' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.TaskStructuralPublication.actual_focused_guest_publication_preserves_ready' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.TaskStructuralPublication.actual_focused_guest_publication_preserves_task_and_peer_layout' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.TaskStructuralPublication.successful_guest_publication_establishes_full_pool_readiness' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.TaskStructuralPublication.successful_guest_publication_has_total_protected_pool_cleanup' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.TaskStructuralViewExamples.every_interleaved_operation_uses_its_actual_successful_result' depends on axioms: [propext]
 'PerlLocal.TaskStructuralViewExamples.peer_structure_is_private_but_actual_saved_scalar_mutation_is_shared' depends on axioms: [propext]
 'PerlLocal.TaskStructuralViewExamples.own_shift_and_exit_keep_the_moved_temporary_and_peer_child' depends on axioms: [propext]
