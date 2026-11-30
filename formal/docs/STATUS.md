@@ -11,9 +11,9 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 1926 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 1934 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 469 build jobs,
+are used. `make formal-test formal-oracle formal-review` passes: 473 build jobs,
 69 live mainline Perl 5.44.0 probes and fifty-three executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
@@ -598,8 +598,8 @@ runtime-free task-owned capsule; actual owner/peer local entries and last-owner
 callback dispatch; actual request, peer view lookup/plain write, reply, resume
 and native return. Generic laws preserve full native boundaries, and the whole
 six-action trace derives from its initial heap. Early/duplicate resume/reply,
-redispatch/start and owner continuation-return controls check.1926 declarations
-pass the strict audit with469 build jobs,69 live probes and53 unchanged oracle
+redispatch/start and owner continuation-return controls check.1934 declarations
+pass the strict audit with473 build jobs,69 live probes and53 unchanged oracle
 comparisons. The async witness is not a Perl oracle comparison. The next gate
 is the std-only two-worker Rust rendezvous, with no lock across suspension.
 See ASYNC-FINALIZERS for the exact capsule roots, phase-provenance boundary and
@@ -608,7 +608,7 @@ Astra-high accepted the bounded capsule/rendezvous seam. Her next transport gate
 is a delayed first-request acknowledgment during a second request at the same
 ticket/PC; match explicit request identities or isolate reply channels. The
 current Lean reply consumes the current phase and guestReturn is an inspection.
-The final1926th theorem composes the whole authoritative actual schedule.
+The final1934th theorem composes the whole authoritative actual schedule.
 
 Explicit request-ID delivery and acknowledgment-ID resume now check two waits
 at the same ticket/PC, including old-ack rejection AFTER the new reply is ready.
@@ -618,8 +618,19 @@ real last-owner callback once. Readonly/strong writes and invalid peer rejection
 check before mutation. A weakened identity guard fails the focused mutation
 control. Evidence includes compiler/source hashes and actual run/test streams.
 Astra-high independently checked all three tests and accepted this checkpoint.
-Strict1926 declarations/469 jobs/69 live probes/53 comparisons pass. Native
+Strict1934 declarations/469 jobs/69 live probes/53 comparisons pass. Native
 samples include validation and scheduling, without throughput/refinement claims.
 Next: overlap two target episodes on one heap, with A suspended while B starts
 and finishes under the peer, then resumes A. Replace the singleton guard/table
 without dropping the established single-target behavior; see ASYNC-FINALIZERS.
+
+The two-target gate's first increment now factors a keyed referent-release
+kernel. Exact singleton dispatch/drop equality covers all native inputs and
+failure outcomes; generic laws check per-target count delta and guard locality.
+Strict1934 declarations/473 jobs/69 live/53 comparisons pass. The shared
+two-target arena, guard/capsule bijection, atomic busy-task rejection and B's
+return into the pending peer action are still next; no overlap claim yet.
+Astra-high accepted the exact singleton adapter compatibility: the complete
+Option Runtime agrees for every input without a validity premise. Keep the
+later two-target representation projection distinct. Its resolver must check
+the full handle, including generation, against the correct target row.

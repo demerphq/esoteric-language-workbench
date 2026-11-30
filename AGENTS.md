@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 1926 named theorems, 469 build jobs, 69 live Perl
+Latest strict checkpoint: 1934 named theorems, 473 build jobs, 69 live Perl
 probes, 53 executable comparisons. Astra-high accepted162 and164. See STATUS
 and WORKPLAN for verification and remaining gates. Keep historical milestones
 in Git and the development chapters; this is the current implementation handoff.
@@ -327,3 +327,16 @@ and finishes B, then resumes A. Keep distinct capsules/roots/tickets/readonly
 arguments and weak expiries; preserve singleton projection. No independent
 per-target heap copies. General callbacks/graphs/cancellation/native atomic
 weak upgrades still have their own obligations.
+
+ReferentDispatch now factors resolved-handle → keyed owner decrement → keep /
+suppress-own-active / begin-own-inactive. It creates no owners/arguments. Generic
+point-counter delta and guard locality check. ReferentDispatchSingleton uses
+Unit keys/current actual beginEpisode and proves exact Native.dispatch/dropCell
+equality for ALL inputs/failures, leaving existing Native as reference. Both
+new adapters will use the kernel. This is not a two-target table projection
+or full callback overlap proof. Next construct shared arena/per-target rows and
+busy-task atomic rejection, then B finish → pending peer action → A reply. Keep
+A row/control/roots/request/liveness while shared frontier/history advance.
+Astra accepted exact singleton adapter compatibility (complete Option Runtime,
+no validity premise). The later two-target representation projection remains
+separate. Resolve full handles including generation before selecting a row.

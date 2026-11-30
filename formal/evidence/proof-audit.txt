@@ -1532,6 +1532,20 @@
 'PerlLocal.ReentrantExamples.paused_nested_throw_resumes_without_replay' depends on axioms: [propext]
 'PerlLocal.ReentrantExamples.older_outer_cleanup_waits_for_nested_catch_and_unwind' depends on axioms: [propext]
 'PerlLocal.ReentrantExamples.unsupported_inner_restoration_retains_outer_occurrence' depends on axioms: [propext]
+'PerlLocal.ReferentDispatch.unresolved_strong_handles_fail_before_any_result' depends on axioms: [propext]
+'PerlLocal.ReferentDispatch.a_resolved_last_owner_starts_only_its_own_inactive_episode' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ReferentDispatch.an_existing_episode_suppresses_only_its_own_automatic_redispatch' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ReferentDispatch.successful_strong_dispatch_decrements_only_the_resolved_object' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ReferentDispatch.guards_for_other_targets_cannot_change_the_resolved_release' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ReferentDispatch.a_nonfinal_owner_release_needs_no_callback_slot_or_guard_change' depends on axioms: [propext]
+'PerlLocal.ReferentDispatchSingleton.the_keyed_singleton_adapter_is_the_existing_actual_dispatcher' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.ReferentDispatchSingleton.the_singleton_drop_adapter_commutes_with_actual_scalar_detachment' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.RetainedScalarWriteExamples.labelled_initial_heap_is_admitted' depends on axioms: [propext, Quot.sound]
 'PerlLocal.RetainedScalarWriteExamples.actual_source_entry_and_body_clear_derive_validity' depends on axioms: [propext,
  Quot.sound]

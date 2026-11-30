@@ -628,3 +628,12 @@ bounded experiment, not a backend refinement or general parallel collector.
 The next table must distinguish object episodes too: A can stay parked while
 peer cleanup runs B. One global automatic-finalizer guard cannot serve that
 case. ASYNC-FINALIZERS records the next per-target table/projection obligations.
+
+The outgoing-value release decision now has one keyed kernel with a checked
+exact singleton adapter to the existing dispatcher/drop implementation. Guard
+selection follows the actual released handle, so another object's active guard
+cannot suppress this target. Counter release remains a maintained key-path
+operation. Allocation, task availability and callback lifetime remain outside
+that decision and must be joined without losing a rejected release. This
+separation supplies the first reusable part of the two-target overlap, while
+preserving all current singleton behavior and failure outcomes.

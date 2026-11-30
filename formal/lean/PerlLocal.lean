@@ -163,3 +163,5 @@ import PerlLocal.TaskFinalizerRendezvous
 import PerlLocal.TaskFinalizerRendezvousLaws
 import PerlLocal.TaskFinalizerRendezvousExamples
 import PerlLocal.TaskFinalizerTwoRequests
+import PerlLocal.ReferentDispatch
+import PerlLocal.ReferentDispatchSingleton

@@ -165,3 +165,29 @@ per-target identity/generation table: keep A parked while the peer's last
 release enters and finishes B, then answer A. Distinct roots, tickets, weak
 lifetimes and task locals must survive that overlap on the same heap. The
 singleton behavior must remain a projection, rather than another copied heap.
+
+## Shared keyed referent-release decision
+
+`ReferentDispatch` now factors the actual outgoing referent owner decrement
+from callback allocation/control. A full strong handle resolves to an admitted
+target key, whose maintained radix counter is decremented. Nonfinal release
+keeps execution; a last release consults only that target's guard and requests
+either suppression or a new episode. Unknown handles fail. No payload copy,
+argument holder or additional logical owner is introduced by this kernel.
+Generic laws establish the exact target counter delta and independence from
+all other targets' guards.
+
+`ReferentDispatchSingleton` instantiates that decision with the original Unit
+counter key and actual existing beginEpisode. Its dispatcher and scalar-drop
+adapter equal the existing actual native functions for every input, including
+missing/invalid failures, suppression and real entry. Actual HolderDetach stays
+the shared scalar release kernel. The established one-target implementation
+and its proof stack remain the behavioral reference. This exact adapter result
+is not yet the later two-target-table projection or an overlap theorem.
+
+Next put that decision behind the shared two-target arena. Public rejection
+when the selected task is already occupied must preserve the scalar/payload
+and counters, or retain an explicit release debt; no partial lost destructor.
+While A waits, B's actual finalizer must return to the interrupted peer action,
+which then replies to A. A's own row/control/roots/weak liveness/request must
+survive B even though the shared allocation/ticket frontier and history advance.

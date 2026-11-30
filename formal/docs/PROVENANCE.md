@@ -255,3 +255,10 @@ the corrected tests and checked the source digest. The experiment is not a
 Lean backend refinement, native throughput result or general collector proof.
 Explicit request/ack IDs and two-wait controls add checked Lean laws; strict
 1926 declarations/469 jobs/69 probes/53 sequential comparisons pass unchanged.
+
+ReferentDispatch uses existing independently authored HolderDetach/counter and
+native dispatcher models as references. Exact singleton dispatch/drop adapter
+commutation is proved for all inputs; the two-target shared arena/projection is
+not yet implemented. Strict1934 declarations/473 jobs/69 probes/53 comparisons
+pass with the unchanged two-worker Rust evidence. No Perl implementation
+internals or new oracle records enter this increment.
