@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 2375 named declarations, 611 build jobs, 69 live Perl
+Latest strict checkpoint: 2394 named declarations, 621 build jobs, 69 live Perl
 probes and 53 executable comparisons. Complete axiom audit and live oracle pass.
 See ASYNC-FINALIZERS for the readable current construction and its limits.
 
@@ -378,12 +378,21 @@ PeerChildEntry derives realpublicSome+actualfreshchild atCURRENTfrontier,
 2holders/Strongscalar, savedpeer site/AwaitChild andexactoldowner/matching.
 FreshEntryOwnership generalizes anytarget/site canonical/live/root+2 laws and
 derives WHOLEboth-target/allcell Ownership fromsourceactualroot/payloaddeltas.
-NOTyetall7Valid. No oldguestavailability assumption used forwaitingowner.
+Wholeentry ALL7Valid nowjoined below. No oldguestavailability assumption used
+forwaitingowner.
 
-NEXT: complete freshchild entry guards/domain/peer/scheduler/ticketpublication
-fromoriginalhistory, protecting oldStrongreadonlyinvocation throughtombstone+
-append. Then currentchildcallbacks/peerreturn and
-general admittedpeerPop schedulecomposition, nativeoverlap andframework review.
+FreshControl checks child/oldownercaps andALLguards, protecting oldStrong
+readonly throughREALtombstone+append. FreshPublication usesinventoryPerm and
+ORIGINALboundedhistory forfresh ticket/ALLpub; exactpeers andsched. FreshDomain
+keepscanonicalplain/bounds andparentrolesoldorFresh. ChildValidity JOINS ALL7
+fromORIGINALsource, actuallastcounts/remove/entry; publicwrapper DERIVESentry.
+PeerPopValidity exhausts ALLremovedOption/payload/countcases toderive total
+admittedpop, successfulPUBLICpopValid (authorityrecoveredactualprepare), and
+emptyviewNone/commitinput. AsyncProgram includespeerPop withFULLsupported
+successfulprogram/prefixValid; Sourceimport nowCurrentCallback toavoidcycle.
+
+NEXT: native TWOtarget/TWOworker overlap andadversarialhandoff evidence, then
+cohesiveframework review/providercoverage/costcontracts/implementationgates.
 child entry and no-child routes (including outgoingwaitingownertarget guarded
 suppression). Then include admittedpeerPop in schedulefold; then nativeoverlap.
 The three intended outcomes are: surviving invocation scalar alias

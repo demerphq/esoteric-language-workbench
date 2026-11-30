@@ -379,3 +379,11 @@ entry guards/domain/peer/scheduler validity. Fresh child ticket uniqueness must
 follow from original bounded history and publication, not ticket freshness alone.
 Then run the already proved current callbacks through peer return and include
 peerPop in the interrupted schedule fold before native overlap/final review.
+
+The complete current async finalizer/rendezvous kernel now composes generically:
+actual peer-pop child entry/return and all successful public pop cases preserve
+full Valid, and the existing supported schedule fold includes peerPop. Empty
+view rejection is explicit. Next widen native two-worker evidence to overlapping
+targets/current frontiers and adversarial handoffs, then reconcile the framework
+coverage, cost contracts and remaining implementation assumptions for review.
+Guest structural/parser/provider generality stays an explicit separate gate.

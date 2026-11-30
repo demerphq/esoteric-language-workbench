@@ -983,3 +983,34 @@ the ORIGINAL needsPop source. Astra-high accepted. Full entry Valid is still
 next: protect the parked readonly invocation through tombstone/append, recover
 all guards/domain/peer/scheduler facts, and prove fresh ticket publication from
 original bounded history. Only then apply callback execution and schedule folds.
+
+`MultiTargetFreshEntryControl` derives both current capsule contracts and both
+guard directions. The parked argument is distinct from the actual tombstoned
+scalar by its full target handle; its allocated original ID also differs from
+the fresh append. Its strong readonly payload therefore survives. The child
+inherits the old durable observer until actual PC0 establishes its fresh argument.
+
+`MultiTargetFreshEntryPublication` derives the exact episode inventory gain by
+permutation, chronological dispatch append, unchanged return history and bounded
+unique tickets from ORIGINAL publication/history. Both peer-link directions
+and selected-child scheduling hold while the owner remains waiting.
+`MultiTargetFreshEntryDomain` closes payload admission, unchanged bounded plain
+canonical lists, readonly and observer growth and retained/fresh parent roles.
+Shared canonical children survive both tombstone and append. These results join
+with Ownership in `MultiTargetPeerChildValidity`: the real public last-owner pop
+publishes a child satisfying ALL7 Valid fields without endpoint admission.
+
+`MultiTargetPeerPopValidity` classifies every admitted removable position:
+hole, nonfinal scalar, final plain/raw weak, surviving strong owner or genuine
+last-owner child. A source-admitted pop is total; EVERY successful actual public
+pop preserves full Valid, recovering authority and the real removed position
+from its actual preparation. Empty current views reject and retain the exact
+immutable input projection. They are not holes.
+
+The EXISTING `MultiTargetAsyncProgram` runner now admits peerPop alongside
+start/tick/request/reply/guardedresume. Arbitrary successful finite supported
+schedules and every successful prefix preserve full current Valid. No caller
+must classify pop cases or assume intermediate validity. Source parsing, guest
+structural operations/select and arbitrary guest callbacks remain separate gates.
+Next widen native two-worker evidence to overlapping target callbacks and review
+the complete framework's claims, provider boundaries and cost contracts.

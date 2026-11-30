@@ -856,3 +856,9 @@ Genuine distinct-target last-owner peer pop now derives actual fresh child entry
 and complete all-cell/both-target Ownership, exact parked owner/request and saved
 peer return. Next all remaining entry Valid fields, then child callback/return
 composition, general peerPop schedule admission and native overlap.
+
+Actual fresh child entry now has all seven Valid fields. Exhaustive public
+peer-pop totality/preservation and explicit empty-view rejection now check.
+The existing interrupted schedule runner includes peerPop with all successful
+prefixes Valid. Next native overlapping targets on two workers and a final
+framework review of semantic coverage, cost contracts and implementation gates.

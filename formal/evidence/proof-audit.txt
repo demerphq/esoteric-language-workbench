@@ -1604,6 +1604,24 @@
  Quot.sound]
 'PerlLocal.MultiTargetFinishSource.ready_current_finish_has_three_exhaustive_ownership_cases' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MultiTargetFreshEntryControl.actual_fresh_entry_publishes_readonly_and_keeps_current_request_and_return_records' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFreshEntryControl.actual_peer_child_has_its_complete_starting_capsule_contract' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFreshEntryControl.actual_peer_child_tombstone_and_append_preserve_the_other_target_strong_readonly_scalar' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFreshEntryControl.actual_peer_child_preserves_the_original_waiting_owner_and_complete_capsule_contract' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFreshEntryControl.actual_peer_child_entry_preserves_both_directions_of_guard_authorization' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFreshEntryDomain.every_actual_child_entry_payload_is_retained_from_source_or_the_fresh_argument' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFreshEntryDomain.actual_child_entry_canonical_children_keep_their_original_bounded_roles' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFreshEntryDomain.actual_child_entry_adds_no_parent_role_except_the_fresh_argument' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFreshEntryDomain.actual_fresh_peer_child_preserves_the_complete_current_domain' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MultiTargetFreshEntryOwnership.actual_entry_preserves_every_canonical_and_live_field_for_any_return_site' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetFreshEntryOwnership.actual_entry_adds_exactly_two_current_invocation_roots_for_any_return_site' depends on axioms: [propext,
@@ -1611,6 +1629,14 @@
 'PerlLocal.MultiTargetFreshEntryOwnership.actual_peer_child_entry_replaces_the_outgoing_payload_without_changing_payload_owner_totals' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetFreshEntryOwnership.original_needs_pop_ownership_derives_complete_actual_fresh_child_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFreshEntryPublication.actual_fresh_peer_child_adds_exactly_one_ticket_to_the_episode_partition' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFreshEntryPublication.actual_fresh_peer_child_recovers_complete_publication_and_bounded_history' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFreshEntryPublication.actual_fresh_peer_child_preserves_complete_waiting_peer_continuations' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFreshEntryPublication.actual_fresh_peer_child_owns_the_runnable_scheduler_selection' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetGuestControl.actual_entry_records_one_new_ticket_and_keeps_request_metadata' depends on axioms: [propext,
  Quot.sound]
@@ -1751,6 +1777,10 @@
  Quot.sound]
 'PerlLocal.MultiTargetPeerChildEntry.current_distinct_target_last_owner_peer_pop_is_actual_fresh_child_entry' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MultiTargetPeerChildValidity.original_needs_pop_source_derives_complete_actual_peer_child_entry_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerChildValidity.distinct_target_last_owner_public_peer_pop_is_total_with_a_completely_valid_actual_child' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MultiTargetPeerOperation.an_already_busy_peer_cannot_publish_a_view_pop_or_pending_work_change' depends on axioms: [propext]
 'PerlLocal.MultiTargetPeerOperation.failure_after_preparing_the_actual_pop_keeps_the_entire_prepop_source' depends on axioms: [propext]
 'PerlLocal.MultiTargetPeerOperationLaws.moving_the_actual_last_position_into_the_queue_preserves_holder_multiplicity' depends on axioms: [propext,
@@ -1819,6 +1849,13 @@
 'PerlLocal.MultiTargetPeerPopSource.actual_needs_pop_decomposes_at_its_real_dequeued_scalar_release' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetPeerPopSource.actual_needs_pop_dequeue_has_exactly_the_removed_optional_holder_debt' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerPopValidity.a_valid_loaded_strong_scalar_identifies_one_actual_full_handle_target' depends on axioms: [propext]
+'PerlLocal.MultiTargetPeerPopValidity.selected_valid_needs_pop_with_an_actual_position_has_a_successful_completely_valid_public_pop' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerPopValidity.successful_public_peer_pop_preserves_complete_current_state_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerPopValidity.public_peer_pop_from_an_empty_current_view_rejects_without_publishing_state' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetPeerPopWaitingTarget.waiting_owner_keeps_its_actual_readonly_strong_invocation_and_argument_holder' depends on axioms: [propext,
  Quot.sound]

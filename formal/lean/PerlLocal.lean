@@ -234,3 +234,8 @@ import PerlLocal.MultiTargetPeerPopWaitingValid
 import PerlLocal.MultiTargetPeerPopPlain
 import PerlLocal.MultiTargetPeerChildEntry
 import PerlLocal.MultiTargetFreshEntryOwnership
+import PerlLocal.MultiTargetFreshEntryControl
+import PerlLocal.MultiTargetFreshEntryPublication
+import PerlLocal.MultiTargetFreshEntryDomain
+import PerlLocal.MultiTargetPeerChildValidity
+import PerlLocal.MultiTargetPeerPopValidity

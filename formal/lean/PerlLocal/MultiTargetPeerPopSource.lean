@@ -1,4 +1,4 @@
-import PerlLocal.MultiTargetAsyncProgram
+import PerlLocal.MultiTargetCurrentCallback
 
 /-! Real needsPop source authority. Preparation moves the actual removed
 position into its owning queue, but awaitingChild preparation is internal until

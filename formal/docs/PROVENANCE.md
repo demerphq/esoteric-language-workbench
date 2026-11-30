@@ -517,3 +517,11 @@ Actual distinct-target peer child entry and generic fresh-entry Ownership pass
 accepted. Exact old owner/request and saved peer-return site are retained, with
 two holders but one payload owner at the original arena frontier. Full entry
 Valid remains open. No new oracle/native evidence is added.
+
+Fresh-entry capsule/guard protection passes 2380 declaration audits/613 build
+jobs. Episode publication, bounded history, peer links and scheduler pass
+2384 audits/615 jobs. Complete fresh child domain/entry Valid passes 2390
+audits/619 jobs. Exhaustive public peer-pop validity, empty-view rejection and
+existing interrupted-runner peerPop composition pass 2394 audits/621 jobs/
+69 live probes/53 comparisons. Earlier accepted axiom budget remains unchanged.
+No new oracle/native evidence is added at this checkpoint.

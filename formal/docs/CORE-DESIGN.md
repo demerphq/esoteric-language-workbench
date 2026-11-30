@@ -908,3 +908,10 @@ return and complete current Ownership. The outgoing payload is replaced by one
 new strong invocation payload with two scalar holders, preserving referent-owner
 totals. Fresh control uses the current frontier and retains the exact parked
 owner. Full entry guard/domain/ticket closure remains separate from Ownership.
+
+The actual async callback/rendezvous kernel now composes across peer-pop child
+entry and return with all seven invariants. Original history proves fresh ticket
+uniqueness; parked arguments stay strong and readonly through real tombstone /
+append. Every successful public peer pop preserves Valid, so the existing finite
+schedule fold includes it without caller case classification. Native overlap
+must next test the current shared-heap protocol on real worker threads.
