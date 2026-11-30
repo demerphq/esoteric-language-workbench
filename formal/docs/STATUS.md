@@ -11,10 +11,10 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 1871 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 1883 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 454 build jobs,
-69 live mainline Perl 5.44.0 probes and fifty-two executable model comparisons.
+are used. `make formal-test formal-oracle formal-review` passes: 457 build jobs,
+69 live mainline Perl 5.44.0 probes and fifty-three executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
 SV1 now has a checked two-task execution on one current shared runtime:
@@ -584,3 +584,11 @@ native roots and independently rendered output. The generic writer permits any
 live observed writable cell; retained-cell membership is established by this
 fixture, rather than required by the API. Her next162 review gate is to check
 actual restored identity and unchanged fillers as well as weak survival.
+
+Probe162 now closes the bounded threshold matrix: all30 outputs match, with
+exact saved-scalar restoration and unchanged filler identities checked beyond
+the printed output. Validity follows actual entry, clear/fill, policy leave,
+later clear and access removal. The next gate is a real suspended finalizer
+that needs a peer to run and reply before it can finish. Astra accepted162 and
+recommended this priority over generalized multi-target159 machinery. It tests
+the current quiescent-only scheduler restriction directly. See WORKPLAN.

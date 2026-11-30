@@ -713,3 +713,30 @@ elaboration bounded; this does not change execution or bypass proof checking.
 Normal and throwing fixtures share an admitted restoration tail, rather than
 implementing general exception routing. END projects retained states and says
 nothing about subsequent global destruction. Probe162 thresholds remain next.
+
+## Checked negative restoration threshold matrix
+
+Probe162 now compares all30 cases: existing saved negative distances1-3,
+post-edit lengths0-4 and normal/throw labels. Actual local entry captures the
+original child scalar; actual clear and fresh text pushes construct each body
+shape. Policy-routed leave either transfers its saved holder to the observed544
+carrier or uses ordinary restoration at current length minus distance.
+
+The checked full cell-list equality preserves the body shape below threshold;
+in resolved cases it changes only the selected position to the original saved
+scalar ID. Every other filler ID stays unchanged. Before later clear no child
+callback occurred. Actual later clear destroys only resolved saved referents,
+with the actual label in its event; underflowed saved scalars and referents
+survive forgetting the empty access context. Every endpoint derives full
+validity from initial heaps through generic publication/cleanup laws, rather
+than assuming an endpoint certificate.
+
+The renderer reads actual shapes, payloads, stored weak binding and event
+intervals. Source lengths have a finite type, so an unsupported length cannot
+silently acquire another case label. Closed labels and irreducible snapshots
+keep proof elaboration bounded. This is finite sequential5.44 evidence, not a
+universal negative-selector/source theorem. Normal/throw labels share an
+admitted restoration tail; END projects thirty separate terminal observations,
+not one thirty-target heap or general END/global teardown execution. Astra-high
+accepted the comparison. The next gate is a suspended finalizer requiring peer
+execution, as described in WORKPLAN, before generalized multi-target teardown.

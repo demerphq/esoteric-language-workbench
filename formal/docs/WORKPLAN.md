@@ -142,3 +142,32 @@ Probes 151-152,156-158 and160 have elaborated model comparisons;153-155 and159 r
 oracle-only argument-unwind and graph controls. No claim of full
 Perl fidelity, general graph reclamation, native thread safety or cheap spawn
 follows from the current bounded executor.
+
+## Next async integration gate after the162 threshold comparison
+
+Astra-high recommends a suspended finalizer whose completion requires a peer
+task to run, before generalizing multi-object teardown. Current SV1 permits
+switching only at guest-quiescent boundaries, so it does not establish this
+central async behavior.
+
+Use two retained views, one tracked object and one actual release-triggered
+callback. The releasing task observes its local binding and readonly argument,
+sends a request and suspends with its actual PC, queue and roots. The peer must
+read its own binding, update an unrelated shared scalar and signal before the
+callback can continue. Resume on the current shared heap: preserve the original
+local/argument, observe the peer write, continue the saved instruction once and
+retire the object through the existing dispatcher. Weak identity remains live
+while suspended and expires on completion. The releasing task cannot advance
+its next ordinary guest operation before the callback returns.
+
+Split per-task invocation/cursor/argument-local/retirement/cleanup control from
+the shared arena/frontier. Retain a target-owned automatic episode guard so
+separate task control cannot dispatch that target twice. Count suspended roots
+once and prove interleaved peer publication/resume preserves them, ticket/PC
+association, task-relative views and current shared payloads. Initially restrict
+peer operations to those that cannot cause another death. A second active
+target, cancellation, resurrection races and arbitrary callbacks remain separate
+gates. After the checked seam, use a std-only Rust two-worker experiment with
+an actual request/reply rendezvous and no lock or borrow held over suspension.
+Separate queue/handoff measurements from selector costs; neither lock-freedom
+nor native throughput follows from this small experiment.

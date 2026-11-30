@@ -1418,6 +1418,30 @@
 'PerlLocal.NegativeLocalRetentionLaws.every_guest_scope_exit_uses_the_selected_underflow_policy' depends on axioms: [propext]
 'PerlLocal.NegativeLocalRetentionLaws.admitted_nonexit_guest_publication_has_total_carrier_cleanup' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.NegativeRestorationThresholdExamples.initial_labelled_heaps_derive_full_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.NegativeRestorationThresholdExamples.actual_existing_negative_entry_and_clear_derive_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.NegativeRestorationThresholdExamples.all_bounded_fill_publications_are_supported' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.NegativeRestorationThresholdExamples.all_bounded_body_fills_derive_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.NegativeRestorationThresholdExamples.bounded_actual_leave_publications_are_supported' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.NegativeRestorationThresholdExamples.all_threshold_restorations_derive_full_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.NegativeRestorationThresholdExamples.actual_restoration_keeps_shape_fillers_and_selected_scalar_identity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.NegativeRestorationThresholdExamples.actual_later_clear_publications_are_supported' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.NegativeRestorationThresholdExamples.all_later_clears_derive_full_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.NegativeRestorationThresholdExamples.actual_empty_context_forgetting_is_supported' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.NegativeRestorationThresholdExamples.all_lexical_access_exits_derive_full_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.NegativeRestorationThresholdExamples.actual_clear_retires_only_resolved_saved_referents' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.OwnerProjection.projecting_commit' depends on axioms: [propext, Quot.sound]
 'PerlLocal.OwnerProjection.projecting_pop_capture' depends on axioms: [propext, Quot.sound]
 'PerlLocal.OwnerProjection.projecting_pop_value' depends on axioms: [propext, Quot.sound]

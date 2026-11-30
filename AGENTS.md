@@ -209,105 +209,84 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 1871 named theorems, 454 build jobs, 69 live Perl
-probes, 52 executable model comparisons. Astra accepted guest publication and
-program composition. See STATUS/WORKPLAN for current verification and gates.
+Latest strict checkpoint: 1883 named theorems, 457 build jobs, 69 live Perl
+probes, 53 executable comparisons. Astra-high accepted162 and164. See STATUS
+and WORKPLAN for verification and remaining gates. Keep historical milestones
+in Git and the development chapters; this is the current implementation handoff.
 
-SV1 now checks two admitted A views over one current shared runtime. Actual
-peer writes reach saved cells, moved temporaries survive, and the real last
-release enters a task-1 callback before retiring its stored weak identities.
-Sixteen concrete checkpoints have exact ownership. Generic context framing,
-switching and text allocation/plain write laws are separate from these concrete
-certificates. No implicit view admission or default language policy follows.
-Focused cleanup now lifts over generic task count and fixed actual peer-root
-occurrences, retaining empty-prefix defaults. Root lists may overlap. Native
-roots already include all native tasks; ambient roots contain only other outer
-structural contexts. Actual footprint preserves selected task, monotone arena
-and reduced child roles. Protected drain recomposes full ReadyPool, exact global
-ownership and unchanged peer contexts. Peer reads may change through shared
-payload/registry updates. Two initial-heap controls derive endpoints generically:
-same scalar peer prevents detachment; independent strong peer prevents finality.
-SV1 guest publication and quiescent switches now preserve full ReadyPool.
-Finite dynamically admitted guest/select programs have total protected cleanup;
-the ten-action original SV1 witness derives its endpoint from only initial
-ReadyPool. Admission checks publication support, not finish or endpoint facts.
-Plain-write storage lemmas do not bypass real loaded-slot/readonly guards.
-ReadyPool is a storage/phase boundary and does not assert every object=cfg.outer.
-Probes161-163 now sharpen153/159: prefix length commits before the final
-physical removed position (even if a hole), while clear callbacks see old
-length; independent strong copies delay D until ordinary new length is visible.
-Negative restoration below saved-distance threshold retains referent through
-END in both normal/exceptional exit; do not invent a hidden frame or silently
-approve a departure. StructuralArrayLengthStaging now derives nonowning markers
-from physical positions and samples actual callback entry on the existing
-execution. Generic characterization distinguishes trailing holes/repeated IDs;
-step/driver projection and total staged finish reuse existing full Valid.
-Marker-count alignment alone is not arbitrary-plan length fidelity. The
-contract is for published plans/reachable transitions. Callback ticks/return
-and pause/resume preserve length metadata; only successful staged finish
-commits ordinary final length, not raw quiescence. Sparse163 compares actual
-rendered output, with subsequent clear validity derived from the first cleanup.
-Independent strong copyAt now loads actual selected scalar/payload, acquires
-native value owner and preserves framed ownership/full Ready. Native copied
-value removal has generic actual-dispatch ownership preservation, including
-nonfinal decrement and real last-owner begin. Ownership debt is transient, not
-a balanced Ready or extra scalar root. Full actual copy-drop now establishes
-Valid plus fresh entry and unchanged context; successful publication has total
-default finishDrop (4 callback steps plus 2 quiet idle units). No empty/foreign
-register droppability claim. CompletedCopyRelease requires staged completion and
-actual quiescence, runs native drop once and samples actual callback context
-length, with separate interval samples and intact native event history. Probe161
-now compares24cases, deriving mutation/helddrop/laterclear endpoints generically.
-Weak observers in161/163 resolve actual selected lexical binding; do not hardcode
-fixture cell0. Next implement bounded opt-in observed544 negative-retention
-provider before multi-object159 widening (Astra plan accepted). Probe164 confirms
-saved writable scalar and referent survive lexical exit; a post-exit undef write
-destroys referent while scalar stays live through END. Carrier holds real saved
-Loc occurrences outside optional A access context, not copied values or ghosts.
-Move only head frame's saved Loc; preserve duplicates, shape/payload/counters/
-registry/events and let older frames unwind. Scope: originally admitted existing
-fromEnd selector, distance>0 and currentLength<distance. Keep unsupported policy
-separate; no default language decision, inferred interpreter mechanism or
-promised post-END release/order. Carrier memory can grow. Forgetting empty outer
-access context is not A lifetime proof. Carrier transfer/full Valid, successful
-leave→totalcleanup and external observer bounds now check. executeAndDrain takes
-Policy and routes EVERY .leave through leaveAndDrain, including older scopes.
-Nonexit transport takes publication support plus arena-monotonicity footprint,
-not endpoint Valid. Probe165 compares actual nested positive/negative entries,
-inner underflow, older actual saved-cell restoration and post-access retention;
-all endpoints derive from initial heap. current/bodyPublication getters are
-proof helpers with explicit outerSome premise, not fallback-view admission.
-END is retained-state projection, not END interpreter/global teardown. Next
-compose162 thresholds;164 post-exit scalar writes now check below. FramedDefaultCallback now
-provides native FWF arbitrary-retained-root preservation/footprint and total
-three actual ticks from fresh unpaused PC0/nonemptyarg/defaultcode/noPrivate.
-StructuralCallbackPhase/default footprints/cleanup progress delegate to core;
-fresh structural helper supplies its own fourth handoff. No VM algorithm or
-arbitrary-code/paused-cursor termination claim changed. Use native core after
-outer=None; do not fabricate A. Observer is lookup authority, not owner. Publish
-undef into actual writable observed cell BEFORE dispatching old payload debt;
-keep carrier counts unchanged. Check same scalar nowundef while actualticket
-active/objectweaklive, then scalarweaklive/objectweakdead exactlyonce after
-finish. No independent copied value should rescue the old payload. Preserve
-guarded readonly/plain-child domains. No-write retains1/1 throughEND.
-General callback
-element access remains open. No stale owning A view, fake hole
-holders or duplicate-ID position inference. Object-A association lifetime and
-parallel publication remain separate.
-Structural State/Execution operations now accept a runtime task count with
-default one; full readiness/drain proofs now accept generic size and ambient roots.
-SV1 uses real Runtime 2 ticket/caller identity. Switch only at guest-quiescent
-cuts (empty current release queue, no active callback); saved locals may remain.
-The single active ticket/argument record does not yet support peer execution
-during a suspended finalizer. Do not claim that protocol from the size refactor.
+SV1 has two explicitly admitted structural contexts over one current Runtime2.
+Saved scalar writes are shared; shapes are private even without local. Native
+roots already include all native tasks. Ambient roots contain only peer outer
+contexts and may overlap selected roots; count occurrences, not distinct IDs.
+Generic-size focused drain preserves selected task, monotone arena and reduced
+child roles, recomposes ReadyPool/global ownership and preserves peer contexts.
+Shared reads may change. Guest publication, quiescent switches and finite
+admitted programs compose with total cleanup. The ten-action SV1 witness derives
+its endpoint from initial ReadyPool only. No implicit view admission or default
+cross-task semantics follow. Plain-write lemmas do not bypass actual guards.
+The single active ticket/argument record currently prevents peer execution
+while a finalizer is suspended; runtime task-count generality did not fix this.
 
-RetainedScalarWrite now executes actual weak-observer lookup and writable-cell
-undef publication before dispatching the actual old payload debt. Shell retains
-only real carrier roots and observer, never an outer A or runtime snapshot.
-Full native entry/total default completion and carrier/observer preservation
-are generic. Probe164 compares four cases; expanded checks prove same cell
-undef with active ticket/objectweaklive, then scalarweaklive/objectweakdead,
-exactly one event, and second-write full validity/no redispatch. Examples use
-irreducible snapshots for elaboration performance, not a proof escape. Normal/
-throw fixtures share the restoration tail; END projects retained state.
-Next compose162's distance/length thresholds before widening multi-object159.
+StructuralArrayLengthStaging adds nonowning metadata derived at publication
+from physical removed positions, before filtering holes. Prefix length commits
+before the final physical position; clear callbacks retain old length. Repeated
+IDs do not identify positions. Actual callback entry samples length and actual
+execution retains it. Only successful staged finish commits final metadata;
+raw quiescence does not. Marker-count alignment alone does not prove arbitrary
+plan fidelity. Generic prefix/driver lifting and total finish reuse full Valid.
+Probe163 compares sparse cases. No stale owning A shadow or fake hole holders.
+General callback element access/mutation and three-target159 remain open.
+
+Independent strong copies load actual selected values and acquire native owners.
+Full copy-drop covers nonfinal decrement and actual last-owner entry. Outgoing
+payload debt is transient, not an extra owner or balanced Ready. Total default
+cleanup and actual current-length samples compose after staged completion.
+Probe161 compares24 cases with separate mutation/drop/later-clear intervals.
+Weak observations resolve actual selected lexical bindings, never a fixed ID.
+
+NegativeLocalRetention has opt-in observed544 and separate unsupported policy.
+Only originally existing fromEnd selectors with positive distance and current
+length below distance enter the carrier path. Move only the actual head saved
+Loc occurrence, preserve runtime/counters/shape/events and allow older unwind.
+Carrier roots are real owning occurrences outside optional A access; no copied
+value, inferred interpreter mechanism, default language decision or post-END
+release rule follows. Retention may grow. Forgetting empty A access is not a
+proof of A finalization. Every guest .leave routes through the selected policy.
+Actual source entry establishes frame provenance; Valid alone does not. Nonexit
+transport requires actual publication and arena monotonicity, not endpoint
+Valid. Probe165 checks older positive restoration after negative underflow.
+Probe162 compares all30 d=1..3/n=0..4 normal/throw cases, original saved identity,
+unchanged fillers, actual later destruction versus retained weak survival.
+Lengths and labels are finite types; unsupported lengths cannot be relabeled.
+Normal/throw labels share the admitted restoration tail; END projects separate
+retained states, not a general exception/END or global teardown interpreter.
+
+FramedDefaultCallback takes native runtime and arbitrary retained roots only.
+Fresh unpaused PC0/nonempty arguments/default observe-clear-finish/no-private
+entry gives full preservation, footprints and three actual ticks. Structural
+cleanup delegates and supplies its own fourth handoff. General paused or
+arbitrary-code termination is not claimed. RetainedScalarWrite uses this core
+when outer=None: actual observer lookup/writability, actual undef publication
+BEFORE old payload dispatch, unchanged carrier holders. Observer is access
+identity, not owner. Generic write permits any live observed writable cell;
+fixture proves retained membership separately. Probe164 checks four cases and
+expanded active-ticket/objectweaklive/cellalreadyundef state, later live scalar/
+dead referent, exactly one event and second-write validity/no redispatch.
+Irreducible closed snapshots improve elaboration without proof escapes.
+
+Next implement the peer-dependent suspended-finalizer gate in WORKPLAN, before
+multi-object widening. Use one shared heap/frontier, runtime-free task-owned
+callback capsules and an authoritative target episode guard/history. Prove a
+bidirectional one-active-target/ticket/owner-capsule association and consuming
+scheduler-mode transitions; no simultaneous runnable/resumable copies. Focus
+native Aligned on the callback owner while scheduler selection can name a peer.
+Rehydrate only against CURRENT heap, then commit all returned heap effects.
+Count native roots, both contexts and actual capsule invocation/arguments/locals
+once. Private retirement metadata must not duplicate children already owned by
+a current task view. Guard actual peer plain writes against readonly cells and
+strong payloads; exclude another death initially. A real outstanding request
+and actual peer acknowledgement enable exactly one resume. Keep releasing task
+synchronous to callback result while allowing the pool to progress. Prove the
+trace before a std-only two-worker rendezvous experiment with no lock/borrow
+held across suspension. Second targets, cancellation, resurrection races,
+fairness, full source providers and native atomic weak upgrade remain separate.

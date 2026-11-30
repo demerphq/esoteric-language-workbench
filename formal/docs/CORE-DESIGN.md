@@ -598,3 +598,12 @@ object weak identity. A second undef write does not redispatch destruction.
 This closes the bounded164 write observation without fabricating array roots,
 copying the old object value or choosing a global teardown policy. Threshold162
 coverage and general scalar-reference source mediation remain separate work.
+
+The negative restoration threshold matrix now checks both branches against
+ordinary5.44: preserve the edited shape and retain the saved scalar below the
+saved distance, or reinstall that scalar at current length minus distance.
+Other filler identities survive unchanged. This reinforces the separation of
+current structure, saved scalar identity and referent ownership; a single stale
+array snapshot cannot stand for all three. The next async gate tests a real
+finalizer waiting for a peer, since quiescent-only switching cannot establish
+that progress property. See WORKPLAN for the capsule/shared-heap contract.

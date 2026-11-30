@@ -156,3 +156,4 @@ import PerlLocal.RetainedScalarWriteExamples
 import PerlLocal.StructuralArrayQueueExamples
 import PerlLocal.StructuralArrayLifetimeExamples
 import PerlLocal.StructuralArrayWeakExamples
+import PerlLocal.NegativeRestorationThresholdExamples

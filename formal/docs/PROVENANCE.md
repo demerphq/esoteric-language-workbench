@@ -228,3 +228,11 @@ undef write, beyond the probe's printed observations. Normal/throw labels share
 the modeled restoration tail; END is retained-state projection. The latest
 strict run passes1871 declarations,454 build jobs,69 live probes and52 model
 comparisons. Probe162 remains oracle-only. No interpreter internals were read.
+
+Probe162 now compares its entire30-case matrix to actual Lean executions.
+Shapes, filler identities, retained original scalar, post-clear event label and
+weak outcomes are checked independently of the source observations. Input
+exception labels share a restoration tail and END projects separate terminal
+states. No general source exception/END interpreter or multi-target heap is
+implied. Astra accepted this boundary. The strict checkpoint has1883 audited
+declarations,457 build jobs,69 live mainline probes and53 model comparisons.

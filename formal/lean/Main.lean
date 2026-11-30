@@ -7,6 +7,7 @@ import PerlLocal.StructuralArrayLengthStagingExamples
 import PerlLocal.StructuralArrayIndependentLengthExamples
 import PerlLocal.NegativeLocalRetentionExamples
 import PerlLocal.RetainedScalarWriteExamples
+import PerlLocal.NegativeRestorationThresholdExamples
 import PerlLocal.HashLocal
 import PerlLocal.ArrayLocal
 import PerlLocal.TiedHash
@@ -184,6 +185,8 @@ def main : IO Unit := do
   IO.print StructuralArrayWeakExamples.observations160
   IO.print "161-array-removal-callback-length-stages.pl\n"
   IO.print StructuralArrayIndependentLengthExamples.output
+  IO.print "162-negative-restoration-length-thresholds.pl\n"
+  IO.print NegativeRestorationThresholdExamples.output
   IO.print "163-sparse-prefix-callback-length-stages.pl\n"
   IO.print StructuralArrayLengthStagingExamples.output
   IO.print "164-negative-retention-preserves-writable-scalar.pl\n"
