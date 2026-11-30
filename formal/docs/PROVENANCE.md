@@ -469,3 +469,10 @@ are derived from source Valid/Ready and branch-provided footprint/ownership.
 Canonical payload retention uses actual owning roots, not membership alone.
 The actual public finish storage paths are not yet connected. No new oracle
 or native evidence is added.
+
+Actual surviving-invocation-alias finish passes 2297 declaration audits/577
+build jobs/69 live probes/53 comparisons. Original Valid/Ready and at least two
+actual scalar holders derive the entire public path, internal footprint and
+Ownership, actual return and full Valid. Astra-high accepted. Stored observer
+ID preservation does not itself identify its referent. No new oracle/native
+evidence is added.

@@ -836,3 +836,18 @@ full peer invariant, scheduler, episode publication and history then close.
 The result includes successful actual completeReturn, rather than assuming its
 success or final Valid. It still requires the three actual storage paths to
 derive their prefix facts; those remain the next public-finish obligation.
+
+`MultiTargetFinishAlias` now connects the FIRST actual storage path to that
+closure. Original current Valid/Ready, the actual invocation ID and at least
+two scalar holders derive a real nonfinal radix release. Its ALL-cell counter
+delta matches removal of precisely the invocation root. Complete prefix
+Ownership and Consumed are derived, not admitted. Public finish is then total
+and returns full Valid through either saved guest or peer authority.
+
+The invocation scalar retains its strong payload; its target stays live after
+guard removal. The entire target-owner table and canonical children stay
+unchanged. Exactly one scalar holder disappears, and the task observer ID is
+preserved. Identifying that observer with this scalar still requires actual
+PC0 identity. This theorem does not claim how arbitrary guest code acquired the
+additional alias. Astra-high accepted. Final-holder detachment with another
+strong payload, then zero-owner canonical retirement, remain next.

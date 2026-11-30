@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 2292 named declarations, 575 build jobs, 69 live Perl
+Latest strict checkpoint: 2297 named declarations, 577 build jobs, 69 live Perl
 probes and 53 executable comparisons. Complete axiom audit and live oracle pass.
 See ASYNC-FINALIZERS for the readable current construction and its limits.
 
@@ -336,7 +336,13 @@ and Ownership are still to be derived. MultiTargetFinishClosure now derives
 actual completeReturn success and ALL7 Valid fields from that source seam,
 including canonical rooted payload admission and exact current peer matching.
 
-NEXT: complete current PC2 finish with THREE outcomes: surviving invocation scalar alias
+MultiTargetFinishAlias now derives actual nonfinal invocation release, Consumed,
+Ownership and successful public finish/ALL7Valid from ORIGINAL Valid/Ready plus
+actual invocation and cache>=2. Scalar+target survive, whole owner table and
+canonicalchildren stay, actual holdercount drops1, observerID stays. BOTH sites.
+No guest reachability or observer identity is silently assumed.
+
+NEXT: complete the remaining current PC2 finish outcomes: surviving invocation scalar alias
 keeps scalar+target live; final invocation detach with another strong payload
 keeps only target live; absence of both triggers total canonical retirement.
 Each consumes currentcap once and returns to actual guest/matched peer site.

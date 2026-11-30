@@ -864,3 +864,9 @@ including both guard directions, canonical payload admission, exact parked
 request matching and peer stage advancement. It uses current rooted ownership
 and a storage footprint; final validity is a conclusion. Actual finish paths
 must next derive those premises without a runtime root census.
+
+Actual finish with a surviving invocation alias now derives successful public
+execution and complete Valid. One holder disappears while the scalar's single
+strong payload owner remains. Thus guard removal keeps the target and canonical
+children live without altering any referent-owner counter. The complementary
+final-scalar-holder cases remain next.

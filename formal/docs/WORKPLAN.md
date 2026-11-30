@@ -330,3 +330,9 @@ protection, guards, domain, peer links, scheduler, publication and history.
 Next derive its footprint and ownership premises from actual surviving-alias,
 other-strong-payload and canonical-retirement finish paths, then compose async
 steps and actual peer-pop entry. No consumed prefix may suspend.
+
+The first public finish branch now checks end to end: surviving invocation alias
+means real nonfinal release, one fewer holder, unchanged target owners/canonical
+children, actual saved return and full Valid. Next prove actual last-holder
+scalar detachment and target-owner decrement, splitting other-owner survival
+from complete canonical retirement.

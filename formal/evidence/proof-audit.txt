@@ -1475,6 +1475,16 @@
  Quot.sound]
 'PerlLocal.MultiTargetFinalizationLaws.drop_retains_the_existing_capsule_or_installs_the_supplied_return_site' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MultiTargetFinishAlias.surviving_invocation_alias_derives_the_actual_consumed_footprint' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishAlias.actual_alias_finish_removes_only_the_invocation_root' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishAlias.surviving_invocation_alias_derives_complete_consumed_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishAlias.actual_finish_with_a_surviving_scalar_alias_uses_the_nonfinal_release' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishAlias.current_finish_is_total_and_valid_when_an_alias_keeps_invocation_alive' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MultiTargetFinishClosure.consumed_current_state_preserves_all_contexts_and_observer_ids' depends on axioms: [propext]
 'PerlLocal.MultiTargetFinishClosure.every_current_canonical_child_retains_its_actual_plain_payload' depends on axioms: [propext,
  Quot.sound]

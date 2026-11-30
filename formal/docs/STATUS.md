@@ -821,3 +821,8 @@ Shared finish closure now derives actual return success and all seven Valid
 fields from the original ready source plus a branch-derived consumed footprint
 and ownership. The three actual storage branches remain next, starting with a
 surviving invocation scalar alias. No public finish theorem is claimed yet.
+
+The actual surviving-invocation-alias finish path now derives its footprint,
+Ownership, successful public finish and full Valid for guest or peer return.
+The scalar/target survive with unchanged payload-owner table and canonical
+children. Next final-holder detachment with another strong owner, then retirement.

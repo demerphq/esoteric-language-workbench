@@ -216,3 +216,4 @@ import PerlLocal.MultiTargetCurrentClear
 import PerlLocal.MultiTargetFinishSource
 import PerlLocal.MultiTargetFinishPrefix
 import PerlLocal.MultiTargetFinishClosure
+import PerlLocal.MultiTargetFinishAlias
