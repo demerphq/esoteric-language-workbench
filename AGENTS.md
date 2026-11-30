@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 2210 named declarations, 559 build jobs, 69 live Perl
+Latest strict checkpoint: 2229 named declarations, 563 build jobs, 69 live Perl
 probes and 53 executable comparisons. Complete axiom audit and live oracle pass.
 See ASYNC-FINALIZERS for the readable current construction and its limits.
 
@@ -304,11 +304,20 @@ directions check. Request counter+1; heap/holders/finalizer frontier unchanged.
 ObservedContinuation plus distinct idle peer/noWork derives a successful valid
 request. Source work exclusion uses TWO tasks, not a larger independent pool.
 
-NEXT: actual reply with intentional plain scalar replacement and alias
-visibility through the peer's CURRENT view. Failed matching must publish neither
-write nor acknowledgment. Reply may replace text/undef/weak; holder and strong-owner
-counts stay, payloads change. Do not claim resume's unchanged-payload guarantee
-for reply. Then CURRENT-state PC-specific callback preservation/totality and
+MultiTargetPlainWrite now preserves ALL Valid through actual loaded plain-to-text
+replacement, occupancy/all strong-owner counts/protected argument association.
+MultiTargetReply proves ACTUAL successful reply complete CURRENT-state Valid and
+conditional totality for matched afterPop peer/current writable plain cell.
+Exact view-resolved scalar and every resolving task view see text; unrelated
+payloads, holder/owner tables, frontiers, history and events stay. Mismatched
+requests yield wholeNone/exact immutable input projection, no write/ack. The
+actual forward write feeds acknowledgment on UPDATED storage, never old restore.
+
+NEXT: CURRENT-state PC-specific callback preservation/totality, allowing EXTRA
+scalar aliases. PC1 invocation plus @_ provide AT LEAST2 holders, not exactly2.
+Clear removes only @_ holder. Finish must cover last scalar-holder detachment
+AND surviving scalar aliases retaining the strong payload/target. Do not import
+fresh uninterrupted count2->1->0 assumptions. Then
 .peer source release/return with matched needsPop->awaitingChild->afterPop,
 then fold supported interrupted schedules. Only then widen native overlap.
 

@@ -833,3 +833,10 @@ conditional totality from the observed owner capability plus a distinct idle
 peer. Waiting-owner and selected-peer records publish together, with one fresh
 request ID and unchanged heap/ticket frontier. Reply's intentional aliased plain
 write is the next separate storage/control boundary.
+
+Actual reply now preserves full Valid through an intentional current-view plain
+scalar write followed by acknowledgment. Every view alias to the resolved ID
+sees the new text; unrelated payloads, holder/strong-owner counts and chronology
+stay. Mismatched requests publish neither effect. Current callback proofs must
+now handle at-least-two holders at clear and escaped scalar aliases at finish,
+covering both real detachment and continued target liveness.

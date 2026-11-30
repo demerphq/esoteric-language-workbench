@@ -796,3 +796,8 @@ Actual requestPeer now preserves full current-state Valid and is total from
 the observed continuation plus a distinct idle peer with no pending work.
 Next reply's current-view resolution, alias-visible plain write and complete
 validity, then callback steps and interrupted-path composition.
+
+Actual reply complete Valid, conditional totality, current-view alias visibility
+and failed-match nonpublication now check. Next current PC-specific callbacks:
+clear has at least two holders; finish must support surviving scalar aliases as
+well as last-holder detachment. Then interrupted peer-return composition.

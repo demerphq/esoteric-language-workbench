@@ -208,3 +208,5 @@ import PerlLocal.MultiTargetDefaultGuest
 import PerlLocal.MultiTargetControlFrame
 import PerlLocal.MultiTargetResume
 import PerlLocal.MultiTargetRequest
+import PerlLocal.MultiTargetPlainWrite
+import PerlLocal.MultiTargetReply

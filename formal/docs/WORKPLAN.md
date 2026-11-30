@@ -300,3 +300,9 @@ Actual requestPeer full Valid preservation and conditional totality now check.
 Next reply: actual current-view cell, alias-visible replacement text, unchanged
 holder/strong-owner counts and no write/ack publication on failed matching.
 Then current PC-specific callback validity and interrupted-path composition.
+
+Reply now has complete Valid preservation/conditional totality, actual-view
+alias-visible text, unchanged holder/strong-owner counts and no write/ack on
+failed matching. Next current callback steps with AT LEAST2 holders at PC1 and
+both surviving invocation aliases and real scalar detachment at finish. Do not
+reuse fresh uninterrupted count2->1 as an exact current-state assumption.

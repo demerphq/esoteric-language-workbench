@@ -732,3 +732,24 @@ Next actual reply, exposing the scalar resolved through the peer's current
 view and alias-visible replacement text. Failed matching must publish neither
 the write nor acknowledgment; holder and strong-owner accounting must survive
 the intentional plain payload change. Then current callback steps/composition.
+
+`MultiTargetPlainWrite` now proves the actual plain-to-text replacement keeps
+complete Valid, scalar occupancy and every handle's strong-owner count. Identity
+aliases see the new text; unrelated cells keep their stored payloads. Protected
+strong invocation scalars cannot be the loaded plain cell. Canonical/plain
+admission and observer allocation survive the actual same-length arena update.
+
+`MultiTargetReply` composes that actual forward write with acknowledgment control
+on the UPDATED heap and proves full current-state Valid for successful reply.
+It identifies the cell resolved through the peer's current view and proves every
+task view resolving that scalar sees the replacement text. Holder/owner tables,
+ticket/request frontiers, dispatch/return chronology and events stay unchanged.
+Failed request matching yields the whole None result and exact immutable input
+projection, publishing neither write nor acknowledgment. A valid matched afterPop
+peer with a loaded writable plain cell also has a successful valid reply.
+
+Astra-high accepted. Next current-state callback steps must allow additional
+aliases: PC1 provides AT LEAST two scalar holders through invocation and @_;
+clear consumes only the argument-list holder. Finish must cover both actual
+last-holder detachment and a surviving scalar alias keeping its strong payload
+and target alive. Fresh uninterrupted counts are not valid current-state inputs.

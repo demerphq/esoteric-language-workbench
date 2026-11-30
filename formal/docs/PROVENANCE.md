@@ -433,3 +433,11 @@ totality pass2210 declaration audits/559 build jobs/69 live probes/53
 comparisons. Astra-high accepted. Waiting owner and matching selected peer work
 publish together; request counter advances once without heap/ticket-frontier
 change. Reply's intentional aliased scalar write remains separate next work.
+
+Actual plain write and complete current-state reply preservation/conditional
+totality pass2229 declaration audits/563 build jobs/69 live probes/53
+comparisons. Astra-high accepted. The exact current-view cell and all resolving
+task views see text; unrelated payloads and all holder/strong-owner counts stay.
+Mismatched requests publish no write/ack. The write is the actual forward stage
+before acknowledgment, not restoration of an old snapshot. No new oracle/native
+evidence is added. Current callbacks must next admit extra scalar aliases.

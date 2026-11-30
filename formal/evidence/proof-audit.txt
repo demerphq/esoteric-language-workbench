@@ -1565,6 +1565,39 @@
  Quot.sound]
 'PerlLocal.MultiTargetPlainRetirement.actual_independent_holders_remain_after_the_canonical_drain' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MultiTargetPlainWrite.plain_scalar_replacement_keeps_every_handle_owner_count' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPlainWrite.plain_scalar_replacement_is_visible_through_every_identity_alias' depends on axioms: [propext]
+'PerlLocal.MultiTargetPlainWrite.admitted_plain_replacement_keeps_current_capsule_association' depends on axioms: [propext]
+'PerlLocal.MultiTargetPlainWrite.admitted_plain_replacement_preserves_complete_storage_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPlainWrite.admitted_plain_replacement_preserves_complete_domain' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPlainWrite.admitted_plain_replacement_preserves_both_directions_of_guard_authorization' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPlainWrite.admitted_plain_replacement_preserves_complete_current_state_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetReply.successful_reply_identifies_the_actual_peer_view_cell_and_atomic_result' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetReply.admitted_reply_has_distinct_owner_and_peer' depends on axioms: [propext]
+'PerlLocal.MultiTargetReply.actual_request_matching_identifies_the_exact_stored_waiting_capsule' depends on axioms: [propext]
+'PerlLocal.MultiTargetReply.actual_acknowledgment_keeps_current_storage_and_owning_roots' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetReply.waiting_owner_with_idle_peer_has_no_nested_peer_work' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetReply.acknowledging_the_waiting_owner_keeps_its_complete_capsule_contract' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetReply.acknowledged_owner_keeps_both_directions_of_guard_authorization' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetReply.acknowledgment_control_update_preserves_complete_current_state_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetReply.actual_reply_preserves_complete_current_state_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetReply.actual_reply_exposes_current_view_alias_visibility_and_exact_storage_effects' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetReply.a_failed_reply_request_match_publishes_neither_write_nor_acknowledgment' depends on axioms: [propext]
+'PerlLocal.MultiTargetReply.matched_after_pop_peer_can_publish_a_valid_actual_reply' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MultiTargetRequest.successful_peer_request_is_both_sides_of_the_actual_handoff' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetRequest.absence_of_waiting_capsules_excludes_pending_peer_work' depends on axioms: [propext,
