@@ -654,3 +654,11 @@ Both targets and both return-site forms are arbitrary at this seam. Peer-request
 tags change while their physical handle, ticket, task and position stay fixed.
 Next public pop, callback execution/return and complete Valid symmetry before
 transferring the existing first-target guest execution theorem.
+
+`MultiTargetSymmetryCallback` now covers actual public guest pop, registration,
+argument-list cleanup, canonical cleanup and complete callback return, including
+all failed Options. Actual waiting-request matching is invariant: logical
+renaming does not weaken the physical handle/ticket/task/position checks.
+Peer return still requires the exact request and awaitingChild stage before
+advancing to afterPop. Return append changes only the target tag and retains
+ticket, task and order. Next whole finish/tick and remaining Valid symmetry.

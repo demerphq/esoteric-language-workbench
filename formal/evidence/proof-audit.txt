@@ -1717,6 +1717,26 @@
 'PerlLocal.MultiTargetSymmetry.relabeling_keeps_current_weak_and_scalar_observations' depends on axioms: [propext]
 'PerlLocal.MultiTargetSymmetry.logical_target_relabeling_preserves_complete_storage_ownership' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MultiTargetSymmetryCallback.current_capsule_association_is_invariant_under_target_swap' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSymmetryCallback.actual_capsule_update_commutes_with_target_swap' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSymmetryCallback.actual_guest_availability_is_invariant_under_target_swap' depends on axioms: [propext]
+'PerlLocal.MultiTargetSymmetryCallback.actual_callback_registration_commutes_including_failure' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSymmetryCallback.actual_prepared_guest_release_commutes_including_failure' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSymmetryCallback.actual_public_guest_pop_commutes_including_failure' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSymmetryCallback.actual_argument_list_cleanup_commutes_including_failure' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSymmetryCallback.actual_plain_canonical_cleanup_commutes_including_failure' depends on axioms: [propext]
+'PerlLocal.MultiTargetSymmetryCallback.swapped_target_equality_is_exact' does not depend on any axioms
+'PerlLocal.MultiTargetSymmetryCallback.swapped_request_equality_is_exact' does not depend on any axioms
+'PerlLocal.MultiTargetSymmetryCallback.actual_waiting_request_matching_is_invariant_under_target_swap' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSymmetryCallback.actual_callback_return_commutes_including_failure' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MultiTargetSymmetryEntry.swapping_peer_work_twice_is_identity' does not depend on any axioms
 'PerlLocal.MultiTargetSymmetryEntry.swapping_task_control_twice_is_identity' depends on axioms: [propext]
 'PerlLocal.MultiTargetSymmetryEntry.swapping_return_tags_twice_is_identity' does not depend on any axioms

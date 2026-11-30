@@ -271,3 +271,7 @@ existing generic guest execution instead of duplicating its theorem stack.
 Actual acquisition/allocation/entry/dispatch/drop symmetry now checks, together
 with whole-state involution. Next public pop, callback execution/return and
 remaining Valid symmetry, then transfer the existing guest execution theorem.
+
+Public pop, registration, argument/canonical cleanup and complete guest/peer
+return now commute, including failure and exact saved request matching. Next
+whole finish/tick and remaining Valid symmetry, then full guest transfer.

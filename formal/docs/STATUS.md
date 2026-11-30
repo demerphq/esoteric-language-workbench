@@ -769,3 +769,7 @@ Whole actual acquisition/allocation/entry/dispatch/drop now commute with target
 renaming, including failure. Config/state involution and physical destruction
 event order check. Next public pop, callback execution/return and complete Valid
 symmetry, then transfer the guest theorem to either target.
+
+Public pop, registration, argument/canonical cleanup and whole guest/peer return
+now commute, including failure. Actual waiting-request matching remains exact.
+Next whole finish/tick and complete Valid symmetry before execution transfer.

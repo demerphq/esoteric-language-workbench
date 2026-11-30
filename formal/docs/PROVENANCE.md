@@ -399,3 +399,9 @@ symmetry pass2158 declaration audits/545 build jobs/69 live probes/53
 comparisons. Astra-high accepted. Whole Option correspondence includes failures
 and physical destruction-event order, for arbitrary target and return-site.
 Public pop/callback/whole Valid transfer remain separate next steps.
+
+Public pop, registration, argument/canonical cleanup, actual waiting-request
+matching and complete guest/peer return symmetry pass2170 declaration audits/
+547 build jobs/69 live probes/53 comparisons. Astra-high accepted. Full Option
+equations preserve failures and exact awaitingChild→afterPop capability checks.
+Whole finish/tick and remaining Valid symmetry remain open.

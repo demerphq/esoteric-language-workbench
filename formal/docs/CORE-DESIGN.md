@@ -799,3 +799,8 @@ commute with logical target renaming, including failed Options. Full-state
 involution covers pending peer work and ordered returns. Public guest pop,
 callback execution/return and complete Valid symmetry remain before transferring
 the existing guest theorem to the other target.
+
+Actual public pop, registration, argument/canonical cleanup and both callback
+return sites now have complete Option symmetry. Exact saved peer capabilities
+and awaitingChild stage remain required. Whole finish/tick and remaining Valid
+symmetry still precede complete execution transfer to the other target.
