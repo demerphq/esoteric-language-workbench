@@ -1525,6 +1525,20 @@
  Quot.sound]
 'PerlLocal.MultiTargetSingletonInitialBody.owned_public_release_runs_the_default_body_without_losing_invocation' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MultiTargetSingletonOwnershipClosure.final_payload_counts_have_only_the_original_strong_release' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonOwnershipClosure.final_other_target_counter_keeps_its_original_count' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonOwnershipClosure.removing_one_canonical_inventory_with_the_same_task_holdings' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonOwnershipClosure.actual_guest_return_keeps_other_canonical_and_all_remaining_task_holdings' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonOwnershipClosure.actual_final_roots_have_the_original_source_release_delta' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonOwnershipClosure.original_ownership_is_restored_for_both_targets_after_actual_retirement' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonOwnershipClosure.owned_public_default_execution_returns_with_both_target_ownership' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MultiTargetSingletonPop.actual_public_pop_decomposes_at_its_release_input' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetSingletonPop.public_pop_has_the_reference_scalar_release_result' depends on axioms: [propext,

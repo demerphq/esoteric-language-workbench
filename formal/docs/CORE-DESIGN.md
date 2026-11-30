@@ -748,3 +748,9 @@ Retained peer/other-target cells keep their stored payloads, while weak handles
 to the retired target now observe undef. The remaining storage closure matches
 that equation to actual final roots and both target rows; history/scheduler
 closure needs its own valid-control hypotheses.
+
+Whole final ownership is now recovered for both targets after the actual public
+source execution. Actual roots and cached counts are proved separately and then
+matched, so unrelated rows and retained scalar aliases remain covered. The next
+boundary carries valid control/history and parked callback capabilities through
+the same phases; memory accounting alone cannot authorize a scheduler handoff.

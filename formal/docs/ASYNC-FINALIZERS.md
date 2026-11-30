@@ -541,3 +541,27 @@ recover the complete ownership predicate for both targets. Control-history and
 scheduler preservation must start from a valid control state; storage ownership
 alone does not establish freshness or runnable selection. Generic async
 interleavings and arbitrary guest callback code remain separate gates.
+
+## Whole final ownership for both targets
+
+The actual final root inventory now matches the all-cell cached-count equation.
+Canonical removal and the real popped position account for exactly the roots
+that disappear; every other task holding and the second target's entire row
+are framed. The only lost strong payload is the original reference to the
+retiring target. These results recover the complete `Ownership` predicate:
+all scalar counts/coherence, both target counters, both live flags and both
+canonical-presence flags.
+
+The public theorem obtains actual pop/start/observe/clear/finish witnesses from
+original source assumptions and returns actual final both-target ownership.
+It does not accept a final ownership certificate as a premise. Retained cells
+may be shared with a peer or another canonical list, and duplicate child IDs
+remain supported. Astra-high accepted the storage closure.
+
+Next recover control preservation from initially Valid control. Ticket frontier
+and publication must advance exactly once; unrelated parked/answered capsules
+must retain their actual argument payload, readonly status and request/control.
+Expose those conditions at entry, registration, observation and clear, where
+suspension may occur. Storage ownership alone does not imply scheduler or
+history validity, and the guest-return path should close before widening target
+and return-site cases or the native experiment.

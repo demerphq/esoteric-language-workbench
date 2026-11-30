@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 2072 named declarations, 527 build jobs, 69 live Perl
+Latest strict checkpoint: 2079 named declarations, 529 build jobs, 69 live Perl
 probes and 53 executable comparisons. Both the axiom audit and live oracle pass.
 See ASYNC-FINALIZERS for the current async construction and its limits.
 
@@ -309,8 +309,13 @@ from ORIGINAL owned public source through all default instructions. For EVERY
 cell finalcount+canonicalocc+poppedocc=originalcount; fresh acquisitions and
 releases cancel. Terminal scalar coherence, zero actual/cached target owners,
 capnone/rowdead/argumentobserverexpired and retained stored payloads check.
-Next match that count equation to ACTUAL final root inventory and recover full
-both-target Ownership; then control preservation requires valid source control. Retained weak handles still observe undef when their target
+Actual final roots now match final caches and COMPLETE both-target Ownership
+is recovered from the original owned public source and actual supported
+execution. The second target.s whole row and remaining task holdings are framed.
+Next valid-control guest closure: history/frontier/publication/scheduler and
+protected actual argument payload/readonly/request of unrelated parked or
+answered capsules. Expose these at entry/register/observe/clear. Close guest
+control before generalizing target/return-site or native overlap. Retained weak handles still observe undef when their target
 retires; stored payload preservation is not visible-value preservation. Ticket freshness is a separate source control
 invariant, not a consequence of storage ownership. Do not replace this lift with more finite fixtures.
 Old FWF transfer alone does not establish the entire new two-target invariant.

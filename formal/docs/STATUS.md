@@ -11,9 +11,9 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 2072 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 2079 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 527 build jobs,
+are used. `make formal-test formal-oracle formal-review` passes: 529 build jobs,
 69 live mainline Perl 5.44.0 probes and fifty-three executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
@@ -727,3 +727,8 @@ with all-cell count cancellation, actual terminal metadata and retained stored
 payload preservation. Weak observations expire correctly. Next recover complete
 both-target Ownership from actual final roots, then control invariants from a
 valid control source; neither is inferred from helper count equations alone.
+
+Actual final roots and counters now recover COMPLETE both-target Ownership from
+the original public source and real execution. Next initially Valid control
+closure and protected parked/answered argument capabilities at each suspension
+boundary; full Valid and arbitrary async schedules are not inferred yet.

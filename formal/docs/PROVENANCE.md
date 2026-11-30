@@ -349,3 +349,9 @@ counts derive from original ownership, actual releases and actual canonical
 multiplicity; terminal metadata and retained stored payloads are read from the
 completed state. Whole new Ownership and Valid predicates are not yet recombined.
 No new oracle or native parallel evidence is added.
+
+Actual-root matching and both-target final Ownership pass2079 declaration
+audits/529 build jobs/69 live probes/53 comparisons. Astra-high reviewed the
+storage closure; the subsequent complete strict run passes. This recovers the
+whole storage predicate for the admitted public execution, not the remaining
+control/domain/scheduler Valid fields or arbitrary async schedules.

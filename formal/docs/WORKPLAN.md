@@ -231,3 +231,9 @@ Generic actual invocation release, total canonical drain and guest return now
 check, including retained stored weak handles whose observations expire. Next
 match final cached counts to actual roots, recover both-target Ownership, then
 prove history/scheduler/other control preservation from valid source control.
+
+Final actual roots now match final caches and recover complete both-target
+Ownership from original source plus real execution. Next valid-control guest
+closure: ticket/history/publication/scheduler and preserved parked/answered
+argument payloads/readonly/request at entry, register, observe and clear. Close
+this guest boundary before generalizing target/return-site or native overlap.
