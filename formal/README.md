@@ -11,6 +11,10 @@ audited declarations, 69 live probes, 53 executable comparisons and independent
 native two-worker overlap evidence; full language and native parallel-memory
 refinement remain explicitly separate.
 
+A shareable two-page overview is in `docs/EXECUTIVE-SUMMARY.md`. Run
+`make formal-summary-pdf` to build its standalone HTML and two-page A4 PDF
+under `build/perl-local-executive-summary.*` using Pandoc, groff and pdfinfo.
+
 The checked result so far distinguishes two architectures. Installing each
 continuation's localizations into singleton global slots needs at least N slot
 writes when N independent places differ, and replayed tied callbacks can be

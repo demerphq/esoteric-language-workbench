@@ -106,3 +106,14 @@ formal-oracle:
 formal-review:
 	mkdir -p build
 	pandoc --standalone --embed-resources --toc --metadata title="Perl local and async — formal study" --metadata lang=en --css formal/docs/review.css $(FORMAL_DOCS) -o build/perl-local-async.html
+
+.PHONY: formal-summary
+formal-summary:
+	mkdir -p build
+	pandoc --standalone --embed-resources --metadata pagetitle="Perl async local — executive summary" --metadata lang=en --css formal/docs/executive-summary.css formal/docs/EXECUTIVE-SUMMARY.md -o build/perl-local-executive-summary.html
+
+.PHONY: formal-summary-pdf
+formal-summary-pdf: formal-summary
+	pandoc --standalone -t ms -V papersize=a4 -V pointsize=11p -V lineheight=13.5p -V fontfamily=H formal/docs/EXECUTIVE-SUMMARY.md | perl formal/tools/executive-summary-layout.pl > build/perl-local-executive-summary.ms
+	groff -Tpdf -ms build/perl-local-executive-summary.ms > build/perl-local-executive-summary.pdf
+	pdfinfo build/perl-local-executive-summary.pdf | perl -ne 'if (/^Pages:\s+(\d+)/) { die "Summary exceeds two pages\n" if $$1 > 2; print "Verified $$1-page PDF\n"; $$seen = 1; } END { die "Missing PDF page count\n" unless $$seen; }'

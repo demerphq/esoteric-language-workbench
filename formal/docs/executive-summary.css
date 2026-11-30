@@ -1,0 +1,19 @@
+@page { size: A4; margin: 17mm 19mm; }
+html { color: #172033; background: #e8edf2; }
+body { font: 11pt/1.35 system-ui, sans-serif; margin: 0 auto; max-width: 174mm; }
+.executive-page { background: white; margin: 12mm 0; padding: 15mm 17mm; }
+h1 { font-size: 21pt; line-height: 1.12; margin: 0 0 5mm; color: #163b5c; }
+h2 { font-size: 12pt; line-height: 1.2; margin: 5mm 0 2mm; color: #163b5c; }
+p { margin: 0 0 3mm; }
+ul, ol { padding-left: 5mm; margin: 2mm 0 4mm; }
+li { margin-bottom: 2mm; }
+strong { color: #102d46; }
+code { font-size: 0.95em; }
+@media print {
+  html { background: white; }
+  body { max-width: none; }
+  .executive-page { margin: 0; padding: 0; break-after: page; }
+  .executive-page:last-child { break-after: auto; }
+  h1, h2 { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+}
