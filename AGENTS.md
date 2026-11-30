@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 1949 named theorems, 481 build jobs, 69 live Perl
+Latest strict checkpoint: 1955 named theorems, 485 build jobs, 69 live Perl
 probes, 53 executable comparisons. Astra-high accepted162 and164. See STATUS
 and WORKPLAN for verification and remaining gates. Keep historical milestones
 in Git and the development chapters; this is the current implementation handoff.
@@ -354,7 +354,7 @@ peerWork must survive failure) and establish .peer return site from A's actual
 matching request/stage. beginEpisode is internal; caller must supply actual
 last-owner/return-site provenance. Full ownership/guard↔capsule bijection,
 callback opcodes, B return→pending peer→A reply, overlap witness and singleton
-representation projection remain. Current strict1949/477/69/53 passes.
+representation projection remain. Current strict1955/477/69/53 passes.
 
 MultiTargetPeerOperation/Laws now close the WHOLE peer-pop caller boundary.
 Actual parked owner request/guard and peer needsPop work match; busy peer rejects
@@ -363,7 +363,21 @@ preserving GLOBAL multiplicity/cells/counters/rows and A's whole task. Source
 peer is idle, preparation preserves that callback absence/selection. Late failed
 dequeue/drop/dispatch returns None and failure projection retains PRE-POP input.
 A newly installed child has returnTo=.peer the actual matched request, from
-generic dispatch/drop return-site framing. Astra accepted1949/481/69/53.
+generic dispatch/drop return-site framing. Astra accepted1955/481/69/53.
 Next callback start/observe/clear/finish and child return awaitingChild→afterPop
 ONCE while A remains parked; then peer write/reply and resume A. Full new global
 ownership/guard-capsule bijection, overlap trace and singleton projection remain.
+
+MultiTargetCallback/Laws now implement start/default observe/clear/finish and
+actual saved-site child return. Invocation drops while target guard is active;
+zero stored owners retires canonical, positive stored owners rescues. Public
+finish binds ACTUAL stored capsule and matching awaitingChild work; advances
+afterPop once, A matchingWaiting remains true, child callback disappears.
+Repeated finish/tick/start reject. Astra accepted1955/485/69/53 protocol seam.
+Next peer actual write/reply + full identity owner resume, then global invariant,
+overlap witness and singleton projection. Do NOT infer actual rescue ownership
+from cached count without count exactness. releasePlainMany rejects only a
+DETACHED strong payload: nonfinal shared cell can pass without loading it.
+Require independent global canonical-plain domain, full ownership and guard/
+capsule bijection. Full A payload/control framing through B cleanup and generic
+callback preservation/totality are not yet proved for this representation.

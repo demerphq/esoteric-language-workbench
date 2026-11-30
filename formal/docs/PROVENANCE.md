@@ -277,3 +277,10 @@ whole-operation failure preservation and new callback return-site provenance
 are checked. No new Perl/native evidence or complete two-target trace follows.
 Astra accepted this scope. Strict1949 declarations/481 jobs/69 live probes and
 53 sequential comparisons pass with unchanged independent observations.
+
+The new two-target default callback is independently authored over the shared
+scalar/counter and target-row kernels. Its laws connect public finish to the
+actual stored capsule and matched peer continuation, including slot consumption
+and exactly-once stage advancement. Astra accepted the bounded protocol seam.
+No new native/oracle evidence or full new ownership theorem is implied.
+Strict1955 declarations/485 jobs/69 probes/53 comparisons pass.

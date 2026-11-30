@@ -169,3 +169,5 @@ import PerlLocal.MultiTargetFinalization
 import PerlLocal.MultiTargetFinalizationLaws
 import PerlLocal.MultiTargetPeerOperation
 import PerlLocal.MultiTargetPeerOperationLaws
+import PerlLocal.MultiTargetCallback
+import PerlLocal.MultiTargetCallbackLaws

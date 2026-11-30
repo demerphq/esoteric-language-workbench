@@ -248,3 +248,29 @@ Astra-high accepted the whole peer-pop/root/provenance checkpoint. Next child
 finish must consume that return continuation and advance awaitingChild to
 afterPop once, leaving A parked until actual peer write/reply. Full new global
 ownership/bijection, callback execution, overlap and singleton projection remain.
+
+## Actual child callback and return to peer work
+
+The two-target callback adapter now consumes registration and executes the
+fixed observe/clear/finish tape against the current task slot and target row.
+Ticket, owner, readonly invocation payload and admitted code are checked.
+Clearing actual argument holders preserves independent invocation ownership.
+Finish releases that invocation while its target guard is still active, then
+uses the stored owner count to choose canonical retirement or survival.
+
+Public finish retrieves the actual current capsule; its saved `.peer request`
+site drives the caller handoff. The exact current awaitingChild work must match
+A's stored waiting request. Success advances it to afterPop, leaves A's actual
+request parked and consumes the child task's callback slot. The handoff cannot
+consume awaitingChild again, and repeating public finish/tick/start fails.
+Generic laws connect the public finish to its actual capsule and return helper,
+without assuming a chosen endpoint. Astra-high accepted this protocol seam.
+
+This is not yet a full ownership-preservation or termination theorem for the
+new runtime. Rescue currently consults the maintained count; the global
+invariant must connect it to real surviving owners. Plain retirement rejects
+a detached strong payload, but a nonfinal shared holder can pass without loading
+its payload. A separate domain invariant must therefore require admitted plain
+canonical children. Generic protection of all original A payloads/control
+through B cleanup, the full overlap trace and singleton projection remain due.
+Next compose actual peer write/reply and identity-checked owner resume.

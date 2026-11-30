@@ -654,3 +654,11 @@ hidden copied value. Generic root multiplicity is unchanged at preparation.
 Failure after preparation preserves the original operation input, and a new
 child returns to the matched request. The next continuation seam is exact child
 return to peer work before A's original request can be answered.
+
+A child finalizer's return is now a real continuation boundary. The actual
+stored child capsule supplies its return site, and matching pending peer work
+advances once from awaitingChild to afterPop. The original finalizer stays
+parked; a reply still has to occur. Public child callback operations consume
+the slot, preventing another completion. The protocol does not substitute for
+shared-arena ownership/domain proofs: stored rescue counts and canonical payload
+admission still need their full global invariant before overlap is claimed.

@@ -1371,6 +1371,18 @@
 'PerlLocal.MixedPaths.mixed_localization_preserves_allocation' depends on axioms: [propext]
 'PerlLocal.MixedPaths.mixed_restoration_does_not_rewalk_path' depends on axioms: [propext]
 'PerlLocal.MixedPaths.arbitrary_switches_preserve_hash_and_array_views' does not depend on any axioms
+'PerlLocal.MultiTargetCallbackLaws.a_child_return_consumes_actual_waiting_peer_work_and_preserves_the_owner' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetCallbackLaws.completed_peer_handoff_cannot_consume_awaiting_child_again' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetCallbackLaws.an_actual_return_handoff_keeps_the_current_task_without_a_callback' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetCallbackLaws.successful_finish_consumes_the_actual_current_callback_slot' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetCallbackLaws.successful_finish_hands_off_the_actual_stored_capsule' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetCallbackLaws.public_child_finish_advances_the_matched_peer_but_leaves_the_owner_parked' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MultiTargetFinalization.admitted_full_handles_resolve_to_their_own_target_rows' depends on axioms: [propext]
 'PerlLocal.MultiTargetFinalization.unknown_or_wrong_generation_handles_cannot_select_an_admitted_row' depends on axioms: [propext]
 'PerlLocal.MultiTargetFinalization.a_rejected_drop_publishes_no_partial_state_or_release_debt' depends on axioms: [propext]
