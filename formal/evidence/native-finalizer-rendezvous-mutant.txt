@@ -1,0 +1,18 @@
+
+running 1 test
+test tests::old_ack_cannot_resume_a_new_answered_wait_at_same_pc ... FAILED
+
+failures:
+
+---- tests::old_ack_cannot_resume_a_new_answered_wait_at_same_pc stdout ----
+
+thread 'tests::old_ack_cannot_resume_a_new_answered_wait_at_same_pc' (49) panicked at /tmp/ruperl-rendezvous-mutant.rs:639:9:
+assertion failed: heap.resume(&mut cap, first_ack).is_err()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::old_ack_cannot_resume_a_new_answered_wait_at_same_pc
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+

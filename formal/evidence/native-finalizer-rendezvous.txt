@@ -1,0 +1,19 @@
+rustc 1.99.1 (58cf8f9c3 2026-10-13)
+binary: rustc
+commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67
+commit-date: 2026-10-13
+host: x86_64-unknown-linux-gnu
+release: 1.99.1
+LLVM version: 23.1.1
+5bf4d05c60bba035f224db5a482a0e9184d79354d294bd1f8bf6e2b75e1c3759  formal/experiments/finalizer_rendezvous.rs
+
+running 3 tests
+test tests::peer_cannot_overwrite_readonly_invocation_or_dispatch_another_death ... ok
+test tests::old_ack_cannot_resume_a_new_answered_wait_at_same_pc ... ok
+test tests::real_two_worker_rendezvous_migrates_and_restores_without_replay ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+owner start=ThreadId(2) finish=ThreadId(3); two workers, two waits, stale reply rejected
+sample_ns first_handoff=15945 peer_reply=7929 completion=7040
+D(c) | instruction/0 | request/0/1/owner-local | reply/0/peer-local | resume/0/1/owner-local | request/1/1/owner-local | reply/1/peer-local | resume/1/1/owner-local | instruction/1 | instruction/2

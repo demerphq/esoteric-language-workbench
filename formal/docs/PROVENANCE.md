@@ -244,3 +244,14 @@ write laws establish the capsule/request/reply/resume construction. There are
 no new oracle records or outputs inferred from Lean. All1916 declarations pass
 the strict axiom audit;467 build jobs,69 live probes and53 comparisons pass.
 No native worker experiment is claimed by this proof checkpoint.
+
+The native finalizer rendezvous is independently authored std-only Rust and
+shares no interpreter implementation source. Its evidence records rustc1.99.1,
+the exact source SHA256, three passing tests and actual two-worker output.
+A separate expected-failure record comes from changing exact answered-request
+matching to accepting any Answered at the same ticket/PC in a temporary copy.
+The focused stale-ack test fails under that mutation. Astra independently ran
+the corrected tests and checked the source digest. The experiment is not a
+Lean backend refinement, native throughput result or general collector proof.
+Explicit request/ack IDs and two-wait controls add checked Lean laws; strict
+1926 declarations/469 jobs/69 probes/53 sequential comparisons pass unchanged.

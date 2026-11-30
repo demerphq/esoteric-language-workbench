@@ -89,14 +89,79 @@ other death; two simultaneous finalizers, general callbacks, cancellation,
 resurrection races, arbitrary providers, fairness and native atomic weak upgrade
 remain open. The outer arrays remain explicitly admitted; their general object
 association lifetime is unchanged. No throughput, lock-freedom or automatic
-backend refinement follows. Next exercise the same ownership/control trace on
-two native Rust workers with real channels and no lock held over suspension.
+backend refinement follows. The native evidence below exercises this ownership/control trace on
+two workers with real channels and no lock held over suspension.
 
-Astra-high accepted this bounded seam. The current Lean `reply` consumes the
-current waiting phase directly; it does not accept an externally supplied
-message ID. `guestReturn` is a gated runtime inspection, not a guest step.
+Astra-high accepted this bounded seam. The original raw Lean `reply` consumes the
+current waiting phase directly; the explicit transport layer below now accepts
+and checks the externally supplied message ID. `guestReturn` is a gated runtime inspection, not a guest step.
 The native evidence must test two requests at the same ticket/PC with a delayed
 duplicate reply from the first arriving during the second. Use explicit request
 identity matching or distinct reply channels; ticket/PC alone cannot distinguish
-those messages. This transport obligation is not discharged by the current
-one-request fixture.
+those messages. The two-request proof and native evidence below now discharge this
+bounded transport obligation.
+
+## Explicit transport identities and two native workers
+
+`deliver` now matches the supplied request identity before performing the
+current peer reply. `resumeFromAck` separately matches the answered request
+identity before consuming owner resume. The authoritative Action language
+carries both IDs. Raw reply/resume remain internal scheduler operations.
+`TaskFinalizerTwoRequests` checks two waits with unchanged target ticket and PC:
+request0 completes and resumes, request1 parks at that same PC, and a delayed
+request0 message is rejected. After request1 is answered, acknowledgment0 still
+fails while acknowledgment1 resumes. Full boundaries derive through the second
+actual native completion; the referent is destroyed only once.
+
+`formal/experiments/finalizer_rendezvous.rs` is an independent std-only Rust
+experiment. Two real workers use channels and one shared mutex-protected heap.
+The move-only capsule contains IDs and execution/argument control, no heap.
+Incremental logical scalar/target counts, actual saved local holders, readonly
+argument creation, release-triggered dispatch and final argument/canonical
+release implement this bounded trace. An independent census verifies those
+counts; it is never an operational lookup/release mechanism. Logical target
+lifetime does not rely on host Arc backing-reference counts.
+
+The owner begins on worker0 and resumes/finishes on worker1. The peer also runs
+on both workers. Each worker processes an unrelated idle probe after parking
+its task; it is not blocked waiting for that task's peer. No mutex guard or
+borrow spans a channel send/receive. Actual task-local views and argument roots
+survive both transfers. After callback return both actual saved local bindings
+restore, preserving the peer's shared update.
+
+Three tests check the complete worker trace, guarded readonly/strong-scalar and
+out-of-range-peer rejection, and the discriminating stale acknowledgment case.
+A delayed acknowledgment is rejected both while request1 is waiting and after
+its valid reply has installed Answered(request1). The latter would incorrectly
+succeed if resume accepted any answered phase at the same target ticket/PC.
+A temporary mutation making precisely that change fails the focused test;
+`evidence/native-finalizer-rendezvous-mutant.txt` records the expected failure.
+The source mutation is not part of the runtime or proof.
+
+Reproduce without Cargo or additional dependencies:
+
+```sh
+rustfmt --edition 2024 --check formal/experiments/finalizer_rendezvous.rs
+rustc --edition=2024 -O -D warnings --test \
+  formal/experiments/finalizer_rendezvous.rs -o /tmp/ruperl-finalizer-rendezvous-tests
+/tmp/ruperl-finalizer-rendezvous-tests
+rustc --edition=2024 -O -D warnings \
+  formal/experiments/finalizer_rendezvous.rs -o /tmp/ruperl-finalizer-rendezvous
+/tmp/ruperl-finalizer-rendezvous
+```
+
+`evidence/native-finalizer-rendezvous.txt` records the source digest, compiler,
+actual test output and one run. Its single sample reports first handoff,
+peer round trip and completion separately. These include queue scheduling,
+validation and VM work, so they are not selector costs, throughput measurements
+or a claim of constant-time complete finalization. The mutex serializes these
+short publications; there is no lock-free or general weak-upgrade claim.
+A ten-second receive timeout detects a stalled test; channel causality, not
+elapsed time or sleeps, determines the experiment's execution order.
+
+Astra-high independently ran all three tests, verified the evidence digest and
+accepted the checkpoint. Next replace the singleton target guard with a bounded
+per-target identity/generation table: keep A parked while the peer's last
+release enters and finishes B, then answer A. Distinct roots, tickets, weak
+lifetimes and task locals must survive that overlap on the same heap. The
+singleton behavior must remain a projection, rather than another copied heap.

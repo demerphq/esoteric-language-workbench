@@ -123,4 +123,42 @@ theorem actual_default_owner_tick_preserves_full_boundary_and_advances_once
     exact post.1
   · cases completed
 
+
+theorem transport_rejects_an_earlier_request_identity_without_acknowledging
+    (before : Pool) (request : Request) (identity index : Nat) (text : String)
+    (waiting : before.mode = .waiting request) (different : identity ≠ request.identity) :
+    deliver identity index text before = none := by
+  simp only [deliver,waiting,different,↓reduceIte]
+
+theorem successful_transport_delivery_is_an_actual_current_peer_reply
+    (before after : Pool) (identity index : Nat) (text : String)
+    (completed : deliver identity index text before = some after) :
+    reply index text before = some after ∧
+      ∃ request, before.mode = .waiting request ∧ identity = request.identity := by
+  unfold deliver at completed
+  cases mode : before.mode <;> simp only [mode] at completed
+  all_goals first | cases completed | skip
+  split at completed
+  · rename_i same
+    exact ⟨completed,_,rfl,same⟩
+  · cases completed
+
+
+theorem transport_rejects_an_old_ack_even_after_the_new_reply_is_ready
+    (before : Pool) (request : Request) (identity : Nat)
+    (answered : before.mode = .answered request) (different : identity ≠ request.identity) :
+    resumeFromAck identity before = none := by
+  simp only [resumeFromAck,answered,different,↓reduceIte]
+
+theorem successful_acknowledgement_delivery_is_the_actual_current_resume
+    (before after : Pool) (identity : Nat) (completed : resumeFromAck identity before = some after) :
+    resumeOwner before = some after ∧ ∃ request, before.mode = .answered request ∧ identity = request.identity := by
+  unfold resumeFromAck at completed
+  cases mode : before.mode <;> simp only [mode] at completed
+  all_goals first | cases completed | skip
+  split at completed
+  · rename_i same
+    exact ⟨completed,_,rfl,same⟩
+  · cases completed
+
 end PerlLocal.TaskFinalizerRendezvousLaws

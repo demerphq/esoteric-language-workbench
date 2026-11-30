@@ -617,3 +617,14 @@ payload to the saved next instruction. Generic full-boundary preservation and
 an actual last-owner-to-return schedule check this separation. It is one target
 with no peer-triggered death, not yet a protocol for overlapping finalizers or
 native weak upgrades. ASYNC-FINALIZERS specifies the next native evidence gate.
+
+A transport request needs its own identity even when the same finalizer waits
+twice at the same instruction. Lean and the two-worker Rust experiment now
+reject an old acknowledgment after the newer reply is ready; matching only
+target ticket/PC is insufficient. A deliberately weakened Rust guard fails the
+focused check. The native capsule actually migrates across workers and shares
+one current heap, with no lock across suspension; this remains an independent
+bounded experiment, not a backend refinement or general parallel collector.
+The next table must distinguish object episodes too: A can stay parked while
+peer cleanup runs B. One global automatic-finalizer guard cannot serve that
+case. ASYNC-FINALIZERS records the next per-target table/projection obligations.

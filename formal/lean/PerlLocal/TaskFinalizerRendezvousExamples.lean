@@ -159,7 +159,7 @@ theorem owner_guest_return_waits_for_the_real_native_callback_return :
   exact ⟨rfl,rfl,rfl,rfl,rfl⟩
 
 
-def actions : List Action := [.tick,.request 1,.reply 1 "peer-update",.resume,.tick,.tick]
+def actions : List Action := [.tick,.request 1,.reply 0 1 "peer-update",.resume 0,.tick,.tick]
 
 theorem the_whole_authoritative_schedule_returns_the_actual_completed_boundary :
     TaskFinalizerRendezvous.run config.child actions source = some finished ∧ Boundary config.child finished := by

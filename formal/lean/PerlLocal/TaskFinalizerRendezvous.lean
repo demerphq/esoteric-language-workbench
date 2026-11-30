@@ -104,6 +104,13 @@ def reply (index : Nat) (text : String) (before : Pool) : Option Pool := do
       else none
   | _ => none
 
+/-- Transport entry matches the actual request identity before acknowledging.
+Ticket and PC may remain unchanged across several successive waits. -/
+def deliver (identity index : Nat) (text : String) (before : Pool) : Option Pool :=
+  match before.mode with
+  | .waiting request => if identity = request.identity then reply index text before else none
+  | _ => none
+
 /-- Acknowledgement is consumed once. The current shared heap is retained;
 only scheduler selection and the capsule pause bit change. -/
 def resumeOwner (before : Pool) : Option Pool := do
@@ -117,6 +124,13 @@ def resumeOwner (before : Pool) : Option Pool := do
           mode := .running
           events := before.events ++ [.resumed request.identity before.state.control.next text] }
       else none
+  | _ => none
+
+/-- A delivered acknowledgement must name the answered request, even if an
+older request used exactly the same target ticket and instruction position. -/
+def resumeFromAck (identity : Nat) (before : Pool) : Option Pool :=
+  match before.mode with
+  | .answered request => if identity = request.identity then resumeOwner before else none
   | _ => none
 
 /-- Existing native code executes only in running owner mode. Returned current
@@ -155,13 +169,13 @@ theorem running_owner_cannot_consume_a_second_resume (before : Pool) (running : 
 
 
 inductive Action where
-  | tick | request (peer : Fin 2) | reply (index : Nat) (text : String) | resume
+  | tick | request (peer : Fin 2) | reply (identity index : Nat) (text : String) | resume (identity : Nat)
 
 def execute (cfg : MixedLifetime.Config) : Action → Pool → Option Pool
   | .tick,before => tick cfg before
   | .request peer,before => requestPeer peer before
-  | .reply index text,before => reply index text before
-  | .resume,before => resumeOwner before
+  | .reply identity index text,before => deliver identity index text before
+  | .resume identity,before => resumeFromAck identity before
 
 /-- A single state-threaded schedule is authoritative. Reusing an old
 mathematical state is not another live scheduler registration. -/

@@ -162,3 +162,4 @@ import PerlLocal.TaskFinalizerPeerWrite
 import PerlLocal.TaskFinalizerRendezvous
 import PerlLocal.TaskFinalizerRendezvousLaws
 import PerlLocal.TaskFinalizerRendezvousExamples
+import PerlLocal.TaskFinalizerTwoRequests

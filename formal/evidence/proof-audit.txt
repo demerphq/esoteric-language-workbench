@@ -2067,6 +2067,17 @@
 'PerlLocal.TaskFinalizerRendezvousLaws.an_ongoing_full_boundary_has_the_actual_episode_association' depends on axioms: [propext]
 'PerlLocal.TaskFinalizerRendezvousLaws.actual_default_owner_tick_preserves_full_boundary_and_advances_once' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.TaskFinalizerRendezvousLaws.transport_rejects_an_earlier_request_identity_without_acknowledging' depends on axioms: [propext]
+'PerlLocal.TaskFinalizerRendezvousLaws.successful_transport_delivery_is_an_actual_current_peer_reply' depends on axioms: [propext]
+'PerlLocal.TaskFinalizerRendezvousLaws.transport_rejects_an_old_ack_even_after_the_new_reply_is_ready' depends on axioms: [propext]
+'PerlLocal.TaskFinalizerRendezvousLaws.successful_acknowledgement_delivery_is_the_actual_current_resume' depends on axioms: [propext]
+'PerlLocal.TaskFinalizerTwoRequests.successive_waits_keep_ticket_and_pc_but_advance_request_identity' depends on axioms: [propext]
+'PerlLocal.TaskFinalizerTwoRequests.a_delayed_duplicate_first_reply_cannot_complete_the_second_wait' depends on axioms: [propext]
+'PerlLocal.TaskFinalizerTwoRequests.the_actual_second_reply_then_resume_and_finish_all_succeed' depends on axioms: [propext]
+'PerlLocal.TaskFinalizerTwoRequests.both_same_position_waits_derive_full_boundaries_and_native_completion' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.TaskFinalizerTwoRequests.only_the_matching_second_reply_updates_the_actual_resumed_heap' depends on axioms: [propext]
+'PerlLocal.TaskFinalizerTwoRequests.an_old_ack_is_rejected_even_when_the_new_ack_can_resume' depends on axioms: [propext]
 'PerlLocal.TaskStructuralCleanup.the_other_context_is_unselected' depends on axioms: [propext]
 'PerlLocal.TaskStructuralCleanup.ambient_and_selected_roots_have_the_exact_global_multiplicity' depends on axioms: [propext,
  Quot.sound]

@@ -171,3 +171,14 @@ gates. After the checked seam, use a std-only Rust two-worker experiment with
 an actual request/reply rendezvous and no lock or borrow held over suspension.
 Separate queue/handoff measurements from selector costs; neither lock-freedom
 nor native throughput follows from this small experiment.
+
+The one-target peer rendezvous and native two-worker gate now pass. Explicit
+request and acknowledgment IDs distinguish successive waits at the same native
+ticket/PC, with a stale-ack control after the new reply is ready. Astra accepted
+both the proof and the three-test native experiment. Next generalize the actual
+dispatcher to a bounded per-target identity/generation episode table: A remains
+parked while the peer's actual last-owner release starts and completes B, then
+answers A. Distinct capsule roots, task/target/ticket identity, readonly arguments
+and weak expiry must be maintained on one current heap. Preserve the singleton
+case as a projection. This table should also enable sequential three-child159
+order/length coverage; do not implement it as two independent runtime heaps.

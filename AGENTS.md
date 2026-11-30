@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 1916 named theorems, 467 build jobs, 69 live Perl
+Latest strict checkpoint: 1926 named theorems, 469 build jobs, 69 live Perl
 probes, 53 executable comparisons. Astra-high accepted162 and164. See STATUS
 and WORKPLAN for verification and remaining gates. Keep historical milestones
 in Git and the development chapters; this is the current implementation handoff.
@@ -301,12 +301,29 @@ schedule from initial ReadyPool. Both local views/readonly argument survive,
 peer write is current, weak target stays live while parked and retires once.
 Boundary is native FWF, not provenance for arbitrary handwritten Pool modes.
 Actual source entry and state-threaded run supply provenance in the witness.
-No new Perl async oracle. ASYNC-FINALIZERS is the review chapter. Next implement
-the std-only two-worker channel/rendezvous experiment; then review the next
-provider/graph/parallel protocol gate with Astra. No general callback/second
+No new Perl async oracle. ASYNC-FINALIZERS is the review chapter. The std-only two-worker channel/rendezvous experiment now passes below;
+Astra selected the two-target overlap as the next architectural gate. No general callback/second
 active target/cancellation/weak-upgrade race support is claimed.
 Astra accepted the seam. Native transport must additionally reject a delayed
 reply for request1 during request2 at the same ticket/PC; explicit request IDs
-or per-request channels are required. Current Lean reply directly consumes the
-waiting phase, without an external message ID. guestReturn is a gated runtime
+or per-request channels are required. Raw Lean reply directly consumes the
+waiting phase; the transport APIs below now check explicit message IDs. guestReturn is a gated runtime
 inspection, not a general guest-step implementation. Keep these limits explicit.
+
+Native finalizer_rendezvous.rs now passes3 tests with rustfmt and -D warnings.
+One move-only runtime-free capsule migrates from worker0 to worker1; actual
+channel rendezvous twice at one ticket/PC, no lock/borrow across send/recv.
+Both active local views and readonly argument survive, then actual locals
+restore after native completion. Incremental counters have an independent
+verification-only census. Explicit deliver/request and resumeFromAck/ack IDs
+now exist in Lean and authoritative actions. Stale first acknowledgment is
+rejected both before and AFTER second reply readiness. A temporary weakened
+exact-identity guard fails the focused Rust test. Invalid peer rejects before
+mutation. Evidence records compiler/source digest/tests/run; timings include
+validation and scheduling, not selector cost/throughput. Astra accepted.
+Next implement the two-target overlap gate in WORKPLAN/ASYNC-FINALIZERS: one
+heap, per-target identity/generation guard table, A parked while peer dispatches
+and finishes B, then resumes A. Keep distinct capsules/roots/tickets/readonly
+arguments and weak expiries; preserve singleton projection. No independent
+per-target heap copies. General callbacks/graphs/cancellation/native atomic
+weak upgrades still have their own obligations.
