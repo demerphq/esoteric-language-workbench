@@ -685,3 +685,31 @@ its public proof helpers remain compatibility wrappers. No VM algorithm changed,
 and arbitrary paused cursors or general guest destructors gain no termination
 claim. This permits the forthcoming retained-scalar write to run the same
 finalizer after the access context is absent, without inventing another A.
+
+## Checked post-exit write through the retained scalar
+
+`RetainedScalarWrite` now loads the actual weak scalar observer, checks native
+writability and installs undef into that same occupied cell before dispatching
+its actual outgoing payload. The carrier's holder occurrences stay unchanged.
+The outgoing payload is transient ownership debt, not an extra independent
+owner. The native callback uses only real carrier roots after outer=None.
+
+Generic laws establish full framed callback entry, preserve the supported
+payload domain and derive total completion for the exact default callback.
+No arbitrary destructor termination or general scalar-reference source API is
+claimed. Actual weak lookup is authority to access this admitted scalar, not
+an additional owner; readonly rejection remains part of publication.
+
+Probe164 now compares all four normal/throw and write/no-write observations.
+The examples derive source validity from actual entry, clear, policy leave and
+empty-context forgetting, then derive write completion through the generic
+native laws. Expanded intermediate checks see the same scalar already undef
+while the actual ticket is active and the object weak reference is still live.
+After completion the scalar weak reference remains live, the object weak
+reference expires and exactly one destructor event was emitted. A second undef
+write preserves full validity and emits no second event. No-write controls
+retain both weak identities. Finite example snapshots are irreducible to keep
+elaboration bounded; this does not change execution or bypass proof checking.
+Normal and throwing fixtures share an admitted restoration tail, rather than
+implementing general exception routing. END projects retained states and says
+nothing about subsequent global destruction. Probe162 thresholds remain next.

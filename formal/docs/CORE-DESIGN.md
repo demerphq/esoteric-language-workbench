@@ -587,3 +587,14 @@ owning occurrences remain outside the optional array access context, so losing
 that access does not lose retained scalar identity. This is one versioned way
 to explain the observed prefix through END; it prescribes neither interpreter
 internals nor post-END teardown. Retention growth remains a real memory cost.
+
+Writes through retained scalar aliases now demonstrate why storage identity and
+referent lifetime must remain separate. Installing undef in the actual saved
+cell leaves its carrier holder intact, yet dispatches the removed referent's
+last ownership through the same native finalizer with no outer array context.
+The checked intermediate state has a live scalar containing undef and an
+active, still-weakly-observable object; callback retirement clears only the
+object weak identity. A second undef write does not redispatch destruction.
+This closes the bounded164 write observation without fabricating array roots,
+copying the old object value or choosing a global teardown policy. Threshold162
+coverage and general scalar-reference source mediation remain separate work.

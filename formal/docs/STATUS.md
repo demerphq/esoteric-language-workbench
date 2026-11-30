@@ -11,10 +11,10 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 1854 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 1871 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 441 build jobs,
-69 live mainline Perl 5.44.0 probes and fifty-one executable model comparisons.
+are used. `make formal-test formal-oracle formal-review` passes: 454 build jobs,
+69 live mainline Perl 5.44.0 probes and fifty-two executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
 SV1 now has a checked two-task execution on one current shared runtime:
@@ -74,14 +74,13 @@ That carrier now has checked holder transfer, full validity and total admitted
 leave cleanup. All guest exits route through the chosen policy. Probe165's
 actual nested entries and older restoration now compare to rendered output,
 with retained scalar/referent survival after forgetting the empty access context.
-The END observation is a retained-state projection. Probes162/164 and post-exit
-scalar writes still require their own composition; no global destruction or
+The END observation is a retained-state projection. Probe162 still requires its own composition; no global destruction or
 default language-policy choice is claimed.
 The finite default callback proof now uses native runtime/root arguments only:
 three actual ticks plus the structural adapter's separate fourth handoff.
 Existing structural APIs delegate to that core. Post-exit scalar writes can
 therefore use real carrier roots without a fabricated array context; their
-publication and end-to-end comparison remain next work.
+publication and end-to-end comparison now check below.
 
 An independent single-worker Rust experiment now checks ordinary retained
 binding views against a map/stack reference over 6,000 operations, plus four
@@ -570,3 +569,18 @@ runtime suffix. All three return controls instantiate totality; 149's final
 array pop after hash restoration agrees with atomic observations apart from
 its invocation tombstone. Full post-return WellFormed preservation, finish
 integration and finite argument-local unwind remain next.
+
+Latest checkpoint: post-exit scalar writes now publish undef into the actual
+retained cell before native dispatch, preserve carrier holders and derive full
+native completion without an outer array context. Probe164's four cases now
+compare, including no-write controls. Expanded checks cover real active entry,
+scalar/object weak separation, exactly-once destruction and a second undef
+write with full validity. Generic write laws have actual publication premises;
+normal/throw examples share a restoration tail and END projects retained state.
+Probe162's distance/length matrix is the next sequential fidelity gate, before
+multi-object159 and general callback element access. See STRUCTURAL-PLAN.
+Astra-high accepted164 after reviewing the actual guards, outgoing debt, real
+native roots and independently rendered output. The generic writer permits any
+live observed writable cell; retained-cell membership is established by this
+fixture, rather than required by the API. Her next162 review gate is to check
+actual restored identity and unchanged fillers as well as weak survival.

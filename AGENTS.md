@@ -209,8 +209,8 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 1854 named theorems, 441 build jobs, 69 live Perl
-probes, 51 executable model comparisons. Astra accepted guest publication and
+Latest strict checkpoint: 1871 named theorems, 454 build jobs, 69 live Perl
+probes, 52 executable model comparisons. Astra accepted guest publication and
 program composition. See STATUS/WORKPLAN for current verification and gates.
 
 SV1 now checks two admitted A views over one current shared runtime. Actual
@@ -278,7 +278,7 @@ inner underflow, older actual saved-cell restoration and post-access retention;
 all endpoints derive from initial heap. current/bodyPublication getters are
 proof helpers with explicit outerSome premise, not fallback-view admission.
 END is retained-state projection, not END interpreter/global teardown. Next
-compose162 thresholds and164 post-exit scalar writes. FramedDefaultCallback now
+compose162 thresholds;164 post-exit scalar writes now check below. FramedDefaultCallback now
 provides native FWF arbitrary-retained-root preservation/footprint and total
 three actual ticks from fresh unpaused PC0/nonemptyarg/defaultcode/noPrivate.
 StructuralCallbackPhase/default footprints/cleanup progress delegate to core;
@@ -300,3 +300,14 @@ SV1 uses real Runtime 2 ticket/caller identity. Switch only at guest-quiescent
 cuts (empty current release queue, no active callback); saved locals may remain.
 The single active ticket/argument record does not yet support peer execution
 during a suspended finalizer. Do not claim that protocol from the size refactor.
+
+RetainedScalarWrite now executes actual weak-observer lookup and writable-cell
+undef publication before dispatching the actual old payload debt. Shell retains
+only real carrier roots and observer, never an outer A or runtime snapshot.
+Full native entry/total default completion and carrier/observer preservation
+are generic. Probe164 compares four cases; expanded checks prove same cell
+undef with active ticket/objectweaklive, then scalarweaklive/objectweakdead,
+exactly one event, and second-write full validity/no redispatch. Examples use
+irreducible snapshots for elaboration performance, not a proof escape. Normal/
+throw fixtures share the restoration tail; END projects retained state.
+Next compose162's distance/length thresholds before widening multi-object159.

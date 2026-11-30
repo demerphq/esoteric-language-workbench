@@ -1508,6 +1508,34 @@
 'PerlLocal.ReentrantExamples.paused_nested_throw_resumes_without_replay' depends on axioms: [propext]
 'PerlLocal.ReentrantExamples.older_outer_cleanup_waits_for_nested_catch_and_unwind' depends on axioms: [propext]
 'PerlLocal.ReentrantExamples.unsupported_inner_restoration_retains_outer_occurrence' depends on axioms: [propext]
+'PerlLocal.RetainedScalarWriteExamples.labelled_initial_heap_is_admitted' depends on axioms: [propext, Quot.sound]
+'PerlLocal.RetainedScalarWriteExamples.actual_source_entry_and_body_clear_derive_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.RetainedScalarWriteExamples.supported_restore_and_lexical_access_exit_derive_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.RetainedScalarWriteExamples.source_cases_derive_restoration_and_lexical_exit_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.RetainedScalarWriteExamples.every_supported_write_uses_its_actual_native_publication' depends on axioms: [propext]
+'PerlLocal.RetainedScalarWriteExamples.successful_option_result_keeps_its_established_predicate' does not depend on any axioms
+'PerlLocal.RetainedScalarWriteExamples.supported_observer_write_derives_full_entry_and_completion_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.RetainedScalarWriteExamples.actual_observer_write_derives_full_entry_and_completion_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.RetainedScalarWriteExamples.real_callback_sees_the_same_retained_scalar_already_undef' depends on axioms: [propext]
+'PerlLocal.RetainedScalarWriteExamples.completed_write_keeps_scalar_identity_and_retires_its_referent_once' depends on axioms: [propext]
+'PerlLocal.RetainedScalarWriteExamples.a_second_undef_write_has_no_second_finalizer' depends on axioms: [propext]
+'PerlLocal.RetainedScalarWriteExamples.the_second_supported_write_also_derives_full_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.RetainedScalarWriteLaws.replacing_an_occupied_scalar_with_undef_preserves_the_supported_domain' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.RetainedScalarWriteLaws.dispatch_after_actual_undef_installation_balances_the_outgoing_payload' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.RetainedScalarWriteLaws.successful_actual_observer_write_establishes_the_native_boundary' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.RetainedScalarWriteLaws.admitted_observer_write_entry_has_total_native_completion' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.RetainedScalarWriteLaws.supported_actual_weak_scalar_write_has_total_valid_completion' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.ScalarFinalizationDispatch.a_store_without_dispatch_keeps_the_updated_runtime_and_advances_parent' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.ScalarFinalizationDispatch.parent_resumption_consumes_the_child_control_once' depends on axioms: [propext]

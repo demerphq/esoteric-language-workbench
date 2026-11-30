@@ -219,3 +219,12 @@ the initial heap. The END comparison projects the final retained state; it does
 not execute END blocks or model global destruction. Astra accepted the source
 provenance, policy routing and comparison. All69 live probes and51 executable
 comparisons pass. Probes162/164 remain oracle-only.
+
+Probe164 now has an independently rendered Lean comparison. Actual retained
+scalar lookup, undef publication and native outgoing-value dispatch produce
+its observations; full validity follows from source entry and generic native
+completion laws. Additional model checks cover the active ticket and a second
+undef write, beyond the probe's printed observations. Normal/throw labels share
+the modeled restoration tail; END is retained-state projection. The latest
+strict run passes1871 declarations,454 build jobs,69 live probes and52 model
+comparisons. Probe162 remains oracle-only. No interpreter internals were read.

@@ -150,6 +150,9 @@ import PerlLocal.NegativeLocalRetention
 import PerlLocal.NegativeLocalRetentionLaws
 import PerlLocal.NegativeLocalRetentionExamples
 import PerlLocal.FramedDefaultCallback
+import PerlLocal.RetainedScalarWrite
+import PerlLocal.RetainedScalarWriteLaws
+import PerlLocal.RetainedScalarWriteExamples
 import PerlLocal.StructuralArrayQueueExamples
 import PerlLocal.StructuralArrayLifetimeExamples
 import PerlLocal.StructuralArrayWeakExamples

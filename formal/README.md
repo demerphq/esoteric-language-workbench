@@ -31,7 +31,7 @@ perl formal/tools/oracle.pl check --output formal/evidence/perl-5.44.0.json \
   --perl "$HOME/perl5/perlbrew/perls/perl-5.44.0/bin/perl"
 ```
 
-The fifty-one executable comparisons cover four elaborations of sequential
+The fifty-two executable comparisons cover four elaborations of sequential
 scalar examples, one nested hash-entry example, two structural-array examples
 and five tied-hash protocols, including nested cleanup failures, plus the lexical
 hash element changing from an array reference to a hash reference and a nested
@@ -59,7 +59,7 @@ frame-only final array ownership.
 Later comparisons add real callback argument/return ownership, structural
 removal with escaped/duplicate cells, removed scalar versus referent weak
 identity, and physical-position length staging with sparse prefix removal.
-The remaining eighteen probes document ordinary Perl
+The remaining seventeen probes document ordinary Perl
 behaviors outside those models.
 Async examples are Lean-checked constructions;
 ordinary Perl provides no built-in async/await oracle for them. No Lean result
@@ -68,7 +68,7 @@ is generated from the Perl outputs.
 `make formal-test formal-oracle formal-review` runs the Lean build, all-theorem
 axiom audit, independent observation checks and an offline review document.
 Open `build/perl-local-async.html` for the combined readable view. The audit
-covers 1854 named theorems and accepts only Lean's standard `propext` and
+covers 1871 named theorems and accepts only Lean's standard `propext` and
 `Quot.sound` dependencies; no custom axioms or admitted proofs are used.
 
 Effectful callbacks retain their in-flight state across suspension. For every
@@ -218,7 +218,7 @@ ordinary current length after completed mutation. General callback reads of
 array contents, full negative-selector retention,
 general graph teardown and native parallel protocols remain obligations.
 An opt-in observed5.44 retention carrier now handles negative underflow and
-compares the165 older-scope restoration control; retained-scalar writes and the
-remaining negative threshold observations remain separate gates.
+compares the165 older-scope restoration control and164 post-exit scalar writes.
+The162 negative threshold observations remain a separate gate.
 `docs/WORKPLAN.md` tracks completion criteria across the remaining coverage,
 callback, storage and parallel-execution work.
