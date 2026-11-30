@@ -79,6 +79,7 @@ theorem scalar_observation_and_finalization_keep_exact_ownership (removal : Remo
 theorem all_four_actual_child_entries_derive_ownership_from_queued_state (removal : Removal) :
     StructuralArrayLifetimeLaws.Accounted config (enteredExecution removal) := by
   apply StructuralArrayLifetimeLaws.actual_ready_cleanup_step_preserves_shared_heap_ownership
+    (retained := [])
     config (staged removal) (enteredExecution removal)
     (scalar_observation_and_finalization_keep_exact_ownership removal .queued)
   all_goals cases removal <;> rfl

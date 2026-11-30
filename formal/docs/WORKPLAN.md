@@ -120,8 +120,10 @@ suffix law, not whole passive-body equivalence to atomic cleanup.
    admitted programs compose with total cleanup. The151 local/shift/leave/pop
    program derives its final oracle-compared state from an admitted initial heap.
    SV1 now checks an actual two-task shared-runtime execution, including shared
-   saved-cell writes and last-releaser attribution. Next lift focused cleanup
-   over actual ambient peer-root occurrences and generic task count, then widen
+   saved-cell writes and last-releaser attribution. Focused cleanup now lifts
+   over actual ambient peer-root occurrences and generic task count; its actual
+   footprint recomposes protected ReadyPool and keeps the releasing task.
+   Next compose switching and guest publication with this boundary, then widen
    object-valued children/parent teardown and peer policies.153's
    negative retention and159's callback-visible outer lengths remain explicit
    open fidelity boundaries.

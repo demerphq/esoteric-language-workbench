@@ -17,8 +17,8 @@ theorem dropping_a_queue_head_retains_only_preexisting_structural_roots
   exact member.elim Or.inl (fun present => Or.inr (Or.inr present))
 
 theorem queue_head_removal_preserves_layout_under_reduced_children_and_monotone_arena
-    (cfg : StructuralArrayLifetime.Config) (before : State)
-    (after : MixedLifetimeFinalization.Runtime 1) (head : Nat) (tail : List Nat)
+    (cfg : StructuralArrayLifetime.Config) (before : State size)
+    (after : MixedLifetimeFinalization.Runtime size) (head : Nat) (tail : List Nat)
     (layout : AdmittedLayout cfg before) (queued : before.context.releases = head :: tail)
     (children : ∀ cell, cell ∈ MixedLifetime.childCells after.memory → cell ∈ MixedLifetime.childCells before.runtime.memory)
     (length : before.runtime.memory.cells.length ≤ after.memory.cells.length) :
@@ -40,11 +40,11 @@ theorem queue_head_removal_preserves_layout_under_reduced_children_and_monotone_
         change decide (cell < after.memory.cells.length) = true
         exact decide_eq_true (Nat.lt_of_lt_of_le old length)
 
-structure DetachedInventory (cfg : StructuralArrayLifetime.Config) (before : State) (tail : List Nat)
-    (runtime : MixedLifetimeFinalization.Runtime 1) : Prop where
+structure DetachedInventory (cfg : StructuralArrayLifetime.Config) (before : State size) (tail : List Nat)
+    (runtime : MixedLifetimeFinalization.Runtime size) (retained : List Nat := []) : Prop where
   coherent : CellArenaLaws.Coherent cfg.child.keys runtime.memory.cells runtime.memory.holders
   counted : ∀ cell, OwnershipCounters.get cfg.child.keys runtime.memory.holders cell =
-    OwnershipCounters.occurrences cell (({ before.context with releases := tail } : StructuralArrayLifetime.Context).roots ++
+    OwnershipCounters.occurrences cell ((retained ++ ({ before.context with releases := tail } : StructuralArrayLifetime.Context).roots) ++
       MixedLifetimeFinalization.roots runtime)
   domain : Domain cfg.child runtime
   native : NativeAlignment cfg.child runtime
@@ -52,13 +52,13 @@ structure DetachedInventory (cfg : StructuralArrayLifetime.Config) (before : Sta
   length : runtime.memory.cells.length = before.runtime.memory.cells.length
   layout : AdmittedLayout cfg { context := { before.context with releases := tail },runtime }
 
-theorem actual_dequeue_detachment_preserves_the_counted_storage_domain
-    (cfg : StructuralArrayLifetime.Config) (before : State) (head : Nat) (tail : List Nat)
-    (memory : MixedLifetime.State 1) (old : Option WeakSlots.Value)
-    (valid : Ready cfg before) (queued : before.context.releases = head :: tail)
+theorem actual_dequeue_detachment_preserves_the_counted_storage_domain {retained : List Nat}
+    (cfg : StructuralArrayLifetime.Config) (before : State size) (head : Nat) (tail : List Nat)
+    (memory : MixedLifetime.State size) (old : Option WeakSlots.Value)
+    (valid : Ready cfg before retained) (queued : before.context.releases = head :: tail)
     (completed : MixedLifetime.detach cfg.child head before.runtime.memory = some (memory,old)) :
-    DetachedInventory cfg before tail { before.runtime with memory } := by
-  let staged : MixedLifetimeFinalization.Runtime 1 := { before.runtime with memory }
+    DetachedInventory cfg before tail { before.runtime with memory } retained := by
+  let staged : MixedLifetimeFinalization.Runtime size := { before.runtime with memory }
   have safe := MixedLifetimePreservation.actual_detachment_keeps_occupancy_and_exact_delta
     cfg.child before.runtime.memory memory head old valid.ownership.occupied completed
   have control := MixedLifetimeLaws.scalar_detachment_keeps_control cfg.child head before.runtime.memory memory old completed
@@ -66,15 +66,14 @@ theorem actual_dequeue_detachment_preserves_the_counted_storage_domain
   have sameRoots := MixedLifetimeCallbackPreservation.task_and_canonical_inventory_determine_extended_roots
     before.runtime memory control.1 control.2.2.2.1
   have counted : ∀ cell, OwnershipCounters.get cfg.child.keys memory.holders cell =
-      OwnershipCounters.occurrences cell (({ before.context with releases := tail } : StructuralArrayLifetime.Context).roots ++
+      OwnershipCounters.occurrences cell ((retained ++ ({ before.context with releases := tail } : StructuralArrayLifetime.Context).roots) ++
         MixedLifetimeFinalization.roots staged) := by
     intro cell
     have prior := valid.ownership.counted cell
     have delta := safe.2.1 cell
     have transfer := dequeue_transfers_exactly_one_actual_head_holder before.context head tail queued cell
-    rw [CounterRelease.occurrences_append] at prior ⊢
+    simp only [CounterRelease.occurrences_append] at prior ⊢
     rw [sameRoots]
-    dsimp only at transfer ⊢
     omega
   have children := unchanged_context_keeps_the_exact_child_inventory before.runtime staged context
   have parents : parentRoles staged = parentRoles before.runtime := by
@@ -82,7 +81,7 @@ theorem actual_dequeue_detachment_preserves_the_counted_storage_domain
     rw [control.1]
   have length := native_detachment_keeps_arena_length cfg.child before.runtime.memory memory head old completed
   have domain := counted_erasure_preserves_the_supported_callback_domain cfg.child
-    ({ before.context with releases := tail } : StructuralArrayLifetime.Context).roots before.runtime staged valid.domain
+    (retained ++ ({ before.context with releases := tail } : StructuralArrayLifetime.Context).roots) before.runtime staged valid.domain
     counted safe.1 (MixedLifetimeRelease.native_detachment_is_a_subheap cfg.child before.runtime.memory memory head old completed)
     (fun cell member => parents ▸ member) (fun cell member => children ▸ member) (fun _ member => member) (Nat.le_of_eq length.symm)
   refine ⟨safe.1,counted,domain,unchanged_context_preserves_native_view_alignment cfg.child before.runtime staged context valid.native,
@@ -90,12 +89,12 @@ theorem actual_dequeue_detachment_preserves_the_counted_storage_domain
   exact queue_head_removal_preserves_layout_under_reduced_children_and_monotone_arena cfg before staged head tail valid.layout queued
     (fun cell member => children ▸ member) (Nat.le_of_eq length.symm)
 
-theorem actual_dequeue_without_child_establishes_ready (cfg : StructuralArrayLifetime.Config)
-    (before : State) (after : MixedLifetimeFinalization.Runtime 1) (head : Nat) (tail : List Nat)
-    (valid : Ready cfg before) (queued : before.context.releases = head :: tail)
+theorem actual_dequeue_without_child_establishes_ready {retained : List Nat} (cfg : StructuralArrayLifetime.Config)
+    (before : State size) (after : MixedLifetimeFinalization.Runtime size) (head : Nat) (tail : List Nat)
+    (valid : Ready cfg before retained) (queued : before.context.releases = head :: tail)
     (returned : after.active.isSome = false)
     (completed : MixedLifetimeFinalization.dropCell cfg.child head before.runtime = some after) :
-    Ready cfg { context := { before.context with releases := tail },runtime := after } := by
+    Ready cfg { context := { before.context with releases := tail },runtime := after } retained := by
   have inactive : before.runtime.active.isSome = false := by rw [valid.inactive]; rfl
   have owned := actual_dequeue_without_child_preserves_relative_ownership cfg before after head tail
     valid.ownership queued inactive returned completed
@@ -103,7 +102,7 @@ theorem actual_dequeue_without_child_establishes_ready (cfg : StructuralArrayLif
   simp only [Bind.bind,Option.bind_eq_some_iff] at completed
   obtain ⟨⟨memory,old⟩,detached,dispatched⟩ := completed
   have prefixInventory := actual_dequeue_detachment_preserves_the_counted_storage_domain cfg before head tail memory old valid queued detached
-  let staged : MixedLifetimeFinalization.Runtime 1 := { before.runtime with memory }
+  let staged : MixedLifetimeFinalization.Runtime size := { before.runtime with memory }
   have publication : ∃ counter, after = { staged with memory := { memory with objects := counter } } := by
     cases old with
     | none => cases dispatched; exact ⟨memory.objects,rfl⟩
@@ -154,14 +153,14 @@ theorem actual_episode_establishes_no_private_callback_capabilities (cfg : Mixed
   · rw [shape]
     exact waiting
 
-theorem actual_dequeue_entering_a_child_establishes_registered_running
-    (cfg : StructuralArrayLifetime.Config) (before : State) (after : MixedLifetimeFinalization.Runtime 1)
-    (head : Nat) (tail : List Nat) (cursor : Cursor 1)
-    (valid : Ready cfg before) (queued : before.context.releases = head :: tail)
+theorem actual_dequeue_entering_a_child_establishes_registered_running {retained : List Nat}
+    (cfg : StructuralArrayLifetime.Config) (before : State size) (after : MixedLifetimeFinalization.Runtime size)
+    (head : Nat) (tail : List Nat) (cursor : Cursor size)
+    (valid : Ready cfg before retained) (queued : before.context.releases = head :: tail)
     (entered : after.active.isSome = true)
     (completed : MixedLifetimeFinalization.dropCell cfg.child head before.runtime = some after)
     (registered : MixedLifetimeCallbackCursor.start after cfg.callback = some cursor) :
-    Running cfg { before.context with releases := tail } cursor := by
+    Running cfg { before.context with releases := tail } cursor retained := by
   have inactive : before.runtime.active.isSome = false := by rw [valid.inactive]; rfl
   have empty := valid.alignment
   simp only [Aligned,valid.inactive] at empty
@@ -171,7 +170,7 @@ theorem actual_dequeue_entering_a_child_establishes_registered_running
   simp only [Bind.bind,Option.bind_eq_some_iff] at completed
   obtain ⟨⟨memory,old⟩,detached,dispatched⟩ := completed
   have prefixInventory := actual_dequeue_detachment_preserves_the_counted_storage_domain cfg before head tail memory old valid queued detached
-  let staged : MixedLifetimeFinalization.Runtime 1 := { before.runtime with memory }
+  let staged : MixedLifetimeFinalization.Runtime size := { before.runtime with memory }
   cases old with
   | none =>
       cases dispatched
@@ -188,7 +187,7 @@ theorem actual_dequeue_entering_a_child_establishes_registered_running
       | strong target =>
           obtain ⟨_correct,_one,counter,_released,began⟩ :=
             callback_entry_requires_an_actual_last_owner_decrement cfg.child staged after target inactive entered dispatched
-          let consumed : MixedLifetimeFinalization.Runtime 1 := { staged with memory := { memory with objects := counter } }
+          let consumed : MixedLifetimeFinalization.Runtime size := { staged with memory := { memory with objects := counter } }
           have consumedDomain : Domain cfg.child consumed :=
             ⟨prefixInventory.domain.admitted,prefixInventory.domain.children,
               prefixInventory.domain.separated,prefixInventory.domain.readonlyBounded⟩
@@ -198,7 +197,7 @@ theorem actual_dequeue_entering_a_child_establishes_registered_running
             actual_episode_establishes_no_private_callback_capabilities cfg.child consumed after consumedDomain consumedNative
               valid.history valid.publication empty.2.2.2 began
           have boundary := actual_start_establishes_the_framed_callback_boundary cfg.child
-            ({ before.context with releases := tail } : StructuralArrayLifetime.Context).roots after cfg.callback cursor
+            (retained ++ ({ before.context with releases := tail } : StructuralArrayLifetime.Context).roots) after cfg.callback cursor
             owned aligned history publication domain native registered
           obtain ⟨registrationShape,code⟩ := actual_registration_keeps_the_runtime_and_supplied_code after cfg.callback cursor registered
           have episodeShape := MixedLifetimeFinalizationOwnership.actual_episode_has_the_concrete_ownership_publication cfg.child consumed after began
@@ -223,10 +222,10 @@ theorem actual_dequeue_entering_a_child_establishes_registered_running
           · exact queue_head_removal_preserves_layout_under_reduced_children_and_monotone_arena
               cfg before cursor.runtime head tail valid.layout queued children length
 
-theorem actual_ready_cleanup_step_preserves_the_full_execution_invariant
-    (cfg : StructuralArrayLifetime.Config) (before : State) (after : Execution)
-    (valid : Ready cfg before)
-    (completed : StructuralArrayLifetime.step cfg (.ready before) = some after) : Valid cfg after := by
+theorem actual_ready_cleanup_step_preserves_the_full_execution_invariant {retained : List Nat}
+    (cfg : StructuralArrayLifetime.Config) (before : State size) (after : Execution size)
+    (valid : Ready cfg before retained)
+    (completed : StructuralArrayLifetime.step cfg (.ready before) = some after) : Valid cfg after retained := by
   cases queued : before.context.releases with
   | nil => simp only [StructuralArrayLifetime.step,queued] at completed; cases completed
   | cons head tail =>

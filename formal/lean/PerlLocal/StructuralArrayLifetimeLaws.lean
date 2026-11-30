@@ -6,11 +6,11 @@ namespace PerlLocal.StructuralArrayLifetimeLaws
 open StructuralArrayLifetime
 open MixedLifetimeFinalizationLaws
 
-def contextOf : Execution → Context
+def contextOf : Execution size → Context
   | .ready state => state.context
   | .callback context _ => context
 
-structure AdmittedLayout (cfg : Config) (state : State) : Prop where
+structure AdmittedLayout (cfg : Config) (state : State size) : Prop where
   distinct : state.context.object ≠ cfg.child.target
   retained : 0 < state.context.aliases
   frames : state.context.pending.all (fun frame => match frame with
@@ -423,19 +423,19 @@ theorem dispatch_without_callback_keeps_referent_liveness (cfg : MixedLifetime.C
             cases returned
       · cases completed
 
-theorem actual_dequeue_entering_a_child_preserves_relative_ownership (cfg : Config)
-    (before : State) (after : MixedLifetimeFinalization.Runtime 1) (head : Nat) (tail : List Nat)
-    (ownership : FramedOwnership cfg.child before.context.roots before.runtime)
+theorem actual_dequeue_entering_a_child_preserves_relative_ownership {retained : List Nat} (cfg : Config)
+    (before : State size) (after : MixedLifetimeFinalization.Runtime size) (head : Nat) (tail : List Nat)
+    (ownership : FramedOwnership cfg.child (retained ++ before.context.roots) before.runtime)
     (queued : before.context.releases = head :: tail)
     (inactive : before.runtime.active.isSome = false)
     (invocation : before.runtime.invocation = none) (arguments : before.runtime.arguments = [])
     (frames : before.runtime.argumentFrames = []) (entered : after.active.isSome = true)
     (completed : MixedLifetimeFinalization.dropCell cfg.child head before.runtime = some after) :
-    FramedOwnership cfg.child ({ before.context with releases := tail } : Context).roots after := by
+    FramedOwnership cfg.child (retained ++ ({ before.context with releases := tail } : Context).roots) after := by
   unfold MixedLifetimeFinalization.dropCell at completed
   simp only [Bind.bind,Option.bind_eq_some_iff] at completed
   obtain ⟨⟨memory,old⟩,detached,dispatched⟩ := completed
-  let staged : MixedLifetimeFinalization.Runtime 1 := { before.runtime with memory }
+  let staged : MixedLifetimeFinalization.Runtime size := { before.runtime with memory }
   have safe := MixedLifetimePreservation.actual_detachment_keeps_occupancy_and_exact_delta
     cfg.child before.runtime.memory memory head old ownership.occupied detached
   have control := MixedLifetimeLaws.scalar_detachment_keeps_control
@@ -444,14 +444,13 @@ theorem actual_dequeue_entering_a_child_preserves_relative_ownership (cfg : Conf
     before.runtime memory control.1 control.2.2.2.1
   have counted : ∀ cell, OwnershipCounters.get cfg.child.keys memory.holders cell =
       OwnershipCounters.occurrences cell
-        (({ before.context with releases := tail } : Context).roots ++ MixedLifetimeFinalization.roots staged) := by
+        ((retained ++ ({ before.context with releases := tail } : Context).roots) ++ MixedLifetimeFinalization.roots staged) := by
     intro cell
     have prior := ownership.counted cell
     have delta := safe.2.1 cell
     have transfer := dequeue_transfers_exactly_one_actual_head_holder before.context head tail queued cell
-    rw [CounterRelease.occurrences_append] at prior ⊢
+    simp only [CounterRelease.occurrences_append] at prior ⊢
     rw [sameRoots]
-    dsimp only at transfer ⊢
     omega
   have ownerGap : MixedLifetime.owners cfg.child before.runtime.memory =
       MixedLifetime.owners cfg.child memory + CellArenaLaws.detachedOwner cfg.child.target old := by
@@ -476,7 +475,7 @@ theorem actual_dequeue_entering_a_child_preserves_relative_ownership (cfg : Conf
           obtain ⟨correct,one,counter,released,began⟩ :=
             MixedLifetimeFinalizationLaws.callback_entry_requires_an_actual_last_owner_decrement
               cfg.child staged after target inactive entered dispatched
-          let consumed : MixedLifetimeFinalization.Runtime 1 :=
+          let consumed : MixedLifetimeFinalization.Runtime size :=
             { staged with memory := { memory with objects := counter } }
           have counterDelta := OwnershipCounters.successful_release_decrements_exactly_one_count
             TargetLifetime.encoding memory.objects counter () true released
@@ -503,22 +502,22 @@ theorem actual_dequeue_entering_a_child_preserves_relative_ownership (cfg : Conf
             rw [control.2.1] at one
             omega
           apply MixedLifetimeFinalizationOwnership.framed_final_owner_callback_entry_restores_exact_ownership
-            cfg.child ({ before.context with releases := tail } : Context).roots consumed after
+            cfg.child (retained ++ ({ before.context with releases := tail } : Context).roots) consumed after
             safe.1 counted noneLeft zero alive _ invocation arguments frames began
           change memory.canonical.isSome = true
           exact control.2.2.2.1 ▸ ownership.canonical.trans (control.2.2.1 ▸ alive)
 
-theorem actual_dequeue_without_child_preserves_relative_ownership (cfg : Config)
-    (before : State) (after : MixedLifetimeFinalization.Runtime 1) (head : Nat) (tail : List Nat)
-    (ownership : FramedOwnership cfg.child before.context.roots before.runtime)
+theorem actual_dequeue_without_child_preserves_relative_ownership {retained : List Nat} (cfg : Config)
+    (before : State size) (after : MixedLifetimeFinalization.Runtime size) (head : Nat) (tail : List Nat)
+    (ownership : FramedOwnership cfg.child (retained ++ before.context.roots) before.runtime)
     (queued : before.context.releases = head :: tail)
     (inactive : before.runtime.active.isSome = false) (returned : after.active.isSome = false)
     (completed : MixedLifetimeFinalization.dropCell cfg.child head before.runtime = some after) :
-    FramedOwnership cfg.child ({ before.context with releases := tail } : Context).roots after := by
+    FramedOwnership cfg.child (retained ++ ({ before.context with releases := tail } : Context).roots) after := by
   unfold MixedLifetimeFinalization.dropCell at completed
   simp only [Bind.bind,Option.bind_eq_some_iff] at completed
   obtain ⟨⟨memory,old⟩,detached,dispatched⟩ := completed
-  let staged : MixedLifetimeFinalization.Runtime 1 := { before.runtime with memory }
+  let staged : MixedLifetimeFinalization.Runtime size := { before.runtime with memory }
   have safe := MixedLifetimePreservation.actual_detachment_keeps_occupancy_and_exact_delta
     cfg.child before.runtime.memory memory head old ownership.occupied detached
   have control := MixedLifetimeLaws.scalar_detachment_keeps_control
@@ -556,13 +555,12 @@ theorem actual_dequeue_without_child_preserves_relative_ownership (cfg : Config)
   · intro cell
     change OwnershipCounters.get cfg.child.keys memory.holders cell =
       OwnershipCounters.occurrences cell
-        (({ before.context with releases := tail } : Context).roots ++ MixedLifetimeFinalization.roots staged)
+        ((retained ++ ({ before.context with releases := tail } : Context).roots) ++ MixedLifetimeFinalization.roots staged)
     have prior := ownership.counted cell
     have delta := safe.2.1 cell
     have transfer := dequeue_transfers_exactly_one_actual_head_holder before.context head tail queued cell
-    rw [CounterRelease.occurrences_append] at prior ⊢
+    simp only [CounterRelease.occurrences_append] at prior ⊢
     rw [sameRoots]
-    dsimp only at transfer ⊢
     omega
   · change memory.registry cfg.child.target = decide (0 < MixedLifetime.owners cfg.child memory ∨ before.runtime.active.isSome = true)
     rw [control.2.2.1,ownership.live,inactive]
@@ -572,19 +570,20 @@ theorem actual_dequeue_without_child_preserves_relative_ownership (cfg : Config)
     rw [control.2.2.2.1,control.2.2.1]
     exact ownership.canonical
 
-def Accounted (cfg : Config) : Execution → Prop
-  | .ready state => FramedOwnership cfg.child state.context.roots state.runtime
-  | .callback context cursor => FramedOwnership cfg.child context.roots cursor.runtime
+def Accounted (cfg : Config) (execution : Execution size)
+    (retained : List Nat := []) : Prop := match execution with
+  | .ready state => FramedOwnership cfg.child (retained ++ state.context.roots) state.runtime
+  | .callback context cursor => FramedOwnership cfg.child (retained ++ context.roots) cursor.runtime
 
-theorem actual_dequeue_preserves_relative_ownership (cfg : Config)
-    (before : State) (after : MixedLifetimeFinalization.Runtime 1) (head : Nat) (tail : List Nat)
-    (ownership : FramedOwnership cfg.child before.context.roots before.runtime)
+theorem actual_dequeue_preserves_relative_ownership {retained : List Nat} (cfg : Config)
+    (before : State size) (after : MixedLifetimeFinalization.Runtime size) (head : Nat) (tail : List Nat)
+    (ownership : FramedOwnership cfg.child (retained ++ before.context.roots) before.runtime)
     (queued : before.context.releases = head :: tail)
     (inactive : before.runtime.active.isSome = false)
     (invocation : before.runtime.invocation = none) (arguments : before.runtime.arguments = [])
     (frames : before.runtime.argumentFrames = [])
     (completed : MixedLifetimeFinalization.dropCell cfg.child head before.runtime = some after) :
-    FramedOwnership cfg.child ({ before.context with releases := tail } : Context).roots after := by
+    FramedOwnership cfg.child (retained ++ ({ before.context with releases := tail } : Context).roots) after := by
   cases active : after.active.isSome with
   | false =>
       exact actual_dequeue_without_child_preserves_relative_ownership
@@ -593,12 +592,12 @@ theorem actual_dequeue_preserves_relative_ownership (cfg : Config)
       exact actual_dequeue_entering_a_child_preserves_relative_ownership
         cfg before after head tail ownership queued inactive invocation arguments frames active completed
 
-theorem registering_an_actual_child_preserves_relative_ownership (cfg : Config) (context : Context)
-    (runtime : MixedLifetimeFinalization.Runtime 1) (code : List MixedLifetimeCallbackCursor.Instruction)
-    (cursor : MixedLifetimeCallbackCursor.Cursor 1)
-    (ownership : FramedOwnership cfg.child context.roots runtime)
+theorem registering_an_actual_child_preserves_relative_ownership {retained : List Nat} (cfg : Config) (context : Context)
+    (runtime : MixedLifetimeFinalization.Runtime size) (code : List MixedLifetimeCallbackCursor.Instruction)
+    (cursor : MixedLifetimeCallbackCursor.Cursor size)
+    (ownership : FramedOwnership cfg.child (retained ++ context.roots) runtime)
     (completed : MixedLifetimeCallbackCursor.start runtime code = some cursor) :
-    FramedOwnership cfg.child context.roots cursor.runtime := by
+    FramedOwnership cfg.child (retained ++ context.roots) cursor.runtime := by
   unfold MixedLifetimeCallbackCursor.start at completed
   split at completed
   · simp only [Bind.bind,Option.bind_eq_some_iff] at completed
@@ -609,10 +608,10 @@ theorem registering_an_actual_child_preserves_relative_ownership (cfg : Config) 
     · cases completed
   · cases completed
 
-theorem actual_dispatch_mode_selection_preserves_relative_ownership (cfg : Config) (context : Context)
-    (runtime : MixedLifetimeFinalization.Runtime 1) (after : Execution)
-    (ownership : FramedOwnership cfg.child context.roots runtime)
-    (completed : enterRuntime cfg context runtime = some after) : Accounted cfg after := by
+theorem actual_dispatch_mode_selection_preserves_relative_ownership {retained : List Nat} (cfg : Config) (context : Context)
+    (runtime : MixedLifetimeFinalization.Runtime size) (after : Execution size)
+    (ownership : FramedOwnership cfg.child (retained ++ context.roots) runtime)
+    (completed : enterRuntime cfg context runtime = some after) : Accounted cfg after retained := by
   unfold enterRuntime at completed
   split at completed
   · simp only [Bind.bind,Option.bind_eq_some_iff] at completed
@@ -622,13 +621,13 @@ theorem actual_dispatch_mode_selection_preserves_relative_ownership (cfg : Confi
   · cases completed
     exact ownership
 
-theorem actual_ready_cleanup_step_preserves_shared_heap_ownership (cfg : Config)
-    (before : State) (after : Execution)
-    (ownership : Accounted cfg (.ready before))
+theorem actual_ready_cleanup_step_preserves_shared_heap_ownership {retained : List Nat} (cfg : Config)
+    (before : State size) (after : Execution size)
+    (ownership : Accounted cfg (.ready before) retained)
     (inactive : before.runtime.active.isSome = false)
     (invocation : before.runtime.invocation = none) (arguments : before.runtime.arguments = [])
     (frames : before.runtime.argumentFrames = [])
-    (completed : StructuralArrayLifetime.step cfg (.ready before) = some after) : Accounted cfg after := by
+    (completed : StructuralArrayLifetime.step cfg (.ready before) = some after) : Accounted cfg after retained := by
   cases queued : before.context.releases with
   | nil => simp only [StructuralArrayLifetime.step,queued] at completed; cases completed
   | cons head tail =>

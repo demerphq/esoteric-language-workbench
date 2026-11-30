@@ -546,3 +546,12 @@ prefix and preserve the selected task through draining. Concrete checkpoint
 certificates do not establish this universal pool boundary. SV1 remains a
 proposed structural visibility policy; source admission, A lifetime and native
 parallel synchronization need their own contracts.
+
+Protected structural cleanup now composes with actual peer holdings, including
+overlapping scalar identities, using a generalized version of the same focused
+driver. Its checked footprint keeps the final releasing task selected and
+preserves peer layout constraints while allowing shared reads to change.
+Global ownership follows from both real context inventories and native roots,
+without a release-time census. This supplies a pool cleanup boundary; multi-task
+guest publication and switch composition must establish it before running the
+driver. It does not introduce simultaneously active callback records.

@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 1741 named theorems, 385 build jobs, 64 live Perl
+Latest strict checkpoint: 1764 named theorems, 391 build jobs, 64 live Perl
 probes, 48 executable model comparisons. Astra accepted guest publication and
 program composition. See STATUS/WORKPLAN for current verification and gates.
 
@@ -219,13 +219,18 @@ release enters a task-1 callback before retiring its stored weak identities.
 Sixteen concrete checkpoints have exact ownership. Generic context framing,
 switching and text allocation/plain write laws are separate from these concrete
 certificates. No implicit view admission or default language policy follows.
-Next lift focused cleanup over generic task count and a fixed proof-only prefix
-of actual peer-root occurrences. Reuse existing machinery and retain empty-peer
-single-task wrappers. Root lists may overlap; count occurrences, not sets.
-Preserve selected task identity through drain and peer layout under shared heap
-updates. Object-A association lifetime and parallel publication remain separate.
+Focused cleanup now lifts over generic task count and fixed actual peer-root
+occurrences, retaining empty-prefix defaults. Root lists may overlap. Native
+roots already include all native tasks; ambient roots contain only other outer
+structural contexts. Actual footprint preserves selected task, monotone arena
+and reduced child roles. Protected drain recomposes full ReadyPool, exact global
+ownership and unchanged peer contexts. Peer reads may change through shared
+payload/registry updates. Two initial-heap controls derive endpoints generically:
+same scalar peer prevents detachment; independent strong peer prevents finality.
+Next compose switch and guest publication with ReadyPool. Object-A association
+lifetime and parallel publication remain separate.
 Structural State/Execution operations now accept a runtime task count with
-default one; existing full readiness/drain proofs remain one-task statements.
+default one; full readiness/drain proofs now accept generic size and ambient roots.
 SV1 uses real Runtime 2 ticket/caller identity. Switch only at guest-quiescent
 cuts (empty current release queue, no active callback); saved locals may remain.
 The single active ticket/argument record does not yet support peer execution

@@ -8,8 +8,8 @@ open StructuralArrayExecutionPreservation MixedLifetimeFinalizationLaws
 open MixedLifetimeCallbackCursor MixedLifetimeCallbackDomain
 open MixedLifetimeCallbackReturn MixedLifetimeFinalizationOwnership
 
-theorem actual_ready_head_release_is_total (cfg : StructuralArrayLifetime.Config)
-    (before : State) (head : Nat) (tail : List Nat) (valid : Ready cfg before)
+theorem actual_ready_head_release_is_total {retained : List Nat} (cfg : StructuralArrayLifetime.Config)
+    (before : State size) (head : Nat) (tail : List Nat) (valid : Ready cfg before retained)
     (queued : before.context.releases = head :: tail) :
     ∃ after, MixedLifetimeFinalization.dropCell cfg.child head before.runtime = some after := by
   have member : head ∈ before.context.roots := by
@@ -17,9 +17,9 @@ theorem actual_ready_head_release_is_total (cfg : StructuralArrayLifetime.Config
     rw [queued]
     exact List.mem_cons_self
   have nonzero : OwnershipCounters.occurrences head
-      (before.context.roots ++ MixedLifetimeFinalization.roots before.runtime) ≠ 0 := by
+      ((retained ++ before.context.roots) ++ MixedLifetimeFinalization.roots before.runtime) ≠ 0 := by
     intro zero
-    exact (OwnershipCounters.occurrences_zero_iff_absent _ _).mp zero (List.mem_append_left _ member)
+    exact (OwnershipCounters.occurrences_zero_iff_absent _ _).mp zero (List.mem_append_left _ (List.mem_append_right _ member))
   have positive : 0 < OwnershipCounters.get cfg.child.keys before.runtime.memory.holders head := by
     rw [valid.ownership.counted]
     omega
@@ -54,7 +54,7 @@ theorem actual_ready_head_release_is_total (cfg : StructuralArrayLifetime.Config
               exact False.elim impossible
           | some pair =>
               obtain ⟨counter,last⟩ := pair
-              let consumed : MixedLifetimeFinalization.Runtime 1 := { before.runtime with memory := { memory with objects := counter } }
+              let consumed : MixedLifetimeFinalization.Runtime size := { before.runtime with memory := { memory with objects := counter } }
               cases last with
               | false =>
                   refine ⟨consumed,?_⟩
@@ -91,20 +91,20 @@ structure FreshEntry (cursor : Cursor size) : Prop where
   unfinished : cursor.done = false
   argument : cursor.runtime.arguments ≠ []
 
-def EnteredAtZero : Execution → Prop
+def EnteredAtZero : Execution size → Prop
   | .ready _ => True
   | .callback _ cursor => FreshEntry cursor
 
-theorem actual_ready_cleanup_step_is_total_with_fresh_entry (cfg : StructuralArrayLifetime.Config)
-    (before : State) (head : Nat) (tail : List Nat) (valid : Ready cfg before)
+theorem actual_ready_cleanup_step_is_total_with_fresh_entry {retained : List Nat} (cfg : StructuralArrayLifetime.Config)
+    (before : State size) (head : Nat) (tail : List Nat) (valid : Ready cfg before retained)
     (queued : before.context.releases = head :: tail) :
     ∃ after, StructuralArrayLifetime.step cfg (.ready before) = some after ∧
-      Valid cfg after ∧ EnteredAtZero after ∧ contextOf after = { before.context with releases := tail } := by
+      Valid cfg after retained ∧ EnteredAtZero after ∧ contextOf after = { before.context with releases := tail } := by
   obtain ⟨runtime,released⟩ := actual_ready_head_release_is_total cfg before head tail valid queued
   have inactive : before.runtime.active.isSome = false := by rw [valid.inactive]; rfl
   cases active : runtime.active.isSome with
   | false =>
-      let after : Execution := .ready { context := { before.context with releases := tail },runtime }
+      let after : Execution size := .ready { context := { before.context with releases := tail },runtime }
       have stepped : StructuralArrayLifetime.step cfg (.ready before) = some after := by
         simp only [StructuralArrayLifetime.step,queued,Bind.bind,released,Option.bind_some,enterRuntime,active,Bool.false_eq_true,↓reduceIte]
         rfl
@@ -113,7 +113,7 @@ theorem actual_ready_cleanup_step_is_total_with_fresh_entry (cfg : StructuralArr
       obtain ⟨staged,began⟩ := inactive_cell_release_entering_a_callback_has_an_actual_episode cfg.child before.runtime runtime head inactive active released
       obtain ⟨cursor,registered,zero,unpaused,unfinished,argument⟩ :=
         actual_episode_registers_a_fresh_unpaused_cursor_at_zero cfg.child staged runtime cfg.callback began
-      let after : Execution := .callback { before.context with releases := tail } cursor
+      let after : Execution size := .callback { before.context with releases := tail } cursor
       have stepped : StructuralArrayLifetime.step cfg (.ready before) = some after := by
         simp only [StructuralArrayLifetime.step,queued,Bind.bind,released,Option.bind_some,enterRuntime,active,↓reduceIte,registered]
         rfl
@@ -155,15 +155,15 @@ theorem available_instruction_tick_is_total (cfg : MixedLifetime.Config) (retain
     active,Option.bind_some,identity,task,selected,and_self,loaded,executed]
   simp only [after,unpaused]
 
-theorem fresh_default_callback_returns_to_ready_in_four_steps (cfg : StructuralArrayLifetime.Config)
-    (context : StructuralArrayLifetime.Context) (cursor : Cursor 1) (valid : Running cfg context cursor)
+theorem fresh_default_callback_returns_to_ready_in_four_steps {retained : List Nat} (cfg : StructuralArrayLifetime.Config)
+    (context : StructuralArrayLifetime.Context) (cursor : Cursor size) (valid : Running cfg context cursor retained)
     (defaultCode : cfg.callback = [.observe,.clear,.finish]) (entry : FreshEntry cursor) :
-    ∃ after : State, drive cfg 4 (.callback context cursor) = some (.ready after) ∧ Ready cfg after ∧ after.context = context := by
+    ∃ after : State size, drive cfg 4 (.callback context cursor) = some (.ready after) ∧ Ready cfg after retained ∧ after.context = context := by
   have observeCode : ArrayLocal.getAt cursor.code cursor.next = some .observe := by
     rw [valid.code,defaultCode,entry.zero]; rfl
-  obtain ⟨first,observed,firstPC,firstUnpaused,firstDone⟩ := available_instruction_tick_is_total cfg.child context.roots
+  obtain ⟨first,observed,firstPC,firstUnpaused,firstDone⟩ := available_instruction_tick_is_total cfg.child (retained ++ context.roots)
     cursor .observe valid.boundary entry.unfinished entry.unpaused observeCode
-    (retained_nonempty_argument_observation_is_total cfg.child context.roots cursor.runtime valid.boundary.ownership entry.argument)
+    (retained_nonempty_argument_observation_is_total cfg.child (retained ++ context.roots) cursor.runtime valid.boundary.ownership entry.argument)
   have firstValid := actual_default_callback_tick_preserves_full_running cfg context cursor first valid defaultCode observed
   have firstAt : first.next = 1 := by rw [firstPC,entry.zero]
   have clearCode : ArrayLocal.getAt first.code first.next = some .clear := by
@@ -173,9 +173,9 @@ theorem fresh_default_callback_returns_to_ready_in_four_steps (cfg : StructuralA
     rw [firstDone] at phase
     obtain ⟨ticket,active,_⟩ := phase
     rw [active]; rfl
-  have clearExecution := framed_clearing_all_admitted_arguments_is_total cfg.child context.roots first.runtime.arguments.length
+  have clearExecution := framed_clearing_all_admitted_arguments_is_total cfg.child (retained ++ context.roots) first.runtime.arguments.length
     first.runtime firstValid.boundary.ownership firstValid.boundary.domain firstActive rfl
-  obtain ⟨second,cleared,secondPC,secondUnpaused,secondDone⟩ := available_instruction_tick_is_total cfg.child context.roots
+  obtain ⟨second,cleared,secondPC,secondUnpaused,secondDone⟩ := available_instruction_tick_is_total cfg.child (retained ++ context.roots)
     first .clear firstValid.boundary firstDone firstUnpaused clearCode clearExecution
   have secondValid := actual_default_callback_tick_preserves_full_running cfg context first second firstValid defaultCode cleared
   have secondAt : second.next = 2 := by rw [secondPC,firstAt]
@@ -188,12 +188,12 @@ theorem fresh_default_callback_returns_to_ready_in_four_steps (cfg : StructuralA
   simp only [Aligned,active] at aligned
   have continuation : ticket.continuation = none := aligned.2.2.2.2.1.trans secondValid.noPrivate
   obtain ⟨runtime,returned,_⟩ := FramedFinalizationHandoff.raw_child_return_with_argument_unwind_preserves_framed_ownership
-    cfg.child context.roots second.runtime ticket secondValid.boundary.ownership secondValid.boundary.domain
+    cfg.child (retained ++ context.roots) second.runtime ticket secondValid.boundary.ownership secondValid.boundary.domain
     secondValid.boundary.native secondValid.boundary.alignment active continuation
-  obtain ⟨third,finished,_thirdPC,_thirdUnpaused,thirdDone⟩ := available_instruction_tick_is_total cfg.child context.roots
+  obtain ⟨third,finished,_thirdPC,_thirdUnpaused,thirdDone⟩ := available_instruction_tick_is_total cfg.child (retained ++ context.roots)
     second .finish secondValid.boundary secondDone secondUnpaused finishCode ⟨runtime,returned⟩
   have thirdValid := actual_default_callback_tick_preserves_full_running cfg context second third secondValid defaultCode finished
-  let after : State := { context,runtime := third.runtime }
+  let after : State size := { context,runtime := third.runtime }
   have readyStep : StructuralArrayLifetime.step cfg (.callback context third) = some (.ready after) := by
     simp only [StructuralArrayLifetime.step,thirdDone,Instruction.isFinish,↓reduceIte]
     rfl
@@ -205,10 +205,10 @@ theorem fresh_default_callback_returns_to_ready_in_four_steps (cfg : StructuralA
     Option.map_some,Option.bind_some]
   rfl
 
-theorem one_actual_head_finishes_within_five_steps (cfg : StructuralArrayLifetime.Config)
-    (before : State) (head : Nat) (tail : List Nat) (valid : Ready cfg before)
+theorem one_actual_head_finishes_within_five_steps {retained : List Nat} (cfg : StructuralArrayLifetime.Config)
+    (before : State size) (head : Nat) (tail : List Nat) (valid : Ready cfg before retained)
     (defaultCode : cfg.callback = [.observe,.clear,.finish]) (queued : before.context.releases = head :: tail) :
-    ∃ fuel after, drive cfg fuel (.ready before) = some (.ready after) ∧ Ready cfg after ∧
+    ∃ fuel after, drive cfg fuel (.ready before) = some (.ready after) ∧ Ready cfg after retained ∧
       after.context = { before.context with releases := tail } ∧ fuel ≤ 5 := by
   have notQuiet : (Execution.ready before).quiescent = none := by
     simp [Execution.quiescent,valid.inactive,queued]
@@ -224,13 +224,13 @@ theorem one_actual_head_finishes_within_five_steps (cfg : StructuralArrayLifetim
       exact returned
 
 theorem driver_is_idle_after_quiescence (cfg : StructuralArrayLifetime.Config)
-    (fuel : Nat) (execution : Execution) (quiet : execution.quiescent.isSome = true) :
+    (fuel : Nat) (execution : Execution size) (quiet : execution.quiescent.isSome = true) :
     drive cfg fuel execution = some execution := by
   cases fuel with
   | zero => rfl
   | succ fuel => simp only [drive,quiet,↓reduceIte]
 
-theorem driver_fuel_composes (cfg : StructuralArrayLifetime.Config) (first last : Nat) (before : Execution) :
+theorem driver_fuel_composes (cfg : StructuralArrayLifetime.Config) (first last : Nat) (before : Execution size) :
     drive cfg (first + last) before = (drive cfg first before).bind (drive cfg last) := by
   induction first generalizing before with
   | zero => simp only [Nat.zero_add,drive,Option.bind_some]
@@ -247,10 +247,10 @@ theorem driver_fuel_composes (cfg : StructuralArrayLifetime.Config) (first last 
             simp only [Option.bind_some]
             exact ih next
 
-theorem finite_ready_drain_exists_with_five_steps_per_holder (cfg : StructuralArrayLifetime.Config)
-    (count : Nat) (before : State) (valid : Ready cfg before)
+theorem finite_ready_drain_exists_with_five_steps_per_holder {retained : List Nat} (cfg : StructuralArrayLifetime.Config)
+    (count : Nat) (before : State size) (valid : Ready cfg before retained)
     (defaultCode : cfg.callback = [.observe,.clear,.finish]) (length : before.context.releases.length = count) :
-    ∃ fuel after, drive cfg fuel (.ready before) = some (.ready after) ∧ Ready cfg after ∧
+    ∃ fuel after, drive cfg fuel (.ready before) = some (.ready after) ∧ Ready cfg after retained ∧
       after.context.releases = [] ∧ fuel ≤ 5 * count := by
   induction count generalizing before with
   | zero =>
@@ -273,9 +273,9 @@ theorem finite_ready_drain_exists_with_five_steps_per_holder (cfg : StructuralAr
             exact suffixTrace
           · omega
 
-theorem actual_finish_is_total_from_admitted_ready (cfg : StructuralArrayLifetime.Config)
-    (before : State) (valid : Ready cfg before) (defaultCode : cfg.callback = [.observe,.clear,.finish]) :
-    ∃ after, finish cfg before = some after ∧ Ready cfg after ∧ after.context.releases = [] := by
+theorem actual_finish_is_total_from_admitted_ready {retained : List Nat} (cfg : StructuralArrayLifetime.Config)
+    (before : State size) (valid : Ready cfg before retained) (defaultCode : cfg.callback = [.observe,.clear,.finish]) :
+    ∃ after, finish cfg before = some after ∧ Ready cfg after retained ∧ after.context.releases = [] := by
   obtain ⟨fuel,after,trace,ready,empty,bound⟩ := finite_ready_drain_exists_with_five_steps_per_holder
     cfg before.context.releases.length before valid defaultCode rfl
   let available := (before.context.releases.length + 1) * (cfg.callback.length + 3)

@@ -130,3 +130,47 @@ Next lift the existing focused cleanup invariant over a fixed proof-only
 prefix of actual peer-root occurrences. Keep the single-task specialization,
 avoid a second mutable ownership ledger, and prove the releasing task remains
 selected through the bounded drain before recomposing a general pool boundary.
+
+## Protected pool cleanup
+
+That cleanup lift is now checked. The existing Ready/Running invariant,
+successful default steps and schedules, and total bounded drain accept any
+finite runtime task count and a fixed ambient structural-root prefix. Their
+empty-prefix defaults preserve the previous single-task examples. The prefix
+contains holder occurrences, so it may repeat or overlap selected roots.
+Native runtime roots already include every native task's holdings and are
+not added a second time.
+
+`StructuralArrayTaskFraming` derives a footprint from actual release,
+registration, body, return and driver operations: the releasing task stays
+selected, the arena does not shrink, and no new child capabilities appear.
+The footprint preserves a peer's layout and allocated weak-observer bounds
+without asserting its read results stay unchanged. Shared scalar mutation and
+weak retirement can change those observations.
+
+`TaskStructuralCleanup` focuses the selected context with roots projected from
+the actual other context. Its ReadyPool boundary requires a full focused Ready,
+both layouts and empty peer queues. The actual protected drain is total from
+that boundary and returns full ReadyPool, exact global ownership, an empty
+selected queue, the same selected task and identical peer contexts. It reuses
+the existing driver and commits its entire current shared runtime. No release
+operation enumerates the proof prefix or native root inventory.
+
+ReadyPool is a storage/phase boundary: each layout preserves its captured A
+identity, but it does not assert that both contexts name `cfg.outer`. The SV1
+bootstrap and concrete witness admit that same-object relationship explicitly.
+
+Two initial-heap controls derive their endpoint readiness through that generic
+theorem. A peer alias of the same scalar prevents scalar detachment. A peer's
+different scalar containing the same strong object permits detachment of the
+outgoing scalar but prevents object finalization; its weak scalar observer
+expires while the object weak reference stays live. These are separate ownership
+effects, both handled by the maintained counters.
+
+The interval is protected: peer operations do not run during this drain. The
+runtime still has one active ticket and one invocation/argument record. Arbitrary
+guest callbacks need not terminate. Guest publication into this multi-task
+boundary and switch/readiness composition remain next obligations; the current
+totality theorem starts from an admitted ReadyPool rather than assuming its
+endpoint. Outer-A lifetime, general graph teardown and native synchronization
+remain separate.

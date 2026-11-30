@@ -74,12 +74,13 @@ theorem active_argument_unwind_preserves_context_and_arena_length (cfg : Config)
           have suffix := ih next nextActive completed
           exact ⟨context_transitive before next after prefixFacts.1 suffix.1,suffix.2.trans prefixFacts.2⟩
 
-theorem no_private_normal_return_preserves_arena_length_and_reduces_child_roles (cfg : Config)
+theorem no_private_normal_return_preserves_storage_roles_and_selected_task (cfg : Config)
     (before after : Runtime size) (ticket : Ticket size) (active : before.active = some ticket)
     (continuation : ticket.continuation = none)
     (completed : returnFromCallback cfg before = some after) :
     after.memory.cells.length = before.memory.cells.length ∧
-      ∀ cell, cell ∈ childCells after.memory → cell ∈ childCells before.memory := by
+      (∀ cell, cell ∈ childCells after.memory → cell ∈ childCells before.memory) ∧
+      after.memory.selected = before.memory.selected := by
   have activeFlag : before.active.isSome = true := by rw [active]; rfl
   simp only [returnFromCallback,active,Bind.bind,Option.bind_some] at completed
   split at completed
@@ -94,7 +95,8 @@ theorem no_private_normal_return_preserves_arena_length_and_reduces_child_roles 
       let staged : Runtime size := { cleared with invocation := none }
       have dropFacts := active_cell_release_preserves_the_callback_context cfg staged released cell clearedActive dropped
       have storage := actual_completion_without_private_retirement_preserves_guest_storage cfg released after ticket continuation completed
-      refine ⟨storage.2.2.2.2.trans (dropFacts.2.2.1.trans clearFacts.2),?_⟩
+      refine ⟨storage.2.2.2.2.trans (dropFacts.2.2.1.trans clearFacts.2),?_,
+        storage.2.1.trans (dropFacts.1.selected.trans clearFacts.1.selected)⟩
       intro query member
       have prior := MixedLifetimeScopes.retired_canonical_inventory_has_no_new_child_capability released.memory after.memory
         storage.1 storage.2.2.1 query member
@@ -104,22 +106,43 @@ theorem no_private_normal_return_preserves_arena_length_and_reduces_child_roles 
       exact prior
     · cases completed
 
+theorem no_private_unwinding_return_preserves_storage_roles_and_selected_task (cfg : Config)
+    (before after : Runtime size) (ticket : Ticket size) (active : before.active = some ticket)
+    (continuation : ticket.continuation = none)
+    (completed : returnWithArgumentUnwind cfg before = some after) :
+    after.memory.cells.length = before.memory.cells.length ∧
+      (∀ cell, cell ∈ childCells after.memory → cell ∈ childCells before.memory) ∧
+      after.memory.selected = before.memory.selected := by
+  simp only [returnWithArgumentUnwind,Bind.bind,Option.bind_eq_some_iff] at completed
+  obtain ⟨restored,unwound,completed⟩ := completed
+  have activeFlag : before.active.isSome = true := by rw [active]; rfl
+  have unwindFacts := active_argument_unwind_preserves_context_and_arena_length cfg _ before restored activeFlag unwound
+  have restoredActive : restored.active = some ticket := unwindFacts.1.active.trans active
+  have returned := no_private_normal_return_preserves_storage_roles_and_selected_task cfg restored after ticket restoredActive continuation completed
+  refine ⟨returned.1.trans unwindFacts.2,?_,returned.2.2.trans unwindFacts.1.selected⟩
+  intro cell member
+  have prior := returned.2.1 cell member
+  rw [unchanged_context_keeps_the_exact_child_inventory before restored unwindFacts.1] at prior
+  exact prior
+
+theorem no_private_normal_return_preserves_arena_length_and_reduces_child_roles (cfg : Config)
+    (before after : Runtime size) (ticket : Ticket size) (active : before.active = some ticket)
+    (continuation : ticket.continuation = none)
+    (completed : returnFromCallback cfg before = some after) :
+    after.memory.cells.length = before.memory.cells.length ∧
+      ∀ cell, cell ∈ childCells after.memory → cell ∈ childCells before.memory := by
+  have post := no_private_normal_return_preserves_storage_roles_and_selected_task
+    cfg before after ticket active continuation completed
+  exact ⟨post.1,post.2.1⟩
+
 theorem no_private_unwinding_return_preserves_arena_length_and_reduces_child_roles (cfg : Config)
     (before after : Runtime size) (ticket : Ticket size) (active : before.active = some ticket)
     (continuation : ticket.continuation = none)
     (completed : returnWithArgumentUnwind cfg before = some after) :
     after.memory.cells.length = before.memory.cells.length ∧
       ∀ cell, cell ∈ childCells after.memory → cell ∈ childCells before.memory := by
-  simp only [returnWithArgumentUnwind,Bind.bind,Option.bind_eq_some_iff] at completed
-  obtain ⟨restored,unwound,completed⟩ := completed
-  have activeFlag : before.active.isSome = true := by rw [active]; rfl
-  have unwindFacts := active_argument_unwind_preserves_context_and_arena_length cfg _ before restored activeFlag unwound
-  have restoredActive : restored.active = some ticket := unwindFacts.1.active.trans active
-  have returned := no_private_normal_return_preserves_arena_length_and_reduces_child_roles cfg restored after ticket restoredActive continuation completed
-  refine ⟨returned.1.trans unwindFacts.2,?_⟩
-  intro cell member
-  have prior := returned.2 cell member
-  rw [unchanged_context_keeps_the_exact_child_inventory before restored unwindFacts.1] at prior
-  exact prior
+  have post := no_private_unwinding_return_preserves_storage_roles_and_selected_task
+    cfg before after ticket active continuation completed
+  exact ⟨post.1,post.2.1⟩
 
 end PerlLocal.FramedFinalizationFootprint

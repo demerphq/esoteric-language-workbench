@@ -11,9 +11,9 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 1741 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 1764 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 385 build jobs,
+are used. `make formal-test formal-oracle formal-review` passes: 391 build jobs,
 64 live mainline Perl 5.44.0 probes and forty-eight executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
@@ -25,6 +25,13 @@ text allocation/plain writes. This is a proposed visibility policy, not a
 default language decision or a general pool cleanup theorem. See
 STRUCTURAL-VIEW-POLICY. Next generalize focused cleanup over actual ambient
 peer-root occurrences, retaining the existing single-task specialization.
+That lift now checks for generic runtime size: actual default cleanup preserves
+the releasing task, monotone arena and reduced child roles. A protected drain
+recomposes full two-task ReadyPool and global ownership from actual peer
+structural roots. Two initial-heap controls distinguish shared scalar holders
+from independent strong payloads and derive endpoint readiness through the
+generic theorem. Next compose switching and guest publication with this pool
+boundary. One active callback record remains an explicit restriction.
 
 An independent single-worker Rust experiment now checks ordinary retained
 binding views against a map/stack reference over 6,000 operations, plus four

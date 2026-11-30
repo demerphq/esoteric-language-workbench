@@ -550,6 +550,10 @@
  Quot.sound]
 'PerlLocal.FramedFinalizationFootprint.active_argument_unwind_preserves_context_and_arena_length' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.FramedFinalizationFootprint.no_private_normal_return_preserves_storage_roles_and_selected_task' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.FramedFinalizationFootprint.no_private_unwinding_return_preserves_storage_roles_and_selected_task' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.FramedFinalizationFootprint.no_private_normal_return_preserves_arena_length_and_reduces_child_roles' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.FramedFinalizationFootprint.no_private_unwinding_return_preserves_arena_length_and_reduces_child_roles' depends on axioms: [propext,
@@ -1608,6 +1612,8 @@
  Quot.sound]
 'PerlLocal.StructuralArrayExecutionPreservation.unchanged_outer_context_preserves_layout_under_reduced_children_and_monotone_arena' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.StructuralArrayExecutionPreservation.actual_default_callback_tick_preserves_storage_roles_and_selected_task' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.StructuralArrayExecutionPreservation.actual_default_callback_tick_preserves_arena_length_and_reduces_child_roles' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.StructuralArrayExecutionPreservation.actual_default_callback_tick_preserves_full_running' depends on axioms: [propext,
@@ -1739,6 +1745,20 @@
 'PerlLocal.StructuralArrayQueueExamples.both_actual_tail_releases_preserve_shared_heap_ownership' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.StructuralArrayQueueExamples.returning_to_ready_does_not_skip_or_replay_the_actual_tail' depends on axioms: [propext]
+'PerlLocal.StructuralArrayTaskFraming.footprint_is_reflexive' does not depend on any axioms
+'PerlLocal.StructuralArrayTaskFraming.footprint_is_transitive' does not depend on any axioms
+'PerlLocal.StructuralArrayTaskFraming.actual_inactive_queue_release_preserves_task_and_peer_capabilities' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayTaskFraming.actual_mode_registration_preserves_the_memory' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayTaskFraming.actual_default_cleanup_step_preserves_releasing_task_and_peer_layout' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayTaskFraming.actual_default_driver_preserves_releasing_task_and_peer_layout' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayTaskFraming.actual_default_finish_preserves_releasing_task_and_peer_layout' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayTaskFraming.admitted_ready_drain_is_total_with_fixed_peer_roots_and_releasing_task' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.StructuralArrayWeakExamples.actual_removals_watch_the_selected_scalar_and_enter_real_child_callbacks' depends on axioms: [propext]
 'PerlLocal.StructuralArrayWeakExamples.removed_scalar_expires_before_live_referent_finalization_then_both_are_gone' depends on axioms: [propext]
 'PerlLocal.StructuralArrayWeakExamples.scalar_observation_and_finalization_keep_exact_ownership' depends on axioms: [propext,
@@ -1823,6 +1843,25 @@
 'PerlLocal.TargetTopology.release_keeps_parent_bit' depends on axioms: [propext]
 'PerlLocal.TargetTopology.successful_step_parent_transition' depends on axioms: [propext]
 'PerlLocal.TargetTopology.successful_step_preserves_identity_and_other_registry_bits' depends on axioms: [propext]
+'PerlLocal.TaskStructuralCleanup.the_other_context_is_unselected' depends on axioms: [propext]
+'PerlLocal.TaskStructuralCleanup.ambient_and_selected_roots_have_the_exact_global_multiplicity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.TaskStructuralCleanup.global_ownership_is_focused_ownership_with_actual_peer_occurrences' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.TaskStructuralCleanup.committing_a_task_preserving_result_keeps_actual_peer_roots' depends on axioms: [propext]
+'PerlLocal.TaskStructuralCleanup.focusing_a_task_preserving_commit_recovers_the_entire_returned_state' depends on axioms: [propext]
+'PerlLocal.TaskStructuralCleanup.actual_protected_drain_recomposes_full_pool_readiness' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.TaskStructuralCleanup.admitted_pool_cleanup_is_total_without_enumerating_peer_roots_at_release' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.TaskStructuralCleanupExamples.both_initial_peer_controls_have_exact_global_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.TaskStructuralCleanupExamples.both_initial_peer_controls_are_admitted_ready_pools' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.TaskStructuralCleanupExamples.both_actual_peer_control_drains_derive_full_pool_readiness' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.TaskStructuralCleanupExamples.peer_alias_of_the_same_scalar_prevents_detachment' depends on axioms: [propext]
+'PerlLocal.TaskStructuralCleanupExamples.peer_independent_payload_permits_detachment_but_prevents_finalization' depends on axioms: [propext]
 'PerlLocal.TaskStructuralViewExamples.every_interleaved_operation_uses_its_actual_successful_result' depends on axioms: [propext]
 'PerlLocal.TaskStructuralViewExamples.peer_structure_is_private_but_actual_saved_scalar_mutation_is_shared' depends on axioms: [propext]
 'PerlLocal.TaskStructuralViewExamples.own_shift_and_exit_keep_the_moved_temporary_and_peer_child' depends on axioms: [propext]

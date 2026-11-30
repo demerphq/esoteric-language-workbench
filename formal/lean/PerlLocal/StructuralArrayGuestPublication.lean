@@ -22,7 +22,7 @@ theorem unchanged_runtime_publication_preserves_ready (cfg : StructuralArrayLife
     have old := valid.ownership.counted cell
     have next := ownership.counted cell
     rw [runtime] at next
-    simp only [CounterRelease.occurrences_append] at old next
+    simp only [List.nil_append,CounterRelease.occurrences_append] at old next
     omega
   have layout : AdmittedLayout cfg after := by
     refine ⟨?_,retained,frames,?_,observer⟩
@@ -65,7 +65,7 @@ theorem text_cell_publication_preserves_ready (cfg : StructuralArrayLifetime.Con
     have old := valid.ownership.counted cell
     have next := ownership.counted cell
     rw [CounterRelease.occurrences_append,sameRoots,runtime,OwnershipCounters.acquiring_updates_exactly_one_count] at next
-    rw [CounterRelease.occurrences_append] at old
+    simp only [List.nil_append,CounterRelease.occurrences_append] at old
     omega
   have domain : Domain cfg.child after.runtime := by
     apply fresh_scalar_publication_preserves_the_supported_domain cfg.child before.runtime after.runtime (.text text) valid.domain
