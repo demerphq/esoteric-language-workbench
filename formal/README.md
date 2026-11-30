@@ -59,7 +59,7 @@ frame-only final array ownership.
 Later comparisons add real callback argument/return ownership, structural
 removal with escaped/duplicate cells, removed scalar versus referent weak
 identity, and physical-position length staging with sparse prefix removal.
-The remaining seventeen probes document ordinary Perl
+The remaining eighteen probes document ordinary Perl
 behaviors outside those models.
 Async examples are Lean-checked constructions;
 ordinary Perl provides no built-in async/await oracle for them. No Lean result

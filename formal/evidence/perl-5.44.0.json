@@ -468,6 +468,13 @@
          "source" : "163-sparse-prefix-callback-length-stages.pl",
          "stderr_base64" : "",
          "stdout_base64" : "cHJlZml4MS9wMCBELzIgYWZ0ZXI9Mi9ob2xlLGhvbGUvdzAgY2xlYXJlZD0wL3cwCnByZWZpeDEvcDEgYWZ0ZXI9Mi9vYmplY3QsaG9sZS93MSBELzIgY2xlYXJlZD0wL3cwCnByZWZpeDEvcDIgYWZ0ZXI9Mi9ob2xlLG9iamVjdC93MSBELzIgY2xlYXJlZD0wL3cwCnByZWZpeDIvcDAgRC8zIGFmdGVyPTEvaG9sZS93MCBjbGVhcmVkPTAvdzAKcHJlZml4Mi9wMSBELzEgYWZ0ZXI9MS9ob2xlL3cwIGNsZWFyZWQ9MC93MApwcmVmaXgyL3AyIGFmdGVyPTEvb2JqZWN0L3cxIEQvMSBjbGVhcmVkPTAvdzAKcHJlZml4My9wMCBELzMgYWZ0ZXI9MC8vdzAgY2xlYXJlZD0wL3cwCnByZWZpeDMvcDEgRC8zIGFmdGVyPTAvL3cwIGNsZWFyZWQ9MC93MApwcmVmaXgzL3AyIEQvMCBhZnRlcj0wLy93MCBjbGVhcmVkPTAvdzAK"
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "6951e45c4788ef83f2fecd1031ad8e79288d598e50ee879371b7ac0206d87297",
+         "source" : "164-negative-retention-preserves-writable-scalar.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "ZTAvdzAgZXhpdD1ub3JtYWwgcmVzdG9yZWQ9MS8xIG91dD0xLzEgd3JpdHRlbj0xLzEKZTAvdzEgZXhpdD1ub3JtYWwgcmVzdG9yZWQ9MS8xIG91dD0xLzEgRChlMC93MSkvd3JpdGUtYWZ0ZXItbGV4aWNhbC1leGl0IHdyaXR0ZW49MS8wCmUxL3cwIGV4aXQ9dGhyb3cgcmVzdG9yZWQ9MS8xIG91dD0xLzEgd3JpdHRlbj0xLzEKZTEvdzEgZXhpdD10aHJvdyByZXN0b3JlZD0xLzEgb3V0PTEvMSBEKGUxL3cxKS93cml0ZS1hZnRlci1sZXhpY2FsLWV4aXQgd3JpdHRlbj0xLzAKRU5EIGUwL3cwPTEvMSBlMC93MT0xLzAgZTEvdzA9MS8xIGUxL3cxPTEvMCAK"
       }
    ],
    "format" : 1,

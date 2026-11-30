@@ -614,3 +614,33 @@ the later clear's own length plan. Post-operation contents load actual scalars,
 and weak observation follows the selected task's real lexical binding before
 consulting the stored weak handle's registry. Probe159's three independent
 objects, callback element access and162 retention remain outside this result.
+
+## Versioned underflow provider plan
+
+Probe164 observes the actual writable scalar identity behind162's retention.
+Both a weakened reference to the original element scalar and a separate weak
+referent survive scope restoration and lexical array exit. Writing undef
+through that weak scalar alias after lexical exit immediately destroys the
+referent; the scalar observer remains live through END. Normal and exceptional
+exit agree. The probe explicitly weakens both global observer storages and
+does not record global-destruction ordering. Astra independently reproduced
+these cases before this probe was authored.
+
+The proposed observational5.44 policy transfers the actual saved scalar holder
+from an underflowed negative frame to an explicit owning retention carrier.
+It does not copy the scalar value or its referent. The carrier lives outside
+the outer array access context and remains alive through the bounded END
+observation. It preserves duplicate occurrences, ordinary writes and weak
+identity. Popping only the selected frame must let older frames continue to
+unwind. Successful positive and in-range negative restoration keep the current
+provider; the explicit unsupported policy remains available independently.
+
+This is an opt-in versioned study provider, not an inference about interpreter
+internals or a default language-policy decision. Originally admitted existing
+negative selectors, positive saved distance and current length below that
+distance delimit its scope. Transfer changes no shape, payload, target count,
+registry or events; one holder moves from the frame to the carrier. Carrier
+size may grow with unresolved occurrences and is a real memory cost. Constant
+work transfer does not imply bounded total retention. No final release point
+or destruction order after END is assumed. Forgetting an empty outer access
+context must not be described as a general proof of aggregate finalization.

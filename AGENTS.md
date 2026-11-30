@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 1820 named theorems, 429 build jobs, 67 live Perl
+Latest strict checkpoint: 1820 named theorems, 429 build jobs, 68 live Perl
 probes, 50 executable model comparisons. Astra accepted guest publication and
 program composition. See STATUS/WORKPLAN for current verification and gates.
 
@@ -259,8 +259,17 @@ actual quiescence, runs native drop once and samples actual callback context
 length, with separate interval samples and intact native event history. Probe161
 now compares24cases, deriving mutation/helddrop/laterclear endpoints generically.
 Weak observers in161/163 resolve actual selected lexical binding; do not hardcode
-fixture cell0. Next consider bounded versioned162 negative-retention provider
-versus multi-object159 widening; Astra planning requested. General callback
+fixture cell0. Next implement bounded opt-in observed544 negative-retention
+provider before multi-object159 widening (Astra plan accepted). Probe164 confirms
+saved writable scalar and referent survive lexical exit; a post-exit undef write
+destroys referent while scalar stays live through END. Carrier holds real saved
+Loc occurrences outside optional A access context, not copied values or ghosts.
+Move only head frame's saved Loc; preserve duplicates, shape/payload/counters/
+registry/events and let older frames unwind. Scope: originally admitted existing
+fromEnd selector, distance>0 and currentLength<distance. Keep unsupported policy
+separate; no default language decision, inferred interpreter mechanism or
+promised post-END release/order. Carrier memory can grow. Forgetting empty outer
+access context is not A lifetime proof. General callback
 element access remains open. No stale owning A view, fake hole
 holders or duplicate-ID position inference. Object-A association lifetime and
 parallel publication remain separate.

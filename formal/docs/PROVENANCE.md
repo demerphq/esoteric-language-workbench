@@ -201,3 +201,12 @@ Weak reads follow the actual selected lexical binding and stored weak handle.
 Astra accepted the interval/ownership distinction and comparison. The inventory
 has67 live observations and50 executable comparisons; no interpreter internals
 were consulted.
+
+Probe164 is an independently authored pure-Perl control of saved scalar versus
+referent retention under negative restoration. All global scalar/reference
+observer slots are explicitly weakened. A post-lexical-exit write through the
+actual weak scalar alias triggers ordinary referent destruction while the
+scalar stays live through END; normal and throwing paths agree. Astra had
+independently reproduced this behavior. Source/executable hashes and exact
+stream/status bytes are recorded among68 live probes. This new control remains
+oracle-only; global-destruction ordering and interpreter internals are excluded.
