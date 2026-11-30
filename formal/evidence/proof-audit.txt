@@ -1769,6 +1769,25 @@
  Quot.sound]
 'PerlLocal.MultiTargetPeerPopNonfinal.a_peer_pop_with_a_surviving_scalar_alias_is_total_and_completely_valid' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MultiTargetPeerPopOwnerKept.actual_final_scalar_with_another_target_owner_has_its_no_child_footprint' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerPopOwnerKept.actual_final_scalar_with_another_target_owner_derives_complete_storage_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerPopOwnerKept.actual_final_scalar_with_another_target_owner_is_the_exact_public_pop' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerPopOwnerKept.final_scalar_peer_pop_with_another_strong_owner_is_total_and_completely_valid' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerPopPlain.a_loaded_plain_scalar_contributes_no_strong_payload_owner' depends on axioms: [propext]
+'PerlLocal.MultiTargetPeerPopPlain.final_plain_scalar_release_has_the_actual_tombstoned_kernel_result' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerPopPlain.final_plain_peer_pop_derives_its_no_child_footprint' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerPopPlain.final_plain_peer_pop_derives_complete_current_storage_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerPopPlain.final_plain_peer_pop_is_the_exact_forward_public_operation' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerPopPlain.final_plain_or_weak_peer_pop_is_total_and_completely_valid_without_object_owner_changes' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MultiTargetPeerPopSource.valid_needs_pop_work_derives_the_actual_waiting_owner_and_idle_peer_authority' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetPeerPopSource.current_needs_pop_source_has_the_actual_total_preparation' depends on axioms: [propext,
@@ -1798,6 +1817,8 @@
 'PerlLocal.MultiTargetPeerPopWaitingTarget.public_peer_pop_of_the_waiting_target_advances_work_without_new_finalizer_dispatch' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetPeerPopWaitingTarget.a_distinct_child_target_has_no_active_guard_at_the_actual_needs_pop_source' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerPopWaitingValid.every_actual_waiting_target_peer_pop_is_total_and_completely_valid_without_child_dispatch' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetPlainRetirement.enough_actual_plain_holders_make_the_whole_drain_total' depends on axioms: [propext,
  Quot.sound]

@@ -504,3 +504,10 @@ that pulled in Classical.choice with local constructive instances. Accepted
 axioms are unchanged. Actual aliased scalar and hole public-pop validity plus
 general optional-holder debt pass 2356 audits/601 jobs/69 live probes/53
 comparisons. Astra-high accepted. No new oracle/native evidence is added.
+
+Final scalar surviving-target pop and full same-waiting-target validity pass
+2361 declaration audits/605 build jobs/69 live probes/53 comparisons. Final
+plain/raw-weak scalar release passes 2367 audits/607 jobs/69 probes/53
+comparisons. Astra-high accepted. Raw weak release does not use value-copy or
+upgrade semantics. Genuine distinct-target child entry remains open. No new
+oracle/native evidence is added.

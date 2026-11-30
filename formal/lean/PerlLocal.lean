@@ -229,3 +229,6 @@ import PerlLocal.MultiTargetProtectedCapsule
 import PerlLocal.MultiTargetPeerPopClosure
 import PerlLocal.MultiTargetPeerPopNonfinal
 import PerlLocal.MultiTargetPeerPopHole
+import PerlLocal.MultiTargetPeerPopOwnerKept
+import PerlLocal.MultiTargetPeerPopWaitingValid
+import PerlLocal.MultiTargetPeerPopPlain

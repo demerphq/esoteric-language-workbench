@@ -846,3 +846,8 @@ Waiting-target no-child execution, distinct-target inactive guard and shared
 no-child full Valid closure now check. Actual aliased-scalar and existing-hole
 peer pops derive full Valid from original source. Next final plain/weak scalar,
 nonlast strong owner and genuine distinct-target child entry.
+
+Final scalar nonlast-target and plain/raw-weak peer pops now derive actual
+public execution and full Valid. The waiting-target discriminator is complete.
+Next genuine distinct-target last-holder/last-owner child entry, then general
+peerPop schedule composition and native two-worker overlap.

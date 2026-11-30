@@ -365,3 +365,10 @@ through one optional-holder debt equation. Next final plain/weak scalar and
 strong payload releases, keeping weak scalar removal separate from object-owner
 decrement. Then actual distinct-target last-owner child entry and full peerPop
 schedule admission, followed by native overlap and final framework review.
+
+Final scalar surviving-target and plain/raw-weak pop paths now check with full
+public Valid. Same-waiting-target pop is fully closed with no new dispatch.
+Only distinct-target scalar1/targetowner1 child entry remains for admitted
+nonempty-cell pop. Expose actual fresh ticket, readonly invocation, peer return
+site and awaitingChild work together with the retained original owner/request;
+then apply existing callback/return results and include peerPop in the fold.

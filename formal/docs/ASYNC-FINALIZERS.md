@@ -944,3 +944,24 @@ owner changes. `MultiTargetPeerPopHole` uses the same closure for an existing
 hole, with no holder release. An empty view is not an existing hole. Astra-high
 accepted. Final scalar releases (plain including weak, surviving strong owner,
 or new distinct-target child) remain to connect before the general peerPop fold.
+
+`MultiTargetPeerPopOwnerKept` derives the actual final scalar kernel and nonfinal
+strong-target release for EITHER target. The ALL-cell root debt matches scalar
+cache decrement, while full-handle payload and object-counter deltas agree.
+Current Ownership, the no-child footprint and public full Valid follow. The
+scalar expires; its target stays live with one fewer payload owner. The exact
+waiting owner and its task remain intact.
+
+`MultiTargetPeerPopWaitingValid` closes the same-waiting-target discriminator:
+source Ownership selects the nonfinal scalar or independently surviving payload
+case. The actual public result is completely Valid, matched afterPop with exact
+parked owner/request and unchanged ticket frontier, dispatch history and events.
+
+`MultiTargetPeerPopPlain` handles final-holder plain scalars, including live or
+expired raw weak payloads. The actual tombstoning kernel returns the stored
+value directly, without a value-copy read, strengthening or weak upgrade.
+Every such payload contributes zero strong owners. Thus full public Valid
+holds with the scalar absent and BOTH target rows and the whole object-owner
+table unchanged. Astra-high accepted. Only genuine distinct-target last-holder /
+last-payload-owner child entry remains for admitted nonempty-cell pop; empty
+views and schedule admission retain their explicit boundaries.

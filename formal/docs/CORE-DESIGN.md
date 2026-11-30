@@ -896,3 +896,9 @@ no-child publication closure now protects full current capsule contracts through
 actual rooted erasure. Concrete nonfinal scalar and hole public pops derive
 complete Valid, sharing one optional-holder debt law. Final weak scalar release
 must leave object owners unchanged; final strong payload release decrements one.
+
+Final peer scalar release now distinguishes payload ownership explicitly. A raw
+weak/plain payload disappears without any object-owner change. A strong payload
+decrements only its full-handle target; a remaining owner keeps that target live.
+Both real public paths preserve full Valid, as does every same-waiting-target
+pop. The remaining nonempty-cell entry path creates a new distinct-target child.
