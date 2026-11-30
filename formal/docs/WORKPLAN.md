@@ -336,3 +336,9 @@ means real nonfinal release, one fewer holder, unchanged target owners/canonical
 children, actual saved return and full Valid. Next prove actual last-holder
 scalar detachment and target-owner decrement, splitting other-owner survival
 from complete canonical retirement.
+
+Actual last-invocation-holder detachment derives full internal Ownership and
+suppresses redispatch through the actual guard. The rescued-target public path
+now checks end to end, including expired scalar, live target and owner decrement.
+Next use internal released ownership to derive total zero-owner canonical drain,
+its exact root/counter delta, consumed footprint and full public finish closure.

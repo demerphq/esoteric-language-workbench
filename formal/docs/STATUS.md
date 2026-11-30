@@ -826,3 +826,8 @@ The actual surviving-invocation-alias finish path now derives its footprint,
 Ownership, successful public finish and full Valid for guest or peer return.
 The scalar/target survive with unchanged payload-owner table and canonical
 children. Next final-holder detachment with another strong owner, then retirement.
+
+Actual final invocation detachment and the second public finish path now check.
+A different strong payload keeps the target/canonical children live while the
+invocation scalar expires; actual return restores full Valid. Next zero-owner
+canonical cleanup and retirement, then combine the exhaustive public cases.

@@ -476,3 +476,9 @@ actual scalar holders derive the entire public path, internal footprint and
 Ownership, actual return and full Valid. Astra-high accepted. Stored observer
 ID preservation does not itself identify its referent. No new oracle/native
 evidence is added.
+
+Actual final invocation detachment and rescued-target public finish pass 2306
+declaration audits/581 build jobs/69 live probes/53 comparisons. Internal
+released Ownership is derived from real root, scalar and target-owner deltas.
+The second public path derives actual finish/return and complete Valid with
+expired scalar but live target. No new oracle/native evidence is added.

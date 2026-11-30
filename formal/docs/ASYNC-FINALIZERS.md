@@ -851,3 +851,20 @@ preserved. Identifying that observer with this scalar still requires actual
 PC0 identity. This theorem does not claim how arbitrary guest code acquired the
 additional alias. Astra-high accepted. Final-holder detachment with another
 strong payload, then zero-owner canonical retirement, remain next.
+
+`MultiTargetFinishDetach` now proves the actual last-invocation-holder kernel
+result, full-handle keyed target decrement and suppression of redispatch by
+that target's actual active guard. Actual roots, occupancy and both target-owner
+counts derive complete internal released-state Ownership. The still-held guard
+keeps the zero-owner target live until retirement; this internal modified
+capsule is not a scheduling boundary.
+
+`MultiTargetFinishRescued` connects the SECOND actual path to public finish.
+Original Valid/Ready, actual invocation, scalar count one and at least two
+strong target owners derive the concrete final scalar release and nonfinal
+target-owner decrement. The consumed footprint and Ownership are derived;
+actual saved return succeeds and all Valid fields hold. Invocation lookup is
+now none, but the target remains live with one fewer strong payload owner and
+unchanged canonical children. The observer ID stays allocated; identifying it
+with the expired invocation still needs PC0 identity. No new callback is
+dispatched. The zero-owner canonical drain remains the third path to connect.

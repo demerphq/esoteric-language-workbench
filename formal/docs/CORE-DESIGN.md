@@ -870,3 +870,9 @@ execution and complete Valid. One holder disappears while the scalar's single
 strong payload owner remains. Thus guard removal keeps the target and canonical
 children live without altering any referent-owner counter. The complementary
 final-scalar-holder cases remain next.
+
+Final invocation detachment now derives actual tombstoning and exactly one
+full-handle target-owner decrement, with active-guard redispatch suppression.
+A different occupied strong scalar can keep the target live after invocation
+expires. This second public finish path has total execution and complete Valid;
+scalar observation and target weak liveness are therefore distinct outcomes.
