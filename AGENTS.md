@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 1934 named theorems, 473 build jobs, 69 live Perl
+Latest strict checkpoint: 1941 named theorems, 477 build jobs, 69 live Perl
 probes, 53 executable comparisons. Astra-high accepted162 and164. See STATUS
 and WORKPLAN for verification and remaining gates. Keep historical milestones
 in Git and the development chapters; this is the current implementation handoff.
@@ -340,3 +340,18 @@ A row/control/roots/request/liveness while shared frontier/history advance.
 Astra accepted exact singleton adapter compatibility (complete Option Runtime,
 no validity premise). The later two-target representation projection remains
 separate. Resolve full handles including generation before selecting a row.
+
+MultiTargetFinalization/Laws now implement the initial shared two-target entry
+prototype: one arena/holder table/owner radix table, per-target canonical/live/
+guard rows, per-task context/capsule/peerWork and shared frontier/history. Resolve
+full handles; changed generation at same index rejects. EntryFootprint proves
+fresh append, +2 scalar holders/+1 target payload owner, unrelated rows/tasks
+unchanged, selected binding/context/peerWork unchanged, and cap.returnTo=site.
+Actual busy-task last-holder/last-owner release rejects; commitDrop failure
+projection is exact INPUT preservation, not imperative rollback or guest success.
+Astra accepted. Next extend atomicity to the WHOLE peer pop (pre-pop view and
+peerWork must survive failure) and establish .peer return site from A's actual
+matching request/stage. beginEpisode is internal; caller must supply actual
+last-owner/return-site provenance. Full ownership/guard↔capsule bijection,
+callback opcodes, B return→pending peer→A reply, overlap witness and singleton
+representation projection remain. Current strict1941/477/69/53 passes.

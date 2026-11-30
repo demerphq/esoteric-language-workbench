@@ -262,3 +262,11 @@ commutation is proved for all inputs; the two-target shared arena/projection is
 not yet implemented. Strict1934 declarations/473 jobs/69 probes/53 comparisons
 pass with the unchanged two-worker Rust evidence. No Perl implementation
 internals or new oracle records enter this increment.
+
+The two-target entry prototype reuses independently authored scalar-detachment
+and keyed release kernels. Its new proofs cover full-handle resolution, wrong
+generation rejection, actual busy-task failure and incremental entry footprint.
+There is no new oracle observation, native two-target implementation or complete
+runtime refinement. Astra accepted the entry boundary with explicit whole-peer
+operation/provenance obligations. Strict1941 declarations/477 jobs/69 live probes
+and53 comparisons pass; the existing native worker evidence remains unchanged.

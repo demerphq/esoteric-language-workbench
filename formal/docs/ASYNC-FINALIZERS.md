@@ -191,3 +191,37 @@ and counters, or retain an explicit release debt; no partial lost destructor.
 While A waits, B's actual finalizer must return to the interrupted peer action,
 which then replies to A. A's own row/control/roots/weak liveness/request must
 survive B even though the shared allocation/ticket frontier and history advance.
+
+## Shared two-target entry and atomic failure boundary
+
+`MultiTargetFinalization` now holds one scalar arena/holder table, a keyed target
+owner table, two object rows and two task records. Object rows carry canonical
+children, liveness and their own active guard. Task capsules contain control,
+target and return-site metadata, never a second heap. Shared ticket/frontier
+history and readonly metadata remain singular. Generation-correct resolution
+selects the actual target row; a different generation at the same index fails.
+
+Actual HolderDetach and keyed referent release lead to fresh argument entry.
+`EntryFootprint` proves one arena append, two holders for that fresh scalar and
+one strong payload owner for the resolved object. Unrelated object rows and
+complete other tasks stay unchanged. The selected task's binding, current
+structural context and pending peer work also stay unchanged, and the new
+capsule stores exactly the supplied return site. Global ticket history advances;
+those facts do not incorrectly freeze the whole shared state while A waits.
+
+The busy-task control follows actual final-holder detachment, actual loaded
+strong payload and last target-owner decrement through a refused second entry.
+The pure prepared operation returns None; committing that failure projection
+keeps its entire immediate input. This is not an imperative rollback theorem:
+native mutation must preflight or publish atomically, and the failure remains
+visible to the caller. The projection helper is not a guest success API.
+
+Astra-high accepted the entry boundary. The caller still must cover the WHOLE
+peer operation atomically: if it prepares a view pop and advances pending peer
+work before a failed entry, it must preserve the original pre-pop state. A
+supplied `.peer request` return site also needs provenance from A's actual
+matching outstanding request and stage. Low-level beginEpisode and the entry
+footprint alone do not prove that source history. Full global ownership and
+guard/capsule bijection, callback execution, B's return into its interrupted
+peer action, the overlapping trace and the new representation's singleton
+projection remain obligations. No completed two-target runtime is claimed.

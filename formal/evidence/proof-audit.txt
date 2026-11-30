@@ -1371,6 +1371,15 @@
 'PerlLocal.MixedPaths.mixed_localization_preserves_allocation' depends on axioms: [propext]
 'PerlLocal.MixedPaths.mixed_restoration_does_not_rewalk_path' depends on axioms: [propext]
 'PerlLocal.MixedPaths.arbitrary_switches_preserve_hash_and_array_views' does not depend on any axioms
+'PerlLocal.MultiTargetFinalization.admitted_full_handles_resolve_to_their_own_target_rows' depends on axioms: [propext]
+'PerlLocal.MultiTargetFinalization.unknown_or_wrong_generation_handles_cannot_select_an_admitted_row' depends on axioms: [propext]
+'PerlLocal.MultiTargetFinalization.a_rejected_drop_publishes_no_partial_state_or_release_debt' depends on axioms: [propext]
+'PerlLocal.MultiTargetFinalizationLaws.a_busy_task_cannot_lose_a_scalar_to_an_unsupported_second_episode' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinalizationLaws.a_successful_strong_allocation_has_one_current_arena_and_keyed_owner_delta' depends on axioms: [propext]
+'PerlLocal.MultiTargetFinalizationLaws.successful_episode_entry_preserves_other_targets_and_task_capsules' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinalizationLaws.a_wrong_generation_cannot_reuse_an_admitted_target_index' depends on axioms: [propext]
 'PerlLocal.NegativeLocalRetentionExamples.actual_initial_heap_and_observer_are_admitted' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.NegativeLocalRetentionExamples.admitted_body_step_derives_validity' depends on axioms: [propext, Quot.sound]

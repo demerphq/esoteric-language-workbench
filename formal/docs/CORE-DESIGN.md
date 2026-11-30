@@ -637,3 +637,12 @@ operation. Allocation, task availability and callback lifetime remain outside
 that decision and must be joined without losing a rejected release. This
 separation supplies the first reusable part of the two-target overlap, while
 preserving all current singleton behavior and failure outcomes.
+
+The two-target entry prototype now preserves object A's row and complete task
+while allocating B's argument in the same arena. It also preserves the selected
+peer's current context/binding/pending request and records the supplied return
+continuation. Argument aliases contribute two holders but one referent owner.
+Busy-task rejection is atomic at the immediate prepared-drop boundary; the
+caller must lift that result over its entire view/pop/peer operation before
+claiming safety. The next checked bridge is B's return to that actual pending
+peer action, with global ownership and target/capsule correspondence still due.
