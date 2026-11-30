@@ -1371,6 +1371,7 @@
 'PerlLocal.OwnershipCounters.release_uses_at_most_two_key_paths' depends on axioms: [propext, Quot.sound]
 'PerlLocal.OwnershipCounters.release_fails_exactly_at_zero' depends on axioms: [propext]
 'PerlLocal.OwnershipCounters.occurrences_zero_iff_absent' depends on axioms: [propext, Quot.sound]
+'PerlLocal.OwnershipCounters.positive_occurrences_witness_membership' depends on axioms: [propext]
 'PerlLocal.ParentRelease.root_assignment_factors_through_preparation' depends on axioms: [propext]
 'PerlLocal.ParentRelease.hash_release_factors_through_preparation' depends on axioms: [propext]
 'PerlLocal.ParentRelease.prepared_root_write_keeps_core_and_bar' depends on axioms: [propext]
@@ -1616,6 +1617,35 @@
 'PerlLocal.StructuralArrayExecutionPreservation.every_successful_default_cleanup_prefix_preserves_the_full_execution_invariant' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.StructuralArrayExecutionPreservation.every_successful_default_callback_schedule_preserves_full_running' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayGuestExamples.initial_language_heap_is_admitted_ready' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayGuestExamples.source_local_shift_leave_pop_program_is_admitted' depends on axioms: [propext]
+'PerlLocal.StructuralArrayGuestExamples.actual_guest_program_reaches_the_oracle_compared_state_with_full_ready' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayGuestPublication.unchanged_runtime_publication_preserves_ready' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayGuestPublication.text_cell_publication_preserves_ready' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayGuestPublication.available_guest_state_has_no_pending_cleanup' depends on axioms: [propext]
+'PerlLocal.StructuralArrayGuestPublication.actual_text_push_publishes_ready' depends on axioms: [propext, Quot.sound]
+'PerlLocal.StructuralArrayGuestPublication.actual_text_local_entry_publishes_ready' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayGuestPublication.actual_outer_alias_publishes_ready' depends on axioms: [propext, Quot.sound]
+'PerlLocal.StructuralArrayGuestPublication.actual_scalar_observation_publishes_ready' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayGuestPublication.actual_shift_publishes_ready' depends on axioms: [propext, Quot.sound]
+'PerlLocal.StructuralArrayGuestPublication.actual_pop_publishes_ready' depends on axioms: [propext, Quot.sound]
+'PerlLocal.StructuralArrayGuestPublication.actual_prefix_splice_publishes_ready' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayGuestPublication.actual_clear_publishes_ready' depends on axioms: [propext, Quot.sound]
+'PerlLocal.StructuralArrayGuestPublication.actual_resolved_leave_publishes_ready' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayGuestPublication.every_successful_guest_publication_preserves_ready' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayGuestPublication.successful_guest_publication_has_total_valid_cleanup' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayGuestPublication.admitted_finite_guest_program_is_total_and_returns_ready' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.StructuralArrayLifetimeExamples.actual_shift_and_exit_restore_against_the_current_sequence' depends on axioms: [propext]
 'PerlLocal.StructuralArrayLifetimeExamples.actual_pop_dispatches_the_saved_child_and_preserves_the_moved_temporary' depends on axioms: [propext]

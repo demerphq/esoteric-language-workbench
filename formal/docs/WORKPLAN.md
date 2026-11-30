@@ -116,8 +116,11 @@ suffix law, not whole passive-body equivalence to atomic cleanup.
    resumed cleanup now preserve full domain/layout/phase invariants across
    successful steps, driver prefixes and callback schedules. Finite default
    drain is now total from Ready with at most five outer steps per queued holder.
-   Prove guest publication into Ready next; widen object-valued
-   children/parent teardown and peer policies afterward.153's
+   Nine admitted guest commands now publish Ready, and finite dynamically
+   admitted programs compose with total cleanup. The151 local/shift/leave/pop
+   program derives its final oracle-compared state from an admitted initial heap.
+   Next study versioned two-task structural visibility (SV1), then widen
+   object-valued children/parent teardown and peer policies.153's
    negative retention and159's callback-visible outer lengths remain explicit
    open fidelity boundaries.
 4. Complete source aliases/providers, exceptions/cancellation and shared-heap

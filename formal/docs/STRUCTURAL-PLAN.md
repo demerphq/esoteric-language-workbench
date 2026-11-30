@@ -404,8 +404,42 @@ or nonterminating general guest destructors have no progress claim here.
 
 All four probe160 final ready-state proofs now use actual finish totality and
 the returned state identity, rather than a hardcoded successful driver trace.
-The next composition is admitted guest-command publication into Ready, followed
-by this total drain, without broadening structural or callback fidelity.
+The guest-command composition is now checked below without broadening
+structural or callback fidelity.
+
+## Guest publication and finite admitted programs
+
+`StructuralArrayGuestPublication` joins nine tagged commands to the actual
+operations: text localization/push, resolved restoration, shift/pop/prefix
+splice/clear, outer aliasing and scalar observation. Every successful guest
+publication preserves full Ready. Common lifting kernels derive layout from
+actual root-count deltas, frame/identity facts and arena bounds; they do not
+assume the endpoint layout. Allocation introduces one fresh plain scalar;
+heap-preserving edits transfer the existing actual holders.
+
+Publication support can still fail for an unsupported source shape/selector or
+for an attempt to run guest work before queued cleanup drains. Such `none`
+results are model boundaries, not synthesized Perl exceptions. The command set
+does not include the separate scalar capture/drop APIs, arbitrary lvalues,
+tied/magical operations or a textual source parser.
+
+Successful publication now has total valid cleanup. `AdmittedProgram` checks
+dynamic execution-dependent guest publication support at each successive
+post-cleanup state. Its definition does not require cleanup success or an
+admitted endpoint; totality follows independently from published Ready. It is
+not a syntax-only admission checker or a proof that every Perl program is
+supported. Every finite admitted program from quiescent Ready returns quiescent
+Ready with the exact default callback.
+
+The localize-index1, shift, leave and pop program now reaches the existing
+probe151-compared state through those generic theorems. Only its initial
+language heap is admitted by a fixture. All later publication/cleanup states
+derive Ready without queued-input or callback endpoint certificates.
+
+The next architecture experiment concerns two admitted task views and shared
+scalar mutation during a suspended local. STRUCTURAL-VIEW-POLICY records SV1
+as a proposed versioned experiment, preserving the distinction between task
+structure and scalar identity without choosing default cross-task semantics.
 
 ## Clear ordering and callback-visible shape remain distinct
 

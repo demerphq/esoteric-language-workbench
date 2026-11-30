@@ -531,3 +531,11 @@ node trees per task even after all scopes unwind. Scalar identities and payload
 sharing remain correct, but physical path sharing does not automatically return.
 Future storage choices must measure this retained footprint; swapping back a
 whole old root would incorrectly discard unrelated writes. See NATIVE-VIEWS.
+
+The structural adapter now connects guest publication to a total cleanup
+driver under one full Ready/Running invariant. The nine-command subset derives
+its endpoint state from the initial language heap, including the151 shifted
+temporary case. Cleanup progress uses a finite default callback, so it does
+not imply that arbitrary Perl destructors terminate. This supplies a concrete
+core boundary for safe publication, suspension and finalization; the next SV1
+experiment must account for both admitted task views over one current heap.

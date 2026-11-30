@@ -134,4 +134,16 @@ theorem occurrences_zero_iff_absent [DecidableEq Key] (query : Key) (keys : List
         simp only [occurrences, eq_self, ↓reduceIte, List.mem_cons, true_or, not_true_eq_false, nonzero, iff_self]
       · simp only [occurrences, same, ↓reduceIte, Nat.zero_add, List.mem_cons, false_or, ih]
 
+theorem positive_occurrences_witness_membership [DecidableEq Key] (query : Key) (keys : List Key)
+    (positive : 0 < occurrences query keys) : query ∈ keys := by
+  induction keys with
+  | nil => cases positive
+  | cons key rest ih =>
+      by_cases same : query = key
+      · subst key; exact List.mem_cons_self
+      · have tailPositive : 0 < occurrences query rest := by
+          simp only [occurrences,same,↓reduceIte,Nat.zero_add] at positive
+          exact positive
+        exact List.mem_cons_of_mem key (ih tailPositive)
+
 end PerlLocal.OwnershipCounters
