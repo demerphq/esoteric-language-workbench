@@ -816,3 +816,8 @@ Current PC2 readiness, exhaustive ownership cases and shared consumed-prefix
 return laws now check. Saved authority yields actual guest/peer return totality,
 foreign roots protect strong arguments, and actual return repays exactly one
 ticket debt. Per-branch footprint/ownership and full finish Valid remain open.
+
+Shared finish closure now derives actual return success and all seven Valid
+fields from the original ready source plus a branch-derived consumed footprint
+and ownership. The three actual storage branches remain next, starting with a
+surviving invocation scalar alias. No public finish theorem is claimed yet.

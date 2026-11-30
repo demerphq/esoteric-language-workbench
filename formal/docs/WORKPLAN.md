@@ -324,3 +324,9 @@ check. Next derive complete Valid closure from the footprint and derived prefix
 ownership, then derive both from each of the three actual finish storage paths.
 Do not expose consumed-prefix state as a suspension boundary or infer foreign
 argument survival from request matching alone.
+
+Shared full finish closure now checks: canonical admission, foreign argument
+protection, guards, domain, peer links, scheduler, publication and history.
+Next derive its footprint and ownership premises from actual surviving-alias,
+other-strong-payload and canonical-retirement finish paths, then compose async
+steps and actual peer-pop entry. No consumed prefix may suspend.

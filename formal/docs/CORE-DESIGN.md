@@ -858,3 +858,9 @@ and protects its strong argument via rooted ownership, not matching alone.
 Consumed guard removal leaves one ticket debt until actual return publication;
 that gap cannot suspend. Return uses current storage and preserves every owning
 root. Actual storage branches and full finish validity remain to be connected.
+
+The shared finish return seam now derives complete current-state Valid,
+including both guard directions, canonical payload admission, exact parked
+request matching and peer stage advancement. It uses current rooted ownership
+and a storage footprint; final validity is a conclusion. Actual finish paths
+must next derive those premises without a runtime root census.

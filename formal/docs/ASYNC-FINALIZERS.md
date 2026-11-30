@@ -819,3 +819,20 @@ These are reusable finish seams, not yet a public finish theorem. The three
 actual storage branches must still derive the footprint and ownership; complete
 Valid closure and interrupted execution composition remain next. Internal raw
 completeReturn is not a replay-protected public operation.
+
+`MultiTargetFinishClosure` now recovers all seven Valid fields at the actual
+return, conditional only on a storage branch deriving Consumed and current
+Ownership from the original valid ready source. Canonical membership shrinkage
+alone does not establish plain payload survival: current canonical owning roots
+and scalar coherence first supply an occupied payload, then subheap preservation
+recovers its source admission. Foreign invocations similarly retain exact
+strong readonly payloads and distinct guards. All remaining guard directions
+and domain facts follow independently.
+
+Actual return preserves storage, owning roots, capsule/context/observer fields
+and selection. Waiting request matches survive against current owner/guard
+state; peer request links and empty-work tests survive the stage change. The
+full peer invariant, scheduler, episode publication and history then close.
+The result includes successful actual completeReturn, rather than assuming its
+success or final Valid. It still requires the three actual storage paths to
+derive their prefix facts; those remain the next public-finish obligation.

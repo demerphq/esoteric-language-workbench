@@ -1475,6 +1475,33 @@
  Quot.sound]
 'PerlLocal.MultiTargetFinalizationLaws.drop_retains_the_existing_capsule_or_installs_the_supplied_return_site' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MultiTargetFinishClosure.consumed_current_state_preserves_all_contexts_and_observer_ids' depends on axioms: [propext]
+'PerlLocal.MultiTargetFinishClosure.every_current_canonical_child_retains_its_actual_plain_payload' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishClosure.consumed_current_state_preserves_the_complete_domain' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishClosure.foreign_running_source_capsules_have_distinct_guarded_targets' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishClosure.consumed_current_state_preserves_every_foreign_capsule_contract' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishClosure.consumed_current_state_preserves_the_remaining_guard_contracts' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishClosure.actual_return_keeps_all_capsule_context_observer_and_selection_fields' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishClosure.actual_return_preserves_derived_guard_and_domain_contracts' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishClosure.consumed_return_preserves_current_scheduler' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishClosure.consumed_return_keeps_each_foreign_task_exact' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishClosure.consumed_return_preserves_each_original_waiting_request_match' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishClosure.consumed_return_keeps_peer_request_links_and_empty_work_tests' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishClosure.consumed_return_restores_complete_current_peer_continuations' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishClosure.derived_consumed_storage_closes_to_complete_current_validity' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MultiTargetFinishPrefix.consumed_prefix_preserves_every_actual_peer_work_record' depends on axioms: [propext]
 'PerlLocal.MultiTargetFinishPrefix.consumed_prefix_keeps_every_remaining_parent_root_in_the_source' depends on axioms: [propext,
  Quot.sound]

@@ -462,3 +462,10 @@ comparisons. Actual return is total from saved authority and repays one guard
 removal ticket debt; roots protect foreign strong readonly arguments. These
 conditional internal seams do not yet establish public finish preservation or
 derive per-branch prefix ownership. No new oracle/native evidence is added.
+
+Shared consumed finish closure passes 2292 declaration audits/575 build jobs/
+69 live probes/53 comparisons. Actual completeReturn success and full Valid
+are derived from source Valid/Ready and branch-provided footprint/ownership.
+Canonical payload retention uses actual owning roots, not membership alone.
+The actual public finish storage paths are not yet connected. No new oracle
+or native evidence is added.
