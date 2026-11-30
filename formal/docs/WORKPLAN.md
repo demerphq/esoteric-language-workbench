@@ -129,7 +129,11 @@ suffix law, not whole passive-body equivalence to atomic cleanup.
    sequential fidelity contracts before widening
    object-valued children/parent teardown and peer policies.153's
    negative retention and159's callback-visible outer lengths remain explicit
-   open fidelity boundaries.
+   open fidelity boundaries. A length-only staging adapter now derives physical
+   markers at actual publication and samples actual callback entry, with total
+   cleanup reusing the existing runtime and a sparse163 comparison. Raw
+   quiescence does not commit completion metadata. Three-child159, held-owner161,
+   arbitrary callback element access and153 retention remain separate gates.
 4. Complete source aliases/providers, exceptions/cancellation and shared-heap
    callback continuation composition. Then discharge native storage, costs
    and parallel ownership/weak-upgrade/message-transfer protocols above.

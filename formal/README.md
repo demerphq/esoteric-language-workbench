@@ -31,7 +31,7 @@ perl formal/tools/oracle.pl check --output formal/evidence/perl-5.44.0.json \
   --perl "$HOME/perl5/perlbrew/perls/perl-5.44.0/bin/perl"
 ```
 
-The forty-one executable comparisons cover four elaborations of sequential
+The forty-nine executable comparisons cover four elaborations of sequential
 scalar examples, one nested hash-entry example, two structural-array examples
 and five tied-hash protocols, including nested cleanup failures, plus the lexical
 hash element changing from an array reference to a hash reference and a nested
@@ -56,7 +56,10 @@ parent-cell aliases dereferencing the caller's localized array view, and
 writable parent overwrite/frame retention/reinstallation/self-assignment,
 and a joined mixed hash/array execution with actual saved-cell mutation and
 frame-only final array ownership.
-The remaining twelve probes document ordinary Perl
+Later comparisons add real callback argument/return ownership, structural
+removal with escaped/duplicate cells, removed scalar versus referent weak
+identity, and physical-position length staging with sparse prefix removal.
+The remaining eighteen probes document ordinary Perl
 behaviors outside those models.
 Async examples are Lean-checked constructions;
 ordinary Perl provides no built-in async/await oracle for them. No Lean result
@@ -65,7 +68,7 @@ is generated from the Perl outputs.
 `make formal-test formal-oracle formal-review` runs the Lean build, all-theorem
 axiom audit, independent observation checks and an offline review document.
 Open `build/perl-local-async.html` for the combined readable view. The audit
-covers 1228 named theorems and accepts only Lean's standard `propext` and
+covers 1800 named theorems and accepts only Lean's standard `propext` and
 `Quot.sound` dependencies; no custom axioms or admitted proofs are used.
 
 Effectful callbacks retain their in-flight state across suspension. For every
@@ -206,7 +209,11 @@ objects, hash teardown and mixed hash/array cleanup remain open.
 
 `docs/MIXED-LIFETIME.md` joins mixed cell identity and frame-owned destruction
 in one heap and stack. Both actual cleanup points have checked ownership, and
-probe 149 compares their observations. Universal preservation for the joined
-command set and source-compatible structural edits are next obligations.
+probe 149 compares their observations. The admitted joined command set now has
+universal preservation, and the structural adapter composes guest publication,
+total protected cleanup and quiescent two-task switching. A length-only staged
+adapter now compares sparse prefix removal without retaining an old owning
+array. General callback reads of array contents, negative-selector retention,
+general graph teardown and native parallel protocols remain obligations.
 `docs/WORKPLAN.md` tracks completion criteria across the remaining coverage,
 callback, storage and parallel-execution work.

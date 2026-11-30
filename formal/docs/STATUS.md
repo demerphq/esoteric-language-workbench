@@ -11,10 +11,10 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 1775 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 1800 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 397 build jobs,
-67 live mainline Perl 5.44.0 probes and forty-eight executable model comparisons.
+are used. `make formal-test formal-oracle formal-review` passes: 407 build jobs,
+67 live mainline Perl 5.44.0 probes and forty-nine executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
 SV1 now has a checked two-task execution on one current shared runtime:
@@ -38,6 +38,16 @@ ownership. The entire ten-action SV1 example derives that endpoint from one
 admitted initial heap, without intermediate readiness fixtures. One active
 callback record remains an explicit restriction. Next investigate the ordinary
 Perl fidelity boundaries153/159 before generalizing graph destruction.
+
+A length-only staging adapter now derives physical-position markers at actual
+clear/prefix publication and samples at actual callback entry. It reuses the
+same execution and ownership, lifts real driver prefixes and derives total
+staged finish. Probe163's nine sparse cases now compare to rendered Lean output.
+Only plans produced by publication and reachable transitions carry the length
+contract; marker-count alignment alone does not establish arbitrary metadata
+correctness. Successful staged finish exposes current length; raw quiescence
+alone does not. The three-child159 and independent-owner161 observations,
+callback element access and negative-selector retention remain open.
 
 An independent single-worker Rust experiment now checks ordinary retained
 binding views against a map/stack reference over 6,000 operations, plus four

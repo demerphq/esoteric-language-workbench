@@ -563,3 +563,12 @@ This closes the bounded structural composition gate without selecting default
 cross-task language semantics. Before widening graph teardown, ordinary Perl's
 negative-selector retention and callback-visible clear/splice structure still
 need faithful mutation-staging contracts (153/159).
+
+A bounded length accessor now demonstrates one such contract without retaining
+an obsolete owning shape. Nonowning markers derive from physical source
+positions, so holes and repeated cell IDs cannot move the visibility boundary.
+Actual callback entry samples the chosen length and real callback execution
+retains it; successful staged finish exposes current length. Its sparse
+one-child comparison matches163, and its ownership/progress reuse the existing
+driver. This separates observer metadata from lifetime roots, but does not
+settle arbitrary callbacks reading or mutating the old array contents.

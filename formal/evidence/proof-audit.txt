@@ -1655,6 +1655,44 @@
  Quot.sound]
 'PerlLocal.StructuralArrayGuestPublication.admitted_finite_guest_program_is_total_and_returns_ready' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.StructuralArrayLengthStagingExamples.sparse_initial_heap_is_admitted_ready' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLengthStagingExamples.actual_sparse_publication_succeeds' depends on axioms: [propext]
+'PerlLocal.StructuralArrayLengthStagingExamples.actual_sparse_cleanup_derives_its_full_execution_boundary' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLengthStagingExamples.sparse_prefix_visibility_depends_on_physical_position' depends on axioms: [propext]
+'PerlLocal.StructuralArrayLengthStagingExamples.clear_visibility_uses_old_length_at_every_child_position' depends on axioms: [propext]
+'PerlLocal.StructuralArrayLengthStagingExamples.a_quiescent_valid_execution_recovers_the_actual_ready_state' depends on axioms: [propext]
+'PerlLocal.StructuralArrayLengthStagingExamples.later_clear_uses_actual_successful_publication_and_cleanup' depends on axioms: [propext]
+'PerlLocal.StructuralArrayLengthStagingExamples.later_clear_derives_validity_from_the_completed_prefix' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLengthStagingLaws.physical_markers_count_only_actual_occupied_positions' depends on axioms: [propext]
+'PerlLocal.StructuralArrayLengthStagingLaws.every_nonfinal_physical_prefix_contributes_only_old_length_markers' depends on axioms: [propext]
+'PerlLocal.StructuralArrayLengthStagingLaws.only_an_occupied_final_physical_position_gets_the_new_length_marker' depends on axioms: [propext]
+'PerlLocal.StructuralArrayLengthStagingLaws.successful_publication_derives_marker_alignment' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLengthStagingLaws.every_successful_staged_step_projects_to_the_existing_executor' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLengthStagingLaws.every_actual_step_lifts_with_the_same_queue_markers' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLengthStagingLaws.successful_staged_steps_preserve_the_full_existing_execution_invariant' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLengthStagingLaws.every_actual_driver_prefix_lifts_with_the_same_runtime_steps' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLengthStagingLaws.an_existing_callback_keeps_its_length_marker_and_prior_entry_samples' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLengthStagingLaws.completed_mutation_exposes_the_ordinary_current_length' depends on axioms: [propext]
+'PerlLocal.StructuralArrayLengthStagingLaws.actual_callback_entry_samples_its_current_release_marker' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLengthStagingLaws.suspension_keeps_length_metadata_and_entry_samples' depends on axioms: [propext]
+'PerlLocal.StructuralArrayLengthStagingLaws.successful_staged_finish_has_a_quiescent_completed_execution' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLengthStagingLaws.a_trailing_hole_is_not_a_final_occupied_release_marker' does not depend on any axioms
+'PerlLocal.StructuralArrayLengthStagingLaws.duplicate_scalar_identity_does_not_collapse_physical_markers' does not depend on any axioms
+'PerlLocal.StructuralArrayLengthStagingLaws.successful_publication_establishes_the_existing_ready_boundary' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayLengthStagingLaws.admitted_publication_has_total_staged_cleanup_on_the_actual_runtime' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.StructuralArrayLifetimeExamples.actual_shift_and_exit_restore_against_the_current_sequence' depends on axioms: [propext]
 'PerlLocal.StructuralArrayLifetimeExamples.actual_pop_dispatches_the_saved_child_and_preserves_the_moved_temporary' depends on axioms: [propext]
 'PerlLocal.StructuralArrayLifetimeExamples.an_outer_container_alias_adds_no_child_owner_or_positional_inventory' depends on axioms: [propext]

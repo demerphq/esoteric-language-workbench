@@ -187,4 +187,7 @@ reports weak survival at END while deliberately excluding global destruction
 order. All67 source/executable identities and exact stream/status bytes are
 recorded against installed mainline5.44. Astra independently confirmed the
 physical-hole length boundary and the negative restoration thresholds. These
-three controls remain oracle-only; no interpreter internals were consulted.
+controls161/162 remain oracle-only. Probe163 now has an independently rendered
+Lean comparison from actual staged publication, real cleanup entry and later
+clear. Its contract is length-specific, not arbitrary callback access to array
+contents. No interpreter internals were consulted.

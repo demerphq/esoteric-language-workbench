@@ -209,8 +209,8 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 1775 named theorems, 397 build jobs, 67 live Perl
-probes, 48 executable model comparisons. Astra accepted guest publication and
+Latest strict checkpoint: 1800 named theorems, 407 build jobs, 67 live Perl
+probes, 49 executable model comparisons. Astra accepted guest publication and
 program composition. See STATUS/WORKPLAN for current verification and gates.
 
 SV1 now checks two admitted A views over one current shared runtime. Actual
@@ -238,12 +238,19 @@ physical removed position (even if a hole), while clear callbacks see old
 length; independent strong copies delay D until ordinary new length is visible.
 Negative restoration below saved-distance threshold retains referent through
 END in both normal/exceptional exit; do not invent a hidden frame or silently
-approve a departure. Next derive nonowning per-release length markers from
-physical positions and sample them at actual callback entry on the existing
-execution. Preserve marker through callback; no stale owning A view, no fake
-hole holders and no duplicate-ID position inference. General callback element
-access remains open. Object-A association lifetime and parallel publication
-remain separate.
+approve a departure. StructuralArrayLengthStaging now derives nonowning markers
+from physical positions and samples actual callback entry on the existing
+execution. Generic characterization distinguishes trailing holes/repeated IDs;
+step/driver projection and total staged finish reuse existing full Valid.
+Marker-count alignment alone is not arbitrary-plan length fidelity. The
+contract is for published plans/reachable transitions. Callback ticks/return
+and pause/resume preserve length metadata; only successful staged finish
+commits ordinary final length, not raw quiescence. Sparse163 compares actual
+rendered output, with subsequent clear validity derived from the first cleanup.
+Next extend independent-owner161 observation and consider multi-object159
+before general callback element access. No stale owning A view, fake hole
+holders or duplicate-ID position inference. Object-A association lifetime and
+parallel publication remain separate.
 Structural State/Execution operations now accept a runtime task count with
 default one; full readiness/drain proofs now accept generic size and ambient roots.
 SV1 uses real Runtime 2 ticket/caller identity. Switch only at guest-quiescent

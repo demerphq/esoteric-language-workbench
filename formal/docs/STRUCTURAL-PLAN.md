@@ -521,3 +521,47 @@ Both exit modes agree. The probe explicitly excludes global-destruction event
 ordering. It establishes retention through END, not a hidden-frame mechanism or
 an approved alternative lifetime policy. The model's unsupported negative exit
 must remain a stated boundary until an explicit versioned policy is chosen.
+
+## Checked length-only staging adapter
+
+`StructuralArrayLengthStaging` now implements that bounded contract alongside
+the existing one-task structural executor. Publication invokes actual clear or
+prefix splice and derives nonowning boolean markers from the source physical
+positions. Whole clear uses old-length markers throughout. For prefix splice,
+generic laws show that every occupied position before a nonempty physical suffix
+contributes an old-length marker; only an occupied final physical position
+contributes the new-length marker. A trailing hole contributes
+no holder or marker but prevents its predecessor being treated as final.
+Repeated scalar IDs remain separate physical occurrences.
+
+Each staged step delegates one actual release/tick/return to the existing
+executor. A sample is appended only on a real ready-to-callback transition.
+An existing callback preserves the current marker, sampled history and visible
+length through body ticks and return; pause/resume preserve this metadata too.
+No scalar IDs are retained in the marker list. Ownership continues to use only
+the original context queue, native roots and actual runtime. Every successful
+step projects to that executor and preserves its full default invariant.
+
+Marker-count alignment is derived at successful publication and maintained by
+the constructive lift of every actual driver prefix. Count alignment alone is
+not a length-fidelity invariant for arbitrarily fabricated marker values: the
+physical ordering contract applies to published plans and their reachable
+transitions. Actual source Ready publication has total staged cleanup on the
+same runtime. Successful staged finish marks completion and exposes ordinary
+current length. Raw underlying quiescence alone does not mark completion,
+including an exactly exhausted fuel boundary.
+
+The sparse one-child controls derive initial Ready, then all prefix/clear
+endpoint validity through these general laws. Subsequent actual clears derive
+validity from the completed prefix, including the child that survived removal.
+The rendered nine-case probe163 output matches independent Perl5.44 evidence.
+This comparison observes current post-operation shapes, stored weak liveness
+and length sampled at actual finalizer entry. It adds neither an old owning
+shape nor an arbitrary callback element-access contract.
+
+The original three-child159 trace, independent-owner161 controls, callback
+element traversal/mutation, reentrant locals during mutation, aggregate lifetime
+and multi-task stage transport remain separate obligations. The main structural
+adapter still publishes its logical sequence before cleanup; this wrapper
+provides an explicit versioned length accessor rather than silently claiming
+that sequence is the callback-visible contents of ordinary Perl.
