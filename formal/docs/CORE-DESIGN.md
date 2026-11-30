@@ -827,3 +827,9 @@ current state. Its idle-peer preflight and current matched owner capability
 authorize selection; a storage frame alone would not. Request publication and
 reply's intentional plain scalar write still need their own complete control
 and payload-preservation arguments before interrupted-path composition.
+
+Actual peer request now preserves complete current-state Valid and has
+conditional totality from the observed owner capability plus a distinct idle
+peer. Waiting-owner and selected-peer records publish together, with one fresh
+request ID and unchanged heap/ticket frontier. Reply's intentional aliased plain
+write is the next separate storage/control boundary.

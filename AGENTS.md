@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 2200 named declarations, 557 build jobs, 69 live Perl
+Latest strict checkpoint: 2210 named declarations, 559 build jobs, 69 live Perl
 probes and 53 executable comparisons. Complete axiom audit and live oracle pass.
 See ASYNC-FINALIZERS for the readable current construction and its limits.
 
@@ -297,9 +297,16 @@ successful resumeAck preserves complete CURRENT-state Valid from original Valid
 and actualSome alone. Its idle-peer preflight is essential; raw resumeMatched
 is not covered. No old entry heap/frontier is supplied.
 
-NEXT: complete actual requestPeer Valid publication (waiting owner AND matching
-selected peer work), then actual reply with intentional plain scalar replacement
-and alias visibility. Reply may replace text/undef/weak; holder and strong-owner
+MultiTargetRequest now proves ACTUAL successful requestPeer preserves complete
+CURRENT-state Valid. Waiting owner at PC1 and selected peer needsPop work publish
+together with the SAME full request. Actual matching/alignment and both guard
+directions check. Request counter+1; heap/holders/finalizer frontier unchanged.
+ObservedContinuation plus distinct idle peer/noWork derives a successful valid
+request. Source work exclusion uses TWO tasks, not a larger independent pool.
+
+NEXT: actual reply with intentional plain scalar replacement and alias
+visibility through the peer's CURRENT view. Failed matching must publish neither
+write nor acknowledgment. Reply may replace text/undef/weak; holder and strong-owner
 counts stay, payloads change. Do not claim resume's unchanged-payload guarantee
 for reply. Then CURRENT-state PC-specific callback preservation/totality and
 .peer source release/return with matched needsPop->awaitingChild->afterPop,

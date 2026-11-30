@@ -295,3 +295,8 @@ preflight is essential. Next complete requestPeer publication (waiting owner
 and matching selected peer work), then reply with intentional plain scalar
 replacement/alias visibility and unchanged holder/strong-owner counts. Follow
 with current-state PC-specific ticks and peer-return/interleaving composition.
+
+Actual requestPeer full Valid preservation and conditional totality now check.
+Next reply: actual current-view cell, alias-visible replacement text, unchanged
+holder/strong-owner counts and no write/ack publication on failed matching.
+Then current PC-specific callback validity and interrupted-path composition.

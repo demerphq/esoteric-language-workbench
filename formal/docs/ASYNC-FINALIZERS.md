@@ -718,3 +718,17 @@ Astra-high accepted. Next prove both sides of actual requestPeer publication
 its intentional shared scalar write. Reply may replace plain text, undef or weak
 payloads; scalar holders and strong-owner counts stay, while aliases observe
 the new text. It must not inherit resume's unchanged-payload guarantee.
+
+`MultiTargetRequest` now proves full Valid preservation for actual successful
+requestPeer from a valid current state. One publication parks the owner at PC1
+and installs the same full request in selected peer work at needsPop. The
+request counter advances once; finalizer ticket frontier, heap and argument
+holders stay. Actual request matching/alignment and both guard directions check.
+The observed continuation plus a distinct idle peer with no pending work also
+derives a successful valid request; neither an endpoint certificate nor future
+cleanup is assumed. Astra-high accepted.
+
+Next actual reply, exposing the scalar resolved through the peer's current
+view and alias-visible replacement text. Failed matching must publish neither
+the write nor acknowledgment; holder and strong-owner accounting must survive
+the intentional plain payload change. Then current callback steps/composition.

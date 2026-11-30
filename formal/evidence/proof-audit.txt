@@ -1565,6 +1565,25 @@
  Quot.sound]
 'PerlLocal.MultiTargetPlainRetirement.actual_independent_holders_remain_after_the_canonical_drain' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MultiTargetRequest.successful_peer_request_is_both_sides_of_the_actual_handoff' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetRequest.absence_of_waiting_capsules_excludes_pending_peer_work' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetRequest.admitted_two_task_request_source_has_no_pending_work' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetRequest.actual_requested_owner_and_peer_slots_match_the_published_request' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetRequest.actual_published_request_matches_the_current_waiting_owner' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetRequest.actual_published_request_is_aligned_and_fresh_at_the_waiting_capsule' depends on axioms: [propext]
+'PerlLocal.MultiTargetRequest.actual_parked_owner_keeps_its_complete_capsule_contract' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetRequest.requested_owner_keeps_both_directions_of_guard_authorization' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetRequest.actual_peer_request_preserves_complete_current_state_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetRequest.observed_continuation_can_publish_a_valid_actual_peer_request' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MultiTargetResume.valid_selected_idle_task_is_available_for_guest_execution' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetResume.successful_guarded_resume_is_the_actual_answered_control_update' depends on axioms: [propext,

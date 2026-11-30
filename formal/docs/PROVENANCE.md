@@ -427,3 +427,9 @@ pass2200 declaration audits/557 build jobs/69 live probes/53 comparisons.
 Astra-high accepted. The result uses the actual idle-peer preflight and current
 matched answered capsule, not an old entry heap or frontier. Request storage
 framing is included; full request/reply control preservation remains separate.
+
+Actual requestPeer complete current-state Valid preservation and conditional
+totality pass2210 declaration audits/559 build jobs/69 live probes/53
+comparisons. Astra-high accepted. Waiting owner and matching selected peer work
+publish together; request counter advances once without heap/ticket-frontier
+change. Reply's intentional aliased scalar write remains separate next work.

@@ -791,3 +791,8 @@ Actual successful guarded resume now preserves complete Valid from the current
 state without old entry storage/frontier inputs. Request's current storage
 frame also checks, but full request publication and reply's intentional plain
 shared-cell write remain next, followed by current callback steps/composition.
+
+Actual requestPeer now preserves full current-state Valid and is total from
+the observed continuation plus a distinct idle peer with no pending work.
+Next reply's current-view resolution, alias-visible plain write and complete
+validity, then callback steps and interrupted-path composition.
