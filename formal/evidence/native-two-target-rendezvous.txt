@@ -1,0 +1,29 @@
+Independent two-target / two-worker VM experiment
+Not a Lean backend refinement or general native thread-safety proof.
+Operational releases use maintained counters; public-boundary censuses are diagnostics.
+One shared Arc<Mutex<Vm>>; no lock or borrow spans worker channel send/receive.
+
+Commands:
+  rustfmt --edition 2024 --check formal/experiments/two_target_rendezvous.rs
+  rustc --edition=2024 -O -D warnings --test formal/experiments/two_target_rendezvous.rs -o /tmp/ruperl-two-target-tests
+  /tmp/ruperl-two-target-tests --nocapture
+  rustc --edition=2024 -O -D warnings formal/experiments/two_target_rendezvous.rs -o /tmp/ruperl-two-target
+  /tmp/ruperl-two-target
+
+Recorded at:
+2026-11-30 09:59:03 UTC
+rustc 1.99.1 (58cf8f9c3 2026-10-13)
+1e4caa573592d727cc94390725c2c37a86234923487e719de64f039e9f761769  formal/experiments/two_target_rendezvous.rs
+
+running 5 tests
+test tests::guest_pop_cannot_steal_selection_before_mutating_the_view ... ok
+test tests::strings_share_cow_backing_without_conflating_scalar_identity ... ok
+test tests::rejects_obsolete_ack_after_later_reply_at_same_pc ... ok
+test tests::two_targets_overlap_and_owner_migrates_on_one_current_heap ... ok
+test tests::rejects_matching_ack_while_peer_owns_a_new_finalizer ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+owner entry=ThreadId(2) resumed=ThreadId(3); one heap=0x644fde6d8310; peak guards=2 frontier=2
+B returned through exact A request; current shared write and locals retained; obsolete and matching-busy acknowledgments rejected
+resumed worker resolved task=0 local="local-A" shared="shared-first" ticket=0 pc=1 frontier=2

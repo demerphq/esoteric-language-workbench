@@ -1,0 +1,56 @@
+Two independent targeted protocol mutations (temporary sources only)
+Base source: formal/experiments/two_target_rendezvous.rs
+Both compile with rustc --edition=2024 -O -D warnings --test.
+
+Busy-peer mutation:
+  Replace const CHECK_PEER_BUSY: bool = true; with false.
+  Run --exact tests::rejects_matching_ack_while_peer_owns_a_new_finalizer --nocapture
+Expected failure observed, exit status 101. The acknowledgment fully matches.
+First failure: the runnable B finalizer loses selection after A is wrongly resumed.
+The subsequent harness timeout reports that failed worker, not a causal ordering sleep.
+
+1e4caa573592d727cc94390725c2c37a86234923487e719de64f039e9f761769  formal/experiments/two_target_rendezvous.rs
+
+running 1 test
+
+thread '<unnamed>' (52) panicked at /tmp/ruperl-two-target-busy-mutant.rs:592:25:
+assertion `left == right` failed: runnable task lost selection
+  left: 0
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'tests::rejects_matching_ack_while_peer_owns_a_new_finalizer' (51) panicked at /tmp/ruperl-two-target-busy-mutant.rs:766:14:
+worker stalled: Timeout
+test tests::rejects_matching_ack_while_peer_owns_a_new_finalizer ... FAILED
+
+failures:
+
+failures:
+    tests::rejects_matching_ack_while_peer_owns_a_new_finalizer
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 10.02s
+
+
+Request-identity mutation:
+  Replace const CHECK_REQUEST_ID: bool = true; with false.
+  Run --exact tests::rejects_obsolete_ack_after_later_reply_at_same_pc --nocapture
+Expected failure observed, exit status 101. The peer is idle and the later request
+is already answered. Ticket, target, handle, owner, peer and PC match; only request
+identity distinguishes the obsolete acknowledgment. The wrongly accepted runnable
+token demonstrates that ordinary phase/ticket checks do not reject replay.
+
+
+running 1 test
+
+thread 'tests::rejects_obsolete_ack_after_later_reply_at_same_pc' (51) panicked at /tmp/ruperl-two-target-stale-mutant.rs:818:22:
+expected rejection, got Continue(Token { task: 0, target: 0, ticket: 0 })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test tests::rejects_obsolete_ack_after_later_reply_at_same_pc ... FAILED
+
+failures:
+
+failures:
+    tests::rejects_obsolete_ack_after_later_reply_at_same_pc
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.05s
+

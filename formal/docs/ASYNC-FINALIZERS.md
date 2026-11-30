@@ -1014,3 +1014,57 @@ must classify pop cases or assume intermediate validity. Source parsing, guest
 structural operations/select and arbitrary guest callbacks remain separate gates.
 Next widen native two-worker evidence to overlapping target callbacks and review
 the complete framework's claims, provider boundaries and cost contracts.
+
+## Native overlapping targets on two real workers
+
+`formal/experiments/two_target_rendezvous.rs` widens the independent experiment
+to two target rows and two actual workers. ONE Arc<Mutex<Vm>> owns the arena,
+maintained holder/object counters, task views/frames and callback roots. A
+move-only heap-free token carries authority through worker channels. No lock
+or VM borrow spans channel send/receive. Publications are serialized; this is
+not backend refinement, general parallel collection or atomic weak-upgrade proof.
+
+The actual first peer pop starts B while A waits at PC1. Both guards are active.
+B returns through A's exact request, advances awaitingChild to afterPop and
+retires before A. Shared canonical children survive B through A's remaining
+holder. After reply, A resumes on another worker against the current frontier2
+with its original ticket0. That worker resolves local-A and shared-first through
+A's selected view; B also observes its own active local-B through its view.
+A's next request uses the same ticket/PC with a new request identity. The peer
+pops a raw live weak scalar without changing object owners and replies again.
+An obsolete acknowledgment is rejected AFTER that new answer, with the peer
+idle. The legitimate token remains usable. Both actual local frames restore,
+and the shared update remains visible through both task views.
+
+The separate busy-peer path saves B in an actual local frame, pops its plain
+replacement, replies to A, restores the saved B into the vacated last position,
+and starts B by a real guest pop. A fully matching acknowledgment cannot steal
+selection while B runs. B finishes, then the SAME legitimate acknowledgment
+resumes A. Rejected handoffs preserve selection, controls, work, events and
+frontiers. Guest pop also preflights selected-task identity before view mutation;
+a focused regression verifies that a failed call changes neither selection nor
+the peer's view. Idle selection itself checks both task slots.
+
+Five tests pass. Two independent temporary mutants fail: dropping the busy-peer
+check strands runnable B; dropping request identity accepts the obsolete answer.
+The busy mutant's first failure is the scheduler invariant; its later receive
+timeout only reports the already failed worker. COW backing is checked with
+actual Arc::make_mut byte changes: the peer retains exact original bytes, and
+a second mutation of the now-unique backing keeps the same allocation.
+
+```sh
+rustfmt --edition 2024 --check formal/experiments/two_target_rendezvous.rs
+rustc --edition=2024 -O -D warnings --test \
+  formal/experiments/two_target_rendezvous.rs -o /tmp/ruperl-two-target-tests
+/tmp/ruperl-two-target-tests
+rustc --edition=2024 -O -D warnings \
+  formal/experiments/two_target_rendezvous.rs -o /tmp/ruperl-two-target
+/tmp/ruperl-two-target
+```
+
+The source digest, compiler, five-test output, actual worker observations and
+normal run are in `evidence/native-two-target-rendezvous.txt`. The two mutations
+and expected failures are in `evidence/native-two-target-mutants.txt`. Censuses
+and fingerprints are independent diagnostic work, not operational owner lookup
+or switching algorithms. No timing/throughput claim follows. Astra-high reviewed
+and independently reran this checkpoint; its three review findings are resolved.

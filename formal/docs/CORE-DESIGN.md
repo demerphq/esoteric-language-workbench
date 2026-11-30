@@ -915,3 +915,11 @@ uniqueness; parked arguments stay strong and readonly through real tombstone /
 append. Every successful public peer pop preserves Valid, so the existing finite
 schedule fold includes it without caller case classification. Native overlap
 must next test the current shared-heap protocol on real worker threads.
+
+The native two-target experiment now demonstrates real worker migration with
+one current VM heap and overlapping finalizer lifetimes. The resumed worker
+resolves its own private local and current shared scalar through the selected
+view. A's old ticket survives B's newer episode/frontier. Matching-busy and
+obsolete-answer mutants discriminate separate guards. Five tests include selected
+guest-pop preflight and actual COW mutation. The mutex supplies serialized
+publication, not a fine-grained parallel-memory refinement or throughput result.

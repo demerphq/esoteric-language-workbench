@@ -525,3 +525,14 @@ audits/619 jobs. Exhaustive public peer-pop validity, empty-view rejection and
 existing interrupted-runner peerPop composition pass 2394 audits/621 jobs/
 69 live probes/53 comparisons. Earlier accepted axiom budget remains unchanged.
 No new oracle/native evidence is added at this checkpoint.
+
+The independent two-target native experiment passes rustfmt edition2024 and
+rustc1.99.1 -O -D warnings in normal and five-test builds. Source SHA256 is
+1e4caa573592d727cc94390725c2c37a86234923487e719de64f039e9f761769.
+The recorded run migrates A from ThreadId2 to ThreadId3, reaches two active
+guards/frontier2 and reports worker-resolved local-A/shared-first/ticket0/PC1.
+Matching-busy and obsolete-answer guard mutants each fail their focused test
+with exit101. Astra-high independently checked the revised source, five tests,
+formatting and digest and accepted publication. Native evidence is independent
+of the Lean model, not a backend refinement or general parallel weak-upgrade
+proof. Lean/oracle checkpoint remains2394 audits/621 jobs/69 probes/53 comparisons.
