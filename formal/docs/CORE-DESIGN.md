@@ -840,3 +840,9 @@ sees the new text; unrelated payloads, holder/strong-owner counts and chronology
 stay. Mismatched requests publish neither effect. Current callback proofs must
 now handle at-least-two holders at clear and escaped scalar aliases at finish,
 covering both real detachment and continued target liveness.
+
+Current registration/observation now preserve full Valid and are total for
+either return site. Actual PC0 establishes observer/invocation identity, which
+Valid's allocation bound alone does not. PC1 clear now derives at-least-two
+support and actual extra+2 to extra+1 execution from current roots; full clear
+root/counter closure and both PC2 alias branches remain next.

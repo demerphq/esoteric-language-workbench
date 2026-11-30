@@ -753,3 +753,25 @@ aliases: PC1 provides AT LEAST two scalar holders through invocation and @_;
 clear consumes only the argument-list holder. Finish must cover both actual
 last-holder detachment and a surviving scalar alias keeping its strong payload
 and target alive. Fresh uninterrupted counts are not valid current-state inputs.
+
+`MultiTargetControlStep` factors current control progress from storage ownership
+and nonowning observation. A starting/running capsule advancing while keeping
+target and return site preserves actual request matching and whole peer links,
+including an awaitingChild continuation. Root equality plus an allocated new
+observer supplies the storage/domain/accounting part independently of control
+authorization and scheduler selection.
+
+`MultiTargetCurrentBody` now proves actual registration and PC0 observation
+preservation AND totality from the current Valid state for either target and
+return site. Actual observation identifies its loaded argument with invocation
+and records that scalar ID in the task observer. Raw Valid only bounds observer
+IDs; later expiration/liveness claims must carry this actual identity explicitly.
+Any current valid running PC1 capsule can also issue a valid request to a
+distinct idle peer, even after shared frontier/storage changes.
+
+`MultiTargetCurrentClear` derives the actual PC1 invocation/argument shape and
+AT LEAST two cached holders from original current roots. Extra aliases supply
+extra: the real clear opcode leaves extra+1 holders and the strong scalar
+occupied, without changing the task observer ID. No exact2 or successful-clear
+premise is assumed in the public-source wrapper. Next match its root/counter
+deltas for full clear Valid, then prove both PC2 alias-survival/detach branches.

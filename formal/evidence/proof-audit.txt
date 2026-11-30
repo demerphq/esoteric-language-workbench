@@ -1399,6 +1399,46 @@
  Quot.sound]
 'PerlLocal.MultiTargetControlFrame.actual_guarded_resume_keeps_current_storage_and_owning_roots' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MultiTargetControlStep.control_step_preserves_unselected_tasks_and_all_peer_work' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetControlStep.equal_capsule_roots_keep_each_actual_task_root_inventory' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetControlStep.root_preserving_control_step_keeps_storage_domain_and_episode_accounting' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetControlStep.current_control_step_preserves_guard_authorization' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetControlStep.progressing_a_nonwaiting_capsule_keeps_every_actual_request_match' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetControlStep.progressing_a_nonwaiting_capsule_preserves_complete_peer_continuations' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetControlStep.current_control_progress_preserves_scheduler_from_a_runnable_source' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetControlStep.root_preserving_current_control_progress_preserves_complete_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetCurrentBody.actual_registration_is_the_current_stored_capsule_update' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetCurrentBody.actual_registered_capsule_has_its_complete_current_contract' depends on axioms: [propext]
+'PerlLocal.MultiTargetCurrentBody.actual_registration_preserves_complete_current_state_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetCurrentBody.actual_zero_position_tick_observes_the_loaded_current_argument' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetCurrentBody.actual_observed_capsule_has_its_complete_current_contract' depends on axioms: [propext]
+'PerlLocal.MultiTargetCurrentBody.actual_zero_position_tick_preserves_complete_current_state_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetCurrentBody.every_valid_starting_capsule_has_a_successful_valid_actual_registration' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetCurrentBody.every_valid_running_zero_position_capsule_has_a_successful_valid_actual_observation' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetCurrentBody.actual_zero_position_observation_identifies_its_invocation_scalar' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetCurrentClear.actual_invocation_and_argument_roots_supply_at_least_two_holders' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetCurrentClear.valid_one_position_capsule_derives_actual_invocation_argument_shape_and_support' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetCurrentClear.actual_one_position_tick_clears_one_holder_and_keeps_every_additional_alias' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetCurrentClear.valid_current_one_position_capsule_derives_actual_clear_and_remaining_alias_count' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MultiTargetDefaultGuest.relabeling_keeps_the_actual_observed_request_continuation' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetDefaultGuest.relabeling_a_complete_public_trace_preserves_actual_execution_and_validity' depends on axioms: [propext,
@@ -1616,6 +1656,8 @@
 'PerlLocal.MultiTargetRequest.actual_peer_request_preserves_complete_current_state_validity' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetRequest.observed_continuation_can_publish_a_valid_actual_peer_request' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetRequest.current_valid_running_one_position_capsule_can_request_an_idle_peer' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetResume.valid_selected_idle_task_is_available_for_guest_execution' depends on axioms: [propext,
  Quot.sound]

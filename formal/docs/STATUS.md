@@ -801,3 +801,9 @@ Actual reply complete Valid, conditional totality, current-view alias visibility
 and failed-match nonpublication now check. Next current PC-specific callbacks:
 clear has at least two holders; finish must support surviving scalar aliases as
 well as last-holder detachment. Then interrupted peer-return composition.
+
+Current registration/PC0 observation now have full Valid preservation/totality,
+with explicit actual observer/invocation identity and child peer-link framing.
+Current PC1 clear derives real extra+2 to extra+1 execution from original roots,
+retaining the strong scalar and extra aliases. Next full clear Valid and both
+current PC2 finish branches; raw observer bounds do not identify invocation.

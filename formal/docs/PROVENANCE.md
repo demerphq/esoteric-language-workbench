@@ -441,3 +441,11 @@ task views see text; unrelated payloads and all holder/strong-owner counts stay.
 Mismatched requests publish no write/ack. The write is the actual forward stage
 before acknowledgment, not restoration of an old snapshot. No new oracle/native
 evidence is added. Current callbacks must next admit extra scalar aliases.
+
+Current registration/observation validity/totality, explicit observed invocation
+identity, repeated current-PC1 request totality and actual alias-aware clear
+prefix pass2251 declaration audits/569 build jobs/69 live probes/53 comparisons.
+Astra-high accepted the2245 body and requested explicit observed identity;
+the strengthened body and derived clear count prefix pass the subsequent run.
+Full clear Valid and current finish alias branches remain open. No new oracle
+or native parallel evidence is added.

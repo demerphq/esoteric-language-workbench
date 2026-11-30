@@ -264,4 +264,29 @@ theorem observed_continuation_can_publish_a_valid_actual_peer_request
       peerIdle,peerNoWork,Option.isNone_none,Bool.and_self,↓reduceIte,after,requested,requestFor,parkedCap]
   exact ⟨after,actual,actual_peer_request_preserves_complete_current_state_validity cfg who peer current after valid actual,rfl⟩
 
+/-- Repeated requests after a legitimate reply need only the CURRENT PC-1
+capsule; its ticket and the shared frontier need not equal an old entry state. -/
+theorem current_valid_running_one_position_capsule_can_request_an_idle_peer
+    (cfg : Config) (who peer : Fin 2) (cap : Capsule) (before : State)
+    (valid : MultiTargetInvariant.Valid cfg before)
+    (stored : (before.tasks who).callback = some cap) (running : cap.mode = .running)
+    (position : cap.control.next = 1) (different : who ≠ peer)
+    (peerIdle : (before.tasks peer).callback = none) (peerNoWork : (before.tasks peer).peerWork = none) :
+    ∃ after, MultiTargetMessaging.requestPeer cfg who peer before = some after ∧
+      MultiTargetInvariant.Valid cfg after ∧ after.selected = peer := by
+  have contract := valid_source_supplies_each_actual_capsule_contract cfg before who cap valid stored
+  simp only [capsuleContract,Bool.and_eq_true] at contract
+  have flags := contract.2
+  simp only [running,Bool.and_eq_true] at flags
+  have schedule := List.all_eq_true.mp valid.scheduler who (every_task_is_in_the_two_task_inventory who)
+  simp only [stored,running] at schedule
+  have selected := of_decide_eq_true schedule
+  have differentDecision : decide (who ≠ peer) = true := decide_eq_true different
+  let after := requested cfg who peer cap before
+  have actual : MultiTargetMessaging.requestPeer cfg who peer before = some after := by
+    simp only [MultiTargetMessaging.requestPeer,stored,Bind.bind,Option.bind_some,running,contract.1.1.1,
+      selected,position,differentDecision,true_and,decide_true,flags.1,flags.2,peerIdle,peerNoWork,
+      Option.isNone_none,Bool.and_self,↓reduceIte,after,requested,requestFor,parkedCap]
+  exact ⟨after,actual,actual_peer_request_preserves_complete_current_state_validity cfg who peer before after valid actual,rfl⟩
+
 end PerlLocal.MultiTargetRequest

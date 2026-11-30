@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 2229 named declarations, 563 build jobs, 69 live Perl
+Latest strict checkpoint: 2251 named declarations, 569 build jobs, 69 live Perl
 probes and 53 executable comparisons. Complete axiom audit and live oracle pass.
 See ASYNC-FINALIZERS for the readable current construction and its limits.
 
@@ -313,11 +313,23 @@ payloads, holder/owner tables, frontiers, history and events stay. Mismatched
 requests yield wholeNone/exact immutable input projection, no write/ack. The
 actual forward write feeds acknowledgment on UPDATED storage, never old restore.
 
-NEXT: CURRENT-state PC-specific callback preservation/totality, allowing EXTRA
-scalar aliases. PC1 invocation plus @_ provide AT LEAST2 holders, not exactly2.
-Clear removes only @_ holder. Finish must cover last scalar-holder detachment
+MultiTargetControlStep factors current runnable control progress, preserving
+actual matching/whole peer links incl.awaitingChild when target/site stay. Root
+equality and allocated nonowning observer give storage/domain/accounting; guard
+contract and scheduler are separate. MultiTargetCurrentBody proves actual start
+and PC0 observation FULL Valid/totality for either target/site. Actual PC0 proves
+observer/invocation identity, unlike rawValid's boundedID. Current valid PC1
+request totality no longer needs any historical entry state/frontier.
+MultiTargetCurrentClear derives ATLEAST2 holders from actual invocation+@_ roots
+and real extra+2->extra+1 clear execution, retaining strongscalar/observer ID.
+No clear-success/postcount premise; full clear Valid closure remains next.
+
+NEXT: full current clear root/counter/domain closure. Allow EXTRA scalar aliases;
+PC1 invocation plus @_ provide AT LEAST2 holders, not exactly2. Clear removes
+only @_ holder. Then current finish must cover last scalar-holder detachment
 AND surviving scalar aliases retaining the strong payload/target. Do not import
-fresh uninterrupted count2->1->0 assumptions. Then
+fresh uninterrupted count2->1->0 assumptions. Observer expiration/liveness needs
+the actual PC0 identity carried forward, not merely bounded rawValid IDs. Then
 .peer source release/return with matched needsPop->awaitingChild->afterPop,
 then fold supported interrupted schedules. Only then widen native overlap.
 

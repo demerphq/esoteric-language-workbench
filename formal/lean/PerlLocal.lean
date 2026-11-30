@@ -210,3 +210,6 @@ import PerlLocal.MultiTargetResume
 import PerlLocal.MultiTargetRequest
 import PerlLocal.MultiTargetPlainWrite
 import PerlLocal.MultiTargetReply
+import PerlLocal.MultiTargetControlStep
+import PerlLocal.MultiTargetCurrentBody
+import PerlLocal.MultiTargetCurrentClear

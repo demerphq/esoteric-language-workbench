@@ -306,3 +306,10 @@ alias-visible text, unchanged holder/strong-owner counts and no write/ack on
 failed matching. Next current callback steps with AT LEAST2 holders at PC1 and
 both surviving invocation aliases and real scalar detachment at finish. Do not
 reuse fresh uninterrupted count2->1 as an exact current-state assumption.
+
+Current registration/observation full Valid and totality now check, including
+actual observer/invocation identity and peer-child links. Current clear derives
+its successful extra+2 to extra+1 count transition from actual roots. Next full
+clear root/counter/domain closure, then current finish with surviving scalar
+aliases versus actual last-holder detachment. Carry observer identity explicitly
+for expiration/liveness conclusions; bounded raw IDs alone are insufficient.
