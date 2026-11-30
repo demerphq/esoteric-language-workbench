@@ -256,3 +256,9 @@ Complete guard/capsule preservation now checks at every phase. Next domain:
 admitted current payloads, plain canonical children, observer/readonly bounds,
 captured outer context and parent/child separation for both rows. Then compose
 full Valid from the original source and actual prefixes.
+
+Full source-composed Valid now checks for the entire uninterrupted default
+first-target/guest-return path, including shared canonical children and expired
+observer allocation. Next target/return-site generalization and actual async
+operation preservation/totality, then native overlap. Existing phase helpers
+must never restore old storage after a peer step.

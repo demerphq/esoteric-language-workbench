@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 2113 named declarations, 537 build jobs, 69 live Perl
+Latest strict checkpoint: 2127 named declarations, 541 build jobs, 69 live Perl
 probes and 53 executable comparisons. Both the axiom audit and live oracle pass.
 See ASYNC-FINALIZERS for the current async construction and its limits.
 
@@ -323,8 +323,17 @@ TWO-task guest availability excludes waiting-owner work, while an answered
 foreign capsule/request remains parked and preserved. Do not generalize that
 exclusion to larger pools. MultiTargetGuestGuards now preserves the complete
 guardsAndCapsules predicate at every phase. Combined membership needs local
-constructive Nat equality instances to avoid Classical.choice. Next domain
-(fresh-ID separation from BOTH canonical lists), then source-composed Valid.
+constructive Nat equality instances to avoid Classical.choice.
+MultiTargetGuestDomain now covers BOTH canonical lists/shared children, real
+payload provenance/final subheap, parent-role separation, captured contexts and
+readonly/observer bounds. MultiTargetGuestValidity composes ALL Valid fields at
+every actual phase and derives the whole supported public execution from
+ORIGINAL Valid, actual removal, separate last-holder/last-owner facts and
+inactive first guard/canonical. Source domain supplies plain children; no
+endpoint validity or future helper success premise. Prefix theorem conditional
+Drain applies only to returned. This closes the generic uninterrupted FIRST
+target/GUEST return default path. Next target/return-site generalization and
+actual async-operation preservation/totality, then native overlap.
 Close guest control before generalizing target/return-site or native overlap.
 These helpers describe uninterrupted execution, not restoring old snapshots
 after peer interleavings. Retained weak handles still observe undef when their target

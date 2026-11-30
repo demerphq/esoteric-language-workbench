@@ -604,6 +604,27 @@ body checks use only their executed prefixes. Finishing consumes the selected
 capsule/guard while framing the other row and task. A constructive Nat equality
 instance keeps the combined membership proof within the existing axiom budget.
 
-Next combine domain preservation with these ownership/peer/control/guard facts
-into full Valid at the boundaries. The guest path should
-close before widening target and return-site cases or the native experiment.
+`MultiTargetGuestDomain` now closes the complete domain. Both original canonical
+lists lie below the fresh invocation ID, even when they share children. Actual
+body payloads are original or the fresh invocation; completed storage is an
+actual subheap of the original arena. A child retained by the second canonical
+row stays occupied with its original plain payload after first-row retirement.
+Parent-root multiplicity cannot increase except at the fresh invocation, which
+preserves the role separation independently of any runtime root census.
+Readonly flags, captured outer contexts and observer allocation bounds survive.
+An expired nonowning argument observer remains allocated metadata; it need not
+resolve to an occupied scalar.
+
+`MultiTargetGuestValidity` composes ALL fields of `Valid` at entry,
+registration, observation, clear and return. Its public-source theorem obtains
+successful actual pop/start/observe/clear/finish and real cleanup from original
+Valid control, guest availability, actual supported final removal, separately
+last scalar-holder and last strong-payload-owner facts, inactive first guard and
+the original canonical list. Plain children follow from the source domain.
+Neither endpoint validity nor successful future cleanup is an admission premise.
+The standalone body-phase theorem requires no future drain witness.
+
+This closes the generic uninterrupted FIRST-target/GUEST-return default path.
+It does not prove arbitrary interleavings, arbitrary callback code or general
+thread-pool scheduling. Next generalize the target and return-site seam, then
+prove preservation for actual async operations before widening native overlap.

@@ -197,3 +197,5 @@ import PerlLocal.MultiTargetGuestControl
 import PerlLocal.MultiTargetGuestOwnership
 import PerlLocal.MultiTargetGuestPeers
 import PerlLocal.MultiTargetGuestGuards
+import PerlLocal.MultiTargetGuestDomain
+import PerlLocal.MultiTargetGuestValidity

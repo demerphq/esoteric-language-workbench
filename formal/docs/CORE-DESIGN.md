@@ -778,3 +778,12 @@ Both directions of guard/capsule association now survive every actual guest
 phase, including observer bounds, mutable argument-list shape and pending
 answered-request control. Domain preservation is the remaining Valid field;
 its parent/child separation must cover both canonical rows and shared IDs.
+
+The generic uninterrupted default guest execution now preserves the entire
+new two-target Valid contract at every actual callback boundary. Original
+source validity derives successful execution and all intermediate/final
+certificates; helper success or endpoint validity is not an admission premise.
+Shared canonical children retain actual owning support, while expired argument
+observers need only remain allocated IDs. The next composition boundary is
+target/return-site generalization and real async-step preservation, not another
+finite topology or an assumption that uninterrupted helpers cover interleavings.

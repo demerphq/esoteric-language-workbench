@@ -230,3 +230,9 @@ current heap at its saved PC, preserves its local/readonly argument and then
 retires the weak target once. Full boundaries derive from the initial heap;
 this proposed async witness has no ordinary-Perl oracle. Read
 `docs/ASYNC-FINALIZERS.md` for the checked slice and native experiment and limits.
+
+The generic uninterrupted default guest path now derives successful actual
+execution and complete new two-target Valid at every callback boundary from the
+original source. Shared canonical children, readonly invocation payloads and
+expired nonowning observers are covered. Target/return-site generalization and
+arbitrary async-operation preservation remain separate next steps.

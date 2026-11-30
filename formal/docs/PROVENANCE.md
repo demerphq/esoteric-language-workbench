@@ -379,3 +379,11 @@ jobs/69 live probes/53 comparisons. The first audit rejected Classical.choice
 in the combined membership proof; local constructive Nat equality instances
 remove it, and the subsequent complete strict run passes the unchanged axiom
 budget. Domain and full Valid composition remain open.
+
+Complete domain and source-composed whole Valid pass2127 declaration audits/
+541 build jobs/69 live probes/53 comparisons. All actual default guest phases
+derive from original Valid and actual supported source removal; no endpoint
+certificate or future helper success is admitted. Both canonical lists and
+shared children are covered, while nonowning observers require allocated IDs
+only. This is the uninterrupted first-target/guest path; async operation and
+general parallel preservation remain separate. No new oracle/native evidence.

@@ -752,3 +752,10 @@ foreign answered capsule. Next domain and guard closure, then full Valid.
 Complete guardsAndCapsules now holds at all five guest phases, including both
 association directions and complete current capsule contracts. Next domain
 preservation and source-composed full Valid.
+
+The complete domain and ALL Valid fields now hold at every actual default guest
+phase from the original source. The public theorem derives successful execution
+and actual cleanup, with separate scalar-holder/strong-owner admission facts.
+Shared canonical children stay occupied through remaining holders; expired
+observers need allocated IDs only. This closes the generic uninterrupted first-
+target/guest-return path, not arbitrary async-step or parallel preservation.
