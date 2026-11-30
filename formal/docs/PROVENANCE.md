@@ -187,7 +187,17 @@ reports weak survival at END while deliberately excluding global destruction
 order. All67 source/executable identities and exact stream/status bytes are
 recorded against installed mainline5.44. Astra independently confirmed the
 physical-hole length boundary and the negative restoration thresholds. These
-controls161/162 remain oracle-only. Probe163 now has an independently rendered
+control162 remains oracle-only. Probe163 now has an independently rendered
 Lean comparison from actual staged publication, real cleanup entry and later
 clear. Its contract is length-specific, not arbitrary callback access to array
 contents. No interpreter internals were consulted.
+
+Probe161 now compares all24 cases to independent Lean rendering. Actual selected
+scalar reads acquire the held reference, actual native copied-value removal
+performs its release, and the callback-entry observer reports current context
+length. Mutation, held release and later clear have separate sample intervals;
+full validity derives from admitted initial heaps rather than endpoint fixtures.
+Weak reads follow the actual selected lexical binding and stored weak handle.
+Astra accepted the interval/ownership distinction and comparison. The inventory
+has67 live observations and50 executable comparisons; no interpreter internals
+were consulted.

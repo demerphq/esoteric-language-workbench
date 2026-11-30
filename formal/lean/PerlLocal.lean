@@ -144,6 +144,8 @@ import PerlLocal.StructuralArrayStrongCopyLaws
 import PerlLocal.FramedValueDispatch
 import PerlLocal.StructuralArrayStrongDropLaws
 import PerlLocal.StructuralArrayStrongDropPhase
+import PerlLocal.StructuralArrayCompletedCopyRelease
+import PerlLocal.StructuralArrayIndependentLengthExamples
 import PerlLocal.StructuralArrayQueueExamples
 import PerlLocal.StructuralArrayLifetimeExamples
 import PerlLocal.StructuralArrayWeakExamples

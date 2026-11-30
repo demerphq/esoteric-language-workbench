@@ -4,6 +4,7 @@ import PerlLocal.ScalarFinalizationLocalExamples
 import PerlLocal.StructuralArrayLifetimeExamples
 import PerlLocal.StructuralArrayWeakExamples
 import PerlLocal.StructuralArrayLengthStagingExamples
+import PerlLocal.StructuralArrayIndependentLengthExamples
 import PerlLocal.HashLocal
 import PerlLocal.ArrayLocal
 import PerlLocal.TiedHash
@@ -179,5 +180,7 @@ def main : IO Unit := do
   IO.print StructuralArrayLifetimeExamples.observations158
   IO.print "160-removed-scalar-and-referent-weak-lifetimes.pl\n"
   IO.print StructuralArrayWeakExamples.observations160
+  IO.print "161-array-removal-callback-length-stages.pl\n"
+  IO.print StructuralArrayIndependentLengthExamples.output
   IO.print "163-sparse-prefix-callback-length-stages.pl\n"
   IO.print StructuralArrayLengthStagingExamples.output

@@ -209,8 +209,8 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 1806 named theorems, 417 build jobs, 67 live Perl
-probes, 49 executable model comparisons. Astra accepted guest publication and
+Latest strict checkpoint: 1820 named theorems, 429 build jobs, 67 live Perl
+probes, 50 executable model comparisons. Astra accepted guest publication and
 program composition. See STATUS/WORKPLAN for current verification and gates.
 
 SV1 now checks two admitted A views over one current shared runtime. Actual
@@ -254,8 +254,14 @@ nonfinal decrement and real last-owner begin. Ownership debt is transient, not
 a balanced Ready or extra scalar root. Full actual copy-drop now establishes
 Valid plus fresh entry and unchanged context; successful publication has total
 default finishDrop (4 callback steps plus 2 quiet idle units). No empty/foreign
-register droppability claim. Next compose independent-owner161 observation and
-consider multi-object159 before general callback element access. No stale owning A view, fake hole
+register droppability claim. CompletedCopyRelease requires staged completion and
+actual quiescence, runs native drop once and samples actual callback context
+length, with separate interval samples and intact native event history. Probe161
+now compares24cases, deriving mutation/helddrop/laterclear endpoints generically.
+Weak observers in161/163 resolve actual selected lexical binding; do not hardcode
+fixture cell0. Next consider bounded versioned162 negative-retention provider
+versus multi-object159 widening; Astra planning requested. General callback
+element access remains open. No stale owning A view, fake hole
 holders or duplicate-ID position inference. Object-A association lifetime and
 parallel publication remain separate.
 Structural State/Execution operations now accept a runtime task count with

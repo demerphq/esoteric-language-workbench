@@ -84,7 +84,7 @@ def runtimeOf (execution : StructuralArrayLifetime.Execution) : MixedLifetimeFin
 
 def weakAlive (state : State) : Bool :=
   let runtime := runtimeOf state.execution
-  match CellOwners.lookup runtime.memory.cells 0 with
+  match MixedLifetime.readParent runtime.memory runtime.memory.selected with
   | some (.weak target) => runtime.memory.registry target
   | _ => false
 

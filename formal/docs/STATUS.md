@@ -11,10 +11,10 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 1806 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 1820 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 417 build jobs,
-67 live mainline Perl 5.44.0 probes and forty-nine executable model comparisons.
+are used. `make formal-test formal-oracle formal-review` passes: 429 build jobs,
+67 live mainline Perl 5.44.0 probes and fifty executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
 SV1 now has a checked two-task execution on one current shared runtime:
@@ -59,6 +59,12 @@ The full successful copy-drop phase and bounded default completion now check,
 including actual fresh callback registration and unchanged outer context. The
 161 comparison still needs completed-operation length observation at independent
 release and separate later-clear observations.
+That comparison now passes all24 cases. Mutation, independent release and
+subsequent clear report separate actual callback intervals and derive validity
+from admitted initial heaps. Delayed release samples the returned callback's
+ordinary current context length, with no stale marker. Weak reads resolve the
+selected task's actual lexical binding. Probe159's three targets and162's
+negative retention remain open.
 
 An independent single-worker Rust experiment now checks ordinary retained
 binding views against a map/stack reference over 6,000 operations, plus four

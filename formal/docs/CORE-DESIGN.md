@@ -572,3 +572,10 @@ retains it; successful staged finish exposes current length. Its sparse
 one-child comparison matches163, and its ownership/progress reuse the existing
 driver. This separates observer metadata from lifetime roots, but does not
 settle arbitrary callbacks reading or mutating the old array contents.
+
+Independent reference release now composes with that completion boundary.
+The actual native copy drop observes current length on real callback entry,
+without borrowing the preceding mutation's length marker. Probe161 distinguishes
+destruction on copy release from destruction under the later clear, across24
+cases. This demonstrates why observer staging, scalar holders and independent
+object owners need distinct representations while sharing one current runtime.

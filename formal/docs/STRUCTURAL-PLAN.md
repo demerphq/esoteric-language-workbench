@@ -595,3 +595,22 @@ total default cleanup: the callback returns in four actual steps and the
 driver's remaining two units idle after quiescence. This does not make empty
 or unsupported copied-value registers droppable. Next sample ordinary current
 length at that actual independent callback entry and compose the161 intervals.
+
+The completed-release observer now checks both staged completion and actual
+quiescence, then invokes the native copy drop once. It samples length from the
+actual returned callback context only if a callback is entered; it does not
+consult the preceding mutation's old-length marker. A generic theorem derives
+total default cleanup and full Ready from actual drop support and the prior
+Valid boundary. The runtime's full event history remains intact; each observer
+interval reports only its own samples.
+
+Probe161's24 cases now compare to independently rendered Lean output: clear or
+prefix1-3, child positions0-2 and independent-owner absent/present. Source copy
+loads the actual selected child scalar. Initial heaps are admitted once;
+mutation, held release and subsequent clear derive their endpoints through the
+generic laws. A removed child waits for the copy's actual release and observes
+the new length. A child still in the array survives copy release and dies under
+the later clear's own length plan. Post-operation contents load actual scalars,
+and weak observation follows the selected task's real lexical binding before
+consulting the stored weak handle's registry. Probe159's three independent
+objects, callback element access and162 retention remain outside this result.
