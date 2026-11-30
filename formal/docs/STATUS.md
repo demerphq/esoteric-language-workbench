@@ -14,7 +14,7 @@ and aliases. A package-stash-only construction does not answer it.
 Lean 4.36.0 checks 1775 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
 are used. `make formal-test formal-oracle formal-review` passes: 397 build jobs,
-64 live mainline Perl 5.44.0 probes and forty-eight executable model comparisons.
+67 live mainline Perl 5.44.0 probes and forty-eight executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
 SV1 now has a checked two-task execution on one current shared runtime:

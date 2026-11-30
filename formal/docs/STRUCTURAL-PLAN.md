@@ -480,3 +480,44 @@ an allocated-but-tombstoned ID: weak observers do not require occupied cells.
 IDs are never reused in this arena layer; generation-sensitive scalar-ID reuse
 remains a native allocator obligation. This control does not settle159's outer
 array observations inside arbitrary callbacks.
+
+## Discriminating length and negative-selector observations
+
+Probes161-163 narrow these boundaries using independently authored Perl5.44
+programs. They remain oracle observations, not executable Lean comparisons.
+Probe161 varies one blessed child among ordinary fillers at positions0-2,
+clear versus prefix lengths1-3, and an independent surviving strong value copy.
+Clear's immediate destructor always sees old length3. Prefix removal shows:
+
+| Removed prefix | Child at0 | Child at1 | Child at2 |
+|---|---|---|---|
+| 1 | new length2 | survives operation | survives operation |
+| 2 | old length3 | new length1 | survives operation |
+| 3 | old length3 | old length3 | new length0 |
+
+With an independent owner, finalization occurs after removal, and sees the new
+current length. Probe163 repeats the position distinction with every other
+slot a hole: removing prefix2 with child at0 still observes3, even though the
+last occupied removed cell is that child. The boundary concerns the last
+physical removed position, not the last queued holder. Astra independently
+confirmed this distinction with a surviving sentinel and a hole immediately
+after the child. No interpreter mechanism is inferred.
+
+The next bounded length contract should derive nonowning per-release markers
+from actual physical positions at publication, before filtering holes. Carry
+these with the existing execution, preserving the active callback's marker
+through its ticks/return. Sample length at actual callback entry; expire the
+operation metadata at completion so delayed destruction sees ordinary current
+length. Do not retain an obsolete owning A sequence, count a hole as a holder,
+or infer position from scalar-ID equality. Element traversal, mutation and
+reentrant local access during these stages remain separate fidelity gates.
+
+Probe162 crosses saved negative distances1-3 with post-edit lengths0-4 and
+normal/exceptional scope exit. If the new length is at least the saved distance,
+restoration uses index `length - distance`, and a later clear releases the
+restored object. Below that threshold, the array remains its edited shape but
+the saved object's weak observer stays live after clear, lexical exit and END.
+Both exit modes agree. The probe explicitly excludes global-destruction event
+ordering. It establishes retention through END, not a hidden-frame mechanism or
+an approved alternative lifetime policy. The model's unsupported negative exit
+must remain a stated boundary until an explicit versioned policy is chosen.

@@ -178,3 +178,13 @@ negative-selector retention after array clearing. They use builtin weaken and
 public language behavior; no interpreter C/XS/header internals were inspected.
 Their exact source/executable identities and stream/status bytes are captured
 in the committed oracle evidence. These controls are not Lean comparisons.
+
+Probes161-163 independently distinguish array mutation length visibility from
+release ordering and object lifetime. They use one child, ordinary fillers,
+holes, independent strong copies, builtin weak observers and normal/exceptional
+scope exit. Only outer length is read inside the removal destructors. Probe162
+reports weak survival at END while deliberately excluding global destruction
+order. All67 source/executable identities and exact stream/status bytes are
+recorded against installed mainline5.44. Astra independently confirmed the
+physical-hole length boundary and the negative restoration thresholds. These
+three controls remain oracle-only; no interpreter internals were consulted.

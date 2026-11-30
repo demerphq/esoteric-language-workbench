@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 1775 named theorems, 397 build jobs, 64 live Perl
+Latest strict checkpoint: 1775 named theorems, 397 build jobs, 67 live Perl
 probes, 48 executable model comparisons. Astra accepted guest publication and
 program composition. See STATUS/WORKPLAN for current verification and gates.
 
@@ -233,9 +233,17 @@ the ten-action original SV1 witness derives its endpoint from only initial
 ReadyPool. Admission checks publication support, not finish or endpoint facts.
 Plain-write storage lemmas do not bypass real loaded-slot/readonly guards.
 ReadyPool is a storage/phase boundary and does not assert every object=cfg.outer.
-Next investigate153/159 sequential fidelity with independent probes and explicit
-mutation staging before general graph widening. Object-A association lifetime
-and parallel publication remain separate.
+Probes161-163 now sharpen153/159: prefix length commits before the final
+physical removed position (even if a hole), while clear callbacks see old
+length; independent strong copies delay D until ordinary new length is visible.
+Negative restoration below saved-distance threshold retains referent through
+END in both normal/exceptional exit; do not invent a hidden frame or silently
+approve a departure. Next derive nonowning per-release length markers from
+physical positions and sample them at actual callback entry on the existing
+execution. Preserve marker through callback; no stale owning A view, no fake
+hole holders and no duplicate-ID position inference. General callback element
+access remains open. Object-A association lifetime and parallel publication
+remain separate.
 Structural State/Execution operations now accept a runtime task count with
 default one; full readiness/drain proofs now accept generic size and ambient roots.
 SV1 uses real Runtime 2 ticket/caller identity. Switch only at guest-quiescent
