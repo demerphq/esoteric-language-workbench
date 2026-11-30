@@ -368,3 +368,8 @@ jobs/69 live probes/53 comparisons. Prefix control hypotheses now require the
 actual drain only for the returned phase. All-handle payload totals and exact
 owning-root deltas recover the complete storage predicate from original source
 ownership. Remaining Valid fields and arbitrary interleavings remain open.
+
+Guest peer-continuation closure passes2105 declaration audits/535 build jobs/
+69 live probes/53 comparisons. Astra-high accepted. Guest availability excludes
+waiting owners specifically for the two-task scheduler; answered foreign
+requests remain pending and preserved. No new oracle/native evidence is added.

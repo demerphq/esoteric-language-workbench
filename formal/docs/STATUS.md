@@ -744,3 +744,7 @@ Whole Ownership now holds at every actual body prefix from original public
 source assumptions. Prefix control no longer depends on successful future
 canonical cleanup. Next domain/guard/peer preservation and source-composed full
 Valid; arbitrary intervening peer operations remain outside this composition.
+
+Full peerContinuations now holds at all five guest phases. Two-task guest
+availability excludes outstanding waiting-owner work but admits a preserved
+foreign answered capsule. Next domain and guard closure, then full Valid.

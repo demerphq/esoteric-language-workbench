@@ -195,3 +195,4 @@ import PerlLocal.MultiTargetSingletonRetirement
 import PerlLocal.MultiTargetSingletonOwnershipClosure
 import PerlLocal.MultiTargetGuestControl
 import PerlLocal.MultiTargetGuestOwnership
+import PerlLocal.MultiTargetGuestPeers

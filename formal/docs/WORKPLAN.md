@@ -246,3 +246,8 @@ actual phases. Do not infer arbitrary interleavings from uninterrupted helpers.
 Intermediate whole Ownership now checks at every body prefix. Prefix control
 requires no future drain witness. Next domain/guards/peer continuations, then
 full Valid from the original source and actual executed prefix.
+
+Peer continuations now check at every guest phase, retaining the foreign
+answered request. Waiting-owner exclusion depends on TWO tasks. Next guards
+and domain (including fresh-ID separation from both canonical lists), then
+source-composed Valid. Larger pools require explicit independent rendezvous.

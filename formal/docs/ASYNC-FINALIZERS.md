@@ -586,6 +586,16 @@ hypothesis applies only to the returned phase. A scheduler can use prefix
 ownership and control facts without assuming eventual completion. This does
 not itself prove preservation under arbitrary intervening peer operations.
 
-Next combine domain, guard and peer-continuation preservation with these
-ownership/control facts into full Valid at the boundaries. The guest path should
+`MultiTargetGuestPeers` now preserves full peer continuations at every phase.
+In this TWO-task model, a foreign waiting owner would require matching work on
+the guest-selected task, contradicting guest availability. No outstanding peer
+work is therefore possible at this source. A foreign answered owner remains
+possible: its actual acknowledgment and capsule stay pending throughout this
+guest execution. The result preserves them rather than silently dropping the
+request or authorizing an early scheduler handoff. A larger pool may have an
+independent guest alongside another pair's rendezvous; the exclusion does not
+generalize to that case. Astra-high accepted this bounded distinction.
+
+Next combine domain and guard preservation with these ownership/peer/control
+facts into full Valid at the boundaries. The guest path should
 close before widening target and return-site cases or the native experiment.

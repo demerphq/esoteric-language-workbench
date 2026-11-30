@@ -767,3 +767,9 @@ public source. Suspension checks need only the executed prefix; future drain
 success is required only for the returned-phase result. Registration and
 observation retain roots, and argument clearing releases one of two invocation
 holders without changing its payload owner. Domain/guard/peer closure remains.
+
+Peer-continuation closure now distinguishes a waiting request from an answered
+one. Two-task guest availability excludes the former through actual matching
+peer-work requirements; an answered foreign capsule stays parked and intact.
+This is a bounded scheduler fact, not a ban on independent rendezvous in a
+larger pool. Domain and guard fields remain before full Valid composition.
