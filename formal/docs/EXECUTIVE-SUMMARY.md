@@ -20,12 +20,14 @@ switching tasks.
    ID, key)**. Arrays also need a task's current shape and saved signed selectors.
    Tasks retain view roots, VM instruction/call state, cleanup frames and all
    references needed by suspended execution. Unchanged map paths are shared.
-3. **Two access routes:** an admitted dynamic slot or aggregate-element lookup
-   consults the current task's view, then accesses its selected shared cell.
-   Ordinary lexical slots need no view-map lookup. An already captured scalar
-   reference addresses its cell directly. Two aliases to the same hash use the
-   same object ID and key; an ancestor's later rebinding
-   cannot redirect a captured restoration target.
+   A proposed per-aggregate contextual-view flag selects direct or task-specific
+   storage independently of existing magic/tie metadata.
+3. **Access routes:** an aggregate-element lookup uses direct storage when
+   unflagged and the current task's view when flagged. Admitted dynamic slots
+   use the task's selected binding; ordinary lexical slots need no view-map
+   lookup. A captured scalar reference addresses its cell directly in either
+   mode, including after promotion. Hash aliases use the same object ID and key;
+   ancestor rebinding cannot redirect a captured restoration target.
 
 Ordinary assignment changes the selected scalar's contents, so aliases to that
 cell see the change. Localization instead changes which cell the place selects.

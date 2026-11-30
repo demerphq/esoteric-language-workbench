@@ -49,6 +49,14 @@ radix views share unaffected paths. The operational release path updates keyed
 counters; whole-root inventories are proof predicates and diagnostic checks,
 not an instruction to scan every task on mutation or switching.
 
+A candidate core representation gives hashes and arrays an independent
+contextual-view flag: ordinary storage takes a direct path, while a flagged
+aggregate selects the admitted task's view. Existing magic/tie metadata remains
+separate. This avoids making task views another tie class; provider effects still
+need their own contracts. Promotion must preserve existing element-cell identities
+so captured scalar references remain valid. The flag fast path and promotion/demotion policy have
+not been implemented or benchmarked, and even the direct path may pay a check.
+
 Local entry moves the old binding holder into a frame. Assignment acquires new
 ownership before releasing the actual old value. Scope exit restores the saved
 binding before releasing the value displaced at that moment; it need not be the

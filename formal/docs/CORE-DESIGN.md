@@ -25,6 +25,32 @@ many different local bindings without a heap-wide scan per switch. Actual
 handle encoding, interning, allocation and reclamation still need engineering
 and cost validation.
 
+## Candidate representation: a contextual-view flag
+
+Task-dependent storage need not be implemented as another kind of magic or tie.
+A hash or array can retain its stable identity and existing magic metadata while
+an independent storage-mode flag selects ordinary storage or an admitted task's
+view. Ordinary containers keep a direct storage path; containers needing divergent
+bindings use context-dependent storage. Existing magic still follows its provider
+protocol in the selected task context. Its side effects are not automatically
+virtualized by this representation change.
+
+Promotion can happen when divergent views become necessary. It must preserve
+existing element-cell identities as well as the aggregate identity: a scalar
+reference captured before promotion must still address that original cell.
+Scope entry/exit
+updates the affected view and restoration records; switching selects retained
+task state without replaying magic callbacks. Demotion is optional and requires
+checking retained views, saved frames and ownership: an empty cleanup stack alone
+does not prove that all structural views have converged. Cached view selection
+also needs valid context and mutation guards.
+
+This is an implementation candidate, not a new proved backend or measured fast
+path. Unflagged access still pays a flag check unless it can be eliminated or
+amortized; contextual array/hash storage costs require measurement. The design
+separates storage selection from magic dispatch without claiming their semantic
+interaction is already resolved for every provider.
+
 ## VM execution and scope exit
 
 Local entry saves a binding restoration obligation, then installs a temporary
