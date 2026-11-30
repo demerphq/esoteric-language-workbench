@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 1804 named theorems, 415 build jobs, 67 live Perl
+Latest strict checkpoint: 1806 named theorems, 417 build jobs, 67 live Perl
 probes, 49 executable model comparisons. Astra accepted guest publication and
 program composition. See STATUS/WORKPLAN for current verification and gates.
 
@@ -251,8 +251,10 @@ Independent strong copyAt now loads actual selected scalar/payload, acquires
 native value owner and preserves framed ownership/full Ready. Native copied
 value removal has generic actual-dispatch ownership preservation, including
 nonfinal decrement and real last-owner begin. Ownership debt is transient, not
-a balanced Ready or extra scalar root. Next establish full structural copy-drop
-phase/domain/totality, then compose independent-owner161 observation and
+a balanced Ready or extra scalar root. Full actual copy-drop now establishes
+Valid plus fresh entry and unchanged context; successful publication has total
+default finishDrop (4 callback steps plus 2 quiet idle units). No empty/foreign
+register droppability claim. Next compose independent-owner161 observation and
 consider multi-object159 before general callback element access. No stale owning A view, fake hole
 holders or duplicate-ID position inference. Object-A association lifetime and
 parallel publication remain separate.

@@ -1791,6 +1791,10 @@
  Quot.sound]
 'PerlLocal.StructuralArrayStrongDropLaws.actual_independent_value_drop_preserves_framed_ownership' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.StructuralArrayStrongDropPhase.actual_independent_copy_release_establishes_the_full_execution_boundary' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayStrongDropPhase.successful_independent_copy_release_has_total_default_cleanup' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.StructuralArrayTaskFraming.footprint_is_reflexive' does not depend on any axioms
 'PerlLocal.StructuralArrayTaskFraming.footprint_is_transitive' does not depend on any axioms
 'PerlLocal.StructuralArrayTaskFraming.actual_inactive_queue_release_preserves_task_and_peer_capabilities' depends on axioms: [propext,

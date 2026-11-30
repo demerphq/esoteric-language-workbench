@@ -22,4 +22,9 @@ def drop (cfg : Config) (before : State size) : Option (Execution size) := do
     enterRuntime cfg before.context runtime
   else none
 
+def finishDrop (cfg : Config) (before : State size) : Option (State size) := do
+  let execution ← drop cfg before
+  let finished ← drive cfg (cfg.callback.length + 3) execution
+  finished.quiescent
+
 end PerlLocal.StructuralArrayStrongCopies

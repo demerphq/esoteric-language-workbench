@@ -586,3 +586,12 @@ The new structural copy-drop adapter still needs full phase/domain establishment
 and bounded callback completion before composing the161 delayed-destructor
 comparison. Ownership alone does not settle that boundary. The existing163
 comparison remains the only staged executable oracle addition so far.
+
+Full copy-drop phase establishment and completion now check. A successful
+actual drop from Ready yields either immediate Ready or a newly registered
+callback with its fresh entry state, supported domain, layout and exact
+ownership. Both keep the entire outer context. Successful publication has
+total default cleanup: the callback returns in four actual steps and the
+driver's remaining two units idle after quiescence. This does not make empty
+or unsupported copied-value registers droppable. Next sample ordinary current
+length at that actual independent callback entry and compose the161 intervals.
