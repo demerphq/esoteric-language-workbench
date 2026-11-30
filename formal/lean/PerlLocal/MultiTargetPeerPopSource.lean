@@ -138,4 +138,35 @@ theorem actual_needs_pop_decomposes_at_its_real_dequeued_scalar_release
   rw [queue]
   rw [staged]
 
+
+theorem actual_needs_pop_dequeue_has_exactly_the_removed_optional_holder_debt
+    (cfg : Config) (request : Request) (remaining : List (Option Nat)) (removed : Option Nat) (before : State)
+    (authority : Authority cfg request before)
+    (actualPosition : StructuralArrayLifetime.removeLast (before.tasks request.peer).context.cells = some (remaining,removed)) :
+    ∀ query, OwnershipCounters.occurrences query (roots before) =
+      OwnershipCounters.occurrences query (roots (dequeued request remaining before)) + OwnershipCounters.occurrences query removed.toList := by
+  have sequence := StructuralArrayLifetimeLaws.removeLast_returns_the_actual_front_and_last _ _ _ actualPosition
+  intro query
+  have taskDelta (task : Fin 2) : OwnershipCounters.occurrences query (before.tasks task).roots =
+      OwnershipCounters.occurrences query ((dequeued request remaining before).tasks task).roots +
+        (if task = request.peer then OwnershipCounters.occurrences query removed.toList else 0) := by
+    by_cases peer : task = request.peer
+    · subst task
+      simp only [dequeued,setTask,↓reduceIte,MultiTargetFinalization.Task.roots,
+        StructuralArrayLifetime.Context.roots,sequence,authority.empty,List.filterMap_append,
+        List.filterMap_cons,List.filterMap_nil,id,List.append_nil,CounterRelease.occurrences_append]
+      cases removed <;> simp only [Option.toList_none,Option.toList_some,List.nil_append,CounterRelease.occurrences_append,
+        OwnershipCounters.occurrences] <;> omega
+    · simp only [dequeued,setTask,peer,↓reduceIte,Nat.add_zero]
+  have first := taskDelta 0
+  have second := taskDelta 1
+  have rows : (dequeued request remaining before).rows = before.rows := rfl
+  simp only [roots,rows,List.flatMap_cons,List.flatMap_nil,List.append_nil,CounterRelease.occurrences_append]
+  have peerCases : request.peer = 0 ∨ request.peer = 1 := by omega
+  rcases peerCases with zero | one
+  · simp only [zero,show (1 : Fin 2) ≠ 0 by decide,↓reduceIte,Nat.add_zero] at first second
+    omega
+  · simp only [one,show (0 : Fin 2) ≠ 1 by decide,↓reduceIte,Nat.add_zero] at first second
+    omega
+
 end PerlLocal.MultiTargetPeerPopSource

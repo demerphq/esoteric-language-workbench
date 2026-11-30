@@ -889,3 +889,10 @@ scalar-release decomposition. Moving the position into the queue keeps every
 holder occurrence; dequeuing creates one release debt. A final outgoing scalar
 cannot also be any remaining continuation root. Fresh child entry and no-child
 publication still need their separate current-state closure proofs.
+
+Real same-waiting-target pop cannot dispatch a new child: parked invocation
+roots retain scalar holders or an independent strong payload owner. The generic
+no-child publication closure now protects full current capsule contracts through
+actual rooted erasure. Concrete nonfinal scalar and hole public pops derive
+complete Valid, sharing one optional-holder debt law. Final weak scalar release
+must leave object owners unchanged; final strong payload release decrements one.

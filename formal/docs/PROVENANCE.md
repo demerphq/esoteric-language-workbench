@@ -496,3 +496,11 @@ release decomposition pass 2333 declaration audits/591 build jobs/69 live
 probes/53 comparisons. Astra-high accepted. The internal prepared/dequeued
 states are not suspension boundaries. Public post-pop Valid, no-child and child
 entry remain separate next obligations. No new oracle/native evidence is added.
+
+Waiting-target no-child execution and distinct-target inactive guard pass 2340
+declaration audits/593 build jobs. Shared no-child validity closure and protected
+capsules pass 2347 audits/597 jobs after replacing a library Nat equality path
+that pulled in Classical.choice with local constructive instances. Accepted
+axioms are unchanged. Actual aliased scalar and hole public-pop validity plus
+general optional-holder debt pass 2356 audits/601 jobs/69 live probes/53
+comparisons. Astra-high accepted. No new oracle/native evidence is added.

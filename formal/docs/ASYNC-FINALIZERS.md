@@ -920,3 +920,27 @@ parked holders; a distinct final scalar leaves the invocation's independent
 strong payload. Zero target ownership is unreachable from this admitted source.
 For a different-target child, derive inactivity from both guard directions and
 the actual idle peer before applying fresh-entry storage composition.
+
+`MultiTargetPeerPopWaitingTarget` proves the same-target discriminator from
+actual parked roots: the waiting invocation has two holders. A distinct final
+outgoing scalar leaves another occupied strong scalar, hence at least two source
+target payload owners. Actual public pop is total, advances afterPop and keeps
+the exact owner/request and ticket/events without child entry. This execution
+lemma alone does not claim full post-pop Valid. The other target's inactive
+guard is also derived from both guard directions and the two actual task slots.
+
+`MultiTargetProtectedCapsule` factors current root-based strong payload and
+readonly protection across erasure. `MultiTargetPeerPopClosure` derives ALL7
+Valid fields from a concrete no-child publication footprint and separately
+derived current Ownership. The footprint retains the actual shortened view and
+publishes afterPop. Canonical payload survival uses occupied current roots and
+subheap preservation; parent roles only shrink. Exact waiting-owner peer links,
+guards, scheduler and episode accounting then close.
+
+The source debt law now counts removed.toList, covering a hole with zero debt.
+`MultiTargetPeerPopNonfinal` derives actual kernel execution, complete Ownership
+and that footprint for any aliased scalar, then full public-pop Valid. No payload
+owner changes. `MultiTargetPeerPopHole` uses the same closure for an existing
+hole, with no holder release. An empty view is not an existing hole. Astra-high
+accepted. Final scalar releases (plain including weak, surviving strong owner,
+or new distinct-target child) remain to connect before the general peerPop fold.

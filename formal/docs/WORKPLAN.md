@@ -357,3 +357,11 @@ invocation keeps holders, distinct final scalar leaves an independent payload.
 Zero target owners cannot occur here. For different-target child entry, derive
 inactive guard from original bidirectional guards and idle peer, then compose
 fresh storage/readonly invocation/peer authority and full Valid publication.
+
+Same-waiting-target public no-child execution and other-target inactivity now
+check. Generic rooted erasure protects full capsule contracts. Actual aliased
+scalar and hole peer pops derive Ownership/footprint and complete public Valid
+through one optional-holder debt equation. Next final plain/weak scalar and
+strong payload releases, keeping weak scalar removal separate from object-owner
+decrement. Then actual distinct-target last-owner child entry and full peerPop
+schedule admission, followed by native overlap and final framework review.

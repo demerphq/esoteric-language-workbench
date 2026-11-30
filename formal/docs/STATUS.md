@@ -841,3 +841,8 @@ Real needsPop authority, actual preparation and exact public dequeue/release
 composition now check from the original valid source. Final outgoing holder
 identity is disjoint from every remaining root. Next no-child publication and
 distinct-target fresh child entry; neither is yet in the schedule fold.
+
+Waiting-target no-child execution, distinct-target inactive guard and shared
+no-child full Valid closure now check. Actual aliased-scalar and existing-hole
+peer pops derive full Valid from original source. Next final plain/weak scalar,
+nonlast strong owner and genuine distinct-target child entry.

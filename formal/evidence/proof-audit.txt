@@ -1745,6 +1745,30 @@
  Quot.sound]
 'PerlLocal.MultiTargetPeerOperationLaws.an_installed_child_returns_to_the_matched_original_peer_request' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MultiTargetPeerPopClosure.no_child_publication_keeps_the_actual_dequeued_roots' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerPopClosure.no_child_publication_does_not_create_a_parent_role' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerPopClosure.no_child_publication_preserves_the_complete_current_domain' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerPopClosure.no_child_publication_preserves_complete_current_peer_continuations' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerPopClosure.derived_no_child_storage_closes_to_complete_current_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerPopHole.actual_hole_pop_has_the_derived_no_child_footprint' depends on axioms: [propext]
+'PerlLocal.MultiTargetPeerPopHole.actual_hole_pop_preserves_complete_storage_ownership_without_releasing_a_holder' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerPopHole.actual_hole_pop_is_the_exact_forward_public_operation' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerPopHole.popping_an_actual_peer_hole_is_total_and_completely_valid' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerPopNonfinal.actual_nonfinal_peer_pop_has_its_derived_no_child_footprint' depends on axioms: [propext]
+'PerlLocal.MultiTargetPeerPopNonfinal.actual_nonfinal_peer_pop_derives_complete_current_storage_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerPopNonfinal.actual_nonfinal_peer_pop_is_the_exact_forward_public_operation' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerPopNonfinal.a_peer_pop_with_a_surviving_scalar_alias_is_total_and_completely_valid' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MultiTargetPeerPopSource.valid_needs_pop_work_derives_the_actual_waiting_owner_and_idle_peer_authority' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetPeerPopSource.current_needs_pop_source_has_the_actual_total_preparation' depends on axioms: [propext,
@@ -1758,6 +1782,22 @@
 'PerlLocal.MultiTargetPeerPopSource.final_needs_pop_holder_cannot_also_be_any_remaining_root' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetPeerPopSource.actual_needs_pop_decomposes_at_its_real_dequeued_scalar_release' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerPopSource.actual_needs_pop_dequeue_has_exactly_the_removed_optional_holder_debt' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerPopWaitingTarget.waiting_owner_keeps_its_actual_readonly_strong_invocation_and_argument_holder' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerPopWaitingTarget.two_distinct_actual_strong_scalars_supply_two_target_payload_owners' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerPopWaitingTarget.a_final_peer_scalar_for_the_waiting_target_has_an_independent_surviving_payload_owner' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerPopWaitingTarget.a_waiting_target_reference_uses_either_nonfinal_scalar_or_nonfinal_target_release' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerPopWaitingTarget.actual_scalar_release_for_the_waiting_target_is_total_without_child_entry' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerPopWaitingTarget.public_peer_pop_of_the_waiting_target_advances_work_without_new_finalizer_dispatch' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerPopWaitingTarget.a_distinct_child_target_has_no_active_guard_at_the_actual_needs_pop_source' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetPlainRetirement.enough_actual_plain_holders_make_the_whole_drain_total' depends on axioms: [propext,
  Quot.sound]
@@ -1774,6 +1814,10 @@
 'PerlLocal.MultiTargetPlainWrite.admitted_plain_replacement_preserves_both_directions_of_guard_authorization' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetPlainWrite.admitted_plain_replacement_preserves_complete_current_state_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetProtectedCapsule.retained_current_capsule_roots_preserve_its_complete_contract_through_erasure' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetProtectedCapsule.unchanged_capsules_and_rows_preserve_all_guard_contracts_through_rooted_erasure' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetReply.successful_reply_identifies_the_actual_peer_view_cell_and_atomic_result' depends on axioms: [propext,
  Quot.sound]

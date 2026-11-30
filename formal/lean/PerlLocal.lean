@@ -224,3 +224,8 @@ import PerlLocal.MultiTargetCurrentFinish
 import PerlLocal.MultiTargetCurrentCallback
 import PerlLocal.MultiTargetAsyncProgram
 import PerlLocal.MultiTargetPeerPopSource
+import PerlLocal.MultiTargetPeerPopWaitingTarget
+import PerlLocal.MultiTargetProtectedCapsule
+import PerlLocal.MultiTargetPeerPopClosure
+import PerlLocal.MultiTargetPeerPopNonfinal
+import PerlLocal.MultiTargetPeerPopHole
