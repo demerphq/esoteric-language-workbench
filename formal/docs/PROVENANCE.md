@@ -373,3 +373,9 @@ Guest peer-continuation closure passes2105 declaration audits/535 build jobs/
 69 live probes/53 comparisons. Astra-high accepted. Guest availability excludes
 waiting owners specifically for the two-task scheduler; answered foreign
 requests remain pending and preserved. No new oracle/native evidence is added.
+
+Complete guest guard/capsule closure passes2113 declaration audits/537 build
+jobs/69 live probes/53 comparisons. The first audit rejected Classical.choice
+in the combined membership proof; local constructive Nat equality instances
+remove it, and the subsequent complete strict run passes the unchanged axiom
+budget. Domain and full Valid composition remain open.

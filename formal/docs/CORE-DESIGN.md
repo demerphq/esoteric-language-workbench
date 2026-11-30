@@ -773,3 +773,8 @@ one. Two-task guest availability excludes the former through actual matching
 peer-work requirements; an answered foreign capsule stays parked and intact.
 This is a bounded scheduler fact, not a ban on independent rendezvous in a
 larger pool. Domain and guard fields remain before full Valid composition.
+
+Both directions of guard/capsule association now survive every actual guest
+phase, including observer bounds, mutable argument-list shape and pending
+answered-request control. Domain preservation is the remaining Valid field;
+its parent/child separation must cover both canonical rows and shared IDs.

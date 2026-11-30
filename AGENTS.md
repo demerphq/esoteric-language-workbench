@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 2105 named declarations, 535 build jobs, 69 live Perl
+Latest strict checkpoint: 2113 named declarations, 537 build jobs, 69 live Perl
 probes and 53 executable comparisons. Both the axiom audit and live oracle pass.
 See ASYNC-FINALIZERS for the current async construction and its limits.
 
@@ -321,7 +321,10 @@ ownership. Prefix control requires no future drain witness (Drain is conditional
 on phase=returned). MultiTargetGuestPeers now preserves full peerContinuations:
 TWO-task guest availability excludes waiting-owner work, while an answered
 foreign capsule/request remains parked and preserved. Do not generalize that
-exclusion to larger pools. Next domain/guard fields, then source-composed Valid.
+exclusion to larger pools. MultiTargetGuestGuards now preserves the complete
+guardsAndCapsules predicate at every phase. Combined membership needs local
+constructive Nat equality instances to avoid Classical.choice. Next domain
+(fresh-ID separation from BOTH canonical lists), then source-composed Valid.
 Close guest control before generalizing target/return-site or native overlap.
 These helpers describe uninterrupted execution, not restoring old snapshots
 after peer interleavings. Retained weak handles still observe undef when their target

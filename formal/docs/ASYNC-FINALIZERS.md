@@ -596,6 +596,14 @@ request or authorizing an early scheduler handoff. A larger pool may have an
 independent guest alongside another pair's rendezvous; the exclusion does not
 generalize to that case. Astra-high accepted this bounded distinction.
 
-Next combine domain and guard preservation with these ownership/peer/control
-facts into full Valid at the boundaries. The guest path should
+`MultiTargetGuestGuards` now preserves the complete guard/capsule invariant
+at all five phases. Every active row still names its actual task capsule, and
+every actual capsule keeps its current strong readonly invocation association,
+observer bounds, argument shape and mode-specific request contract. Entry and
+body checks use only their executed prefixes. Finishing consumes the selected
+capsule/guard while framing the other row and task. A constructive Nat equality
+instance keeps the combined membership proof within the existing axiom budget.
+
+Next combine domain preservation with these ownership/peer/control/guard facts
+into full Valid at the boundaries. The guest path should
 close before widening target and return-site cases or the native experiment.

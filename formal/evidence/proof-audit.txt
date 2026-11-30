@@ -1428,6 +1428,22 @@
  Quot.sound]
 'PerlLocal.MultiTargetGuestControl.each_guest_phase_preserves_the_foreign_capsule_and_actual_association' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MultiTargetGuestGuards.every_actual_phase_has_its_exact_selected_capsule_and_guard' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetGuestGuards.valid_source_supplies_each_actual_capsule_contract' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetGuestGuards.allocated_observer_bounds_survive_arena_growth' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetGuestGuards.unchanged_capsule_contract_survives_with_current_association' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetGuestGuards.each_actual_phase_preserves_the_entire_foreign_capsule_contract' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetGuestGuards.actual_entry_supplies_its_complete_capsule_contract' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetGuestGuards.every_actual_body_capsule_has_its_complete_current_contract' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetGuestGuards.every_actual_guest_phase_preserves_guards_and_capsules' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MultiTargetGuestOwnership.actual_entry_adds_exactly_two_invocation_roots' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetGuestOwnership.actual_entry_replaces_the_outgoing_strong_payload_without_changing_owner_totals' depends on axioms: [propext,

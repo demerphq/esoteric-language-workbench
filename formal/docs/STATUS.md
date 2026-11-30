@@ -748,3 +748,7 @@ Valid; arbitrary intervening peer operations remain outside this composition.
 Full peerContinuations now holds at all five guest phases. Two-task guest
 availability excludes outstanding waiting-owner work but admits a preserved
 foreign answered capsule. Next domain and guard closure, then full Valid.
+
+Complete guardsAndCapsules now holds at all five guest phases, including both
+association directions and complete current capsule contracts. Next domain
+preservation and source-composed full Valid.

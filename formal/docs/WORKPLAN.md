@@ -251,3 +251,8 @@ Peer continuations now check at every guest phase, retaining the foreign
 answered request. Waiting-owner exclusion depends on TWO tasks. Next guards
 and domain (including fresh-ID separation from both canonical lists), then
 source-composed Valid. Larger pools require explicit independent rendezvous.
+
+Complete guard/capsule preservation now checks at every phase. Next domain:
+admitted current payloads, plain canonical children, observer/readonly bounds,
+captured outer context and parent/child separation for both rows. Then compose
+full Valid from the original source and actual prefixes.
