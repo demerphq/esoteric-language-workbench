@@ -405,3 +405,8 @@ matching and complete guest/peer return symmetry pass2170 declaration audits/
 547 build jobs/69 live probes/53 comparisons. Astra-high accepted. Full Option
 equations preserve failures and exact awaitingChild→afterPop capability checks.
 Whole finish/tick and remaining Valid symmetry remain open.
+
+Whole actual finish/tick symmetry passes2173 declaration audits/549 build jobs/
+69 live probes/53 comparisons. Astra-high accepted. All failed Options and
+owner-survival/retirement/guest-return/peer-return branches are included on
+arbitrary source states. Complete Valid symmetry remains before public transfer.

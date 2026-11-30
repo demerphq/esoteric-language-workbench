@@ -662,3 +662,13 @@ renaming does not weaken the physical handle/ticket/task/position checks.
 Peer return still requires the exact request and awaitingChild stage before
 advancing to afterPop. Return append changes only the target tag and retains
 ticket, task and order. Next whole finish/tick and remaining Valid symmetry.
+
+`MultiTargetSymmetryFinish` now compares the entire actual finish and tick
+Options on arbitrary inputs, including unsupported failures. Surviving owners
+retain liveness; zero-owner retirement runs actual canonical cleanup and then
+the actual saved guest/peer return. Observation loads the actual argument and
+clear rereads the actual resulting callback slot before advancing its PC.
+The proof-only retirement branch is identified with the existing finish
+expression; it adds no alternative runtime behavior. Astra-high accepted.
+Next complete Valid symmetry, accounting for reordered active-row inventory
+without reordering chronological dispatch or return history.

@@ -1755,6 +1755,12 @@
  Quot.sound]
 'PerlLocal.MultiTargetSymmetryEntry.whole_actual_scalar_drop_commutes_including_failure' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MultiTargetSymmetryFinish.actual_retirement_branch_commutes_including_failure' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSymmetryFinish.whole_actual_finish_commutes_including_failure' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSymmetryFinish.whole_actual_callback_tick_commutes_including_failure' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.NegativeLocalRetentionExamples.actual_initial_heap_and_observer_are_admitted' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.NegativeLocalRetentionExamples.admitted_body_step_derives_validity' depends on axioms: [propext, Quot.sound]

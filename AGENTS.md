@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 2170 named declarations, 547 build jobs, 69 live Perl
+Latest strict checkpoint: 2173 named declarations, 549 build jobs, 69 live Perl
 probes and 53 executable comparisons. Both the axiom audit and live oracle pass.
 See ASYNC-FINALIZERS for the current async construction and its limits.
 
@@ -351,6 +351,12 @@ pop, registration, argument-list/plain-canonical cleanup and completeReturn
 for guest AND peer sites. Actual matchingWaitingRequest remains exact under
 request tagswap; awaitingChild→afterPop uses the exact saved capability. Next
 whole finish/tick and remaining Valid symmetry, then full guest transfer.
+MultiTargetSymmetryFinish now proves whole actual finish AND tick Option
+commutation on arbitrary states, including all failures, surviving owners,
+retirement and both return sites. Proof-only retirementBranch is identified
+with the existing finish expression, not a new runtime path. Next complete
+Valid symmetry (active-row permutation, chronological history retained), then
+transfer generic guest execution to either target without a duplicate stack.
 Close guest control before generalizing target/return-site or native overlap.
 These helpers describe uninterrupted execution, not restoring old snapshots
 after peer interleavings. Retained weak handles still observe undef when their target

@@ -804,3 +804,8 @@ Actual public pop, registration, argument/canonical cleanup and both callback
 return sites now have complete Option symmetry. Exact saved peer capabilities
 and awaitingChild stage remain required. Whole finish/tick and remaining Valid
 symmetry still precede complete execution transfer to the other target.
+
+Whole actual finish and tick now commute, including failure, surviving owners,
+retirement and both return sites. The remaining execution-transfer gate is
+complete Valid symmetry, whose active-row inventory may change enumeration
+order while chronological dispatch and return lists retain their order.

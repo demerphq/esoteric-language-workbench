@@ -202,3 +202,4 @@ import PerlLocal.MultiTargetGuestValidity
 import PerlLocal.MultiTargetSymmetry
 import PerlLocal.MultiTargetSymmetryEntry
 import PerlLocal.MultiTargetSymmetryCallback
+import PerlLocal.MultiTargetSymmetryFinish

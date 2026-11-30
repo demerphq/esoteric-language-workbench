@@ -773,3 +773,7 @@ symmetry, then transfer the guest theorem to either target.
 Public pop, registration, argument/canonical cleanup and whole guest/peer return
 now commute, including failure. Actual waiting-request matching remains exact.
 Next whole finish/tick and complete Valid symmetry before execution transfer.
+
+Whole actual finish/tick symmetry now checks, including all failed branches
+and both owner-survival/retirement outcomes. Next complete Valid symmetry and
+transfer of the generic guest execution to either logical target.

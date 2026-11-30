@@ -275,3 +275,7 @@ remaining Valid symmetry, then transfer the existing guest execution theorem.
 Public pop, registration, argument/canonical cleanup and complete guest/peer
 return now commute, including failure and exact saved request matching. Next
 whole finish/tick and remaining Valid symmetry, then full guest transfer.
+
+Whole actual finish/tick symmetry now checks. Next full Valid symmetry, treating
+active-row enumeration by multiplicity/permutation without reordering actual
+dispatch/return history, then transfer the generic guest execution theorem.
