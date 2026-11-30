@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 2326 named declarations, 589 build jobs, 69 live Perl
+Latest strict checkpoint: 2333 named declarations, 591 build jobs, 69 live Perl
 probes and 53 executable comparisons. Complete axiom audit and live oracle pass.
 See ASYNC-FINALIZERS for the readable current construction and its limits.
 
@@ -356,7 +356,12 @@ AsyncProgram folds EXISTING runner start/tick/request/reply/guardedresume with
 actualSome and sourceValid, derives Valid at all successfulprefixes eveniflater
 fails. PeerPop/gueststructural/select are EXCLUDED pending source proofs.
 
-NEXT: actual needsPop peerPop source through internal queue/detach/dispatch,
+PeerPopSource now derives original needsPop authority, totalactualprepare with
+selectedpeer and realremoveLast, allrootoccurrencedebt and exactpublicdequeue/
+release. Sourcecachepositive; cache1 excludes outgoingcell fromALLremainingroots.
+Prepared AwaitingChild is INTERNAL, not yet valid without child.
+
+NEXT: derive no-child publication and distinct-target fresh peer child entry,
 child entry and no-child routes (including outgoingwaitingownertarget guarded
 suppression). Then include admittedpeerPop in schedulefold; then nativeoverlap.
 The three intended outcomes are: surviving invocation scalar alias

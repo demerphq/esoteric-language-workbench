@@ -883,3 +883,9 @@ occupied. Any valid stored running callback has a successful next tick, while
 parked callbacks cannot run. Existing interrupted start/tick/request/reply/resume
 schedules preserve full Valid at every successful prefix without restoring old
 storage. Peer-pop entry remains its own authority/storage composition gate.
+
+The real needsPop source now derives authority and an exact public dequeue /
+scalar-release decomposition. Moving the position into the queue keeps every
+holder occurrence; dequeuing creates one release debt. A final outgoing scalar
+cannot also be any remaining continuation root. Fresh child entry and no-child
+publication still need their separate current-state closure proofs.

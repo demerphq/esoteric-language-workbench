@@ -836,3 +836,8 @@ Zero-owner canonical retirement, exhaustive current finish and all-running-PC
 tick totality now check. Actual supported callback/rendezvous schedules and all
 successful prefixes preserve full Valid. Next real needsPop peer-pop source,
 including child entry and suppressed/no-child paths, then native overlap.
+
+Real needsPop authority, actual preparation and exact public dequeue/release
+composition now check from the original valid source. Final outgoing holder
+identity is disjoint from every remaining root. Next no-child publication and
+distinct-target fresh child entry; neither is yet in the schedule fold.

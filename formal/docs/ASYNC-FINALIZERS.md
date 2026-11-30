@@ -900,3 +900,23 @@ the waiting owner's full rooted capsule. An outgoing reference to that owner's
 already-active target must take the suppressed/no-child route, not fabricate a
 new child. Preparation itself cannot suspend before its child is installed or
 work advances to afterPop. Only then admit peerPop to the schedule composition.
+
+`MultiTargetPeerPopSource` now starts at the real valid needsPop work record.
+It derives the exact waiting owner, idle distinct peer, empty release queue,
+positive outer alias count and the owner's empty work/guest return. Selected
+peer plus actual removeLast gives successful actual preparation and its complete
+inventory footprint. Preparation remains internal: awaitingChild is not yet a
+valid scheduler boundary without an installed child.
+
+The public pop is connected to its real dequeued scalar release, including
+failure. The all-cell equation removes precisely one root occurrence, supplying
+a positive scalar count from source Ownership. If that count is one, the actual
+outgoing cell is absent from ALL remaining roots, including parked continuation
+roots. No source operation or post-pop validity is assumed. Astra-high accepted.
+
+For an outgoing reference to the waiting owner's own target, source ownership
+must next derive the no-child result: an alias of the invocation keeps its two
+parked holders; a distinct final scalar leaves the invocation's independent
+strong payload. Zero target ownership is unreachable from this admitted source.
+For a different-target child, derive inactivity from both guard directions and
+the actual idle peer before applying fresh-entry storage composition.

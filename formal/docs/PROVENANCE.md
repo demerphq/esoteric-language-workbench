@@ -490,3 +490,9 @@ callback/rendezvous runner and successful-prefix safety pass 2326 audits/589
 jobs/69 live probes/53 comparisons. Astra-high accepted each checkpoint.
 PeerPop entry and guest structural actions remain outside the generic schedule
 fold. No new oracle/native evidence is added.
+
+Actual needsPop source authority, preparation, all-cell dequeue debt and public
+release decomposition pass 2333 declaration audits/591 build jobs/69 live
+probes/53 comparisons. Astra-high accepted. The internal prepared/dequeued
+states are not suspension boundaries. Public post-pop Valid, no-child and child
+entry remain separate next obligations. No new oracle/native evidence is added.

@@ -350,3 +350,10 @@ peerPop entry from original Valid: internal queue transfer, real root removal,
 fresh child with saved peer authority and retained waiting owner. Separately
 cover empty/hole/plain/nonfinal/suppressed no-child paths before adding peerPop
 to the general fold. Then widen the native two-worker overlap experiment.
+
+Real needsPop source/preparation/dequeue now check without post-pop admission.
+Next derive same-waiting-target no-child from actual rooted ownership: aliased
+invocation keeps holders, distinct final scalar leaves an independent payload.
+Zero target owners cannot occur here. For different-target child entry, derive
+inactive guard from original bidirectional guards and idle peer, then compose
+fresh storage/readonly invocation/peer authority and full Valid publication.
