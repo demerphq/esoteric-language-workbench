@@ -364,3 +364,12 @@ requiring it at a last-owner entry, but sufficient for the singleton fragment.
 Astra-high accepted these equations. Default clear and finish remain next;
 finish needs actual guest-return provenance, no peer work/private retirement or
 argument locals, and both retirement and surviving-owner cases.
+
+The actual default clear opcode now commutes with the reference cursor tick.
+Its admitted single argument has two holders; clearing @_ removes one while
+the invocation stays independent. Actual entry establishes that this argument
+is the invocation cell; that identity must be carried when composing the whole
+callback. The component clear equation alone does not establish it. Astra-high
+accepted the default-step scope. Arbitrary mutated argument arrays are outside
+this bridge. Next finish must compare the post-invocation target-owner count
+and relate the old terminal cursor to the actual guest return and consumed slot.

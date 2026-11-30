@@ -1460,6 +1460,10 @@
 'PerlLocal.MultiTargetSingleton.callback_observe_commutes_including_missing_argument_failure' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetSingleton.fresh_first_target_commutes_including_dead_target_failure' depends on axioms: [propext]
+'PerlLocal.MultiTargetSingletonClear.default_argument_clear_commutes' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MultiTargetSingletonClear.default_clear_has_an_actual_result' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MultiTargetSingletonClear.association_exposes_the_actual_first_ticket' depends on axioms: [propext]
+'PerlLocal.MultiTargetSingletonClear.default_clear_opcode_commutes' depends on axioms: [propext, Quot.sound]
 'PerlLocal.MultiTargetSingletonEntry.guard_installation_keeps_the_projected_registry' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetSingletonEntry.first_target_entry_commutes' depends on axioms: [propext, Quot.sound]

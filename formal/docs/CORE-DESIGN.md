@@ -693,3 +693,9 @@ scalar drop as complete Option Runtime results, including failures. Thus the
 new per-target guard and task-owned capsule preserve the old release behavior
 for this fragment, rather than merely reproducing a selected successful trace.
 Argument clearing and terminal return correspondence remain separate steps.
+
+The default argument-clear opcode now preserves the representation relation
+while releasing one of the two real scalar holders. Composition must carry the
+entry-established argument/invocation identity; equal holder counts alone do
+not identify the remaining owner. Both finish outcomes still need the explicit
+terminal cursor/cleared capsule relation.

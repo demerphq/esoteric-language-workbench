@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 2003 named declarations, 505 build jobs, 69 live Perl
+Latest strict checkpoint: 2007 named declarations, 507 build jobs, 69 live Perl
 probes and 53 executable comparisons. Both the axiom audit and live oracle pass.
 See ASYNC-FINALIZERS for the current async construction and its limits.
 
@@ -269,7 +269,9 @@ Entry uses the same text-only label as the reference, including live weak heads;
 a discriminating raw-detach event comparison and actual public-pop control check.
 Captured outer roots are proof-only; guest capture-index API equivalence is not
 claimed. Whole first-target entry, dispatch and scalar drop now commute as complete
-Option Runtime results including failures. Astra accepted. Next clear/finish
+Option Runtime results including failures. Astra accepted. Default single-argument clear opcode now also commutes; carry
+entry-established argument=invocation identity, not just holdercount2.
+Next both finish outcomes and terminal cursor/consumed capsule relation
 before widening the native experiment. Compare actual drop/start/observe/clear/
 finish and failure status in the admitted default/no-private/plain-observation
 fragment; relate shared cells, holder multiplicity, pointwise owner counts,

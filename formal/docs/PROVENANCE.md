@@ -302,3 +302,8 @@ The complete projected entry/dispatch/drop equations pass strict validation:
 2003 declarations,505 build jobs,69 live probes,53 unchanged comparisons.
 Astra-high accepted the equations and their idle-slot premise. No new oracle
 observation or generic new-runtime preservation theorem is claimed.
+
+Default clear opcode correspondence passes2007 declaration audits,507 build
+jobs,69 live probes and53 comparisons. Astra-high accepted the bounded step.
+Its single-argument/two-holder premise is explicit; entry must supply actual
+invocation identity in the eventual end-to-end composition.
