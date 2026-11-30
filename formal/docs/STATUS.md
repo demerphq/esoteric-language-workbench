@@ -831,3 +831,8 @@ Actual final invocation detachment and the second public finish path now check.
 A different strong payload keeps the target/canonical children live while the
 invocation scalar expires; actual return restores full Valid. Next zero-owner
 canonical cleanup and retirement, then combine the exhaustive public cases.
+
+Zero-owner canonical retirement, exhaustive current finish and all-running-PC
+tick totality now check. Actual supported callback/rendezvous schedules and all
+successful prefixes preserve full Valid. Next real needsPop peer-pop source,
+including child entry and suppressed/no-child paths, then native overlap.

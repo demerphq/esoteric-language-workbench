@@ -482,3 +482,11 @@ declaration audits/581 build jobs/69 live probes/53 comparisons. Internal
 released Ownership is derived from real root, scalar and target-owner deltas.
 The second public path derives actual finish/return and complete Valid with
 expired scalar but live target. No new oracle/native evidence is added.
+
+Zero-owner retirement and exhaustive current finish pass 2320 declaration
+audits/585 build jobs/69 live probes/53 comparisons. Generic running callback
+steps pass the subsequent 2323 audits/587 jobs run. The existing interrupted
+callback/rendezvous runner and successful-prefix safety pass 2326 audits/589
+jobs/69 live probes/53 comparisons. Astra-high accepted each checkpoint.
+PeerPop entry and guest structural actions remain outside the generic schedule
+fold. No new oracle/native evidence is added.

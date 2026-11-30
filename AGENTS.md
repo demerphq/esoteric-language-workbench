@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 2306 named declarations, 581 build jobs, 69 live Perl
+Latest strict checkpoint: 2326 named declarations, 589 build jobs, 69 live Perl
 probes and 53 executable comparisons. Complete axiom audit and live oracle pass.
 See ASYNC-FINALIZERS for the readable current construction and its limits.
 
@@ -348,7 +348,17 @@ MultiTargetFinishRescued derives successful publicfinish and ALL7Valid when
 cache1 andtargetowners>=2: scalarNone, targetlive, owners-1, canonical/observer
 kept. Inputs originalValid/Ready and actualcounts; no after admission.
 
-NEXT: zero-owner current PC2 canonical drain and retirement, then combine cases.
+MultiTargetFinishRetire derives total real canonical cleanup, exact occurrence
+root/counter delta, retiredOwned/Consumed and actual zero-owner finishValid.
+CurrentFinish unifies ALL3cases; CurrentCallback derives total actualtick/Valid
+for ANY stored runningcap (next<=2), successfultickValid and parkedtickNone.
+AsyncProgram folds EXISTING runner start/tick/request/reply/guardedresume with
+actualSome and sourceValid, derives Valid at all successfulprefixes eveniflater
+fails. PeerPop/gueststructural/select are EXCLUDED pending source proofs.
+
+NEXT: actual needsPop peerPop source through internal queue/detach/dispatch,
+child entry and no-child routes (including outgoingwaitingownertarget guarded
+suppression). Then include admittedpeerPop in schedulefold; then nativeoverlap.
 The three intended outcomes are: surviving invocation scalar alias
 keeps scalar+target live; final invocation detach with another strong payload
 keeps only target live; absence of both triggers total canonical retirement.

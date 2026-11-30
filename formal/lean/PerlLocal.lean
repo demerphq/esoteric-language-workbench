@@ -219,3 +219,7 @@ import PerlLocal.MultiTargetFinishClosure
 import PerlLocal.MultiTargetFinishAlias
 import PerlLocal.MultiTargetFinishDetach
 import PerlLocal.MultiTargetFinishRescued
+import PerlLocal.MultiTargetFinishRetire
+import PerlLocal.MultiTargetCurrentFinish
+import PerlLocal.MultiTargetCurrentCallback
+import PerlLocal.MultiTargetAsyncProgram

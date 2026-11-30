@@ -876,3 +876,10 @@ full-handle target-owner decrement, with active-guard redispatch suppression.
 A different occupied strong scalar can keep the target live after invocation
 expires. This second public finish path has total execution and complete Valid;
 scalar observation and target weak liveness are therefore distinct outcomes.
+
+All three current finish cases now derive public execution and full Valid.
+Canonical teardown consumes real occurrence multiplicity; shared children stay
+occupied. Any valid stored running callback has a successful next tick, while
+parked callbacks cannot run. Existing interrupted start/tick/request/reply/resume
+schedules preserve full Valid at every successful prefix without restoring old
+storage. Peer-pop entry remains its own authority/storage composition gate.

@@ -342,3 +342,11 @@ suppresses redispatch through the actual guard. The rescued-target public path
 now checks end to end, including expired scalar, live target and owner decrement.
 Next use internal released ownership to derive total zero-owner canonical drain,
 its exact root/counter delta, consumed footprint and full public finish closure.
+
+All three actual current finish paths and generic running-callback totality now
+check. The existing runner composes start/tick/request/reply/guardedresume safety
+for arbitrary successful finite schedules and prefixes. Next actual needsPop
+peerPop entry from original Valid: internal queue transfer, real root removal,
+fresh child with saved peer authority and retained waiting owner. Separately
+cover empty/hole/plain/nonfinal/suppressed no-child paths before adding peerPop
+to the general fold. Then widen the native two-worker overlap experiment.

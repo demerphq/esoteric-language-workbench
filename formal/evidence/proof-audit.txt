@@ -1371,6 +1371,12 @@
 'PerlLocal.MixedPaths.mixed_localization_preserves_allocation' depends on axioms: [propext]
 'PerlLocal.MixedPaths.mixed_restoration_does_not_rewalk_path' depends on axioms: [propext]
 'PerlLocal.MixedPaths.arbitrary_switches_preserve_hash_and_array_views' does not depend on any axioms
+'PerlLocal.MultiTargetAsyncProgram.supported_actual_callback_or_rendezvous_action_preserves_complete_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetAsyncProgram.supported_actual_interrupted_program_preserves_complete_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetAsyncProgram.every_successful_supported_prefix_has_complete_validity_even_if_a_later_action_fails' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MultiTargetCallbackLaws.a_child_return_consumes_actual_waiting_peer_work_and_preserves_the_owner' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetCallbackLaws.completed_peer_handoff_cannot_consume_awaiting_child_again' depends on axioms: [propext,
@@ -1431,6 +1437,12 @@
  Quot.sound]
 'PerlLocal.MultiTargetCurrentBody.actual_zero_position_observation_identifies_its_invocation_scalar' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MultiTargetCurrentCallback.every_valid_running_capsule_has_a_successful_completely_valid_actual_tick' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetCurrentCallback.successful_actual_tick_preserves_complete_current_state_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetCurrentCallback.parked_capsules_cannot_execute_a_callback_tick' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MultiTargetCurrentClear.actual_invocation_and_argument_roots_supply_at_least_two_holders' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetCurrentClear.valid_one_position_capsule_derives_actual_invocation_argument_shape_and_support' depends on axioms: [propext,
@@ -1453,6 +1465,16 @@
 'PerlLocal.MultiTargetCurrentClear.every_valid_running_one_position_capsule_has_a_successful_valid_actual_clear' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetCurrentClear.actual_clear_carries_observed_invocation_identity_and_liveness' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetCurrentFinish.every_ready_current_finish_has_a_successful_completely_valid_actual_return' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetCurrentFinish.every_valid_running_two_position_capsule_has_a_successful_valid_actual_finish_tick' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetCurrentFinish.successful_public_finish_identifies_the_actual_current_ready_capsule' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetCurrentFinish.successful_public_finish_preserves_complete_current_state_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetCurrentFinish.successful_two_position_tick_preserves_complete_current_state_validity' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetDefaultGuest.relabeling_keeps_the_actual_observed_request_continuation' depends on axioms: [propext,
  Quot.sound]
@@ -1553,6 +1575,23 @@
 'PerlLocal.MultiTargetFinishRescued.actual_finish_with_a_rescued_target_uses_the_final_scalar_release' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetFinishRescued.current_finish_is_total_and_valid_when_another_strong_payload_keeps_target_alive' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishRetire.actual_canonical_occurrences_have_enough_cached_holders_for_retirement' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishRetire.source_plain_canonical_payloads_survive_actual_invocation_detachment' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishRetire.actual_canonical_drain_is_total_from_released_ownership_and_plain_children' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishRetire.drained_canonical_storage_contains_only_retained_released_payloads' depends on axioms: [propext]
+'PerlLocal.MultiTargetFinishRetire.actual_retirement_removes_exactly_the_canonical_root_multiplicity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishRetire.zero_owner_canonical_drain_derives_complete_retired_storage_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishRetire.actual_zero_owner_retirement_derives_the_original_consumed_footprint' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishRetire.actual_zero_owner_finish_uses_the_total_canonical_drain' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinishRetire.current_finish_is_total_and_valid_when_scalar_and_target_ownership_end' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetFinishSource.valid_running_two_position_capsule_is_ready_for_actual_finish' depends on axioms: [propext,
  Quot.sound]

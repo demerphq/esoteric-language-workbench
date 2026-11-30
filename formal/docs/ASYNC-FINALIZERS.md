@@ -868,3 +868,35 @@ now none, but the target remains live with one fewer strong payload owner and
 unchanged canonical children. The observer ID stays allocated; identifying it
 with the expired invocation still needs PC0 identity. No new callback is
 dispatched. The zero-owner canonical drain remains the third path to connect.
+
+`MultiTargetFinishRetire` connects the THIRD actual path. Current released
+ownership supplies every occurrence in the actual canonical list; original
+plain admission survives invocation detachment. The actual finite drain is
+total, including duplicate IDs and children still held elsewhere. Its maintained
+holder decrement matches exactly the removed canonical root multiplicity.
+Complete retired Ownership and the consumed footprint follow, so actual public
+finish succeeds and returns full Valid with scalar tombstone, zero target owners,
+no canonical row and target liveness false.
+
+`MultiTargetCurrentFinish` combines the three exhaustive cases. Any valid
+stored running PC2 capsule has a successful valid actual tick for either target
+and return site. Callback consumption rejects immediate start/tick/finish replay.
+Successful public finish also preserves full Valid without additional readiness
+or endpoint assumptions: readiness is recovered from the actual current call.
+
+`MultiTargetCurrentCallback` uses the source next<=2 contract to derive actual
+tick totality and complete Valid for ANY stored running capsule. Successful
+actual ticks preserve Valid, and waiting/answered capsules cannot tick.
+`MultiTargetAsyncProgram` composes the EXISTING action interpreter and runner
+for start/tick/request/reply/guarded-resume actions. Every successful supported
+program and every successful prefix preserves full Valid, even when a later
+action fails. No per-step or final Valid admission is required. This is safety,
+not arbitrary-schedule progress: peerPop entry, guest structural operations and
+unrestricted select remain separate gates. Astra-high accepted these results.
+
+Next connect the real needsPop peer source through internal position-to-queue
+preparation, actual detach/dispatch and fresh peer-return child entry. Preserve
+the waiting owner's full rooted capsule. An outgoing reference to that owner's
+already-active target must take the suppressed/no-child route, not fabricate a
+new child. Preparation itself cannot suspend before its child is installed or
+work advances to afterPop. Only then admit peerPop to the schedule composition.
