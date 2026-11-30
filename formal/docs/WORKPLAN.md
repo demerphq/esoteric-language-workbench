@@ -220,3 +220,9 @@ Original-source ownership now composes through uninterrupted registration,
 observe and clear, deriving the remaining invocation holder, live observer,
 scalar coherence and one actual/cached payload owner. Next total canonical
 retirement with duplicate positions and peer/other-target retained holders.
+
+Actual plain-drain totality and source canonical multiplicity/disjointness now
+check, including duplicates and independent peer/other-target holders. Next
+actual invocation release, then finalcount+canonicalocc+poppedocc=originalcount
+for every cell and actual guest return. State stored weak-handle preservation
+separately from its now-undef observation after target retirement.

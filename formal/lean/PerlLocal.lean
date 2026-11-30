@@ -189,3 +189,5 @@ import PerlLocal.MultiTargetSingletonProgramCorrespondence
 import PerlLocal.MultiTargetSingletonPop
 import PerlLocal.MultiTargetSingletonEntryOwnership
 import PerlLocal.MultiTargetSingletonInitialBody
+import PerlLocal.MultiTargetPlainRetirement
+import PerlLocal.MultiTargetCanonicalSource

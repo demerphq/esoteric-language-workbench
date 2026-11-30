@@ -490,3 +490,24 @@ preservation remains distinct. Fresh ticket history also remains independent.
 Next total canonical retirement must count every list occurrence, retain any
 peer/other-target holders, and preserve their actual payloads after the invocation
 is removed. Distinct child IDs are not an admissibility requirement.
+
+`MultiTargetPlainRetirement` now makes the actual plain drain total from scalar
+coherence, sufficient cached holdings for every occurrence and actual plain
+payloads. The exact reference-helper equation transfers its existing scalar
+proofs without requiring the whole singleton native domain: unrelated strong
+cells may belong to other targets. The result gives the precise holder delta,
+full scalar coherence, unchanged strong-payload counts for every handle, frozen
+nonstorage state and preservation of each stored payload with a remaining holder.
+
+`MultiTargetCanonicalSource` derives enough holdings from the original global
+root inventory. Actual plain children are inside the old arena and distinct
+from the outgoing strong scalar and fresh append index. Their cached holdings
+survive actual entry/body unchanged, including duplicate positions and aliases
+held by peers or another canonical list. Astra-high accepted these helper and
+source equations. The remaining composition is final invocation removal, the
+complete original-to-final holder equation and actual guest return.
+
+Stored-payload preservation does not promise unchanged weak observations. A
+retained weak scalar can keep the same weak handle while the retiring target's
+registry makes its visible value undef. The composed finish must state that
+stored-versus-observed distinction explicitly.

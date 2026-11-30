@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 2050 named declarations, 521 build jobs, 69 live Perl
+Latest strict checkpoint: 2057 named declarations, 525 build jobs, 69 live Perl
 probes and 53 executable comparisons. Both the axiom audit and live oracle pass.
 See ASYNC-FINALIZERS for the current async construction and its limits.
 
@@ -301,8 +301,12 @@ Separate ORIGINAL source lastHolder rootocc1 and lastOwner actualpayloadcount1;
 no post-entry counts are assumed. Outgoing cell is inside the old arena and
 tombstoning preserves its length. Actual ticket/readonly now carry through registration and observation; the
 original-source composition derives clear1, observeralive and full scalar
-coherence with actual/cached owner1. Next invocation finish0 and total plain
-canonical retirement including duplicate positions and independent peer holds. Ticket freshness is a separate source control
+coherence with actual/cached owner1. PlainDrain totality now covers every occurrence, duplicates and independent
+peer/other-target holds, preserving every retained STORED payload. Source
+canonical bounds/disjointness and unchanged child counts through the body are
+proved. Next actual invocation release, full original-to-final holder delta
+and guest return. Retained weak handles still observe undef when their target
+retires; stored payload preservation is not visible-value preservation. Ticket freshness is a separate source control
 invariant, not a consequence of storage ownership. Do not replace this lift with more finite fixtures.
 Old FWF transfer alone does not establish the entire new two-target invariant.
 Direct symbolic String parameters can make whole-machine rfl normalization

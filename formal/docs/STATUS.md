@@ -11,9 +11,9 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 2050 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 2057 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 521 build jobs,
+are used. `make formal-test formal-oracle formal-review` passes: 525 build jobs,
 69 live mainline Perl 5.44.0 probes and fifty-three executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
@@ -716,3 +716,8 @@ Original-source ownership now derives actual registration/observe/clear,
 readonly/ticket capability, observer liveness, complete scalar coherence and
 one remaining invocation holder/strong payload owner. Canonical retirement
 still needs full occurrence multiplicity, including retained peer holders.
+
+Plain-drain totality and original canonical multiplicity/disjointness now check
+with duplicate entries and independent retained holders. Next compose actual
+invocation removal, full original-to-final counts and guest return. Stored weak
+payload preservation does not equate observations across target retirement.

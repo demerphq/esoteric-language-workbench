@@ -336,3 +336,9 @@ audits/521 build jobs/69 live probes/53 comparisons. Astra-high accepted the
 composition. Actual ticket/readonly capability and holder2→2→1 are derived;
 full global-root/control-history preservation and retirement totality remain
 separate. No new oracle observation is added.
+
+Plain retirement totality and original canonical support pass2057 declaration
+audits/525 build jobs/69 live probes/53 comparisons. Astra-high accepted. The
+transfer uses only the old helper's scalar hypotheses, not full native admission.
+Every occurrence is counted, and surviving stored payloads are preserved;
+visible weak observations are not equated across referent retirement.

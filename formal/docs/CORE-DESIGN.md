@@ -732,3 +732,11 @@ observer and complete scalar coherence follow real entry/body effects. This
 removes per-instruction holder assumptions for the uninterrupted default tape.
 Canonical retirement still needs the source inventory for all duplicate child
 positions and independent peer holders.
+
+Plain canonical retirement now has generic actual-helper totality with duplicate
+positions and independent retained holders. Reusing the exact scalar helper
+projection avoids imposing the reference VM's whole target-domain restrictions
+on unrelated objects. The original root inventory supplies multiplicity, and
+source child IDs are proved disjoint from the two released scalars. Retained
+stored payloads survive; weak observations must still consult the retired target
+registry and may become undef.
