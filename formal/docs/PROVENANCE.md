@@ -270,3 +270,10 @@ There is no new oracle observation, native two-target implementation or complete
 runtime refinement. Astra accepted the entry boundary with explicit whole-peer
 operation/provenance obligations. Strict1941 declarations/477 jobs/69 live probes
 and53 comparisons pass; the existing native worker evidence remains unchanged.
+
+The peer-pop join reuses actual removeLast, queued scalar holdings, HolderDetach
+and keyed referent release. Generic source/work matching, root multiplicity,
+whole-operation failure preservation and new callback return-site provenance
+are checked. No new Perl/native evidence or complete two-target trace follows.
+Astra accepted this scope. Strict1949 declarations/481 jobs/69 live probes and
+53 sequential comparisons pass with unchanged independent observations.

@@ -225,3 +225,26 @@ footprint alone do not prove that source history. Full global ownership and
 guard/capsule bijection, callback execution, B's return into its interrupted
 peer action, the overlapping trace and the new representation's singleton
 projection remain obligations. No completed two-target runtime is claimed.
+
+## Whole peer-pop publication and return-site provenance
+
+The peer pop now checks A's actual stored waiting request/guard and the selected
+peer's actual needsPop record. It refuses an already busy peer before preparing
+any view change. Actual removeLast moves the removed holder into the existing
+context release queue; generic laws preserve the global holder inventory,
+including holes and repeated IDs. Cells, counters and object rows stay unchanged
+during that preparation, and A's entire task stays unchanged.
+
+The public pop consumes the actual queued holder through the shared detach and
+keyed dispatcher. A failure there returns None for the WHOLE operation; its
+failure projection keeps the exact original view and pending peer record, not
+only the intermediate popped context. This remains immutable publication, with
+an explicit unsupported result rather than a guest rollback implementation.
+
+If the operation installs a child callback, generic dispatch/drop framing and
+the actual preparation establish its `.peer request` return site as the original
+matched request. This closes the caller boundary identified in entry review.
+Astra-high accepted the whole peer-pop/root/provenance checkpoint. Next child
+finish must consume that return continuation and advance awaitingChild to
+afterPop once, leaving A parked until actual peer write/reply. Full new global
+ownership/bijection, callback execution, overlap and singleton projection remain.

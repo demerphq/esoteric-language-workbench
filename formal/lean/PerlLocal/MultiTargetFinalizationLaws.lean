@@ -95,4 +95,37 @@ theorem a_wrong_generation_cannot_reuse_an_admitted_target_index
     | first => intro same; have index := congrArg WeakSlots.Handle.index same; exact cfg.distinctIndex index
     | second => intro same; exact different (congrArg WeakSlots.Handle.generation same)
 
+
+theorem dispatch_retains_the_existing_capsule_or_installs_the_supplied_return_site
+    (cfg : Config) (site : ReturnSite) (value : WeakSlots.Value) (before after : State)
+    (completed : dispatch cfg site value before = some after) :
+    (after.tasks before.selected).callback = (before.tasks before.selected).callback ∨
+      ∃ cap, (after.tasks before.selected).callback = some cap ∧ cap.returnTo = site := by
+  unfold dispatch at completed
+  simp only [Bind.bind,Option.bind_eq_some_iff] at completed
+  obtain ⟨released,_released,completed⟩ := completed
+  cases action : released.action with
+  | keep | suppressed target => simp only [action] at completed; cases completed; exact Or.inl rfl
+  | begin target =>
+      simp only [action] at completed
+      have entry := successful_episode_entry_preserves_other_targets_and_task_capsules cfg target site
+        { before with owners := released.objects } after completed
+      obtain ⟨ticket,cap,_guard,stored,_identity,_task,_argument,_target,_capTicket,_capTask,_invocation,_arguments,_frames,_registered,returned⟩ := entry.actualGuardAndCapsule
+      exact Or.inr ⟨cap,stored,returned⟩
+
+theorem drop_retains_the_existing_capsule_or_installs_the_supplied_return_site
+    (cfg : Config) (site : ReturnSite) (cell : Nat) (before after : State)
+    (completed : dropCell cfg site cell before = some after) :
+    (after.tasks before.selected).callback = (before.tasks before.selected).callback ∨
+      ∃ cap, (after.tasks before.selected).callback = some cap ∧ cap.returnTo = site := by
+  unfold dropCell at completed
+  simp only [Bind.bind,Option.bind_eq_some_iff] at completed
+  obtain ⟨detached,_detached,completed⟩ := completed
+  cases payload : detached.detached with
+  | none => simp only [payload] at completed; cases completed; exact Or.inl rfl
+  | some value =>
+      simp only [payload] at completed
+      exact dispatch_retains_the_existing_capsule_or_installs_the_supplied_return_site cfg site value
+        { before with cells := detached.storage,holders := detached.holders } after completed
+
 end PerlLocal.MultiTargetFinalizationLaws

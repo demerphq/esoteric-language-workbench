@@ -1380,6 +1380,20 @@
 'PerlLocal.MultiTargetFinalizationLaws.successful_episode_entry_preserves_other_targets_and_task_capsules' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetFinalizationLaws.a_wrong_generation_cannot_reuse_an_admitted_target_index' depends on axioms: [propext]
+'PerlLocal.MultiTargetFinalizationLaws.dispatch_retains_the_existing_capsule_or_installs_the_supplied_return_site' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFinalizationLaws.drop_retains_the_existing_capsule_or_installs_the_supplied_return_site' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerOperation.an_already_busy_peer_cannot_publish_a_view_pop_or_pending_work_change' depends on axioms: [propext]
+'PerlLocal.MultiTargetPeerOperation.failure_after_preparing_the_actual_pop_keeps_the_entire_prepop_source' depends on axioms: [propext]
+'PerlLocal.MultiTargetPeerOperationLaws.moving_the_actual_last_position_into_the_queue_preserves_holder_multiplicity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerOperationLaws.a_task_update_with_equal_root_multiplicity_preserves_the_global_inventory' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerOperationLaws.successful_preparation_moves_the_actual_holder_and_matches_stored_work' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerOperationLaws.an_installed_child_returns_to_the_matched_original_peer_request' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.NegativeLocalRetentionExamples.actual_initial_heap_and_observer_are_admitted' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.NegativeLocalRetentionExamples.admitted_body_step_derives_validity' depends on axioms: [propext, Quot.sound]

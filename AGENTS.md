@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 1941 named theorems, 477 build jobs, 69 live Perl
+Latest strict checkpoint: 1949 named theorems, 481 build jobs, 69 live Perl
 probes, 53 executable comparisons. Astra-high accepted162 and164. See STATUS
 and WORKPLAN for verification and remaining gates. Keep historical milestones
 in Git and the development chapters; this is the current implementation handoff.
@@ -354,4 +354,16 @@ peerWork must survive failure) and establish .peer return site from A's actual
 matching request/stage. beginEpisode is internal; caller must supply actual
 last-owner/return-site provenance. Full ownership/guard↔capsule bijection,
 callback opcodes, B return→pending peer→A reply, overlap witness and singleton
-representation projection remain. Current strict1941/477/69/53 passes.
+representation projection remain. Current strict1949/477/69/53 passes.
+
+MultiTargetPeerOperation/Laws now close the WHOLE peer-pop caller boundary.
+Actual parked owner request/guard and peer needsPop work match; busy peer rejects
+before view changes. removeLast moves the actual holder into Context.releases,
+preserving GLOBAL multiplicity/cells/counters/rows and A's whole task. Source
+peer is idle, preparation preserves that callback absence/selection. Late failed
+dequeue/drop/dispatch returns None and failure projection retains PRE-POP input.
+A newly installed child has returnTo=.peer the actual matched request, from
+generic dispatch/drop return-site framing. Astra accepted1949/481/69/53.
+Next callback start/observe/clear/finish and child return awaitingChild→afterPop
+ONCE while A remains parked; then peer write/reply and resume A. Full new global
+ownership/guard-capsule bijection, overlap trace and singleton projection remain.

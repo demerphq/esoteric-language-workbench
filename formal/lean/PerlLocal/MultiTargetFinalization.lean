@@ -68,6 +68,9 @@ structure Task where
   callback : Option Capsule := none
   peerWork : Option PeerWork := none
 
+def Task.roots (task : Task) : List Nat :=
+  task.binding :: (task.context.roots ++ task.callback.toList.flatMap fun cap => cap.control.roots)
+
 structure State where
   cells : CellOwners.Cells
   holders : OwnershipCounters.Table
@@ -92,9 +95,7 @@ def setTask (before : State) (who : Fin 2) (task : Task) : State :=
 or active callback. Private-retirement metadata adds no duplicate child roots. -/
 def roots (state : State) : List Nat :=
   ([Target.first,.second].flatMap fun target => (state.rows target).canonical.getD []) ++
-    ([0,1] : List (Fin 2)).flatMap fun who =>
-      let task := state.tasks who
-      task.binding :: (task.context.roots ++ task.callback.toList.flatMap fun cap => cap.control.roots)
+    ([0,1] : List (Fin 2)).flatMap fun who => (state.tasks who).roots
 
 def weakAlive (cfg : Config) (state : State) (handle : WeakSlots.Handle) : Bool :=
   match resolve cfg handle with | none => false | some target => (state.rows target).live

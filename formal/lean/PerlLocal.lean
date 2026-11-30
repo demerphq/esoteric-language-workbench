@@ -167,3 +167,5 @@ import PerlLocal.ReferentDispatch
 import PerlLocal.ReferentDispatchSingleton
 import PerlLocal.MultiTargetFinalization
 import PerlLocal.MultiTargetFinalizationLaws
+import PerlLocal.MultiTargetPeerOperation
+import PerlLocal.MultiTargetPeerOperationLaws

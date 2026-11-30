@@ -646,3 +646,11 @@ Busy-task rejection is atomic at the immediate prepared-drop boundary; the
 caller must lift that result over its entire view/pop/peer operation before
 claiming safety. The next checked bridge is B's return to that actual pending
 peer action, with global ownership and target/capsule correspondence still due.
+
+A peer operation now has an explicit atomic publication boundary around view
+removal, pending-work advancement and possible callback entry. Its removed slot
+stays a real holder in the existing release queue until dequeue, rather than a
+hidden copied value. Generic root multiplicity is unchanged at preparation.
+Failure after preparation preserves the original operation input, and a new
+child returns to the matched request. The next continuation seam is exact child
+return to peer work before A's original request can be answered.
