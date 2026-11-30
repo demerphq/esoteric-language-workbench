@@ -1717,6 +1717,24 @@
 'PerlLocal.MultiTargetSymmetry.relabeling_keeps_current_weak_and_scalar_observations' depends on axioms: [propext]
 'PerlLocal.MultiTargetSymmetry.logical_target_relabeling_preserves_complete_storage_ownership' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MultiTargetSymmetryEntry.swapping_peer_work_twice_is_identity' does not depend on any axioms
+'PerlLocal.MultiTargetSymmetryEntry.swapping_task_control_twice_is_identity' depends on axioms: [propext]
+'PerlLocal.MultiTargetSymmetryEntry.swapping_return_tags_twice_is_identity' does not depend on any axioms
+'PerlLocal.MultiTargetSymmetryEntry.swapping_the_entire_state_twice_is_identity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSymmetryEntry.swapping_logical_config_twice_is_identity' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MultiTargetSymmetryEntry.actual_value_acquisition_commutes_including_failure' depends on axioms: [propext]
+'PerlLocal.MultiTargetSymmetryEntry.actual_scalar_allocation_commutes_including_failure' depends on axioms: [propext]
+'PerlLocal.MultiTargetSymmetryEntry.logical_relabeling_commutes_with_actual_row_update' depends on axioms: [Quot.sound]
+'PerlLocal.MultiTargetSymmetryEntry.logical_relabeling_commutes_with_actual_task_update' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSymmetryEntry.actual_entry_capsule_and_ticket_keep_physical_invocation_identity' does not depend on any axioms
+'PerlLocal.MultiTargetSymmetryEntry.whole_actual_episode_entry_commutes_including_failure' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSymmetryEntry.whole_actual_dispatch_commutes_including_failure' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSymmetryEntry.whole_actual_scalar_drop_commutes_including_failure' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.NegativeLocalRetentionExamples.actual_initial_heap_and_observer_are_admitted' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.NegativeLocalRetentionExamples.admitted_body_step_derives_validity' depends on axioms: [propext, Quot.sound]

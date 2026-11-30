@@ -793,3 +793,9 @@ whole referent dispatch, plus complete storage ownership. Physical handles and
 scalar payloads stay fixed; only logical row/key/control tags change. Canonical
 enumeration may reverse while holder multiplicities remain equal. Allocation,
 entry and whole Valid symmetry are still needed for full execution transfer.
+
+Actual acquisition, allocation, episode entry, dispatch and scalar drop now
+commute with logical target renaming, including failed Options. Full-state
+involution covers pending peer work and ordered returns. Public guest pop,
+callback execution/return and complete Valid symmetry remain before transferring
+the existing guest theorem to the other target.

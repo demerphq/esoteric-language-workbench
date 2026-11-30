@@ -267,3 +267,7 @@ Logical target symmetry now checks owner counters, whole referent dispatch,
 control-tag renaming and complete Ownership without changing physical handles.
 Next actual allocation/entry and remaining Valid symmetry, then transfer the
 existing generic guest execution instead of duplicating its theorem stack.
+
+Actual acquisition/allocation/entry/dispatch/drop symmetry now checks, together
+with whole-state involution. Next public pop, callback execution/return and
+remaining Valid symmetry, then transfer the existing guest execution theorem.

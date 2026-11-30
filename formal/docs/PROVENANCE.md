@@ -393,3 +393,9 @@ build jobs/69 live probes/53 comparisons. Whole keyed release/dispatch Options
 commute, including failures, while physical handles and scalar payloads stay
 fixed. Complete Ownership and root multiplicities are preserved; full public
 execution/Valid transfer remains open. No new oracle/native evidence is added.
+
+Whole-state involution and actual acquisition/allocation/entry/dispatch/drop
+symmetry pass2158 declaration audits/545 build jobs/69 live probes/53
+comparisons. Astra-high accepted. Whole Option correspondence includes failures
+and physical destruction-event order, for arbitrary target and return-site.
+Public pop/callback/whole Valid transfer remain separate next steps.

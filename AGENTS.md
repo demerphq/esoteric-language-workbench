@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 2145 named declarations, 543 build jobs, 69 live Perl
+Latest strict checkpoint: 2158 named declarations, 545 build jobs, 69 live Perl
 probes and 53 executable comparisons. Both the axiom audit and live oracle pass.
 See ASYNC-FINALIZERS for the current async construction and its limits.
 
@@ -340,6 +340,12 @@ Actual keyed owner operations and whole ReferentDispatch.release Options commute
 including failures. Exact task roots/global multiplicities and full Ownership
 survive; canonical enumeration reverses. Next actual fresh/begin and remaining
 Valid symmetry, then transfer the first-target public proof rather than duplicate.
+MultiTargetSymmetryEntry now proves entire config/state involution and whole
+actual acquireValue/fresh/beginEpisode/dispatch/dropCell Option correspondence
+including failures, for arbitrary targets/return sites. Physical destruction
+events retain handles/order; request capabilities retain handle/ticket/task/PC.
+Next public pop, callback execution/return and complete Valid symmetry, then
+transfer the existing first-target guest proof rather than duplicate it.
 Close guest control before generalizing target/return-site or native overlap.
 These helpers describe uninterrupted execution, not restoring old snapshots
 after peer interleavings. Retained weak handles still observe undef when their target

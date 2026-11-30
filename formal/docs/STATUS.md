@@ -764,3 +764,8 @@ Target symmetry now checks actual owner-counter operations and the entire
 referent-dispatch Option result, including failure, together with complete
 storage ownership and physical observations. Public allocation/entry and whole
 Valid symmetry remain before full guest-execution transfer to either target.
+
+Whole actual acquisition/allocation/entry/dispatch/drop now commute with target
+renaming, including failure. Config/state involution and physical destruction
+event order check. Next public pop, callback execution/return and complete Valid
+symmetry, then transfer the guest theorem to either target.

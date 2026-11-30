@@ -645,3 +645,12 @@ Complete storage ownership, weak observations and readonly status are preserved.
 Next carry this symmetry through actual allocation/entry and the remaining
 Valid fields before transferring the full public guest theorem to either target.
 Kernel symmetry alone is not yet that complete execution transfer.
+
+`MultiTargetSymmetryEntry` now proves whole configuration/state involution and
+exact Option correspondence for actual value acquisition, scalar allocation,
+episode entry, dispatch and scalar drop, including failures. Entry compares the
+entire published state, including the physical destruction event and event order.
+Both targets and both return-site forms are arbitrary at this seam. Peer-request
+tags change while their physical handle, ticket, task and position stay fixed.
+Next public pop, callback execution/return and complete Valid symmetry before
+transferring the existing first-target guest execution theorem.
