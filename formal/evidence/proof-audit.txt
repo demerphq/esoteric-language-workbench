@@ -1469,6 +1469,21 @@
 'PerlLocal.MultiTargetSingletonEntry.first_target_entry_commutes' depends on axioms: [propext, Quot.sound]
 'PerlLocal.MultiTargetSingletonEntry.first_target_dispatch_commutes' depends on axioms: [propext, Quot.sound]
 'PerlLocal.MultiTargetSingletonEntry.scalar_drop_commutes_including_failures' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MultiTargetSingletonEntryOwnership.coherent_arena_has_zero_holders_at_its_append_frontier' depends on axioms: [propext]
+'PerlLocal.MultiTargetSingletonEntryOwnership.actual_entry_stores_its_exact_ticket_and_capsule' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonEntryOwnership.actual_entry_derives_two_holders_for_its_fresh_invocation' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonEntryOwnership.idle_live_first_target_entry_is_total' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonEntryOwnership.public_final_holder_and_owner_pop_is_actual_entry' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonEntryOwnership.real_last_holder_release_prefix_keeps_a_coherent_arena' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonEntryOwnership.actual_entry_keeps_scalar_arena_coherence' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonEntryOwnership.owned_public_last_release_derives_the_fresh_entry' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MultiTargetSingletonExamples.live_weak_head_uses_the_same_text_label_entry_event_in_both_representations' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetSingletonFinish.first_owner_update_commutes' does not depend on any axioms

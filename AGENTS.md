@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 2035 named declarations, 517 build jobs, 69 live Perl
+Latest strict checkpoint: 2043 named declarations, 519 build jobs, 69 live Perl
 probes and 53 executable comparisons. Both the axiom audit and live oracle pass.
 See ASYNC-FINALIZERS for the current async construction and its limits.
 
@@ -295,9 +295,14 @@ Exact global root delta includes frames, duplicates, canonical and peer roots;
 source counted ownership gives cache=remainingroots+oneactualdebt. The staged
 input is not a balanced/quiescent guest boundary. No ghost owner is added.
 
-Next derive argument zero→two→one→zero and actual continuation phase facts from
-coherent arbitrary source/arena and no-escape provenance, then generalize the
-whole callback composition. Do not replace this lift with more finite fixtures.
+Generic coherent-source public entry now derives fresh count0→2, arena+1,
+exact capsule/ticket, scalar coherence and maintained/actual strong-owner1.
+Separate ORIGINAL source lastHolder rootocc1 and lastOwner actualpayloadcount1;
+no post-entry counts are assumed. Outgoing cell is inside the old arena and
+tombstoning preserves its length. Next carry actual ticket/readonly through
+registration/observe, derive clear1, then finish0 and total plain canonical
+retirement including duplicates. Ticket freshness is a separate source control
+invariant, not a consequence of storage ownership. Do not replace this lift with more finite fixtures.
 Old FWF transfer alone does not establish the entire new two-target invariant.
 Direct symbolic String parameters can make whole-machine rfl normalization
 explode; use generic structural lemmas, or label finite integration honestly.

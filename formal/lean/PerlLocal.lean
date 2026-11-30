@@ -187,3 +187,4 @@ import PerlLocal.MultiTargetSingletonProgram
 import PerlLocal.MultiTargetSingletonProgramBoundary
 import PerlLocal.MultiTargetSingletonProgramCorrespondence
 import PerlLocal.MultiTargetSingletonPop
+import PerlLocal.MultiTargetSingletonEntryOwnership

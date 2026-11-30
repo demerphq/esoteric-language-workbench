@@ -324,3 +324,9 @@ The per-step correspondence equations retain their generic scope. Full framed
 admission is proved for the actual projected entry, retained=[], and the generic
 three-tick witnesses are identified with actual new execution. A later equation
 also connects public pop through its staged debt to the reference dispatcher.
+
+Generic coherent-source public entry passes2043 declaration audits/519 jobs/
+69 live probes/53 comparisons. Astra-high accepted. Source root multiplicity
+and source actual payload-owner count independently establish the two last
+releases; fresh count and target liveness are derived. No new oracle evidence,
+full control-history proof or generic successful-retirement claim is added.

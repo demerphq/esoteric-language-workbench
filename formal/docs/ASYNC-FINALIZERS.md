@@ -445,3 +445,32 @@ Next derive fresh-argument counts and continuation phase facts from coherent
 arbitrary source states, then generalize the complete callback composition.
 The finite integration is not generic preservation of the two-target runtime or
 its arbitrary programs, and it does not yet authorize native parallel refinement.
+
+## Entry from coherent arbitrary source ownership
+
+`MultiTargetSingletonEntryOwnership` now removes the fixed-location and arena
+assumptions for actual public entry. It starts with the original heap's global
+ownership predicate, actual supported final-position removal and a loaded
+strong first-target scalar. Its two last-release premises are distinct: the
+scalar has exactly one root occurrence, and its payload is the target's only
+actual strong scalar owner. The target guard is inactive; the public availability
+check supplies the selected idle task.
+
+Source coherence proves the append index has zero holders because lookup at
+that index fails. The outgoing occupied scalar lies inside the old arena and
+is therefore different from the append index. Actual tombstoning preserves
+arena length and coherence. Actual owner decrement then enters the callback;
+no post-entry count or validity certificate is assumed. The result derives
+arena growth by one, two fresh scalar holders, one actual strong payload and
+maintained target owner, full scalar coherence and the exact stored entry
+capsule/ticket. The general entry footprint frames unrelated rows, tasks,
+contexts and the shared frontier.
+
+This establishes entry, not successful retirement or a complete runtime
+invariant. Registration/observation must carry the actual ticket and read-only
+argument; clear must derive one remaining holder from these effects. Total
+retirement still needs admitted plain canonical children with available holder
+multiplicities derived from original ownership, including duplicate positions.
+Fresh ticket history is an independent control condition and does not follow
+from scalar/object ownership alone. Astra-high accepted the coherent-source
+entry theorem and these limits.

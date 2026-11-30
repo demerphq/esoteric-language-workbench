@@ -209,3 +209,9 @@ pop decomposition/root-debt equations quantify arbitrary locations, selected
 task, arena and unrelated roots. Next derive fresh argument zero→two→one→zero
 from coherent arbitrary source ownership and generalize complete composition;
 do not add more finite topology fixtures as a substitute for that lift.
+
+Generic public entry now derives arena-independent fresh invocation identity,
+two holders, one real payload owner and scalar coherence from original global
+ownership. Next carry read-only/ticket facts through registration and observation,
+derive clear's remaining holder, then derive total plain canonical retirement
+from source inventory (including duplicates). Keep history freshness independent.

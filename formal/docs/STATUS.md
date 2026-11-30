@@ -11,9 +11,9 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 2035 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 2043 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 517 build jobs,
+are used. `make formal-test formal-oracle formal-review` passes: 519 build jobs,
 69 live mainline Perl 5.44.0 probes and fifty-three executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
@@ -705,3 +705,9 @@ full projected callback admission and identifies the old generic three-tick
 result with actual new finish. Generic public-pop/debt equations also connect
 the real release to the old dispatcher. Next coherent arbitrary-source count
 and phase derivation, then full generic composition and new-runtime invariants.
+
+Generic actual public entry now derives fresh0→2, arena+1, scalar coherence,
+exact capsule/ticket and one maintained/actual strong payload owner from the
+original global ownership predicate and separate last-holder/last-owner facts.
+Astra accepted. Next registration/observe/clear/retirement from those effects;
+plain canonical multiplicity and ticket-history freshness remain independent.

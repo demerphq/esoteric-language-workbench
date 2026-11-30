@@ -717,3 +717,11 @@ The complete integration uses three finite text configurations on one topology;
 argument identity/counts and terminal ownership follow actual execution and the
 old generic callback theorem. Arbitrary initial layouts still need their own
 coherent-entry composition proof.
+
+Actual public last-owner entry now derives fresh counts for arbitrary arena size,
+selected task and cell identity from the original global ownership predicate.
+No preallocated shadow, fresh-count assumption or post-entry endpoint certificate
+is needed: lookup failure/coherence gives zero at the frontier, then actual
+allocation gives two holders of one strong payload. The generic footprint also
+frames unrelated rows and tasks. Uniqueness of ticket history and total canonical
+retirement remain separate from this storage theorem.
