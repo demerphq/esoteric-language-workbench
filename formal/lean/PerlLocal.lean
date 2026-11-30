@@ -182,3 +182,4 @@ import PerlLocal.MultiTargetSingleton
 import PerlLocal.MultiTargetSingletonExamples
 import PerlLocal.MultiTargetSingletonEntry
 import PerlLocal.MultiTargetSingletonClear
+import PerlLocal.MultiTargetSingletonFinish

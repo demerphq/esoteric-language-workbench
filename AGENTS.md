@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 2007 named declarations, 507 build jobs, 69 live Perl
+Latest strict checkpoint: 2016 named declarations, 509 build jobs, 69 live Perl
 probes and 53 executable comparisons. Both the axiom audit and live oracle pass.
 See ASYNC-FINALIZERS for the current async construction and its limits.
 
@@ -262,23 +262,31 @@ B then finishes and A resumes. A raw internal identity-only bypass demonstrates
 the old scheduler violation. The Action interpreter calls only guarded resume.
 Generic public handoff laws prove selection and peer-idleness preconditions.
 
-Initial TWO-TARGET REPRESENTATION singleton projection now checks owner subtree
-lookup/acquire/release, actual detach/plain retirement including failures,
-strong allocation including dead-target failure, registration and observe.
-Entry uses the same text-only label as the reference, including live weak heads;
-a discriminating raw-detach event comparison and actual public-pop control check.
-Captured outer roots are proof-only; guest capture-index API equivalence is not
-claimed. Whole first-target entry, dispatch and scalar drop now commute as complete
-Option Runtime results including failures. Astra accepted. Default single-argument clear opcode now also commutes; carry
-entry-established argument=invocation identity, not just holdercount2.
-Next both finish outcomes and terminal cursor/consumed capsule relation
-before widening the native experiment. Compare actual drop/start/observe/clear/
-finish and failure status in the admitted default/no-private/plain-observation
-fragment; relate shared cells, holder multiplicity, pointwise owner counts,
-registry bits, tickets/roots/events, not raw Unit-vs-Target trie shapes. The old
-kernel adapter alone is insufficient. Restrict old observedIndex to zero and
-compatible head payloads. Preserve actual nonowning observer identity/liveness;
-do not silently erase it when a capsule returns. Do not copy one heap per row.
+The new representation's first-target singleton projection now checks complete
+entry/dispatch/scalar drop, registration, observe, default clear and both finish
+outcomes, including failures. First-owner radix-subtree projection preserves
+actual counters. Captured outer roots are proof-only scalar holdings, not guest
+capture-index API equivalence or native private child views. Entry's text-only
+label agrees for ALL canonical payloads, including live weak heads. The weak-head
+regression includes a raw-detach event differential and actual public pop that
+removes the structural holder. The raw differential is not a completed source
+state. Native observedIndex is zero; do not copy one heap per target.
+
+Finish compares projected runtime plus ACTUAL return history, cleared callback
+slot and durable observer. The terminal cursor is a proof-only shell for the old
+representation. Actual guest return/no peer work/no private retirement/empty
+argument locals are required. Clear assumes one argument with two holders;
+finish assumes invocation holdercount1 and positive target owners, then covers
+both zero-owner retirement and surviving OTHER payload owners. Escaped aliases
+to the invocation scalar (>1 holder) remain outside this bridge.
+
+Next compose one actual admitted entry through registration and three default
+ticks. Derive argument=invocation and holder2→holder1 from fresh entry/no-escape
+provenance, not intermediate endpoint premises. Transfer old default-callback
+preservation/totality through the step equations where admitted, without claiming
+the whole new two-target invariant follows from a projection alone. Use
+-DautoImplicit=false for direct lake env lean probes as well as strict builds;
+otherwise substituted-away identifiers can silently become implicit parameters.
 
 Then prove generic command invariant preservation/totality for the new runtime
 and extend native overlap. Same-task nested callbacks, arbitrary guest code,

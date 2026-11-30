@@ -373,3 +373,34 @@ callback. The component clear equation alone does not establish it. Astra-high
 accepted the default-step scope. Arbitrary mutated argument arrays are outside
 this bridge. Next finish must compare the post-invocation target-owner count
 and relate the old terminal cursor to the actual guest return and consumed slot.
+
+## Both terminal outcomes and the complete finish opcode
+
+The singleton bridge now compares retirement and surviving ownership after
+releasing the actual invocation scalar. Both results include the complete
+projected runtime, actual return list, empty-capsule flag and durable observer.
+The whole finish opcode relates the old terminal cursor to the consumed new
+slot through a proof-only cursor shell. The return record is read from the new
+state and must append exactly the actual target/ticket/task tuple once.
+
+The retirement equation includes missing canonical storage and actual plain-child
+release failure. A generic frame law proves that this cleanup changes only
+cells and holder counts; registry retirement can commute across plain cleanup
+because that helper does not inspect liveness. No restored snapshot or hidden
+owner census supplies the result. The surviving case retains canonical storage
+and object liveness after decrementing the maintained owner count.
+
+The fragment requires actual guest return, no peer work/private retirement or
+argument-local frames, a registered unpaused associated first-target callback
+at PC2, empty arguments and one invocation-scalar holder. The target count is
+positive; its post-release value distinguishes retirement from survival. This
+covers other surviving strong payload owners. An escaped alias retaining the
+invocation scalar itself has holder count greater than one and remains outside
+this bridge. Scalar-holder multiplicity and target-owner multiplicity must not
+be conflated.
+
+Next compose entry, registration and the three default instructions from one
+admitted initial heap. Derive the argument/invocation identity and two-to-one
+holder transition from entry/no-escape provenance, rather than assuming them
+at each endpoint. These per-step equations do not yet prove arbitrary new-runtime
+program invariants, general callback termination or native parallel refinement.

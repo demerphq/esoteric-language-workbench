@@ -1471,6 +1471,19 @@
 'PerlLocal.MultiTargetSingletonEntry.scalar_drop_commutes_including_failures' depends on axioms: [propext, Quot.sound]
 'PerlLocal.MultiTargetSingletonExamples.live_weak_head_uses_the_same_text_label_entry_event_in_both_representations' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MultiTargetSingletonFinish.first_owner_update_commutes' does not depend on any axioms
+'PerlLocal.MultiTargetSingletonFinish.surviving_owner_finish_commutes' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MultiTargetSingletonFinish.plain_release_preserves_all_nonstorage_state' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonFinish.reference_plain_release_commutes_with_registry_update' depends on axioms: [propext]
+'PerlLocal.MultiTargetSingletonFinish.retiring_first_row_is_exact_registry_retirement' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonFinish.projected_task_control_update_keeps_all_outer_holdings' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonFinish.zero_owner_finish_commutes' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MultiTargetSingletonFinish.default_finish_correspondence' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MultiTargetSingletonFinish.default_finish_opcode_commutes_and_records_actual_return' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.NegativeLocalRetentionExamples.actual_initial_heap_and_observer_are_admitted' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.NegativeLocalRetentionExamples.admitted_body_step_derives_validity' depends on axioms: [propext, Quot.sound]

@@ -196,3 +196,9 @@ registration and observe equations, plus the live-weak entry-label regression.
 Next connect whole actual entry/drop and clear/finish. Terminal cursor versus
 consumed task slot/recorded return requires an explicit relation. No native
 widening or generic new-runtime command-preservation claim follows yet.
+
+Both default finish outcomes and the complete finish opcode now commute with
+the singleton projection, including failures and actual terminal metadata.
+Next compose an actual admitted initial entry through registration/three ticks;
+derive invocation identity and holder counts from entry/no-escape provenance.
+Then lift generic new-runtime invariants and totality before native widening.

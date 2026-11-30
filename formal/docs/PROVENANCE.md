@@ -307,3 +307,11 @@ Default clear opcode correspondence passes2007 declaration audits,507 build
 jobs,69 live probes and53 comparisons. Astra-high accepted the bounded step.
 Its single-argument/two-holder premise is explicit; entry must supply actual
 invocation identity in the eventual end-to-end composition.
+
+Both finish outcomes and the whole finish opcode pass strict2016 declaration
+audits/509 jobs/69 live probes/53 comparisons. A failed preliminary strict run
+caught a nil-case proof using a substituted-away variable; inferred witnesses
+fix it, and the complete rerun passes. Direct Lean probes now also use
+-DautoImplicit=false. Terminal metadata comes from the actual completed state,
+not a caller-supplied endpoint. Invocation-scalar aliases above one holder
+remain outside the admitted finish correspondence.

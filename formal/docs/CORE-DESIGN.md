@@ -699,3 +699,11 @@ while releasing one of the two real scalar holders. Composition must carry the
 entry-established argument/invocation identity; equal holder counts alone do
 not identify the remaining owner. Both finish outcomes still need the explicit
 terminal cursor/cleared capsule relation.
+
+Both finish outcomes now preserve the singleton relation, including actual
+canonical-cleanup failure and the return-list/capsule/observer contract. The
+old completed cursor and new consumed task slot have different representations;
+a proof-only terminal shell relates them without retaining a heap snapshot.
+The remaining composition must derive each step's argument identity and holder
+count from admitted entry. Other strong scalar owners are covered at finish;
+escaped holders of the invocation scalar itself need a separate extension.
