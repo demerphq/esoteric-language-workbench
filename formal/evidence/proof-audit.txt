@@ -1391,6 +1391,14 @@
 'PerlLocal.MultiTargetCanonicalSource.replacing_another_scalar_count_preserves_its_cached_count' depends on axioms: [propext]
 'PerlLocal.MultiTargetCanonicalSource.original_canonical_child_counts_survive_the_default_body' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MultiTargetControlFrame.control_frame_keeps_the_actual_global_root_inventory' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetControlFrame.control_frame_preserves_ownership_domain_and_episode_accounting' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetControlFrame.actual_peer_request_keeps_current_storage_and_owning_roots' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetControlFrame.actual_guarded_resume_keeps_current_storage_and_owning_roots' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MultiTargetDefaultGuest.relabeling_keeps_the_actual_observed_request_continuation' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetDefaultGuest.relabeling_a_complete_public_trace_preserves_actual_execution_and_validity' depends on axioms: [propext,
@@ -1556,6 +1564,15 @@
 'PerlLocal.MultiTargetPlainRetirement.enough_actual_plain_holders_make_the_whole_drain_total' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetPlainRetirement.actual_independent_holders_remain_after_the_canonical_drain' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetResume.valid_selected_idle_task_is_available_for_guest_execution' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetResume.successful_guarded_resume_is_the_actual_answered_control_update' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetResume.resumed_running_capsule_keeps_its_complete_contract' depends on axioms: [propext]
+'PerlLocal.MultiTargetResume.resumed_owner_keeps_both_directions_of_guard_authorization' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetResume.actual_guarded_resume_preserves_complete_current_state_validity' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetSingleton.owner_projection_preserves_the_actual_first_count' does not depend on any axioms
 'PerlLocal.MultiTargetSingleton.owner_acquire_commutes_with_singleton_projection' does not depend on any axioms

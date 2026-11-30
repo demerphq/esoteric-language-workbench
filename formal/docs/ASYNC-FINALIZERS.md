@@ -696,3 +696,25 @@ the starting capability for requestPeer. Peer availability stays separate:
 another valid task can still hold an answered capsule. Next prove real async
 request/reply/guarded-resume and callback steps preserve Valid directly from the
 CURRENT state, then compose the peer-return path before widening native overlap.
+
+## Current-state acknowledgment preservation
+
+`MultiTargetControlFrame` proves that actual request and guarded resume keep
+the current shared storage, exact owning-root inventory, contexts, observers,
+readonly IDs, ticket frontier and chronological episode records. Its generic
+frame theorem preserves ownership, domain, publication and history; it does
+not claim that those storage facts alone authorize control or scheduler changes.
+
+`MultiTargetResume` now proves complete Valid preservation for actual successful
+resumeAck from a valid CURRENT state, with no entry snapshot or saved heap input.
+The public preflight requires the selected peer to be idle. The exact answered
+owner capsule is authorized by its current row and request, becomes running
+without losing its PC/argument and receives selection. Actual current storage
+and frontier survive. The raw internal identity-only resume is not covered;
+the earlier scheduler regression demonstrates why its preflight matters.
+
+Astra-high accepted. Next prove both sides of actual requestPeer publication
+(waiting owner plus matching selected peer work), then actual reply including
+its intentional shared scalar write. Reply may replace plain text, undef or weak
+payloads; scalar holders and strong-owner counts stay, while aliases observe
+the new text. It must not inherit resume's unchanged-payload guarantee.

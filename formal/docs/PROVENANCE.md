@@ -421,3 +421,9 @@ capability pass2191 declaration audits/553 build jobs/69 live probes/53
 comparisons. Astra-high accepted the2190 trace and requested the additional
 observed capsule fact; the strengthened result passes the subsequent complete
 strict run. Peer availability is separate. No new oracle/native evidence.
+
+Current-state control framing and complete guarded-resume Valid preservation
+pass2200 declaration audits/557 build jobs/69 live probes/53 comparisons.
+Astra-high accepted. The result uses the actual idle-peer preflight and current
+matched answered capsule, not an old entry heap or frontier. Request storage
+framing is included; full request/reply control preservation remains separate.

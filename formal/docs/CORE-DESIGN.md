@@ -821,3 +821,9 @@ capsule, ticket, invocation and current association needed to request a peer.
 Peer availability is independent. The next gate is current-state async-step
 preservation: legitimate peer work may change storage and advance the frontier
 before the original callback resumes.
+
+Guarded acknowledgment resume now preserves complete Valid directly from the
+current state. Its idle-peer preflight and current matched owner capability
+authorize selection; a storage frame alone would not. Request publication and
+reply's intentional plain scalar write still need their own complete control
+and payload-preservation arguments before interrupted-path composition.

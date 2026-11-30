@@ -289,3 +289,9 @@ actual observed running PC-1 capsule/ticket/invocation capability. Next generic
 CURRENT-state request, reply, idle-peer resume and PC-specific callback-step
 Valid preservation, then peer-return composition and supported interleavings.
 Only then widen native overlap; do not recompute old-entry snapshots on resume.
+
+Current-state resumeAck full Valid preservation now checks; its public idle-peer
+preflight is essential. Next complete requestPeer publication (waiting owner
+and matching selected peer work), then reply with intentional plain scalar
+replacement/alias visibility and unchanged holder/strong-owner counts. Follow
+with current-state PC-specific ticks and peer-return/interleaving composition.

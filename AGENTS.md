@@ -209,184 +209,106 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 2191 named declarations, 553 build jobs, 69 live Perl
-probes and 53 executable comparisons. Both the axiom audit and live oracle pass.
-See ASYNC-FINALIZERS for the current async construction and its limits.
+Latest strict checkpoint: 2200 named declarations, 557 build jobs, 69 live Perl
+probes and 53 executable comparisons. Complete axiom audit and live oracle pass.
+See ASYNC-FINALIZERS for the readable current construction and its limits.
 
-SV1's earlier generic protected cleanup and finite admitted programs remain
-checked over actual peer roots. Structural length staging uses nonowning
-physical-position metadata, including holes; successful staged completion is
-stronger than raw quiescence. Probe161 covers independent copied owners and
-separate mutation/drop/later-clear intervals. NegativeLocalRetention's opt-in
-observed544 policy moves the actual saved holder into a real owning carrier;
-unsupported policy stays separate. Probes162/164/165 cover the threshold matrix,
-post-exit scalar write and older restoration. Survival through END is an
-observation, not a global teardown or default language-policy decision.
-FramedDefaultCallback supplies native-only default three-tick completion;
-RetainedScalarWrite uses carrier roots without inventing an outer array.
+SV1's generic protected cleanup and finite admitted programs remain checked over
+actual peer roots. Structural length staging uses nonowning physical-position
+metadata, including holes. NegativeLocalRetention's opt-in observed544 policy
+moves actual saved holders into real owning carriers; unsupported stays separate.
+Probes162/164/165 cover thresholds, post-exit write and older restoration.
+Survival through END is observed, not a global teardown policy or proof.
 
 The single-target capsule/rendezvous seam has generic native FWF boundaries and
 an actual std-only two-worker channel experiment. Runtime-free move-only control
-migrates between workers; explicit transport request IDs reject stale messages
-at the same ticket/PC, including after a new reply. Three Rust tests and a
-weakened-guard mutant discriminate that check. No lock/borrow spans suspension.
-This remains an experiment, not backend refinement or native weak-upgrade proof.
+migrates; transport IDs reject stale messages at the same ticket/PC, even after
+new replies. Three Rust tests and a weakened-guard mutant discriminate the check.
+No lock/borrow spans suspension. This is not backend refinement or atomic native
+weak upgrade, and it is still SINGLE-target; widen only after async composition.
 
-ReferentDispatch factors keyed owner decrement/own-target guard decisions.
-ReferentDispatchSingleton equals the old actual native dispatch/drop for every
-input and failure. This exact kernel adapter is NOT the new representation's
-singleton projection. MultiTargetFinalization now has ONE arena, holder/owner
-radix tables and frontier, two canonical/live/guard rows, and two task-owned
-heap-free capsules. Full handles include generation. Entry proves fresh argument
-+2 scalar holders/+1 payload owner and unrelated row/task framing. Busy entry
-and whole peer-pop rejection preserve the exact pre-operation input through an
-explicit failure projection; this is immutable publication, not guest success
+MultiTargetFinalization uses ONE arena, holder/owner radix tables and frontier,
+two canonical/live/guard rows and two task-owned heap-free capsules. Full handles
+include generation. Busy entry/drop/peer-pop rejection preserves the immutable
+pre-operation input through an explicit failure projection, not guest success
 or imperative rollback. Child return sites come from the actual parked request.
 
-The actual 22-action program now parks A, starts and completes B through the
-peer's actual last-owner pop, replies, resumes A against the CURRENT shared
-heap, finishes A, then restores both locals. All 23 checkpoints have computed
-full ownership (all Nat scalar IDs and both targets), guard/capsule association,
-plain canonical domain, bidirectional peer links, scheduler selection and
-unique episode accounting. Actual weak bindings expire B before A; durable
-nonowning argument observers survive capsule return and observe tombstones.
-Readonly invocation and mutable argument-list holders remain independent.
-These are execution-specific certificates, NOT generic command preservation
-or totality for the new representation. No new Perl async oracle exists.
+The actual 22-action overlap parks A, starts/completes B through the peer's real
+last-owner pop, replies, resumes A against CURRENT storage, completes A and
+restores both locals. All23 checkpoints have computed FULL Valid including
+all-Nat scalar multiplicity/both-target owners and bidirectional peer links.
+Those are finite certificates, not generic command preservation. Durable argument
+observers survive capsule return as allocated tombstone IDs. They own nothing.
 
-Astra found an alternate scheduler path: peer replies, then enters another
-callback before A resumes. Public resumeAck now requires the selected peer to
-have no callback or pending work. The authentic 15-action regression keeps B
-in a real saved frame, replies, restores/pops B and rejects A's early handoff;
-B then finishes and A resumes. A raw internal identity-only bypass demonstrates
-the old scheduler violation. The Action interpreter calls only guarded resume.
-Generic public handoff laws prove selection and peer-idleness preconditions.
+The authentic 15-action handoff regression keeps B in a saved frame, replies A,
+restores/pops B and rejects A's early handoff. Raw resumeMatched identity-only
+bypass steals selection and strands B. Public resumeAck requires selected peer
+callback/work idle; Action interpreter calls guarded public resume only.
 
-The new representation's first-target singleton projection now checks complete
-entry/dispatch/scalar drop, registration, observe, default clear and both finish
-outcomes, including failures. First-owner radix-subtree projection preserves
-actual counters. Captured outer roots are proof-only scalar holdings, not guest
-capture-index API equivalence or native private child views. Entry's text-only
-label agrees for ALL canonical payloads, including live weak heads. The weak-head
-regression includes a raw-detach event differential and actual public pop that
-removes the structural holder. The raw differential is not a completed source
-state. Native observedIndex is zero; do not copy one heap per target.
+The singleton projection compares whole Option entry/dispatch/drop/registration/
+observe/default clear/both finish outcomes. Actual return history, consumed cap
+and durable observer are compared too. Captured outer roots are proof-only
+holdings, not guest capture-index or native private-view equivalence. Canonical
+labels are text-only even for live weak heads. Finite3text initial public runs
+connect the real removal/debt to the old dispatcher and generic native FWF.
+Direct symbolic String normalization may explode; use generic structural proofs.
 
-Finish compares projected runtime plus ACTUAL return history, cleared callback
-slot and durable observer. The terminal cursor is a proof-only shell for the old
-representation. Actual guest return/no peer work/no private retirement/empty
-argument locals are required. Clear assumes one argument with two holders;
-finish assumes invocation holdercount1 and positive target owners, then covers
-both zero-owner retirement and surviving OTHER payload owners. Escaped aliases
-to the invocation scalar (>1 holder) remain outside this bridge.
+Generic ORIGINAL source ownership derives actual fresh argument0->2, arena+1,
+exact ticket/capsule, register/observe/clear1, real final invocation removal,
+total plain canonical drain and actual guest return. All-cell finalcount plus
+canonical multiplicity plus popped occurrence equals originalcount. ACTUAL root
+matching recovers complete both-target Ownership. Retained stored payloads stay;
+weak observations consult retired rows and may become undef. Canonical children
+must separately be plain; rejecting detached strongs alone does not enforce it.
+Escaped invocation scalar aliases (>1 holder at finish) remain outside this lift.
 
-A ten-action initial public run now derives entry/registration/three ticks/local
-restoration for three finite text configurations on one topology. Actual source
-supplies invocation identity and holder2→2→1→0. Full projected native FWF at
-registration is proved, retained=[]; generic three-tick witnesses are identified
-with actual projected source ticks and terminal state. The public last pop also
-connects through its correctly staged debt to the OLD dispatcher before entry.
-This is finite integration, not arbitrary initial-state composition.
+MultiTargetGuestControl/Ownership/Peers/Guards/Domain/Validity recover ALL Valid
+fields at each actual uninterrupted FIRST-target/GUEST-return default phase from
+ORIGINAL Valid and actual supported removal, separate last-holder/last-owner
+facts and inactive guard/canonical. Plain children follow from source domain.
+Both canonical rows/shared children and duplicate IDs are covered. Prefix
+suspension guarantees need NO future drain (conditional Drain only at returned).
+TWO-task guest availability excludes waiting-owner work; answered foreign caps
+stay parked with actual readonly strong argument/request/control. This exclusion
+does not generalize to larger pools with independent rendezvous.
 
-MultiTargetSingletonPop generically decomposes actual public final-position
-removal to dropCell and proves whole Option projection to Native.dropCell.
-Selected task, cell, arena size/frontier and unrelated roots are arbitrary.
-Exact global root delta includes frames, duplicates, canonical and peer roots;
-source counted ownership gives cache=remainingroots+oneactualdebt. The staged
-input is not a balanced/quiescent guest boundary. No ghost owner is added.
+MultiTargetSymmetry/Entry/Callback/Finish/Validity rename logical targets only.
+Physical handles/payloads/arena/holder table remain unchanged. Owner root-subtree
+swap, whole actual acquire/fresh/begin/dispatch/drop/public pop/registration/
+argument+canonical cleanup/completeReturn/finish/tick Options commute INCLUDING
+failures, for arbitrary targets/return sites/input states. Entire config/state
+involution checks. ALL Valid fields survive; active-row inventory uses Perm,
+chronological dispatch/return order stays. Constructive Nat equality instances
+avoid Classical.choice in membership. No axiom budget widening is allowed.
 
-Generic coherent-source public entry now derives fresh count0→2, arena+1,
-exact capsule/ticket, scalar coherence and maintained/actual strong-owner1.
-Separate ORIGINAL source lastHolder rootocc1 and lastOwner actualpayloadcount1;
-no post-entry counts are assumed. Outgoing cell is inside the old arena and
-tombstoning preserves its length. Actual ticket/readonly now carry through registration and observation; the
-original-source composition derives clear1, observeralive and full scalar
-coherence with actual/cached owner1. PlainDrain totality now covers every occurrence, duplicates and independent
-peer/other-target holds, preserving every retained STORED payload. Source
-canonical bounds/disjointness and unchanged child counts through the body are
-proved. Actual invocation release, total canonical drain and guest return now compose
-from ORIGINAL owned public source through all default instructions. For EVERY
-cell finalcount+canonicalocc+poppedocc=originalcount; fresh acquisitions and
-releases cancel. Terminal scalar coherence, zero actual/cached target owners,
-capnone/rowdead/argumentobserverexpired and retained stored payloads check.
-Actual final roots now match final caches and COMPLETE both-target Ownership
-is recovered from the original owned public source and actual supported
-execution. The second target.s whole row and remaining task holdings are framed.
-MultiTargetGuestControl now preserves history/frontier/publication/scheduler
-and actual foreign invocation payload/readonly/request association at all five
-actual phases from initially Valid control. Whole unrelated task/row framing
-is separate from the protected actual scalar proof. MultiTargetGuestOwnership
-now recovers full Ownership at every actual body prefix from original source
-ownership. Prefix control requires no future drain witness (Drain is conditional
-on phase=returned). MultiTargetGuestPeers now preserves full peerContinuations:
-TWO-task guest availability excludes waiting-owner work, while an answered
-foreign capsule/request remains parked and preserved. Do not generalize that
-exclusion to larger pools. MultiTargetGuestGuards now preserves the complete
-guardsAndCapsules predicate at every phase. Combined membership needs local
-constructive Nat equality instances to avoid Classical.choice.
-MultiTargetGuestDomain now covers BOTH canonical lists/shared children, real
-payload provenance/final subheap, parent-role separation, captured contexts and
-readonly/observer bounds. MultiTargetGuestValidity composes ALL Valid fields at
-every actual phase and derives the whole supported public execution from
-ORIGINAL Valid, actual removal, separate last-holder/last-owner facts and
-inactive first guard/canonical. Source domain supplies plain children; no
-endpoint validity or future helper success premise. Prefix theorem conditional
-Drain applies only to returned. This closes the generic uninterrupted FIRST
-target/GUEST return default path. Next target/return-site generalization and
-actual async-operation preservation/totality, then native overlap.
-MultiTargetSymmetry now exchanges logical target names/owner subtrees and
-capsule/request/return tags, preserving physical handles/payloads/arena/holders.
-Actual keyed owner operations and whole ReferentDispatch.release Options commute
-including failures. Exact task roots/global multiplicities and full Ownership
-survive; canonical enumeration reverses. Next actual fresh/begin and remaining
-Valid symmetry, then transfer the first-target public proof rather than duplicate.
-MultiTargetSymmetryEntry now proves entire config/state involution and whole
-actual acquireValue/fresh/beginEpisode/dispatch/dropCell Option correspondence
-including failures, for arbitrary targets/return sites. Physical destruction
-events retain handles/order; request capabilities retain handle/ticket/task/PC.
-Next public pop, callback execution/return and complete Valid symmetry, then
-transfer the existing first-target guest proof rather than duplicate it.
-MultiTargetSymmetryCallback now proves exact whole Option symmetry for public
-pop, registration, argument-list/plain-canonical cleanup and completeReturn
-for guest AND peer sites. Actual matchingWaitingRequest remains exact under
-request tagswap; awaitingChild→afterPop uses the exact saved capability. Next
-whole finish/tick and remaining Valid symmetry, then full guest transfer.
-MultiTargetSymmetryFinish now proves whole actual finish AND tick Option
-commutation on arbitrary states, including all failures, surviving owners,
-retirement and both return sites. Proof-only retirementBranch is identified
-with the existing finish expression, not a new runtime path. Next complete
-Valid symmetry (active-row permutation, chronological history retained), then
-transfer generic guest execution to either target without a duplicate stack.
-MultiTargetSymmetryValidity now preserves ALL7 Valid fields under swap.
-Active episode inventory uses Perm; chronological dispatch and ordered returned
-records retain identity/task/order. Local constructive Nat equality keeps the
-axiom audit within budget. Next original-state either-target actual public pop,
-registration/three-tick trace and all phase Valid, using existing first-target
-source theorem and state/config involution, not a duplicate proof stack.
-MultiTargetDefaultGuest now derives ORIGINAL-state public pop/start/three-tick
-trace and all5phase Valid for EITHER target via firstproof+symmetry/involution.
-ObservedContinuation exposes actual running PC1 target/ticket/invocation/args,
-registered/unpaused/selected and associated=true. Peer availability stays a
-separate condition (foreign answered capsules are valid). Next CURRENT-state
-Valid-preserving request/reply/idle-peer resume and PC-specific ticks, then
-.peer source release and supported interleaving composition, then native overlap.
-Close guest control before generalizing target/return-site or native overlap.
-These helpers describe uninterrupted execution, not restoring old snapshots
-after peer interleavings. Retained weak handles still observe undef when their target
-retires; stored payload preservation is not visible-value preservation. Ticket freshness is a separate source control
-invariant, not a consequence of storage ownership. Do not replace this lift with more finite fixtures.
-Old FWF transfer alone does not establish the entire new two-target invariant.
-Direct symbolic String parameters can make whole-machine rfl normalization
-explode; use generic structural lemmas, or label finite integration honestly.
-Use -DautoImplicit=false and explicit source `set_option autoImplicit false`
-for direct probes; check complete lake builds before trusting the axiom report.
+MultiTargetDefaultGuest derives ORIGINAL-state public pop/start/three-tick trace
+with all5phase Valid for EITHER target by transferring the first proof through
+exact symmetry/involution. ObservedContinuation exposes actual running PC1
+capsule, target/ticket/invocation/args, registered/unpaused/selected and current
+associated=true. Peer availability stays separate (foreign answered caps valid).
+Do not mistake uninterrupted phase helpers for arbitrary-interleaving safety or
+restore historical storage after a legitimate peer write/frontier advance.
 
-Then prove generic command invariant preservation/totality for the new runtime
-and extend native overlap. Same-task nested callbacks, arbitrary guest code,
-full source/provider integration, general strong graphs, resurrection/cycles,
-cancellation/exception policy, atomic weak upgrade and general parallel teardown
-remain separate gates. Cached owner counts justify rescue only with real count
-exactness. A release helper rejecting detached strong payloads does not enforce
-plain canonical contents: that domain is independent. Global root folds are
-proofs only; no runtime census. Separate switch cost from append/history,
-allocation, release, synchronization and validation costs.
+MultiTargetControlFrame now proves ACTUAL request/resume keep current storage,
+exact owning roots, contexts/observers/readonly IDs and chronological records.
+The frame derives whole Ownership/domain/publication/history only; guard/peer/
+scheduler fields need independent proofs. MultiTargetResume now proves ACTUAL
+successful resumeAck preserves complete CURRENT-state Valid from original Valid
+and actualSome alone. Its idle-peer preflight is essential; raw resumeMatched
+is not covered. No old entry heap/frontier is supplied.
+
+NEXT: complete actual requestPeer Valid publication (waiting owner AND matching
+selected peer work), then actual reply with intentional plain scalar replacement
+and alias visibility. Reply may replace text/undef/weak; holder and strong-owner
+counts stay, payloads change. Do not claim resume's unchanged-payload guarantee
+for reply. Then CURRENT-state PC-specific callback preservation/totality and
+.peer source release/return with matched needsPop->awaitingChild->afterPop,
+then fold supported interrupted schedules. Only then widen native overlap.
+
+Same-task nested callbacks, arbitrary guest code, full source/provider
+integration, general strong graphs, resurrection/cycles, exception/cancellation,
+atomic weak upgrade, larger task pools and general parallel teardown remain
+separate gates. Maintain honest bounded claims. Root folds are proofs only; no
+runtime census. Separate switching cost from histories/append/integer work,
+allocation, final release and synchronization. Use complete strict builds and
+-DautoImplicit=false when checking direct proof probes.

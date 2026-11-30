@@ -786,3 +786,8 @@ Either-target actual public pop/start/three-tick execution now derives complete
 Valid at every original-state boundary and the observed running PC-1 request
 capability. Peer availability remains separate. Next current-state async-step
 preservation and the peer-return composition, then native overlap.
+
+Actual successful guarded resume now preserves complete Valid from the current
+state without old entry storage/frontier inputs. Request's current storage
+frame also checks, but full request publication and reply's intentional plain
+shared-cell write remain next, followed by current callback steps/composition.

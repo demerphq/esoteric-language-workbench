@@ -205,3 +205,5 @@ import PerlLocal.MultiTargetSymmetryCallback
 import PerlLocal.MultiTargetSymmetryFinish
 import PerlLocal.MultiTargetSymmetryValidity
 import PerlLocal.MultiTargetDefaultGuest
+import PerlLocal.MultiTargetControlFrame
+import PerlLocal.MultiTargetResume
