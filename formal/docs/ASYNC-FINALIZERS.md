@@ -274,3 +274,51 @@ its payload. A separate domain invariant must therefore require admitted plain
 canonical children. Generic protection of all original A payloads/control
 through B cleanup, the full overlap trace and singleton projection remain due.
 Next compose actual peer write/reply and identity-checked owner resume.
+
+## Actual overlap, complete execution certificates and scheduler handoff
+
+The two-target runtime now executes the actual 22-action overlap: A waits while
+B enters and finishes, the peer writes/replies, A resumes on the current heap,
+then both local frames restore. All 23 checkpoints have execution-specific
+certificates for exact global ownership, generation/ticket/capsule association,
+plain canonical children, bidirectional peer links, selected runnable callback
+and unique episodes. B's weak binding and actual argument observer expire before
+A's; both durable observers remain nonowning after their capsules return.
+
+An authentic alternate path also checks the scheduler refusal: after replying,
+the peer restores/pops saved B and starts its callback. A cannot steal selection;
+B finishes first and A can then resume. The internal identity-only bypass
+reproduces the bug, so the regression discriminates the public idle-peer guard.
+These are bounded executions and generic protocol/footprint laws, not universal
+preservation or termination for every new-runtime command. Next prove the new
+representation's singleton step correspondence before native two-target work.
+See ASYNC-FINALIZERS for the current consolidated boundary; older milestones
+below record the order in which earlier restrictions were discharged.
+
+`MultiTargetProgram` threads actual successful operations through one state;
+the example snapshots are checked against Some results, so fallback definitions
+do not admit failed steps. The ledger proves holder exactness for every natural
+scalar ID, scalar occupancy/coherence, and target-owner equality from actual
+occupied strong scalar payloads. Multiple scalar aliases count as holders but
+do not multiply payload owners. Canonical contents are independently required
+to be plain, including nonfinal shared cells that releasePlainMany does not load.
+
+The main witness checks A's whole task and row through B's cleanup while global
+ticket history advances to [0,1]. B returns first; completed episode order need
+not equal invocation order. Resume preserves current shared storage, owner
+counts, rows and frontier, rather than restoring a suspended heap. Both actual
+local restorations retain the peer's shared scalar update.
+
+Public resumeAck checks full request identity and selected idle peer. The raw
+resumeMatched helper is internal to that guard and the discriminating regression;
+it is not an admitted Action. The bounded scheduler permits parked callbacks
+off-selector, but requires a starting/running callback to own selection. This
+is a policy for this slice, not a general preemptive scheduler or fairness proof.
+
+Before expanding the Rust experiment, relate this representation's admitted
+singleton steps to the old reference: actual arena and holder counts, pointwise
+target owners, weak/readonly argument state, control/tickets, events and failures.
+Keep the default/no-private/plain observed-head restriction explicit. This is
+separate from the already exact ReferentDispatchSingleton adapter. Generic
+new-runtime preservation and totality remain necessary after the representation
+bridge; endpoint certificates for 23 states cannot replace them.

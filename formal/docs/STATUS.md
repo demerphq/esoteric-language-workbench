@@ -11,11 +11,29 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 1955 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 1984 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 485 build jobs,
+are used. `make formal-test formal-oracle formal-review` passes: 499 build jobs,
 69 live mainline Perl 5.44.0 probes and fifty-three executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
+
+The two-target runtime now executes the actual 22-action overlap: A waits while
+B enters and finishes, the peer writes/replies, A resumes on the current heap,
+then both local frames restore. All 23 checkpoints have execution-specific
+certificates for exact global ownership, generation/ticket/capsule association,
+plain canonical children, bidirectional peer links, selected runnable callback
+and unique episodes. B's weak binding and actual argument observer expire before
+A's; both durable observers remain nonowning after their capsules return.
+
+An authentic alternate path also checks the scheduler refusal: after replying,
+the peer restores/pops saved B and starts its callback. A cannot steal selection;
+B finishes first and A can then resume. The internal identity-only bypass
+reproduces the bug, so the regression discriminates the public idle-peer guard.
+These are bounded executions and generic protocol/footprint laws, not universal
+preservation or termination for every new-runtime command. Next prove the new
+representation's singleton step correspondence before native two-target work.
+See ASYNC-FINALIZERS for the current consolidated boundary; older milestones
+below record the order in which earlier restrictions were discharged.
 
 SV1 now has a checked two-task execution on one current shared runtime:
 private structural views, shared saved-cell mutation, moved temporary survival

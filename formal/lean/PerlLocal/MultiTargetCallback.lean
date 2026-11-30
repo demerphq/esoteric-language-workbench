@@ -104,7 +104,9 @@ def tick (cfg : Config) (who : Fin 2) (before : State) : Option State := do
         | 0 =>
             let cell ← cap.control.arguments.head?
             let _ ← CellOwners.lookup before.cells cell
-            some (setCapsule before who { cap with control := { cap.control with weakArgument := some cell,next := 1 } })
+            some (setTask before who { before.tasks who with
+              callback := some { cap with control := { cap.control with weakArgument := some cell,next := 1 } }
+              argumentObserver := some cell })
         | 1 => do
             let after ← clearArguments cfg who cap.control.arguments.length before
             let current ← (after.tasks who).callback

@@ -662,3 +662,20 @@ parked; a reply still has to occur. Public child callback operations consume
 the slot, preventing another completion. The protocol does not substitute for
 shared-arena ownership/domain proofs: stored rescue counts and canonical payload
 admission still need their full global invariant before overlap is claimed.
+
+## Overlapping episodes and control handoff
+
+Two target rows and task-owned heap-free capsules suffice for the checked
+execution in which A's destructor waits while B's destructor runs and returns.
+One actual arena, counter tables and frontier remain authoritative. Retained
+local bindings and readonly argument holders stay rooted without copying the
+heap at suspension, and later resume sees the peer's ordinary shared write.
+All 23 actual checkpoints have complete ownership and protocol certificates.
+
+Scheduler ownership needs its own invariant beyond message identity: a valid
+answer does not authorize stealing selection from a newly active peer callback.
+An authentic saved-frame/pop regression exposed that path; the guarded handoff
+now waits for the selected peer to be idle. This design result supports the
+feasibility argument, while generic preservation, singleton representation
+correspondence, arbitrary callbacks/graphs and native parallel refinement remain
+open. See ASYNC-FINALIZERS for exact scope and the regression.

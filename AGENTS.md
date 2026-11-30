@@ -209,175 +209,74 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 1955 named theorems, 485 build jobs, 69 live Perl
-probes, 53 executable comparisons. Astra-high accepted162 and164. See STATUS
-and WORKPLAN for verification and remaining gates. Keep historical milestones
-in Git and the development chapters; this is the current implementation handoff.
+Latest strict checkpoint: 1984 named declarations, 499 build jobs, 69 live Perl
+probes and 53 executable comparisons. Both the axiom audit and live oracle pass.
+See ASYNC-FINALIZERS for the current async construction and its limits.
 
-SV1 has two explicitly admitted structural contexts over one current Runtime2.
-Saved scalar writes are shared; shapes are private even without local. Native
-roots already include all native tasks. Ambient roots contain only peer outer
-contexts and may overlap selected roots; count occurrences, not distinct IDs.
-Generic-size focused drain preserves selected task, monotone arena and reduced
-child roles, recomposes ReadyPool/global ownership and preserves peer contexts.
-Shared reads may change. Guest publication, quiescent switches and finite
-admitted programs compose with total cleanup. The ten-action SV1 witness derives
-its endpoint from initial ReadyPool only. No implicit view admission or default
-cross-task semantics follow. Plain-write lemmas do not bypass actual guards.
-SV1's ordinary selection API remains guest-quiescent. A separate capsule/
-request-reply adapter now admits guarded plain peer work during a finalizer;
-runtime task-count generality alone did not establish this behavior.
+SV1's earlier generic protected cleanup and finite admitted programs remain
+checked over actual peer roots. Structural length staging uses nonowning
+physical-position metadata, including holes; successful staged completion is
+stronger than raw quiescence. Probe161 covers independent copied owners and
+separate mutation/drop/later-clear intervals. NegativeLocalRetention's opt-in
+observed544 policy moves the actual saved holder into a real owning carrier;
+unsupported policy stays separate. Probes162/164/165 cover the threshold matrix,
+post-exit scalar write and older restoration. Survival through END is an
+observation, not a global teardown or default language-policy decision.
+FramedDefaultCallback supplies native-only default three-tick completion;
+RetainedScalarWrite uses carrier roots without inventing an outer array.
 
-StructuralArrayLengthStaging adds nonowning metadata derived at publication
-from physical removed positions, before filtering holes. Prefix length commits
-before the final physical position; clear callbacks retain old length. Repeated
-IDs do not identify positions. Actual callback entry samples length and actual
-execution retains it. Only successful staged finish commits final metadata;
-raw quiescence does not. Marker-count alignment alone does not prove arbitrary
-plan fidelity. Generic prefix/driver lifting and total finish reuse full Valid.
-Probe163 compares sparse cases. No stale owning A shadow or fake hole holders.
-General callback element access/mutation and three-target159 remain open.
+The single-target capsule/rendezvous seam has generic native FWF boundaries and
+an actual std-only two-worker channel experiment. Runtime-free move-only control
+migrates between workers; explicit transport request IDs reject stale messages
+at the same ticket/PC, including after a new reply. Three Rust tests and a
+weakened-guard mutant discriminate that check. No lock/borrow spans suspension.
+This remains an experiment, not backend refinement or native weak-upgrade proof.
 
-Independent strong copies load actual selected values and acquire native owners.
-Full copy-drop covers nonfinal decrement and actual last-owner entry. Outgoing
-payload debt is transient, not an extra owner or balanced Ready. Total default
-cleanup and actual current-length samples compose after staged completion.
-Probe161 compares24 cases with separate mutation/drop/later-clear intervals.
-Weak observations resolve actual selected lexical bindings, never a fixed ID.
+ReferentDispatch factors keyed owner decrement/own-target guard decisions.
+ReferentDispatchSingleton equals the old actual native dispatch/drop for every
+input and failure. This exact kernel adapter is NOT the new representation's
+singleton projection. MultiTargetFinalization now has ONE arena, holder/owner
+radix tables and frontier, two canonical/live/guard rows, and two task-owned
+heap-free capsules. Full handles include generation. Entry proves fresh argument
++2 scalar holders/+1 payload owner and unrelated row/task framing. Busy entry
+and whole peer-pop rejection preserve the exact pre-operation input through an
+explicit failure projection; this is immutable publication, not guest success
+or imperative rollback. Child return sites come from the actual parked request.
 
-NegativeLocalRetention has opt-in observed544 and separate unsupported policy.
-Only originally existing fromEnd selectors with positive distance and current
-length below distance enter the carrier path. Move only the actual head saved
-Loc occurrence, preserve runtime/counters/shape/events and allow older unwind.
-Carrier roots are real owning occurrences outside optional A access; no copied
-value, inferred interpreter mechanism, default language decision or post-END
-release rule follows. Retention may grow. Forgetting empty A access is not a
-proof of A finalization. Every guest .leave routes through the selected policy.
-Actual source entry establishes frame provenance; Valid alone does not. Nonexit
-transport requires actual publication and arena monotonicity, not endpoint
-Valid. Probe165 checks older positive restoration after negative underflow.
-Probe162 compares all30 d=1..3/n=0..4 normal/throw cases, original saved identity,
-unchanged fillers, actual later destruction versus retained weak survival.
-Lengths and labels are finite types; unsupported lengths cannot be relabeled.
-Normal/throw labels share the admitted restoration tail; END projects separate
-retained states, not a general exception/END or global teardown interpreter.
+The actual 22-action program now parks A, starts and completes B through the
+peer's actual last-owner pop, replies, resumes A against the CURRENT shared
+heap, finishes A, then restores both locals. All 23 checkpoints have computed
+full ownership (all Nat scalar IDs and both targets), guard/capsule association,
+plain canonical domain, bidirectional peer links, scheduler selection and
+unique episode accounting. Actual weak bindings expire B before A; durable
+nonowning argument observers survive capsule return and observe tombstones.
+Readonly invocation and mutable argument-list holders remain independent.
+These are execution-specific certificates, NOT generic command preservation
+or totality for the new representation. No new Perl async oracle exists.
 
-FramedDefaultCallback takes native runtime and arbitrary retained roots only.
-Fresh unpaused PC0/nonempty arguments/default observe-clear-finish/no-private
-entry gives full preservation, footprints and three actual ticks. Structural
-cleanup delegates and supplies its own fourth handoff. General paused or
-arbitrary-code termination is not claimed. RetainedScalarWrite uses this core
-when outer=None: actual observer lookup/writability, actual undef publication
-BEFORE old payload dispatch, unchanged carrier holders. Observer is access
-identity, not owner. Generic write permits any live observed writable cell;
-fixture proves retained membership separately. Probe164 checks four cases and
-expanded active-ticket/objectweaklive/cellalreadyundef state, later live scalar/
-dead referent, exactly one event and second-write validity/no redispatch.
-Irreducible closed snapshots improve elaboration without proof escapes.
+Astra found an alternate scheduler path: peer replies, then enters another
+callback before A resumes. Public resumeAck now requires the selected peer to
+have no callback or pending work. The authentic 15-action regression keeps B
+in a real saved frame, replies, restores/pops B and rejects A's early handoff;
+B then finishes and A resumes. A raw internal identity-only bypass demonstrates
+the old scheduler violation. The Action interpreter calls only guarded resume.
+Generic public handoff laws prove selection and peer-idleness preconditions.
 
-Current capsule adapter implements the peer-dependent gate below, before
-multi-object widening. Use one shared heap/frontier, runtime-free task-owned
-callback capsules and an authoritative target episode guard/history. Prove a
-bidirectional one-active-target/ticket/owner-capsule association and consuming
-scheduler-mode transitions; no simultaneous runnable/resumable copies. Focus
-native Aligned on the callback owner while scheduler selection can name a peer.
-Rehydrate only against CURRENT heap, then commit all returned heap effects.
-Count native roots, both contexts and actual capsule invocation/arguments/locals
-once. Private retirement metadata must not duplicate children already owned by
-a current task view. Guard actual peer plain writes against readonly cells and
-strong payloads; exclude another death initially. A real outstanding request
-and actual peer acknowledgement enable exactly one resume. Keep releasing task
-synchronous to callback result while allowing the pool to progress. Prove the
-trace before a std-only two-worker rendezvous experiment with no lock/borrow
-held across suspension. Second targets, cancellation, resurrection races,
-fairness, full source providers and native atomic weak upgrade remain separate.
+Next establish the TWO-TARGET REPRESENTATION's singleton step correspondence
+before widening the native experiment. Compare actual drop/start/observe/clear/
+finish and failure status in the admitted default/no-private/plain-observation
+fragment; relate shared cells, holder multiplicity, pointwise owner counts,
+registry bits, tickets/roots/events, not raw Unit-vs-Target trie shapes. The old
+kernel adapter alone is insufficient. Restrict old observedIndex to zero and
+compatible head payloads. Preserve actual nonowning observer identity/liveness;
+do not silently erase it when a capsule returns. Do not copy one heap per row.
 
-TaskFinalizerCapsule/PeerWrite/Rendezvous/Laws/Examples now implement that checked
-one-target seam. Exact native inventory/owner round trip, current-heap focus and
-full FWF peer plain write are generic. Request/reply/resume modes and guards
-block early or duplicate advancement; native default ticks preserve FWF and
-advance once. Actual local entries and last release derive a full six-action
-schedule from initial ReadyPool. Both local views/readonly argument survive,
-peer write is current, weak target stays live while parked and retires once.
-Boundary is native FWF, not provenance for arbitrary handwritten Pool modes.
-Actual source entry and state-threaded run supply provenance in the witness.
-No new Perl async oracle. ASYNC-FINALIZERS is the review chapter. The std-only two-worker channel/rendezvous experiment now passes below;
-Astra selected the two-target overlap as the next architectural gate. No general callback/second
-active target/cancellation/weak-upgrade race support is claimed.
-Astra accepted the seam. Native transport must additionally reject a delayed
-reply for request1 during request2 at the same ticket/PC; explicit request IDs
-or per-request channels are required. Raw Lean reply directly consumes the
-waiting phase; the transport APIs below now check explicit message IDs. guestReturn is a gated runtime
-inspection, not a general guest-step implementation. Keep these limits explicit.
-
-Native finalizer_rendezvous.rs now passes3 tests with rustfmt and -D warnings.
-One move-only runtime-free capsule migrates from worker0 to worker1; actual
-channel rendezvous twice at one ticket/PC, no lock/borrow across send/recv.
-Both active local views and readonly argument survive, then actual locals
-restore after native completion. Incremental counters have an independent
-verification-only census. Explicit deliver/request and resumeFromAck/ack IDs
-now exist in Lean and authoritative actions. Stale first acknowledgment is
-rejected both before and AFTER second reply readiness. A temporary weakened
-exact-identity guard fails the focused Rust test. Invalid peer rejects before
-mutation. Evidence records compiler/source digest/tests/run; timings include
-validation and scheduling, not selector cost/throughput. Astra accepted.
-Next implement the two-target overlap gate in WORKPLAN/ASYNC-FINALIZERS: one
-heap, per-target identity/generation guard table, A parked while peer dispatches
-and finishes B, then resumes A. Keep distinct capsules/roots/tickets/readonly
-arguments and weak expiries; preserve singleton projection. No independent
-per-target heap copies. General callbacks/graphs/cancellation/native atomic
-weak upgrades still have their own obligations.
-
-ReferentDispatch now factors resolved-handle → keyed owner decrement → keep /
-suppress-own-active / begin-own-inactive. It creates no owners/arguments. Generic
-point-counter delta and guard locality check. ReferentDispatchSingleton uses
-Unit keys/current actual beginEpisode and proves exact Native.dispatch/dropCell
-equality for ALL inputs/failures, leaving existing Native as reference. Both
-new adapters will use the kernel. This is not a two-target table projection
-or full callback overlap proof. Next construct shared arena/per-target rows and
-busy-task atomic rejection, then B finish → pending peer action → A reply. Keep
-A row/control/roots/request/liveness while shared frontier/history advance.
-Astra accepted exact singleton adapter compatibility (complete Option Runtime,
-no validity premise). The later two-target representation projection remains
-separate. Resolve full handles including generation before selecting a row.
-
-MultiTargetFinalization/Laws now implement the initial shared two-target entry
-prototype: one arena/holder table/owner radix table, per-target canonical/live/
-guard rows, per-task context/capsule/peerWork and shared frontier/history. Resolve
-full handles; changed generation at same index rejects. EntryFootprint proves
-fresh append, +2 scalar holders/+1 target payload owner, unrelated rows/tasks
-unchanged, selected binding/context/peerWork unchanged, and cap.returnTo=site.
-Actual busy-task last-holder/last-owner release rejects; commitDrop failure
-projection is exact INPUT preservation, not imperative rollback or guest success.
-Astra accepted. Next extend atomicity to the WHOLE peer pop (pre-pop view and
-peerWork must survive failure) and establish .peer return site from A's actual
-matching request/stage. beginEpisode is internal; caller must supply actual
-last-owner/return-site provenance. Full ownership/guard↔capsule bijection,
-callback opcodes, B return→pending peer→A reply, overlap witness and singleton
-representation projection remain. Current strict1955/477/69/53 passes.
-
-MultiTargetPeerOperation/Laws now close the WHOLE peer-pop caller boundary.
-Actual parked owner request/guard and peer needsPop work match; busy peer rejects
-before view changes. removeLast moves the actual holder into Context.releases,
-preserving GLOBAL multiplicity/cells/counters/rows and A's whole task. Source
-peer is idle, preparation preserves that callback absence/selection. Late failed
-dequeue/drop/dispatch returns None and failure projection retains PRE-POP input.
-A newly installed child has returnTo=.peer the actual matched request, from
-generic dispatch/drop return-site framing. Astra accepted1955/481/69/53.
-Next callback start/observe/clear/finish and child return awaitingChild→afterPop
-ONCE while A remains parked; then peer write/reply and resume A. Full new global
-ownership/guard-capsule bijection, overlap trace and singleton projection remain.
-
-MultiTargetCallback/Laws now implement start/default observe/clear/finish and
-actual saved-site child return. Invocation drops while target guard is active;
-zero stored owners retires canonical, positive stored owners rescues. Public
-finish binds ACTUAL stored capsule and matching awaitingChild work; advances
-afterPop once, A matchingWaiting remains true, child callback disappears.
-Repeated finish/tick/start reject. Astra accepted1955/485/69/53 protocol seam.
-Next peer actual write/reply + full identity owner resume, then global invariant,
-overlap witness and singleton projection. Do NOT infer actual rescue ownership
-from cached count without count exactness. releasePlainMany rejects only a
-DETACHED strong payload: nonfinal shared cell can pass without loading it.
-Require independent global canonical-plain domain, full ownership and guard/
-capsule bijection. Full A payload/control framing through B cleanup and generic
-callback preservation/totality are not yet proved for this representation.
+Then prove generic command invariant preservation/totality for the new runtime
+and extend native overlap. Same-task nested callbacks, arbitrary guest code,
+full source/provider integration, general strong graphs, resurrection/cycles,
+cancellation/exception policy, atomic weak upgrade and general parallel teardown
+remain separate gates. Cached owner counts justify rescue only with real count
+exactness. A release helper rejecting detached strong payloads does not enforce
+plain canonical contents: that domain is independent. Global root folds are
+proofs only; no runtime census. Separate switch cost from append/history,
+allocation, release, synchronization and validation costs.

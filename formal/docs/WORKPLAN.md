@@ -182,3 +182,11 @@ answers A. Distinct capsule roots, task/target/ticket identity, readonly argumen
 and weak expiry must be maintained on one current heap. Preserve the singleton
 case as a projection. This table should also enable sequential three-child159
 order/length coverage; do not implement it as two independent runtime heaps.
+
+The bounded two-target overlap now executes, with full execution-specific
+invariants at23 actual checkpoints and a discriminating late-child scheduler
+regression. Next prove the NEW representation's admitted singleton step
+correspondence (not merely the existing exact kernel adapter), then generic
+command preservation/totality and native overlap. Keep graph/callback/source
+provider, cancellation and weak-upgrade gates separate. The consolidated current
+protocol and limitations are in ASYNC-FINALIZERS.

@@ -284,3 +284,9 @@ actual stored capsule and matched peer continuation, including slot consumption
 and exactly-once stage advancement. Astra accepted the bounded protocol seam.
 No new native/oracle evidence or full new ownership theorem is implied.
 Strict1955 declarations/485 jobs/69 probes/53 comparisons pass.
+
+The actual overlap and authentic late-child scheduler regression are authored
+Lean executions, not Perl observations. The full strict run passes1984 named
+declarations/499 jobs/69 live probes/53 unchanged sequential comparisons. The
+23-state ledger is execution-specific; its root inventories are proof projections,
+not operational ownership scans. No new native or async Perl evidence is claimed.

@@ -47,6 +47,7 @@ structure PeerWork where
 inductive ReturnSite where
   | guest
   | peer (request : Request)
+  deriving DecidableEq
 
 inductive CallbackMode where
   | starting | running | waiting (request : Request) | answered (request : Request)
@@ -64,6 +65,7 @@ structure ObjectRow where
 
 structure Task where
   binding : Nat
+  argumentObserver : Option Nat := none
   context : StructuralArrayLifetime.Context
   callback : Option Capsule := none
   peerWork : Option PeerWork := none
@@ -100,6 +102,14 @@ def roots (state : State) : List Nat :=
 def weakAlive (cfg : Config) (state : State) (handle : WeakSlots.Handle) : Bool :=
   match resolve cfg handle with | none => false | some target => (state.rows target).live
 
+/-- A durable nonowning observation survives removal of its callback capsule.
+IDs do not reuse arena positions in this bounded representation. -/
+def observedArgumentAlive (state : State) (who : Fin 2) : Bool :=
+  match (state.tasks who).argumentObserver with
+  | none => false
+  | some cell => (CellOwners.lookup state.cells cell).isSome
+
+
 def writable (state : State) (cell : Nat) : Bool := !(state.readonly.contains cell)
 
 def acquireValue (cfg : Config) (value : WeakSlots.Value) (before : State) : Option State :=
@@ -124,7 +134,7 @@ def entryTicket (before : State) : MixedLifetimeFinalization.Ticket 2 := {
 def entryCapsule (target : Target) (site : ReturnSite) (before : State) : Capsule := {
   target
   control := {
-    invocation := some before.cells.length,arguments := [before.cells.length],argumentFrames := [],weakArgument := none
+    invocation := some before.cells.length,arguments := [before.cells.length],argumentFrames := [],weakArgument := (before.tasks before.selected).argumentObserver
     waiting := none,awaitingStart := true,code := [.observe,.clear,.finish],next := 0
     ticket := before.nextTicket,task := before.selected,paused := false,done := false }
   mode := .starting

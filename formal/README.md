@@ -68,7 +68,7 @@ is generated from the Perl outputs.
 `make formal-test formal-oracle formal-review` runs the Lean build, all-theorem
 axiom audit, independent observation checks and an offline review document.
 Open `build/perl-local-async.html` for the combined readable view. The audit
-covers 1955 named theorems and accepts only Lean's standard `propext` and
+covers 1984 named theorems and accepts only Lean's standard `propext` and
 `Quot.sound` dependencies; no custom axioms or admitted proofs are used.
 
 Effectful callbacks retain their in-flight state across suspension. For every
@@ -219,8 +219,8 @@ array contents, full negative-selector retention,
 general graph teardown and native parallel protocols remain obligations.
 An opt-in observed5.44 retention carrier now handles negative underflow and
 compares the165 older-scope restoration control and164 post-exit scalar writes.
-The162 negative threshold matrix now also compares all30 cases. A peer-dependent
-suspended finalizer is the next async integration gate.
+The162 negative threshold matrix now also compares all30 cases. The peer-dependent suspended finalizer and two-target overlap now execute on
+one current heap; generic new-runtime preservation remains open.
 `docs/WORKPLAN.md` tracks completion criteria across the remaining coverage,
 callback, storage and parallel-execution work.
 

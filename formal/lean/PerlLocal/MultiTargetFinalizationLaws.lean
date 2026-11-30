@@ -45,6 +45,7 @@ structure EntryFootprint (cfg : Config) (target : Target) (site : ReturnSite) (b
   history : after.dispatched = before.dispatched ++ [before.nextTicket]
   selectedBinding : (after.tasks before.selected).binding = (before.tasks before.selected).binding
   selectedContext : (after.tasks before.selected).context = (before.tasks before.selected).context
+  selectedObserver : (after.tasks before.selected).argumentObserver = (before.tasks before.selected).argumentObserver
   selectedPeerWork : (after.tasks before.selected).peerWork = (before.tasks before.selected).peerWork
   actualGuardAndCapsule : ∃ ticket cap,
     (after.rows target).active = some ticket ∧ (after.tasks before.selected).callback = some cap ∧
@@ -64,7 +65,7 @@ theorem successful_episode_entry_preserves_other_targets_and_task_capsules
     have allocation := a_successful_strong_allocation_has_one_current_arena_and_keyed_owner_delta cfg target before allocated published
     subst allocated
     cases completed
-    refine ⟨rfl,?_,?_,?_,?_,rfl,rfl,rfl,?_,?_,?_,?_⟩
+    refine ⟨rfl,?_,?_,?_,?_,rfl,rfl,rfl,?_,?_,?_,?_,?_⟩
     · intro cell
       simp only [OwnershipCounters.acquiring_updates_exactly_one_count]
       by_cases same : cell = before.cells.length <;> simp only [same,↓reduceIte] <;> omega
@@ -74,6 +75,7 @@ theorem successful_episode_entry_preserves_other_targets_and_task_capsules
       simp only [setRow,setTask,different,↓reduceIte]
     · intro who different
       simp only [setRow,setTask,different,↓reduceIte]
+    · simp only [setTask,setRow,↓reduceIte]
     · simp only [setTask,setRow,↓reduceIte]
     · simp only [setTask,setRow,↓reduceIte]
     · simp only [setTask,setRow,↓reduceIte]

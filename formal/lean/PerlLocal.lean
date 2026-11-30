@@ -171,3 +171,10 @@ import PerlLocal.MultiTargetPeerOperation
 import PerlLocal.MultiTargetPeerOperationLaws
 import PerlLocal.MultiTargetCallback
 import PerlLocal.MultiTargetCallbackLaws
+import PerlLocal.MultiTargetMessaging
+import PerlLocal.MultiTargetGuest
+import PerlLocal.MultiTargetInvariant
+import PerlLocal.MultiTargetOverlapExamples
+import PerlLocal.MultiTargetOverlapLedger
+import PerlLocal.MultiTargetProgram
+import PerlLocal.MultiTargetHandoffRegression
