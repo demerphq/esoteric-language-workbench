@@ -55,12 +55,16 @@ sequential behavior.
 | Shared parent scalar across task views | 147 plus Lean shared-parent constructions | Actual one-value parent storage, cell-holder versus referent-owner separation, caller-relative dereference, active frame-only copy, final-cell/task release and finite-schedule preservation; fixed strong content, no writable/hash/mixed-graph lift |
 | Writable shared parent with task-local views | 148 plus Lean writable-parent constructions | Plain occupancy, immediate overwrite destruction, frame-only retention/restoration, actual-value reinstallation, two-register same-cell assignment and finite-schedule ownership; no different object/weak RHS/hash cascade/mixed-frame/native-race lift |
 | Joined mixed cleanup after saved-parent mutation | 149 plus Lean MixedLifetime | Actual cell identities and target holds in one heap/stack; intermediate and final ownership, captured target despite now-text parent, restored selection retained for final observation; universal full ownership preservation for successful finite schedules; no structural-edit/arbitrary-graph lift yet |
-| Efficient selector and sparse views | Lean `Switching`, `Views`, `Materialization` | Checked RAM/path bounds and a materialization lower bound; no implementation benchmark |
+| Efficient selector and sparse views | Lean Switching, Views, Materialization; retained-view native experiment | Checked RAM/path bounds and materialization lower bound; 54 native selector configs and 18 memory sweeps, not scheduler throughput or backend refinement |
+| Current async finalizer and peer-pop kernel | Lean MultiTargetCurrentCallback, MultiTargetPeerPopValidity, MultiTargetAsyncProgram | all seven Valid preserved for successful supported steps/finite schedules/prefixes; all running default callbacks and admitted peer pops are total; TWO tasks/targets, plain canonical children, no general source/guest-command or arbitrary destructor lift |
+| Native overlapping finalizers and worker migration | two_target_rendezvous.rs; five tests and two failing guard mutants | Worker-resolved private/shared reads on one serialized VM, current frontier, exact child return, raw weak release, selected guest-pop preflight and COW byte mutation; no Lean backend, general parallel weak-upgrade or throughput claim |
 
-All 57 committed probes have exact source/executable digests, stdout/stderr
-bytes and status in `evidence/perl-5.44.0.json`. Cases 001-004, 103, 107,
-113-131 and 134-150 and 152 have forty-three executable Lean observation comparisons;
-that number is deliberately not reported as fifty-seven formalized target classes.
+All 69 committed probes have exact source/executable digests, stdout/stderr
+bytes and status in evidence/perl-5.44.0.json. The 53 executable Lean comparisons
+are separately enumerated by the oracle checker; neither count is a number of
+fully formalized Perl target classes. Earlier component rows retain their own
+restricted scope. The new joined kernel does not silently discharge the full
+provider/source or native concurrency obligations of those components.
 
 ## Scope comes from the language, not an arbitrary list of builtins
 
@@ -109,10 +113,12 @@ that the corresponding provider meets them.
 The installed public POD for these versions was read as language documentation.
 It was not followed into runtime source or XS internals.
 
-Structural acceptance evidence 151 and 153 remains oracle-only. Finalizer
-probe 152 now has an elaborated joined execution comparison. Probe 151
-rejects stale owning array bases and discarded pushes, and observes positive
-restoration with holes. Probe 152 distinguishes invocation argument-cell and
-value rescue lifetimes, including read-only behavior. Probe 153 records a
-negative-selector/cleared-array retention quirk through END. Only 152 is currently counted as a Lean executable comparison. See STRUCTURAL-PLAN and
-FINALIZATION-PLAN for proposed integration and unproved obligations.
+Structural probe 151 and finalizer probe 152 both have executable Lean
+comparisons in Main.lean. Probe 151 rejects stale owning array bases and discarded
+pushes and observes positive restoration with holes. Probe 152 distinguishes
+invocation argument-cell and value-rescue lifetimes, including readonly behavior.
+Probe 153 itself remains observation-only through END. Bounded underflow cases
+162, 164 and 165 have separate executable comparisons for length thresholds,
+post-exit scalar writes and older-scope restoration. These do not establish a
+general negative-array provider or global teardown policy. See STRUCTURAL-PLAN,
+FINALIZATION-PLAN and DESIGN-FRAMEWORK for the exact integration boundaries.

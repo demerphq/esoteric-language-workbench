@@ -5,7 +5,14 @@ plan tracks dependencies and acceptance evidence; a checked bounded example is
 progress, not completion of the entire language. Ruperl remains paused. Work
 continues in this branch, with Astra-high providing planning and proof review.
 
-## Dynamic mixed storage and cleanup
+The scoped design-framework deliverable is assembled in DESIGN-FRAMEWORK.
+The generic current-heap async kernel and real two-worker overlap gates now
+pass. Astra-high reviewed the scoped framework against the finish criterion
+and accepted it after the documented handoff corrections. The broad provider, source
+and parallel-backend items below remain implementation/refinement gates, not
+a claim of completed full Perl. Ruperl implementation stays paused.
+
+## Original acceptance plan and remaining extension register
 
 Join actual hash-entry cells and array elements in one scalar table, one object
 registry/counter and one tagged stack. Hash frames retain saved cell identities;
@@ -86,7 +93,7 @@ except the required private view removal. Registry retirement, canonical
 removal, unchanged arena length and native ownership are checked. This is a
 suffix law, not whole passive-body equivalence to atomic cleanup.
 
-## Immediate proof and design gates
+## Provider and backend extension register
 
 1. Generalize nested child body/return preservation under projected ancestor
    roots. The actual hash-pop/scalar-store/child-call/parent-resume execution
@@ -143,7 +150,7 @@ oracle-only argument-unwind and graph controls. No claim of full
 Perl fidelity, general graph reclamation, native thread safety or cheap spawn
 follows from the current bounded executor.
 
-## Next async integration gate after the162 threshold comparison
+## Async integration history (bounded kernel gate now checked)
 
 Astra-high recommends a suspended finalizer whose completion requires a peer
 task to run, before generalizing multi-object teardown. Current SV1 permits

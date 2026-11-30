@@ -536,3 +536,12 @@ with exit101. Astra-high independently checked the revised source, five tests,
 formatting and digest and accepted publication. Native evidence is independent
 of the Lean model, not a backend refinement or general parallel weak-upgrade
 proof. Lean/oracle checkpoint remains2394 audits/621 jobs/69 probes/53 comparisons.
+
+The final design-framework review is accepted by Astra-high against WORKPLAN's
+scoped finish criterion. DESIGN-FRAMEWORK consolidates the architecture, exact
+bounded proof scope, independent native evidence, cost model and implementation
+gates. Final corrections distinguish oracle-only153 from compared151/152 and
+bounded162/164/165, replace obsolete README async-preservation claims, expose
+tied/external-environment provider policy, and use a checkout-relative HTML open
+command. The standalone review regenerates successfully. No further proof or
+runtime milestone is required for this deliverable; ruperl remains paused.

@@ -4,6 +4,13 @@ This branch studies that question independently of the paused Rust compiler.
 The target is ordinary pure Perl, with Perl 5.44.0 observations. It does not
 assume XPerl behavior or copy interpreter internals.
 
+Start with `docs/DESIGN-FRAMEWORK.md` for the current design, checked scope,
+thread implications, costs and implementation handoff. The HTML review places
+that overview before the detailed proof chapters. The framework has 2,394
+audited declarations, 69 live probes, 53 executable comparisons and independent
+native two-worker overlap evidence; full language and native parallel-memory
+refinement remain explicitly separate.
+
 The checked result so far distinguishes two architectures. Installing each
 continuation's localizations into singleton global slots needs at least N slot
 writes when N independent places differ, and replayed tied callbacks can be
@@ -220,7 +227,8 @@ general graph teardown and native parallel protocols remain obligations.
 An opt-in observed5.44 retention carrier now handles negative underflow and
 compares the165 older-scope restoration control and164 post-exit scalar writes.
 The162 negative threshold matrix now also compares all30 cases. The peer-dependent suspended finalizer and two-target overlap now execute on
-one current heap; generic new-runtime preservation remains open.
+one current heap; the supported current async kernel now has generic
+complete Valid preservation and successful-prefix composition.
 `docs/WORKPLAN.md` tracks completion criteria across the remaining coverage,
 callback, storage and parallel-execution work.
 
@@ -231,13 +239,17 @@ retires the weak target once. Full boundaries derive from the initial heap;
 this proposed async witness has no ordinary-Perl oracle. Read
 `docs/ASYNC-FINALIZERS.md` for the checked slice and native experiment and limits.
 
-The generic uninterrupted default guest path now derives successful actual
-execution and complete new two-target Valid at every callback boundary from the
-original source. Shared canonical children, readonly invocation payloads and
-expired nonowning observers are covered. Target/return-site generalization and
-arbitrary async-operation preservation remain separate next steps.
+The actual default guest trace applies to either target from the original heap,
+with every phase Valid and an observed PC-1 request capability. Current callback
+steps support extra scalar aliases and all three finish outcomes. Public peer
+pop handles holes, raw weak values, surviving owners and genuine fresh child
+entry while preserving the exact parked owner and saved return authority.
 
-The complete actual public default guest trace now applies to either target in
-the original heap, with all phase states Valid and an explicit observed PC-1
-request capability. Generic preservation across actual async request, reply and
-resume operations is the next composition boundary.
+Every successful prefix of the six supported actions (start, tick, request,
+peerPop, reply and guarded resume) preserves complete current-state Valid.
+Request authority and ownership classification come from the actual calls;
+callers do not assume intermediate validity. Guest structural actions, arbitrary
+callback bodies and full source/provider and parallel-backend refinements remain
+explicit implementation gates. The independent two-worker overlap, its five
+tests and two discriminating guard mutants are documented in ASYNC-FINALIZERS.
+Start with DESIGN-FRAMEWORK for the reviewed architecture and handoff.

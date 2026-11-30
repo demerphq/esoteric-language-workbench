@@ -11,29 +11,35 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 2079 named theorems. The actual all-theorem axiom report
-accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 529 build jobs,
-69 live mainline Perl 5.44.0 probes and fifty-three executable model comparisons.
-The combined offline review is `build/perl-local-async.html`.
+The current review starts in DESIGN-FRAMEWORK. Lean 4.36.0 checks 2,394 named
+declarations in the strict 621-job build. The complete axiom audit accepts only
+propext/Quot.sound. All 69 live ordinary-Perl 5.44.0 probes and 53 executable
+comparisons pass. The review is build/perl-local-async.html.
 
-The two-target runtime now executes the actual 22-action overlap: A waits while
-B enters and finishes, the peer writes/replies, A resumes on the current heap,
-then both local frames restore. All 23 checkpoints have execution-specific
-certificates for exact global ownership, generation/ticket/capsule association,
-plain canonical children, bidirectional peer links, selected runnable callback
-and unique episodes. B's weak binding and actual argument observer expire before
-A's; both durable observers remain nonowning after their capsules return.
+The actual two-target/two-task current-heap kernel now preserves all seven Valid
+fields through successful start/tick/request/peerPop/reply/guardedresume steps
+and arbitrary successful finite supported programs/prefixes. Every admitted
+running capsule can tick. All three finish cases and all peer-pop ownership /
+raw-payload cases are derived from original sources, including genuine child
+entry with exact saved peer return. Empty views reject; holes succeed.
 
-An authentic alternate path also checks the scheduler refusal: after replying,
-the peer restores/pops saved B and starts its callback. A cannot steal selection;
-B finishes first and A can then resume. The internal identity-only bypass
-reproduces the bug, so the regression discriminates the public idle-peer guard.
-These are bounded executions and generic protocol/footprint laws, not universal
-preservation or termination for every new-runtime command. Next prove the new
-representation's singleton step correspondence before native two-target work.
-See ASYNC-FINALIZERS for the current consolidated boundary; older milestones
-below record the order in which earlier restrictions were discharged.
+The independent native overlap has five warnings-denied tests and two failing
+protocol mutants. Real workers transport heap-free authority over one current
+serialized VM, observe private locals/shared writes through their selected view,
+and preserve ticket 0/PC 1 while frontier advances to 2. COW shared mutation and
+unique-allocation reuse are checked. Astra-high accepted these checkpoints.
+
+The scoped design-framework finish criterion is met. Astra-high reviewed the
+architecture, proof composition, provider coverage, native protocol controls
+and cost boundaries. Its final evidence and handoff corrections are included.
+No additional proof or runtime milestone is required for this deliverable.
+
+This is a design framework, not full Perl/provider or native parallel-memory
+refinement. Ruperl stays paused. DESIGN-FRAMEWORK lists the implementation gates
+and cost boundaries. The detailed chronology below preserves narrower earlier
+milestones; their old next-work statements do not override this handoff.
+
+## Earlier checked milestones
 
 SV1 now has a checked two-task execution on one current shared runtime:
 private structural views, shared saved-cell mutation, moved temporary survival
@@ -144,7 +150,7 @@ The earlier scalar/view models remain reference components.
 No development work was delegated.
 Aggregate-view and general callback ownership composition remain open.
 
-## Current construction
+## Earlier joined construction milestones
 
 Canonical places separate container identity, selected scalar cell and typed
 aggregate referent. Concrete radix views retain different task selections for
@@ -446,7 +452,7 @@ sequential answer to async structural conflicts. A blocked task absorbs its own
 commands, while peer writes can still change its shared heap/frontier snapshot.
 Blocking denotes unsupported model behavior, not a Perl exception promise.
 
-## Next proof obligations
+## Provider and backend extension register
 
 1. Prove universal preservation for the joined MixedLifetime command set and
    define authoritative ordinary structural edits/local overlays. Do not
@@ -617,7 +623,7 @@ callback dispatch; actual request, peer view lookup/plain write, reply, resume
 and native return. Generic laws preserve full native boundaries, and the whole
 six-action trace derives from its initial heap. Early/duplicate resume/reply,
 redispatch/start and owner continuation-return controls check.1955 declarations
-pass the strict audit with485 build jobs,69 live probes and53 unchanged oracle
+pass the strict audit with485 build jobs,69 live probes and 53 unchanged oracle
 comparisons. The async witness is not a Perl oracle comparison. The next gate
 is the std-only two-worker Rust rendezvous, with no lock across suspension.
 See ASYNC-FINALIZERS for the exact capsule roots, phase-provenance boundary and
@@ -804,7 +810,7 @@ well as last-holder detachment. Then interrupted peer-return composition.
 
 Current registration/PC0 observation now have full Valid preservation/totality,
 with explicit actual observer/invocation identity and child peer-link framing.
-Current PC1 clear derives real extra+2 to extra+1 execution from original roots,
+Current PC 1 clear derives real extra+2 to extra+1 execution from original roots,
 retaining the strong scalar and extra aliases. Next full clear Valid and both
 current PC2 finish branches; raw observer bounds do not identify invocation.
 

@@ -1,6 +1,6 @@
 # What the formal study tells us to build
 
-The study is producing an architecture for a Perl core with cheap suspension
+The study provides an architecture for a Perl core with cheap suspension
 and expressive `local`. This document translates checked results into candidate
 implementation decisions. It is a design blueprint, not authorization to resume
 the paused Rust project, and not a claim of complete Perl compatibility.
