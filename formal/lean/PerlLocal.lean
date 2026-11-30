@@ -139,6 +139,10 @@ import PerlLocal.TaskStructuralProgramExamples
 import PerlLocal.StructuralArrayLengthStaging
 import PerlLocal.StructuralArrayLengthStagingLaws
 import PerlLocal.StructuralArrayLengthStagingExamples
+import PerlLocal.StructuralArrayStrongCopies
+import PerlLocal.StructuralArrayStrongCopyLaws
+import PerlLocal.FramedValueDispatch
+import PerlLocal.StructuralArrayStrongDropLaws
 import PerlLocal.StructuralArrayQueueExamples
 import PerlLocal.StructuralArrayLifetimeExamples
 import PerlLocal.StructuralArrayWeakExamples

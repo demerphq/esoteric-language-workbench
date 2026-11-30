@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 1800 named theorems, 407 build jobs, 67 live Perl
+Latest strict checkpoint: 1804 named theorems, 415 build jobs, 67 live Perl
 probes, 49 executable model comparisons. Astra accepted guest publication and
 program composition. See STATUS/WORKPLAN for current verification and gates.
 
@@ -247,8 +247,13 @@ contract is for published plans/reachable transitions. Callback ticks/return
 and pause/resume preserve length metadata; only successful staged finish
 commits ordinary final length, not raw quiescence. Sparse163 compares actual
 rendered output, with subsequent clear validity derived from the first cleanup.
-Next extend independent-owner161 observation and consider multi-object159
-before general callback element access. No stale owning A view, fake hole
+Independent strong copyAt now loads actual selected scalar/payload, acquires
+native value owner and preserves framed ownership/full Ready. Native copied
+value removal has generic actual-dispatch ownership preservation, including
+nonfinal decrement and real last-owner begin. Ownership debt is transient, not
+a balanced Ready or extra scalar root. Next establish full structural copy-drop
+phase/domain/totality, then compose independent-owner161 observation and
+consider multi-object159 before general callback element access. No stale owning A view, fake hole
 holders or duplicate-ID position inference. Object-A association lifetime and
 parallel publication remain separate.
 Structural State/Execution operations now accept a runtime task count with

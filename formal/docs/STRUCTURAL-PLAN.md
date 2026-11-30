@@ -565,3 +565,24 @@ and multi-task stage transport remain separate obligations. The main structural
 adapter still publishes its logical sequence before cleanup; this wrapper
 provides an explicit versioned length accessor rather than silently claiming
 that sequence is the callback-visible contents of ordinary Perl.
+
+## Independent-owner bridge
+
+The next161 bridge now loads the selected array position and its actual strong
+payload before acquiring an independent native copied value. It adds one object
+owner in the selected task's real `copies` register, without another scalar
+holder or a synthetic callback argument. Generic framed ownership and full Ready
+preservation are checked for this acquisition, including ambient peer roots.
+This is bounded strong-reference copying, not a complete source assignment API.
+
+A generic inactive value dispatcher now balances an actual removed independent
+owner against the current object counter. It supports both nonfinal decrement
+and real last-owner callback entry. Removing the actual head of native `copies`
+derives its ownership debt and preserves full framed ownership after successful
+dispatch. The transient removed-value state is not incorrectly labeled balanced
+before dispatch. No ghost value is counted as an occupied scalar or extra root.
+
+The new structural copy-drop adapter still needs full phase/domain establishment
+and bounded callback completion before composing the161 delayed-destructor
+comparison. Ownership alone does not settle that boundary. The existing163
+comparison remains the only staged executable oracle addition so far.

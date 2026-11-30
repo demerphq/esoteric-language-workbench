@@ -11,9 +11,9 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 1800 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 1804 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 407 build jobs,
+are used. `make formal-test formal-oracle formal-review` passes: 415 build jobs,
 67 live mainline Perl 5.44.0 probes and forty-nine executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
@@ -48,6 +48,13 @@ contract; marker-count alignment alone does not establish arbitrary metadata
 correctness. Successful staged finish exposes current length; raw quiescence
 alone does not. The three-child159 and independent-owner161 observations,
 callback element access and negative-selector retention remain open.
+
+Independent-owner support now acquires from the actual selected strong scalar
+into native copied-value registers, preserving full Ready. Successful removal
+of a native copied value preserves framed ownership through nonfinal dispatch
+or real last-owner callback entry. Full structural copy-drop phase/totality and
+the161 delayed-destructor comparison are next; no endpoint fidelity claim is
+inferred from ownership alone.
 
 An independent single-worker Rust experiment now checks ordinary retained
 binding views against a map/stack reference over 6,000 operations, plus four

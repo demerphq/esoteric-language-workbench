@@ -605,6 +605,8 @@
  Quot.sound]
 'PerlLocal.FramedFinalizationReturn.retained_parent_payload_is_unchanged_after_framed_child_completion' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.FramedValueDispatch.actual_inactive_value_dispatch_balances_a_removed_owner' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.HashAllocation.entry_bound_monotone' depends on axioms: [propext]
 'PerlLocal.HashAllocation.override_bound_monotone' depends on axioms: [propext]
 'PerlLocal.HashAllocation.put_preserves_view_bound' depends on axioms: [propext]
@@ -1783,6 +1785,12 @@
 'PerlLocal.StructuralArrayQueueExamples.both_actual_tail_releases_preserve_shared_heap_ownership' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.StructuralArrayQueueExamples.returning_to_ready_does_not_skip_or_replay_the_actual_tail' depends on axioms: [propext]
+'PerlLocal.StructuralArrayStrongCopyLaws.native_independent_strong_copy_preserves_framed_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayStrongCopyLaws.actual_selected_strong_copy_publishes_full_ready' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.StructuralArrayStrongDropLaws.actual_independent_value_drop_preserves_framed_ownership' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.StructuralArrayTaskFraming.footprint_is_reflexive' does not depend on any axioms
 'PerlLocal.StructuralArrayTaskFraming.footprint_is_transitive' does not depend on any axioms
 'PerlLocal.StructuralArrayTaskFraming.actual_inactive_queue_release_preserves_task_and_peer_capabilities' depends on axioms: [propext,
