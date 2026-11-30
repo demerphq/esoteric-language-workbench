@@ -353,3 +353,14 @@ correspondence still need proofs. Finish must relate a terminal old cursor to
 the consumed new capsule and recorded return, preserving the actual observer.
 Do not infer generic new-runtime ownership preservation or full backend
 refinement from these component equations.
+
+Whole first-target entry, referent dispatch and scalar drop now commute with the
+complete projected Option Runtime, including active/dead entry refusal, holder
+underflow, missing final payload, nonfinal aliases and own-active suppression.
+The actual detached scalar supplies its strong handle. No chosen endpoint or
+per-target heap copy is a premise. Dispatch/drop require the selected callback
+slot to be empty whenever the first guard is absent; this is stronger than only
+requiring it at a last-owner entry, but sufficient for the singleton fragment.
+Astra-high accepted these equations. Default clear and finish remain next;
+finish needs actual guest-return provenance, no peer work/private retirement or
+argument locals, and both retirement and surviving-owner cases.

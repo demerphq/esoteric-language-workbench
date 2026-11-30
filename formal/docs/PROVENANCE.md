@@ -297,3 +297,8 @@ with no new Perl observations. Full strict validation passes1999 declarations,
 regression includes a low-level raw-detach event differential, whose retained
 outer position is not a valid completed source state, and an actual public-pop
 control that removes that holder and checks zero roots/absent scalar afterward.
+
+The complete projected entry/dispatch/drop equations pass strict validation:
+2003 declarations,505 build jobs,69 live probes,53 unchanged comparisons.
+Astra-high accepted the equations and their idle-slot premise. No new oracle
+observation or generic new-runtime preservation theorem is claimed.

@@ -180,3 +180,4 @@ import PerlLocal.MultiTargetProgram
 import PerlLocal.MultiTargetHandoffRegression
 import PerlLocal.MultiTargetSingleton
 import PerlLocal.MultiTargetSingletonExamples
+import PerlLocal.MultiTargetSingletonEntry

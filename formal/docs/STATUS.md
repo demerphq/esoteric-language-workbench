@@ -11,9 +11,9 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 1999 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 2003 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 503 build jobs,
+are used. `make formal-test formal-oracle formal-review` passes: 505 build jobs,
 69 live mainline Perl 5.44.0 probes and fifty-three executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
@@ -688,3 +688,8 @@ including the admitted failure cases. Entry labels agree on all canonical
 payloads; a live-weak control distinguishes generic display from text-only
 labels and also checks actual public pop removes the old structural holder.
 Whole entry/dispatch/drop and clear/finish correspondence remain open.
+
+Whole first-target entry, dispatch and scalar drop now compare complete projected
+Option Runtime results, including failures. Astra accepted the singleton-fragment
+idle-slot premise and actual detached-payload provenance. Next default clear and
+both finish outcomes, then generic new-runtime preservation and native overlap.

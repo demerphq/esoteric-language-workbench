@@ -687,3 +687,9 @@ holdings avoids inventing private views or child-object frame owners. Entry
 observation review found and corrected a live-weak-head discrepancy in the new
 fixed callback tape. Whole entry/drop and clear/finish correspondence remain
 open; this is an initial representation bridge, not a full refinement claim.
+
+The representation bridge now compares whole first-target entry, dispatch and
+scalar drop as complete Option Runtime results, including failures. Thus the
+new per-target guard and task-owned capsule preserve the old release behavior
+for this fragment, rather than merely reproducing a selected successful trace.
+Argument clearing and terminal return correspondence remain separate steps.

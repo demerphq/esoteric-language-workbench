@@ -1460,6 +1460,11 @@
 'PerlLocal.MultiTargetSingleton.callback_observe_commutes_including_missing_argument_failure' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetSingleton.fresh_first_target_commutes_including_dead_target_failure' depends on axioms: [propext]
+'PerlLocal.MultiTargetSingletonEntry.guard_installation_keeps_the_projected_registry' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonEntry.first_target_entry_commutes' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MultiTargetSingletonEntry.first_target_dispatch_commutes' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MultiTargetSingletonEntry.scalar_drop_commutes_including_failures' depends on axioms: [propext, Quot.sound]
 'PerlLocal.MultiTargetSingletonExamples.live_weak_head_uses_the_same_text_label_entry_event_in_both_representations' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.NegativeLocalRetentionExamples.actual_initial_heap_and_observer_are_admitted' depends on axioms: [propext,
