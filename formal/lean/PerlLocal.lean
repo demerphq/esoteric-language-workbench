@@ -193,3 +193,4 @@ import PerlLocal.MultiTargetPlainRetirement
 import PerlLocal.MultiTargetCanonicalSource
 import PerlLocal.MultiTargetSingletonRetirement
 import PerlLocal.MultiTargetSingletonOwnershipClosure
+import PerlLocal.MultiTargetGuestControl

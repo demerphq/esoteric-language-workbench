@@ -558,10 +558,22 @@ It does not accept a final ownership certificate as a premise. Retained cells
 may be shared with a peer or another canonical list, and duplicate child IDs
 remain supported. Astra-high accepted the storage closure.
 
-Next recover control preservation from initially Valid control. Ticket frontier
-and publication must advance exactly once; unrelated parked/answered capsules
-must retain their actual argument payload, readonly status and request/control.
-Expose those conditions at entry, registration, observation and clear, where
-suspension may occur. Storage ownership alone does not imply scheduler or
-history validity, and the guest-return path should close before widening target
-and return-site cases or the native experiment.
+`MultiTargetGuestControl` now recovers ticket history, publication and scheduler
+preservation from initially Valid control at entry, registration, observation,
+clear and return. The frontier advances once; the fresh episode belongs to the
+active row until completion moves it into returned history exactly once.
+Completion order remains independent of dispatch order. Request frontier and
+previous readonly entries remain unchanged.
+
+The entire other task and second-target row are framed. More strongly, an
+unrelated capsule's actual strong invocation scalar survives every phase,
+including real canonical cleanup, and stays readonly. Its current-heap capsule
+association and request-alignment predicate remain valid; preserving only its
+ticket identity would not establish this. These are generic phase theorems
+over the actual entry and drain, whose existence the original-source execution
+theorem already derives. They are not a theorem for arbitrary intervening peer
+operations or arbitrary guest callback code.
+
+Next combine intermediate whole ownership, domain, guard and peer-continuation
+preservation into full Valid at these boundaries. The guest-return path should
+close before widening target and return-site cases or the native experiment.

@@ -1404,6 +1404,30 @@
  Quot.sound]
 'PerlLocal.MultiTargetFinalizationLaws.drop_retains_the_existing_capsule_or_installs_the_supplied_return_site' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MultiTargetGuestControl.actual_entry_records_one_new_ticket_and_keeps_request_metadata' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetGuestControl.actual_plain_cleanup_keeps_the_allocated_arena_length' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetGuestControl.each_actual_guest_phase_has_the_original_frontier_and_history_effects' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetGuestControl.fresh_append_preserves_unique_bounded_ticket_history' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetGuestControl.actual_guest_phases_preserve_ticket_history_from_valid_control' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetGuestControl.each_guest_phase_keeps_the_other_row_and_unselected_tasks' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetGuestControl.actual_episode_partition_adds_the_fresh_ticket_once_at_each_phase' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetGuestControl.actual_guest_phases_preserve_episode_publication_from_valid_control' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetGuestControl.same_selection_and_other_tasks_preserve_scheduler' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetGuestControl.actual_guest_phases_preserve_scheduler_from_valid_control' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetGuestControl.every_original_second_target_scalar_survives_each_guest_phase' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetGuestControl.each_guest_phase_preserves_the_foreign_capsule_and_actual_association' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MultiTargetHandoffRegression.the_alternate_prefix_is_an_actual_supported_program_without_handbuilt_rows' depends on axioms: [propext]
 'PerlLocal.MultiTargetHandoffRegression.the_peer_can_authentically_start_B_after_reply_and_before_A_resumes' depends on axioms: [propext]
 'PerlLocal.MultiTargetHandoffRegression.identity_matching_alone_would_steal_selection_and_strand_B' depends on axioms: [propext]

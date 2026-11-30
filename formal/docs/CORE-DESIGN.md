@@ -754,3 +754,10 @@ source execution. Actual roots and cached counts are proved separately and then
 matched, so unrelated rows and retained scalar aliases remain covered. The next
 boundary carries valid control/history and parked callback capabilities through
 the same phases; memory accounting alone cannot authorize a scheduler handoff.
+
+The default guest path now preserves scheduler selection, unique bounded ticket
+history and complete episode publication at every body boundary and return.
+Foreign capsules retain their actual readonly strong invocation payload and
+request/control association against the current shared heap. This separates
+storage framing from control authorization. Intermediate whole ownership and
+the remaining domain/guard/peer fields still need full Valid composition.

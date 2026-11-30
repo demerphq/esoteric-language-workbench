@@ -732,3 +732,10 @@ Actual final roots and counters now recover COMPLETE both-target Ownership from
 the original public source and real execution. Next initially Valid control
 closure and protected parked/answered argument capabilities at each suspension
 boundary; full Valid and arbitrary async schedules are not inferred yet.
+
+All five actual guest phases now preserve ticket history, episode publication
+and scheduler selection from initially Valid control. Unrelated capsules keep
+their actual strong invocation payload, readonly scalar, whole task/row and
+request/control association. Intermediate whole ownership and remaining
+domain/guard/peer fields still need full Valid composition; arbitrary async
+interleavings remain a separate gate.

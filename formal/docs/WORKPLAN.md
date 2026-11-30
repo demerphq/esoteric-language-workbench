@@ -237,3 +237,8 @@ Ownership from original source plus real execution. Next valid-control guest
 closure: ticket/history/publication/scheduler and preserved parked/answered
 argument payloads/readonly/request at entry, register, observe and clear. Close
 this guest boundary before generalizing target/return-site or native overlap.
+
+Guest-phase history/publication/scheduler and foreign readonly strong argument
+association now check generically. Next intermediate whole Ownership plus
+domain/guards/peer continuations, then source-composed full Valid at all five
+actual phases. Do not infer arbitrary interleavings from uninterrupted helpers.

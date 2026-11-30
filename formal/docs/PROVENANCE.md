@@ -355,3 +355,10 @@ audits/529 build jobs/69 live probes/53 comparisons. Astra-high reviewed the
 storage closure; the subsequent complete strict run passes. This recovers the
 whole storage predicate for the admitted public execution, not the remaining
 control/domain/scheduler Valid fields or arbitrary async schedules.
+
+Guest-phase control preservation passes2091 declaration audits/531 build jobs/
+69 live probes/53 comparisons. All five actual phases preserve history,
+publication and scheduler from initially Valid control, and protect the actual
+foreign strong readonly argument and request/control association. Intermediate
+whole ownership and remaining Valid fields are not inferred. No new oracle or
+native parallel evidence is added.
