@@ -809,3 +809,8 @@ Whole actual finish and tick now commute, including failure, surviving owners,
 retirement and both return sites. The remaining execution-transfer gate is
 complete Valid symmetry, whose active-row inventory may change enumeration
 order while chronological dispatch and return lists retain their order.
+
+Complete Valid now survives logical target renaming. A permutation accounts for
+active-row enumeration, preserving unique episode publication without imposing
+completion order. Next state the actual complete guest trace for either target
+directly in the original heap, transferring the existing first-target proof.

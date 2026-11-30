@@ -777,3 +777,7 @@ Next whole finish/tick and complete Valid symmetry before execution transfer.
 Whole actual finish/tick symmetry now checks, including all failed branches
 and both owner-survival/retirement outcomes. Next complete Valid symmetry and
 transfer of the generic guest execution to either logical target.
+
+Complete Valid symmetry now checks, including episode-inventory permutation
+and unchanged chronological dispatch/return order. Next the original-state
+public execution theorem for either target, reusing the first-target result.

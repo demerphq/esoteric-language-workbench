@@ -672,3 +672,12 @@ The proof-only retirement branch is identified with the existing finish
 expression; it adds no alternative runtime behavior. Astra-high accepted.
 Next complete Valid symmetry, accounting for reordered active-row inventory
 without reordering chronological dispatch or return history.
+
+`MultiTargetSymmetryValidity` now preserves ALL seven Valid fields. Guard,
+capsule, peer and scheduler predicates agree under renaming; current payloads,
+captured contexts, observer bounds and parent/child separation remain admitted.
+The active-ticket inventory is a permutation, so uniqueness, length and
+membership survive without equating its row-enumeration order. Dispatched
+history remains unchanged and returned records retain chronology. Next expose
+the actual complete default guest trace for either target in the original state,
+using involution and these operation/invariant equations for the second case.

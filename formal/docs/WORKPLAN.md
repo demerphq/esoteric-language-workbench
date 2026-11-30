@@ -279,3 +279,7 @@ whole finish/tick and remaining Valid symmetry, then full guest transfer.
 Whole actual finish/tick symmetry now checks. Next full Valid symmetry, treating
 active-row enumeration by multiplicity/permutation without reordering actual
 dispatch/return history, then transfer the generic guest execution theorem.
+
+Complete Valid symmetry now checks. Next expose an original-state either-target
+trace of actual public pop, registration and three ticks with all phase states
+Valid, transferring the existing first-target proof by involution.

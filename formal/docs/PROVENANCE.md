@@ -410,3 +410,8 @@ Whole actual finish/tick symmetry passes2173 declaration audits/549 build jobs/
 69 live probes/53 comparisons. Astra-high accepted. All failed Options and
 owner-survival/retirement/guest-return/peer-return branches are included on
 arbitrary source states. Complete Valid symmetry remains before public transfer.
+
+Complete target-swap Valid preservation passes2187 declaration audits/551 build
+jobs/69 live probes/53 comparisons. Astra-high accepted. All seven fields are
+preserved; active-row inventory uses permutation while dispatch and return
+chronology stay fixed. Public either-target trace transfer is next.

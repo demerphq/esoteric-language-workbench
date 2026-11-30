@@ -1761,6 +1761,28 @@
  Quot.sound]
 'PerlLocal.MultiTargetSymmetryFinish.whole_actual_callback_tick_commutes_including_failure' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MultiTargetSymmetryValidity.request_alignment_is_invariant_under_logical_target_swap' depends on axioms: [propext]
+'PerlLocal.MultiTargetSymmetryValidity.entire_capsule_contract_is_invariant_under_logical_target_swap' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSymmetryValidity.each_row_guard_contract_is_invariant_under_logical_target_swap' depends on axioms: [propext]
+'PerlLocal.MultiTargetSymmetryValidity.complete_guards_and_capsules_are_invariant_under_logical_target_swap' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSymmetryValidity.swapped_return_site_equality_is_exact' does not depend on any axioms
+'PerlLocal.MultiTargetSymmetryValidity.actual_peer_work_contract_is_invariant_under_logical_target_swap' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSymmetryValidity.actual_peer_return_contract_is_invariant_under_logical_target_swap' depends on axioms: [propext]
+'PerlLocal.MultiTargetSymmetryValidity.complete_peer_continuations_are_invariant_under_logical_target_swap' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSymmetryValidity.scheduler_selection_is_invariant_under_logical_target_swap' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSymmetryValidity.canonical_inventory_permutation_preserves_membership' depends on axioms: [propext]
+'PerlLocal.MultiTargetSymmetryValidity.complete_domain_is_preserved_by_logical_target_swap' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSymmetryValidity.logical_row_swap_only_permutes_the_episode_inventory' depends on axioms: [propext]
+'PerlLocal.MultiTargetSymmetryValidity.unique_complete_episode_publication_survives_logical_target_swap' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSymmetryValidity.complete_validity_is_preserved_by_logical_target_swap' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.NegativeLocalRetentionExamples.actual_initial_heap_and_observer_are_admitted' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.NegativeLocalRetentionExamples.admitted_body_step_derives_validity' depends on axioms: [propext, Quot.sound]
