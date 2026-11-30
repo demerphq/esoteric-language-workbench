@@ -11,10 +11,10 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 1820 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 1848 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 429 build jobs,
-68 live mainline Perl 5.44.0 probes and fifty executable model comparisons.
+are used. `make formal-test formal-oracle formal-review` passes: 438 build jobs,
+69 live mainline Perl 5.44.0 probes and fifty-one executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
 SV1 now has a checked two-task execution on one current shared runtime:
@@ -70,6 +70,13 @@ lexical exit. The next opt-in observational5.44 provider should transfer that
 actual scalar holder to an owning carrier outside the array access context,
 preserve older unwind frames and assume survival through END without choosing
 a post-END release mechanism. The existing unsupported option remains separate.
+That carrier now has checked holder transfer, full validity and total admitted
+leave cleanup. All guest exits route through the chosen policy. Probe165's
+actual nested entries and older restoration now compare to rendered output,
+with retained scalar/referent survival after forgetting the empty access context.
+The END observation is a retained-state projection. Probes162/164 and post-exit
+scalar writes still require their own composition; no global destruction or
+default language-policy choice is claimed.
 
 An independent single-worker Rust experiment now checks ordinary retained
 binding views against a map/stack reference over 6,000 operations, plus four

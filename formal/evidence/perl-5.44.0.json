@@ -475,6 +475,13 @@
          "source" : "164-negative-retention-preserves-writable-scalar.pl",
          "stderr_base64" : "",
          "stdout_base64" : "ZTAvdzAgZXhpdD1ub3JtYWwgcmVzdG9yZWQ9MS8xIG91dD0xLzEgd3JpdHRlbj0xLzEKZTAvdzEgZXhpdD1ub3JtYWwgcmVzdG9yZWQ9MS8xIG91dD0xLzEgRChlMC93MSkvd3JpdGUtYWZ0ZXItbGV4aWNhbC1leGl0IHdyaXR0ZW49MS8wCmUxL3cwIGV4aXQ9dGhyb3cgcmVzdG9yZWQ9MS8xIG91dD0xLzEgd3JpdHRlbj0xLzEKZTEvdzEgZXhpdD10aHJvdyByZXN0b3JlZD0xLzEgb3V0PTEvMSBEKGUxL3cxKS93cml0ZS1hZnRlci1sZXhpY2FsLWV4aXQgd3JpdHRlbj0xLzAKRU5EIGUwL3cwPTEvMSBlMC93MT0xLzAgZTEvdzA9MS8xIGUxL3cxPTEvMCAK"
+      },
+      {
+         "exit_status" : 0,
+         "sha256" : "030c750283494b71b472e6523939da62df25abc143a1e1963f18d4a3dbe7ece8",
+         "source" : "165-negative-underflow-does-not-block-older-restore.pl",
+         "stderr_base64" : "",
+         "stdout_base64" : "aW5uZXI9MC8xLzEgb2xkZXI9MS9hLzEvMSBjbGVhcj0wLzEvMSBvdXQ9MS8xCkVORD0xLzEK"
       }
    ],
    "format" : 1,

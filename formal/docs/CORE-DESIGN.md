@@ -579,3 +579,11 @@ without borrowing the preceding mutation's length marker. Probe161 distinguishes
 destruction on copy release from destruction under the later clear, across24
 cases. This demonstrates why observer staging, scalar holders and independent
 object owners need distinct representations while sharing one current runtime.
+
+The opt-in negative-underflow carrier now transfers a saved scalar holder out
+of its frame without changing the shared runtime or current array shape. Actual
+older frames still unwind, as the165 comparison demonstrates. The carrier's
+owning occurrences remain outside the optional array access context, so losing
+that access does not lose retained scalar identity. This is one versioned way
+to explain the observed prefix through END; it prescribes neither interpreter
+internals nor post-END teardown. Retention growth remains a real memory cost.

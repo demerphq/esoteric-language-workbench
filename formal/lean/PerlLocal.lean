@@ -146,6 +146,9 @@ import PerlLocal.StructuralArrayStrongDropLaws
 import PerlLocal.StructuralArrayStrongDropPhase
 import PerlLocal.StructuralArrayCompletedCopyRelease
 import PerlLocal.StructuralArrayIndependentLengthExamples
+import PerlLocal.NegativeLocalRetention
+import PerlLocal.NegativeLocalRetentionLaws
+import PerlLocal.NegativeLocalRetentionExamples
 import PerlLocal.StructuralArrayQueueExamples
 import PerlLocal.StructuralArrayLifetimeExamples
 import PerlLocal.StructuralArrayWeakExamples

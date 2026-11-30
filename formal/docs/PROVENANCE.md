@@ -210,3 +210,12 @@ scalar stays live through END; normal and throwing paths agree. Astra had
 independently reproduced this behavior. Source/executable hashes and exact
 stream/status bytes are recorded among68 live probes. This new control remains
 oracle-only; global-destruction ordering and interpreter internals are excluded.
+
+Probe165 independently checks that a negative underflow does not block an older
+positive restoration. Its scalar and object observers are explicitly weakened.
+The Lean construction creates both frames through actual supported entry,
+restores the old text by actual scalar read and derives all later validity from
+the initial heap. The END comparison projects the final retained state; it does
+not execute END blocks or model global destruction. Astra accepted the source
+provenance, policy routing and comparison. All69 live probes and51 executable
+comparisons pass. Probes162/164 remain oracle-only.

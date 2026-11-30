@@ -1361,6 +1361,53 @@
 'PerlLocal.MixedPaths.mixed_localization_preserves_allocation' depends on axioms: [propext]
 'PerlLocal.MixedPaths.mixed_restoration_does_not_rewalk_path' depends on axioms: [propext]
 'PerlLocal.MixedPaths.arbitrary_switches_preserve_hash_and_array_views' does not depend on any axioms
+'PerlLocal.NegativeLocalRetentionExamples.actual_initial_heap_and_observer_are_admitted' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.NegativeLocalRetentionExamples.admitted_body_step_derives_validity' depends on axioms: [propext, Quot.sound]
+'PerlLocal.NegativeLocalRetentionExamples.admitted_leave_step_derives_validity' depends on axioms: [propext, Quot.sound]
+'PerlLocal.NegativeLocalRetentionExamples.actual_outer_local_entry_derives_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.NegativeLocalRetentionExamples.actual_existing_negative_entry_derives_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.NegativeLocalRetentionExamples.actual_body_clear_derives_validity' depends on axioms: [propext, Quot.sound]
+'PerlLocal.NegativeLocalRetentionExamples.actual_underflow_and_older_restore_both_derive_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.NegativeLocalRetentionExamples.actual_later_clear_and_outer_forgetting_derive_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.NegativeLocalRetentionExamples.underflow_preserves_older_frames_and_restores_their_actual_saved_cell' depends on axioms: [propext]
+'PerlLocal.NegativeLocalRetentionExamples.retained_scalar_and_referent_survive_leaving_the_outer_access_context' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.NegativeLocalRetentionLaws.actual_underflow_identifies_the_captured_negative_head' depends on axioms: [propext]
+'PerlLocal.NegativeLocalRetentionLaws.moving_the_saved_scalar_to_the_carrier_preserves_every_holder_occurrence' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.NegativeLocalRetentionLaws.transferring_one_underflowed_frame_preserves_full_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.NegativeLocalRetentionLaws.observed_policy_pops_only_the_actual_head_and_keeps_the_entire_runtime' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.NegativeLocalRetentionLaws.unsupported_policy_keeps_underflow_explicitly_unsupported' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.NegativeLocalRetentionLaws.an_admitted_structural_source_initializes_the_carrier_boundary' depends on axioms: [propext]
+'PerlLocal.NegativeLocalRetentionLaws.actual_outer_context_recovers_the_existing_focused_ready_boundary' depends on axioms: [propext]
+'PerlLocal.NegativeLocalRetentionLaws.committing_existing_ready_with_a_monotone_arena_preserves_the_carrier_boundary' depends on axioms: [propext]
+'PerlLocal.NegativeLocalRetentionLaws.forgetting_an_empty_outer_access_context_preserves_the_owning_carrier' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.NegativeLocalRetentionLaws.selecting_an_actual_scalar_weak_observer_preserves_full_validity' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.NegativeLocalRetentionLaws.ordinary_resolved_structural_leave_keeps_the_runtime' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.NegativeLocalRetentionLaws.every_successful_policy_leave_preserves_full_validity_and_an_outer_context' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.NegativeLocalRetentionLaws.current_cleanup_is_total_from_the_admitted_carrier_boundary' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.NegativeLocalRetentionLaws.admitted_policy_leave_has_total_valid_cleanup' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.NegativeLocalRetentionLaws.every_actual_retention_holder_resolves_to_an_occupied_scalar' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.NegativeLocalRetentionLaws.retained_scalar_weak_identity_survives_without_an_outer_access_context' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.NegativeLocalRetentionLaws.every_guest_scope_exit_uses_the_selected_underflow_policy' depends on axioms: [propext]
+'PerlLocal.NegativeLocalRetentionLaws.admitted_nonexit_guest_publication_has_total_carrier_cleanup' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.OwnerProjection.projecting_commit' depends on axioms: [propext, Quot.sound]
 'PerlLocal.OwnerProjection.projecting_pop_capture' depends on axioms: [propext, Quot.sound]
 'PerlLocal.OwnerProjection.projecting_pop_value' depends on axioms: [propext, Quot.sound]

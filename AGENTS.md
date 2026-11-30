@@ -209,8 +209,8 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 1820 named theorems, 429 build jobs, 68 live Perl
-probes, 50 executable model comparisons. Astra accepted guest publication and
+Latest strict checkpoint: 1848 named theorems, 438 build jobs, 69 live Perl
+probes, 51 executable model comparisons. Astra accepted guest publication and
 program composition. See STATUS/WORKPLAN for current verification and gates.
 
 SV1 now checks two admitted A views over one current shared runtime. Actual
@@ -269,7 +269,18 @@ registry/events and let older frames unwind. Scope: originally admitted existing
 fromEnd selector, distance>0 and currentLength<distance. Keep unsupported policy
 separate; no default language decision, inferred interpreter mechanism or
 promised post-END release/order. Carrier memory can grow. Forgetting empty outer
-access context is not A lifetime proof. General callback
+access context is not A lifetime proof. Carrier transfer/full Valid, successful
+leave→totalcleanup and external observer bounds now check. executeAndDrain takes
+Policy and routes EVERY .leave through leaveAndDrain, including older scopes.
+Nonexit transport takes publication support plus arena-monotonicity footprint,
+not endpoint Valid. Probe165 compares actual nested positive/negative entries,
+inner underflow, older actual saved-cell restoration and post-access retention;
+all endpoints derive from initial heap. current/bodyPublication getters are
+proof helpers with explicit outerSome premise, not fallback-view admission.
+END is retained-state projection, not END interpreter/global teardown. Next
+compose162 thresholds and164 post-exit scalar writes; extract native callback
+completion helpers if needed rather than fabricate an outer A after forgetting.
+General callback
 element access remains open. No stale owning A view, fake hole
 holders or duplicate-ID position inference. Object-A association lifetime and
 parallel publication remain separate.

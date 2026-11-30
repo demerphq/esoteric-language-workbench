@@ -5,6 +5,7 @@ import PerlLocal.StructuralArrayLifetimeExamples
 import PerlLocal.StructuralArrayWeakExamples
 import PerlLocal.StructuralArrayLengthStagingExamples
 import PerlLocal.StructuralArrayIndependentLengthExamples
+import PerlLocal.NegativeLocalRetentionExamples
 import PerlLocal.HashLocal
 import PerlLocal.ArrayLocal
 import PerlLocal.TiedHash
@@ -184,3 +185,5 @@ def main : IO Unit := do
   IO.print StructuralArrayIndependentLengthExamples.output
   IO.print "163-sparse-prefix-callback-length-stages.pl\n"
   IO.print StructuralArrayLengthStagingExamples.output
+  IO.print "165-negative-underflow-does-not-block-older-restore.pl\n"
+  IO.print NegativeLocalRetentionExamples.output

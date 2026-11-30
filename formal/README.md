@@ -31,7 +31,7 @@ perl formal/tools/oracle.pl check --output formal/evidence/perl-5.44.0.json \
   --perl "$HOME/perl5/perlbrew/perls/perl-5.44.0/bin/perl"
 ```
 
-The fifty executable comparisons cover four elaborations of sequential
+The fifty-one executable comparisons cover four elaborations of sequential
 scalar examples, one nested hash-entry example, two structural-array examples
 and five tied-hash protocols, including nested cleanup failures, plus the lexical
 hash element changing from an array reference to a hash reference and a nested
@@ -68,7 +68,7 @@ is generated from the Perl outputs.
 `make formal-test formal-oracle formal-review` runs the Lean build, all-theorem
 axiom audit, independent observation checks and an offline review document.
 Open `build/perl-local-async.html` for the combined readable view. The audit
-covers 1820 named theorems and accepts only Lean's standard `propext` and
+covers 1848 named theorems and accepts only Lean's standard `propext` and
 `Quot.sound` dependencies; no custom axioms or admitted proofs are used.
 
 Effectful callbacks retain their in-flight state across suspension. For every
@@ -215,7 +215,10 @@ total protected cleanup and quiescent two-task switching. A length-only staged
 adapter now compares sparse prefix removal without retaining an old owning
 array. Independent-owner release now compares all24 cases of probe161 using
 ordinary current length after completed mutation. General callback reads of
-array contents, negative-selector retention,
+array contents, full negative-selector retention,
 general graph teardown and native parallel protocols remain obligations.
+An opt-in observed5.44 retention carrier now handles negative underflow and
+compares the165 older-scope restoration control; retained-scalar writes and the
+remaining negative threshold observations remain separate gates.
 `docs/WORKPLAN.md` tracks completion criteria across the remaining coverage,
 callback, storage and parallel-execution work.

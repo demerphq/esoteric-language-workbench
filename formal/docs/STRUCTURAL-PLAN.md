@@ -644,3 +644,34 @@ size may grow with unresolved occurrences and is a real memory cost. Constant
 work transfer does not imply bounded total retention. No final release point
 or destruction order after END is assumed. Forgetting an empty outer access
 context must not be described as a general proof of aggregate finalization.
+
+## Checked retention carrier and older-scope composition
+
+The optional `observed544` provider now checks the captured negative head,
+transfers its saved scalar occurrence to a carrier outside the optional outer
+context and pops only that frame. Generic laws preserve every holder count and
+full ownership/domain/phase/layout validity with the entire runtime unchanged.
+The explicit unsupported option remains distinct. Ordinary resolved restoration
+continues through the existing provider. Every successful policy leave has
+total default cleanup; every guest `.leave`, including nested and older exits,
+routes through the selected policy.
+
+The carrier's saved cells remain actual occupied scalars by the ownership
+invariant. Forgetting an empty outer access context preserves the carrier,
+runtime, weak observer and full validity. This supplies bounded survival through
+the END observation independently of A access, without claiming A destruction
+or a release rule after END. A source-valid runtime need not prove that an
+arbitrarily hand-built frame originated from a successful entry; the witness
+below establishes that provenance with actual local operations.
+
+Probe165 now compares to a rendered construction with actual positive outer
+entry, existing negative inner entry, body clear, underflow transfer, older
+positive restoration, later clear and empty-context forgetting. The older
+frame restores its actual saved scalar containing `a`; the retained scalar and
+referent survive outside the access context. Endpoints derive through generic
+publication/cleanup laws from an admitted initial heap. Nonexit transport takes
+an actual arena-length monotonicity footprint to preserve weak-observer bounds;
+the examples discharge it at their real publications, without assuming endpoint
+validity. The END line projects the retained state, not an END interpreter or
+global-destruction schedule. Probes162/164 still need their separate comparisons,
+including writes through the retained scalar after lexical exit.
