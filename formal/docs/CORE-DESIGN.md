@@ -707,3 +707,13 @@ a proof-only terminal shell relates them without retaining a heap snapshot.
 The remaining composition must derive each step's argument identity and holder
 count from admitted entry. Other strong scalar owners are covered at finish;
 escaped holders of the invocation scalar itself need a separate extension.
+
+The singleton construction now runs from a public initial heap through peer
+nonfinal pop, owner localization/last pop, callback completion and restoration.
+The old comparison includes the real release-debt input and dispatcher, not
+only a projected registration state. A generic public-pop equation and exact
+root delta quantify the selected task, location, arena and unrelated holdings.
+The complete integration uses three finite text configurations on one topology;
+argument identity/counts and terminal ownership follow actual execution and the
+old generic callback theorem. Arbitrary initial layouts still need their own
+coherent-entry composition proof.

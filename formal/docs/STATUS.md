@@ -11,9 +11,9 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 2016 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 2035 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 509 build jobs,
+are used. `make formal-test formal-oracle formal-review` passes: 517 build jobs,
 69 live mainline Perl 5.44.0 probes and fifty-three executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
@@ -699,3 +699,9 @@ runtime and actual return history/consumed slot/observer, including failures.
 The remaining bridge task composes admitted entry through registration and
 three ticks, deriving argument identity/holder counts rather than assuming
 intermediate endpoints. Invocation-scalar aliases >1 holder remain separate.
+
+The three-configuration public singleton run now derives holder progression and
+full projected callback admission and identifies the old generic three-tick
+result with actual new finish. Generic public-pop/debt equations also connect
+the real release to the old dispatcher. Next coherent arbitrary-source count
+and phase derivation, then full generic composition and new-runtime invariants.

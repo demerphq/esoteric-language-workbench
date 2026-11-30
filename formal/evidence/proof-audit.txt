@@ -1484,6 +1484,38 @@
 'PerlLocal.MultiTargetSingletonFinish.default_finish_correspondence' depends on axioms: [propext, Quot.sound]
 'PerlLocal.MultiTargetSingletonFinish.default_finish_opcode_commutes_and_records_actual_return' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MultiTargetSingletonPop.actual_public_pop_decomposes_at_its_release_input' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonPop.public_pop_has_the_reference_scalar_release_result' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonPop.final_position_removal_has_exactly_one_actual_holder_debt' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonPop.source_counted_ownership_supplies_the_release_debt_equation' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonProgram.every_instruction_is_an_actual_public_success' depends on axioms: [propext]
+'PerlLocal.MultiTargetSingletonProgram.one_initial_heap_runs_the_whole_program' depends on axioms: [propext]
+'PerlLocal.MultiTargetSingletonProgram.actual_entry_supplies_invocation_identity_and_holder_progression' depends on axioms: [propext]
+'PerlLocal.MultiTargetSingletonProgram.actual_completion_has_one_event_one_return_and_no_retained_argument' depends on axioms: [propext]
+'PerlLocal.MultiTargetSingletonProgramBoundary.actual_started_cursor_is_the_projection' depends on axioms: [propext]
+'PerlLocal.MultiTargetSingletonProgramBoundary.actual_initial_entry_has_exact_projected_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonProgramBoundary.public_initial_execution_supplies_the_full_callback_boundary' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonProgramCorrespondence.actual_capsules_come_from_the_public_entry_and_ticks' depends on axioms: [propext]
+'PerlLocal.MultiTargetSingletonProgramCorrespondence.public_registration_is_actual_reference_registration' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonProgramCorrespondence.public_observe_is_actual_reference_observe' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonProgramCorrespondence.public_clear_is_actual_reference_clear' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonProgramCorrespondence.public_finish_is_actual_reference_finish' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonProgramCorrespondence.actual_public_execution_instantiates_generic_three_tick_totality' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonProgramCorrespondence.public_last_pop_decomposes_at_the_actual_release_debt' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonProgramCorrespondence.actual_public_last_pop_enters_through_the_reference_dispatcher' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.NegativeLocalRetentionExamples.actual_initial_heap_and_observer_are_admitted' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.NegativeLocalRetentionExamples.admitted_body_step_derives_validity' depends on axioms: [propext, Quot.sound]

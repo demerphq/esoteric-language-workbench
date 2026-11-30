@@ -404,3 +404,44 @@ admitted initial heap. Derive the argument/invocation identity and two-to-one
 holder transition from entry/no-escape provenance, rather than assuming them
 at each endpoint. These per-step equations do not yet prove arbitrary new-runtime
 program invariants, general callback termination or native parallel refinement.
+
+## Initial public execution and the release-debt bridge
+
+A ten-action source execution now begins with two identical outer views over
+one scalar holding the first target. The peer's public pop releases a nonfinal
+alias without a destructor. The owner then localizes a binding, pops the last
+strong scalar, registers the callback, runs observe/clear/finish and restores
+the local. The actual fresh argument is also the invocation cell; its maintained
+holder counts are derived as 2 at entry, 2 after observation, 1 after clear and
+0 after finish. The execution records one destruction event and one actual guest
+return, consumes the capsule and leaves the stored argument observer expired.
+
+The integration covers three payload configurations on this fixed topology:
+distinct texts, empty texts and equal texts. It does not quantify arbitrary
+text values, cell identities or layouts. Generic per-step equations remain
+independent of those concrete text configurations. Direct normalization of
+symbolic whole-state executions was prohibitively expensive, so the integration
+keeps this finite scope explicit instead of increasing proof limits indefinitely.
+
+The projected actual started cursor has full framed ownership, domain,
+alignment and history proved from the generated heap, with retained=[] because
+both outer contexts are already in projected task holdings. Each actual new
+instruction is related to its actual old cursor tick by the generic step
+equations. The existing generic three-tick theorem supplies a terminal witness;
+determinism identifies it with the projection of the actual new finish. No
+intermediate endpoint-validity premise supplies the completed result.
+
+The old entry also follows the actual dispatcher. `MultiTargetSingletonPop`
+decomposes public final-position removal into its real transient release-debt
+input, then applies scalar-drop correspondence. This generic equation covers
+arbitrary cell IDs, selected task, arena size/frontier and unrelated holdings.
+Its root-delta law preserves saved frames, duplicates, peer and canonical roots:
+source inventory equals the remaining inventory plus the one removed occurrence.
+The maintained cache still includes exactly that outgoing debt until dropCell
+consumes it. This prefix is not independently called balanced or quiescent.
+The finite source execution instantiates this bridge before old registration.
+
+Next derive fresh-argument counts and continuation phase facts from coherent
+arbitrary source states, then generalize the complete callback composition.
+The finite integration is not generic preservation of the two-target runtime or
+its arbitrary programs, and it does not yet authorize native parallel refinement.

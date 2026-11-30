@@ -315,3 +315,12 @@ fix it, and the complete rerun passes. Direct Lean probes now also use
 -DautoImplicit=false. Terminal metadata comes from the actual completed state,
 not a caller-supplied endpoint. Invocation-scalar aliases above one holder
 remain outside the admitted finish correspondence.
+
+The finite public singleton integration and generic release-debt bridge pass
+2035 declaration audits/517 build jobs/69 live probes/53 comparisons. No new
+Perl observation is added. Three explicit payload configurations are used;
+whole-state symbolic-string normalization exceeded practical checking costs.
+The per-step correspondence equations retain their generic scope. Full framed
+admission is proved for the actual projected entry, retained=[], and the generic
+three-tick witnesses are identified with actual new execution. A later equation
+also connects public pop through its staged debt to the reference dispatcher.

@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 2016 named declarations, 509 build jobs, 69 live Perl
+Latest strict checkpoint: 2035 named declarations, 517 build jobs, 69 live Perl
 probes and 53 executable comparisons. Both the axiom audit and live oracle pass.
 See ASYNC-FINALIZERS for the current async construction and its limits.
 
@@ -280,13 +280,29 @@ finish assumes invocation holdercount1 and positive target owners, then covers
 both zero-owner retirement and surviving OTHER payload owners. Escaped aliases
 to the invocation scalar (>1 holder) remain outside this bridge.
 
-Next compose one actual admitted entry through registration and three default
-ticks. Derive argument=invocation and holder2→holder1 from fresh entry/no-escape
-provenance, not intermediate endpoint premises. Transfer old default-callback
-preservation/totality through the step equations where admitted, without claiming
-the whole new two-target invariant follows from a projection alone. Use
--DautoImplicit=false for direct lake env lean probes as well as strict builds;
-otherwise substituted-away identifiers can silently become implicit parameters.
+A ten-action initial public run now derives entry/registration/three ticks/local
+restoration for three finite text configurations on one topology. Actual source
+supplies invocation identity and holder2→2→1→0. Full projected native FWF at
+registration is proved, retained=[]; generic three-tick witnesses are identified
+with actual projected source ticks and terminal state. The public last pop also
+connects through its correctly staged debt to the OLD dispatcher before entry.
+This is finite integration, not arbitrary initial-state composition.
+
+MultiTargetSingletonPop generically decomposes actual public final-position
+removal to dropCell and proves whole Option projection to Native.dropCell.
+Selected task, cell, arena size/frontier and unrelated roots are arbitrary.
+Exact global root delta includes frames, duplicates, canonical and peer roots;
+source counted ownership gives cache=remainingroots+oneactualdebt. The staged
+input is not a balanced/quiescent guest boundary. No ghost owner is added.
+
+Next derive argument zero→two→one→zero and actual continuation phase facts from
+coherent arbitrary source/arena and no-escape provenance, then generalize the
+whole callback composition. Do not replace this lift with more finite fixtures.
+Old FWF transfer alone does not establish the entire new two-target invariant.
+Direct symbolic String parameters can make whole-machine rfl normalization
+explode; use generic structural lemmas, or label finite integration honestly.
+Use -DautoImplicit=false and explicit source `set_option autoImplicit false`
+for direct probes; check complete lake builds before trusting the axiom report.
 
 Then prove generic command invariant preservation/totality for the new runtime
 and extend native overlap. Same-task nested callbacks, arbitrary guest code,

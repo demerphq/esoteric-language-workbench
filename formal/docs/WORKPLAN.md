@@ -202,3 +202,10 @@ the singleton projection, including failures and actual terminal metadata.
 Next compose an actual admitted initial entry through registration/three ticks;
 derive invocation identity and holder counts from entry/no-escape provenance.
 Then lift generic new-runtime invariants and totality before native widening.
+
+The finite initial public run now closes through the old dispatcher and all
+three reference ticks, with a derived full framed callback boundary. Generic
+pop decomposition/root-debt equations quantify arbitrary locations, selected
+task, arena and unrelated roots. Next derive fresh argument zero→two→one→zero
+from coherent arbitrary source ownership and generalize complete composition;
+do not add more finite topology fixtures as a substitute for that lift.
