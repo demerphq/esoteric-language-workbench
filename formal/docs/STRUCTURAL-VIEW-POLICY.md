@@ -79,7 +79,19 @@ is counted once. Bootstrap/root sums may enumerate these projections. Ordinary
 mutation and release paths must keep using point-maintained counters.
 
 Initial scope is one retained A, two admitted views, one tracked C and a finite
-interleaving. Native parallel publication, weak-upgrade races, arbitrary guest
+interleaving. Switches occur at guest-quiescent cuts: the current release queue
+is empty and no callback is active, although a `local` frame may remain saved.
+The runtime still has one active ticket/argument/unwind record, so peer execution
+during a suspended finalizer needs additional owner-tagged cleanup and resume
+protocols. It is outside this first witness.
+
+The existing structural operations now accept a runtime task count, retaining
+one-task defaults and the existing one-task proof scope. The experiment can
+therefore use a real two-task runtime and inspect the finalizer ticket's caller.
+This signature generalization alone does not lift the one-task invariants to
+multiple structural contexts.
+
+Native parallel publication, weak-upgrade races, arbitrary guest
 callbacks, multiple simultaneously active object finalizers and mutable graph
 message transfer remain outside that scope. The result is a design-policy
 witness and refinement target, not a threaded interpreter or a general

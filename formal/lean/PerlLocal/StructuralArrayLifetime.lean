@@ -26,19 +26,21 @@ another positional inventory. Cleanup queues are real continuation holders. -/
 def Context.roots (context : Context) : List Nat :=
   context.cells.filterMap id ++ context.pending.map MixedLifetime.Frame.cell ++ context.releases
 
-structure State where
+structure State (size : Nat := 1) where
   context : Context
-  runtime : Runtime 1
+  runtime : Runtime size
 
-inductive Execution where
-  | ready (state : State)
-  | callback (context : Context) (cursor : Cursor 1)
+inductive Execution (size : Nat := 1) where
+  | ready (state : State size)
+  | callback (context : Context) (cursor : Cursor size)
 
-def Execution.quiescent : Execution → Option State
+variable {size : Nat}
+
+def Execution.quiescent : Execution size → Option (State size)
   | .ready state => if state.runtime.active.isSome ∨ state.context.releases ≠ [] then none else some state
   | .callback _ _ => none
 
-def enterRuntime (cfg : Config) (context : Context) (runtime : Runtime 1) : Option Execution := do
+def enterRuntime (cfg : Config) (context : Context) (runtime : Runtime size) : Option (Execution size) := do
   if runtime.active.isSome then
     let cursor ← MixedLifetimeCallbackCursor.start runtime cfg.callback
     some (.callback context cursor)
@@ -46,7 +48,7 @@ def enterRuntime (cfg : Config) (context : Context) (runtime : Runtime 1) : Opti
 
 /-- Process one queued holder or one existing child instruction. The queue tail
 and current outer shape remain owned while a child callback is suspended. -/
-def step (cfg : Config) : Execution → Option Execution
+def step (cfg : Config) : Execution size → Option (Execution size)
   | .ready state =>
       match state.context.releases with
       | [] => none
@@ -58,7 +60,7 @@ def step (cfg : Config) : Execution → Option Execution
       if cursor.done then some (.ready { context,runtime := cursor.runtime })
       else (tick cfg.child cursor).map fun cursor => .callback context cursor
 
-def drive (cfg : Config) : Nat → Execution → Option Execution
+def drive (cfg : Config) : Nat → Execution size → Option (Execution size)
   | 0, execution => some execution
   | fuel + 1, execution =>
       if execution.quiescent.isSome then some execution
@@ -66,14 +68,14 @@ def drive (cfg : Config) : Nat → Execution → Option Execution
 
 /-- A convenience driver for the admitted finite callback code. The public
 Execution/drive interface retains intermediate states when fuel runs out. -/
-def finish (cfg : Config) (state : State) : Option State := do
+def finish (cfg : Config) (state : State size) : Option (State size) := do
   let execution ← drive cfg ((state.context.releases.length + 1) * (cfg.callback.length + 3)) (.ready state)
   execution.quiescent
 
-def available (state : State) : Bool :=
+def available (state : State size) : Bool :=
   !state.runtime.active.isSome && state.context.releases.isEmpty && (0 < state.context.aliases)
 
-def enter (cfg : Config) (selector : ArrayLocal.Selector) (text : String) (state : State) : Option State := do
+def enter (cfg : Config) (selector : ArrayLocal.Selector) (text : String) (state : State size) : Option (State size) := do
   if available state then
     let index ← ArrayLocal.resolveIndex selector state.context.cells.length
     let some previous ← ArrayLocal.getAt state.context.cells index | none
@@ -87,7 +89,7 @@ def enter (cfg : Config) (selector : ArrayLocal.Selector) (text : String) (state
         pending := .array state.context.object selector previous :: state.context.pending } }
   else none
 
-def push (cfg : Config) (text : String) (state : State) : Option State := do
+def push (cfg : Config) (text : String) (state : State size) : Option (State size) := do
   if available state then
     let memory ← fresh cfg.child (.text text) state.runtime.memory
     some { state with
@@ -100,7 +102,7 @@ def restorationIndex (selector : ArrayLocal.Selector) (length : Nat) : Option Na
   | .fromStart index => some index
   | .fromEnd distance => ArrayLocal.resolveIndex (.fromEnd distance) length
 
-def leave (cfg : Config) (state : State) : Option State := do
+def leave (cfg : Config) (state : State size) : Option (State size) := do
   if available state then
     let .array target selector previous :: rest := state.context.pending | none
     if target = state.context.object then
@@ -113,7 +115,7 @@ def leave (cfg : Config) (state : State) : Option State := do
     else none
   else none
 
-def shift (_cfg : Config) (state : State) : Option State :=
+def shift (_cfg : Config) (state : State size) : Option (State size) :=
   if available state then
     match state.context.cells with
     | [] => some state
@@ -125,42 +127,42 @@ def removeLast : List α → Option (List α × α)
   | [last] => some ([],last)
   | head :: next :: rest => (removeLast (next :: rest)).map fun (front,last) => (head :: front,last)
 
-def pop (_cfg : Config) (state : State) : Option State := do
+def pop (_cfg : Config) (state : State size) : Option (State size) := do
   if available state then
     match removeLast state.context.cells with
     | none => some state
     | some (remaining,cell) => some { state with context := { state.context with cells := remaining,releases := cell.toList } }
   else none
 
-def splicePrefix (_cfg : Config) (count : Nat) (state : State) : Option State :=
+def splicePrefix (_cfg : Config) (count : Nat) (state : State size) : Option (State size) :=
   if available state then some { state with context := { state.context with
     cells := state.context.cells.drop count, releases := (state.context.cells.take count).filterMap id } }
   else none
 
 /-- Ordinary 5.44 clears in reverse positional order, unlike forward prefix
 splice. Callback-visible outer contents during teardown are a separate contract. -/
-def clear (_cfg : Config) (state : State) : Option State :=
+def clear (_cfg : Config) (state : State size) : Option (State size) :=
   if available state then some { state with context := { state.context with
     cells := [],releases := state.context.cells.reverse.filterMap id } }
   else none
 
-def aliasOuter (state : State) : State := { state with context := { state.context with aliases := state.context.aliases + 1 } }
+def aliasOuter (state : State size) : State size := { state with context := { state.context with aliases := state.context.aliases + 1 } }
 
 /-- Observe the actual selected scalar weakly. IDs do not reuse arena positions
 in this model; no structural or referent owner is acquired. -/
-def observeScalar (index : Nat) (state : State) : Option State := do
+def observeScalar (index : Nat) (state : State size) : Option (State size) := do
   if available state then
     let some cell ← ArrayLocal.getAt state.context.cells index | none
     let _ ← CellOwners.lookup state.runtime.memory.cells cell
     some { state with context := { state.context with scalarObserver := some cell } }
   else none
 
-def weakScalarAlive (state : State) : Bool :=
+def weakScalarAlive (state : State size) : Bool :=
   match state.context.scalarObserver with
   | none => false
   | some cell => (CellOwners.lookup state.runtime.memory.cells cell).isSome
 
-def capture (cfg : Config) (index : Nat) (state : State) : Option State := do
+def capture (cfg : Config) (index : Nat) (state : State size) : Option (State size) := do
   if available state then
     let some cell ← ArrayLocal.getAt state.context.cells index | none
     let _ ← CellOwners.lookup state.runtime.memory.cells cell
@@ -171,7 +173,7 @@ def capture (cfg : Config) (index : Nat) (state : State) : Option State := do
     some { state with runtime := { state.runtime with memory := acquired } }
   else none
 
-def dropCapture (cfg : Config) (state : State) : Option Execution := do
+def dropCapture (cfg : Config) (state : State size) : Option (Execution size) := do
   if available state then
     let runtime ← dropRescuedCell cfg.child state.runtime
     enterRuntime cfg state.context runtime

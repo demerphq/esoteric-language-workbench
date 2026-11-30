@@ -223,3 +223,9 @@ against a cloned heap and later commit stale memory. The next generic framing
 law must isolate selected structure while total holder occurrences include both
 actual contexts and each occupied scalar payload contributes once. Object-A
 association lifetime and native parallel publication still need separate work.
+Structural State/Execution operations now accept a runtime task count with
+default one; existing full readiness/drain proofs remain one-task statements.
+SV1 uses real Runtime 2 ticket/caller identity. Switch only at guest-quiescent
+cuts (empty current release queue, no active callback); saved locals may remain.
+The single active ticket/argument record does not yet support peer execution
+during a suspended finalizer. Do not claim that protocol from the size refactor.
