@@ -574,6 +574,18 @@ over the actual entry and drain, whose existence the original-source execution
 theorem already derives. They are not a theorem for arbitrary intervening peer
 operations or arbitrary guest callback code.
 
-Next combine intermediate whole ownership, domain, guard and peer-continuation
-preservation into full Valid at these boundaries. The guest-return path should
+`MultiTargetGuestOwnership` now establishes whole ownership at entry,
+registration, observation and clear directly from original source ownership.
+The actual popped holder and the two fresh invocation holders have separate
+root/count deltas. Registration and observation retain owning roots; clear
+removes exactly the argument-list holder. Replacing the outgoing strong scalar
+with the fresh invocation preserves every handle's payload-owner total.
+
+Body control guarantees now require no successful future cleanup: the drain
+hypothesis applies only to the returned phase. A scheduler can use prefix
+ownership and control facts without assuming eventual completion. This does
+not itself prove preservation under arbitrary intervening peer operations.
+
+Next combine domain, guard and peer-continuation preservation with these
+ownership/control facts into full Valid at the boundaries. The guest path should
 close before widening target and return-site cases or the native experiment.

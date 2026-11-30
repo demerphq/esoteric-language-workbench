@@ -242,3 +242,7 @@ Guest-phase history/publication/scheduler and foreign readonly strong argument
 association now check generically. Next intermediate whole Ownership plus
 domain/guards/peer continuations, then source-composed full Valid at all five
 actual phases. Do not infer arbitrary interleavings from uninterrupted helpers.
+
+Intermediate whole Ownership now checks at every body prefix. Prefix control
+requires no future drain witness. Next domain/guards/peer continuations, then
+full Valid from the original source and actual executed prefix.

@@ -761,3 +761,9 @@ Foreign capsules retain their actual readonly strong invocation payload and
 request/control association against the current shared heap. This separates
 storage framing from control authorization. Intermediate whole ownership and
 the remaining domain/guard/peer fields still need full Valid composition.
+
+Whole ownership now also holds at each body prefix, derived from the original
+public source. Suspension checks need only the executed prefix; future drain
+success is required only for the returned-phase result. Registration and
+observation retain roots, and argument clearing releases one of two invocation
+holders without changing its payload owner. Domain/guard/peer closure remains.

@@ -739,3 +739,8 @@ their actual strong invocation payload, readonly scalar, whole task/row and
 request/control association. Intermediate whole ownership and remaining
 domain/guard/peer fields still need full Valid composition; arbitrary async
 interleavings remain a separate gate.
+
+Whole Ownership now holds at every actual body prefix from original public
+source assumptions. Prefix control no longer depends on successful future
+canonical cleanup. Next domain/guard/peer preservation and source-composed full
+Valid; arbitrary intervening peer operations remain outside this composition.

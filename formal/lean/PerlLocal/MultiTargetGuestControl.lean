@@ -69,7 +69,7 @@ theorem each_actual_guest_phase_has_the_original_frontier_and_history_effects
     (entered : State) (children : List Nat) (drained : State) (phase : Phase)
     (selected : before.selected = who)
     (actual : beginEpisode cfg .first .guest (releasePrefix cfg who remaining outgoing before) = some entered)
-    (cleanup : MultiTargetPlainRetirement.Drain cfg children (canonicalInput cfg (releasePrefix cfg who remaining outgoing before) entered) drained) :
+    (cleanup : phase = .returned → MultiTargetPlainRetirement.Drain cfg children (canonicalInput cfg (releasePrefix cfg who remaining outgoing before) entered) drained) :
     Metadata who before (stateAt cfg (releasePrefix cfg who remaining outgoing before) entered drained phase) phase := by
   have records := actual_entry_records_one_new_ticket_and_keeps_request_metadata cfg _ entered actual
   simp only [releasePrefix,debtInput,setTask,List.length_set] at records
@@ -78,16 +78,16 @@ theorem each_actual_guest_phase_has_the_original_frontier_and_history_effects
   have entryLength : entered.cells.length = before.cells.length+1 := by
     rw [footprint.arena,List.length_append,List.length_cons,List.length_nil,frontier]
   have entrySelected : entered.selected = who := footprint.selected.trans selected
-  have frame := cleanup.nonstorage
-  obtain ⟨cells,holders,same⟩ := frame
-  have drainedLength := actual_plain_cleanup_keeps_the_allocated_arena_length cfg children _ drained cleanup.actual
-  have originalLength : (canonicalInput cfg (releasePrefix cfg who remaining outgoing before) entered).cells.length = entered.cells.length := List.length_set
-  rw [originalLength,entryLength] at drainedLength
   cases phase with
   | entered => exact ⟨entrySelected,records.1,records.2.2.2.1,records.2.1,records.2.2.1,records.2.2.2.2,entryLength⟩
   | registered | observed | cleared =>
       exact ⟨entrySelected,records.1,records.2.2.2.1,records.2.1,records.2.2.1,records.2.2.2.2,entryLength⟩
   | returned =>
+      have cleanup := cleanup rfl
+      obtain ⟨cells,holders,same⟩ := cleanup.nonstorage
+      have drainedLength := actual_plain_cleanup_keeps_the_allocated_arena_length cfg children _ drained cleanup.actual
+      have originalLength : (canonicalInput cfg (releasePrefix cfg who remaining outgoing before) entered).cells.length = entered.cells.length := List.length_set
+      rw [originalLength,entryLength] at drainedLength
       refine ⟨?_,?_,?_,?_,?_,?_,drainedLength⟩
       all_goals simp only [stateAt,retireAndReturn,same,canonicalInput,invocationPrefix,cleared,clearStage,observed,registered,
         MultiTargetCallback.setCapsule,setRow,setTask,Phase.isReturned,↓reduceIte]
@@ -122,7 +122,7 @@ theorem actual_guest_phases_preserve_ticket_history_from_valid_control
     (valid : MultiTargetInvariant.Valid cfg before)
     (selected : before.selected = who)
     (actual : beginEpisode cfg .first .guest (releasePrefix cfg who remaining outgoing before) = some entered)
-    (cleanup : MultiTargetPlainRetirement.Drain cfg children (canonicalInput cfg (releasePrefix cfg who remaining outgoing before) entered) drained) :
+    (cleanup : phase = .returned → MultiTargetPlainRetirement.Drain cfg children (canonicalInput cfg (releasePrefix cfg who remaining outgoing before) entered) drained) :
     (stateAt cfg (releasePrefix cfg who remaining outgoing before) entered drained phase).dispatched.Pairwise (fun first second => first ≠ second) ∧
       ∀ ticket, ticket ∈ (stateAt cfg (releasePrefix cfg who remaining outgoing before) entered drained phase).dispatched →
         ticket < (stateAt cfg (releasePrefix cfg who remaining outgoing before) entered drained phase).nextTicket := by
@@ -135,22 +135,31 @@ theorem each_guest_phase_keeps_the_other_row_and_unselected_tasks
     (entered : State) (children : List Nat) (drained : State) (phase : Phase)
     (selected : before.selected = who)
     (actual : beginEpisode cfg .first .guest (releasePrefix cfg who remaining outgoing before) = some entered)
-    (cleanup : MultiTargetPlainRetirement.Drain cfg children (canonicalInput cfg (releasePrefix cfg who remaining outgoing before) entered) drained) :
+    (cleanup : phase = .returned → MultiTargetPlainRetirement.Drain cfg children (canonicalInput cfg (releasePrefix cfg who remaining outgoing before) entered) drained) :
     (stateAt cfg (releasePrefix cfg who remaining outgoing before) entered drained phase).rows .second = before.rows .second ∧
     ∀ task, task ≠ who → (stateAt cfg (releasePrefix cfg who remaining outgoing before) entered drained phase).tasks task = before.tasks task := by
   have sourceSelected : (releasePrefix cfg who remaining outgoing before).selected = who := selected
   have footprint := MultiTargetFinalizationLaws.successful_episode_entry_preserves_other_targets_and_task_capsules cfg .first .guest _ entered actual
-  obtain ⟨cells,holders,same⟩ := cleanup.nonstorage
   refine ⟨?_,?_⟩
   · have other : entered.rows .second = before.rows .second := footprint.otherRows .second (by decide)
-    cases phase <;> simpa only [stateAt,retireAndReturn,same,canonicalInput,invocationPrefix,cleared,clearStage,observed,registered,
-      MultiTargetCallback.setCapsule,setRow,setTask,reduceCtorEq,↓reduceIte] using other
+    cases phase with
+    | entered | registered | observed | cleared => exact other
+    | returned =>
+      obtain ⟨cells,holders,same⟩ := (cleanup rfl).nonstorage
+      simpa only [stateAt,retireAndReturn,same,canonicalInput,invocationPrefix,cleared,clearStage,observed,registered,
+        MultiTargetCallback.setCapsule,setRow,setTask,reduceCtorEq,↓reduceIte] using other
   · intro task different
     have other : entered.tasks task = before.tasks task := by
       have notSelected : task ≠ (releasePrefix cfg who remaining outgoing before).selected := by simpa only [sourceSelected] using different
       simpa only [releasePrefix,debtInput,setTask,different,↓reduceIte] using footprint.otherTasks task notSelected
-    cases phase <;> simpa only [stateAt,retireAndReturn,same,canonicalInput,invocationPrefix,cleared,clearStage,observed,registered,
-      MultiTargetCallback.setCapsule,setRow,setTask,sourceSelected,different,↓reduceIte] using other
+    cases phase with
+    | entered | registered | observed | cleared =>
+      simpa only [stateAt,cleared,clearStage,observed,registered,
+        MultiTargetCallback.setCapsule,setTask,sourceSelected,different,↓reduceIte] using other
+    | returned =>
+      obtain ⟨cells,holders,same⟩ := (cleanup rfl).nonstorage
+      simpa only [stateAt,retireAndReturn,same,canonicalInput,invocationPrefix,cleared,clearStage,observed,registered,
+        MultiTargetCallback.setCapsule,setRow,setTask,sourceSelected,different,↓reduceIte] using other
 
 /-- The fresh episode is active at body boundaries and moves into completed
 returns at finish. Dispatch order is not mistaken for completion order. -/
@@ -159,7 +168,7 @@ theorem actual_episode_partition_adds_the_fresh_ticket_once_at_each_phase
     (entered : State) (children : List Nat) (drained : State) (phase : Phase)
     (selected : before.selected = who) (inactive : (before.rows .first).active = none)
     (actual : beginEpisode cfg .first .guest (releasePrefix cfg who remaining outgoing before) = some entered)
-    (cleanup : MultiTargetPlainRetirement.Drain cfg children (canonicalInput cfg (releasePrefix cfg who remaining outgoing before) entered) drained) :
+    (cleanup : phase = .returned → MultiTargetPlainRetirement.Drain cfg children (canonicalInput cfg (releasePrefix cfg who remaining outgoing before) entered) drained) :
     MultiTargetInvariant.episodeIdentities (stateAt cfg (releasePrefix cfg who remaining outgoing before) entered drained phase) =
       if phase.isReturned then MultiTargetInvariant.episodeIdentities before ++ [before.nextTicket]
       else before.nextTicket :: MultiTargetInvariant.episodeIdentities before := by
@@ -183,7 +192,7 @@ theorem actual_guest_phases_preserve_episode_publication_from_valid_control
     (valid : MultiTargetInvariant.Valid cfg before)
     (selected : before.selected = who) (inactive : (before.rows .first).active = none)
     (actual : beginEpisode cfg .first .guest (releasePrefix cfg who remaining outgoing before) = some entered)
-    (cleanup : MultiTargetPlainRetirement.Drain cfg children (canonicalInput cfg (releasePrefix cfg who remaining outgoing before) entered) drained) :
+    (cleanup : phase = .returned → MultiTargetPlainRetirement.Drain cfg children (canonicalInput cfg (releasePrefix cfg who remaining outgoing before) entered) drained) :
     MultiTargetInvariant.publication (stateAt cfg (releasePrefix cfg who remaining outgoing before) entered drained phase) = true := by
   have metadata := each_actual_guest_phase_has_the_original_frontier_and_history_effects cfg who before remaining outgoing entered children drained phase selected actual cleanup
   have identities := actual_episode_partition_adds_the_fresh_ticket_once_at_each_phase cfg who before remaining outgoing entered children drained phase selected inactive actual cleanup
@@ -260,7 +269,7 @@ theorem actual_guest_phases_preserve_scheduler_from_valid_control
     (valid : MultiTargetInvariant.Valid cfg before)
     (selected : before.selected = who)
     (actual : beginEpisode cfg .first .guest (releasePrefix cfg who remaining outgoing before) = some entered)
-    (cleanup : MultiTargetPlainRetirement.Drain cfg children (canonicalInput cfg (releasePrefix cfg who remaining outgoing before) entered) drained) :
+    (cleanup : phase = .returned → MultiTargetPlainRetirement.Drain cfg children (canonicalInput cfg (releasePrefix cfg who remaining outgoing before) entered) drained) :
     MultiTargetInvariant.scheduler (stateAt cfg (releasePrefix cfg who remaining outgoing before) entered drained phase) = true := by
   have metadata := each_actual_guest_phase_has_the_original_frontier_and_history_effects cfg who before remaining outgoing entered children drained phase selected actual cleanup
   have framed := each_guest_phase_keeps_the_other_row_and_unselected_tasks cfg who before remaining outgoing entered children drained phase selected actual cleanup
@@ -277,7 +286,7 @@ theorem every_original_second_target_scalar_survives_each_guest_phase
     (argumentLoaded : CellOwners.lookup before.cells argument = some (.strong (cfg.handles .second)))
     (plain : ∀ child, child ∈ children → MixedLifetime.noStrongPayload (CellOwners.lookup before.cells child) = true)
     (actual : beginEpisode cfg .first .guest (releasePrefix cfg who remaining outgoing before) = some entered)
-    (cleanup : MultiTargetPlainRetirement.Drain cfg children (canonicalInput cfg (releasePrefix cfg who remaining outgoing before) entered) drained) :
+    (cleanup : phase = .returned → MultiTargetPlainRetirement.Drain cfg children (canonicalInput cfg (releasePrefix cfg who remaining outgoing before) entered) drained) :
     CellOwners.lookup (stateAt cfg (releasePrefix cfg who remaining outgoing before) entered drained phase).cells argument =
       some (.strong (cfg.handles .second)) := by
   have different : argument ≠ outgoing := by
@@ -296,6 +305,7 @@ theorem every_original_second_target_scalar_survives_each_guest_phase
   cases phase with
   | entered | registered | observed | cleared => exact entryLoaded
   | returned =>
+      have cleanup := cleanup rfl
       have absent : argument ∉ children := by
         intro member
         have admitted := plain argument member
@@ -330,7 +340,7 @@ theorem each_guest_phase_preserves_the_foreign_capsule_and_actual_association
     (lastHolder : OwnershipCounters.occurrences outgoing (roots before) = 1)
     (plain : ∀ child, child ∈ children → MixedLifetime.noStrongPayload (CellOwners.lookup before.cells child) = true)
     (actual : beginEpisode cfg .first .guest (releasePrefix cfg who remaining outgoing before) = some entered)
-    (cleanup : MultiTargetPlainRetirement.Drain cfg children (canonicalInput cfg (releasePrefix cfg who remaining outgoing before) entered) drained) :
+    (cleanup : phase = .returned → MultiTargetPlainRetirement.Drain cfg children (canonicalInput cfg (releasePrefix cfg who remaining outgoing before) entered) drained) :
     let current := stateAt cfg (releasePrefix cfg who remaining outgoing before) entered drained phase
     current.tasks peer = before.tasks peer ∧
       MultiTargetCallback.associated cfg current peer cap = true ∧

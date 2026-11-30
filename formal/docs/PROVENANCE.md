@@ -362,3 +362,9 @@ publication and scheduler from initially Valid control, and protect the actual
 foreign strong readonly argument and request/control association. Intermediate
 whole ownership and remaining Valid fields are not inferred. No new oracle or
 native parallel evidence is added.
+
+Actual body-prefix whole ownership passes2097 declaration audits/533 build
+jobs/69 live probes/53 comparisons. Prefix control hypotheses now require the
+actual drain only for the returned phase. All-handle payload totals and exact
+owning-root deltas recover the complete storage predicate from original source
+ownership. Remaining Valid fields and arbitrary interleavings remain open.

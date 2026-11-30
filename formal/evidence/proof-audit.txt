@@ -1428,6 +1428,18 @@
  Quot.sound]
 'PerlLocal.MultiTargetGuestControl.each_guest_phase_preserves_the_foreign_capsule_and_actual_association' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MultiTargetGuestOwnership.actual_entry_adds_exactly_two_invocation_roots' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetGuestOwnership.actual_entry_replaces_the_outgoing_strong_payload_without_changing_owner_totals' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetGuestOwnership.original_source_ownership_holds_at_the_actual_public_entry' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetGuestOwnership.each_default_body_prefix_has_its_exact_actual_root_delta' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetGuestOwnership.actual_default_body_prefixes_preserve_whole_ownership' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetGuestOwnership.original_source_has_whole_ownership_at_each_actual_body_prefix' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MultiTargetHandoffRegression.the_alternate_prefix_is_an_actual_supported_program_without_handbuilt_rows' depends on axioms: [propext]
 'PerlLocal.MultiTargetHandoffRegression.the_peer_can_authentically_start_B_after_reply_and_before_A_resumes' depends on axioms: [propext]
 'PerlLocal.MultiTargetHandoffRegression.identity_matching_alone_would_steal_selection_and_strand_B' depends on axioms: [propext]

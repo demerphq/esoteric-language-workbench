@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 2091 named declarations, 531 build jobs, 69 live Perl
+Latest strict checkpoint: 2097 named declarations, 533 build jobs, 69 live Perl
 probes and 53 executable comparisons. Both the axiom audit and live oracle pass.
 See ASYNC-FINALIZERS for the current async construction and its limits.
 
@@ -315,8 +315,10 @@ execution. The second target.s whole row and remaining task holdings are framed.
 MultiTargetGuestControl now preserves history/frontier/publication/scheduler
 and actual foreign invocation payload/readonly/request association at all five
 actual phases from initially Valid control. Whole unrelated task/row framing
-is separate from the protected actual scalar proof. Next intermediate whole
-Ownership plus domain/guard/peer fields, then source-composed full Valid.
+is separate from the protected actual scalar proof. MultiTargetGuestOwnership
+now recovers full Ownership at every actual body prefix from original source
+ownership. Prefix control requires no future drain witness (Drain is conditional
+on phase=returned). Next domain/guard/peer fields, then source-composed full Valid.
 Close guest control before generalizing target/return-site or native overlap.
 These helpers describe uninterrupted execution, not restoring old snapshots
 after peer interleavings. Retained weak handles still observe undef when their target
