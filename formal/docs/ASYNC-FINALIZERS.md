@@ -511,3 +511,33 @@ Stored-payload preservation does not promise unchanged weak observations. A
 retained weak scalar can keep the same weak handle while the retiring target's
 registry makes its visible value undef. The composed finish must state that
 stored-versus-observed distinction explicitly.
+
+## Actual invocation release, canonical drain and guest return
+
+The arbitrary original-source proof now completes actual public pop,
+registration, observe, clear and finish through the real guest return. It
+requires the source ownership predicate, actual supported removal/loaded strong
+scalar, separate final-holder/final-owner facts, an inactive target guard and
+actual plain canonical children. No endpoint validity or post-entry count is
+an admission premise. Unrelated roots and duplicate canonical IDs are allowed.
+
+For every scalar the final cached count plus its canonical-list occurrences
+plus the original popped occurrence equals its original cached count. The two
+invocation acquisitions and two releases cancel. Actual invocation removal
+leaves a coherent tombstone, canonical cleanup is total from original support,
+and the saved guest continuation records the real ticket and consumes the slot.
+Terminal metadata gives an expired nonowning argument observer, dead target row,
+zero cached and actual target owners, no retained callback and no extra cleanup
+event. Every independently retained original scalar keeps its stored payload.
+
+A retained weak scalar remains occupied with its stored weak handle, while a
+read after the target row retires yields undef. This is explicitly distinct
+from preserving its visible value. No eager scan of buried weak references is
+needed for this registry observation contract.
+
+Astra-high accepted the generic execution and terminal facts. Next match the
+original-to-final cached-count equation to the ACTUAL final root inventory and
+recover the complete ownership predicate for both targets. Control-history and
+scheduler preservation must start from a valid control state; storage ownership
+alone does not establish freshness or runnable selection. Generic async
+interleavings and arbitrary guest callback code remain separate gates.

@@ -342,3 +342,10 @@ audits/525 build jobs/69 live probes/53 comparisons. Astra-high accepted. The
 transfer uses only the old helper's scalar hypotheses, not full native admission.
 Every occurrence is counted, and surviving stored payloads are preserved;
 visible weak observations are not equated across referent retirement.
+
+Generic actual pop/default callback/retirement/guest return passes2072 declaration
+audits/527 build jobs/69 live probes/53 comparisons. Astra-high accepted. All-cell
+counts derive from original ownership, actual releases and actual canonical
+multiplicity; terminal metadata and retained stored payloads are read from the
+completed state. Whole new Ownership and Valid predicates are not yet recombined.
+No new oracle or native parallel evidence is added.

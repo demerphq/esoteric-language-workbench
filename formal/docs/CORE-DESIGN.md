@@ -740,3 +740,11 @@ on unrelated objects. The original root inventory supplies multiplicity, and
 source child IDs are proved disjoint from the two released scalars. Retained
 stored payloads survive; weak observations must still consult the retired target
 registry and may become undef.
+
+Generic original-source execution now finishes and returns without fixed arena
+or child IDs. Its all-cell equation accounts for exactly the popped occurrence
+and retired canonical multiplicity; the temporary argument's ownership cancels.
+Retained peer/other-target cells keep their stored payloads, while weak handles
+to the retired target now observe undef. The remaining storage closure matches
+that equation to actual final roots and both target rows; history/scheduler
+closure needs its own valid-control hypotheses.

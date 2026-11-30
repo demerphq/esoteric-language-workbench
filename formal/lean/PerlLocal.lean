@@ -191,3 +191,4 @@ import PerlLocal.MultiTargetSingletonEntryOwnership
 import PerlLocal.MultiTargetSingletonInitialBody
 import PerlLocal.MultiTargetPlainRetirement
 import PerlLocal.MultiTargetCanonicalSource
+import PerlLocal.MultiTargetSingletonRetirement

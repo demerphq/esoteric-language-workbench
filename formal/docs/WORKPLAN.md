@@ -226,3 +226,8 @@ check, including duplicates and independent peer/other-target holders. Next
 actual invocation release, then finalcount+canonicalocc+poppedocc=originalcount
 for every cell and actual guest return. State stored weak-handle preservation
 separately from its now-undef observation after target retirement.
+
+Generic actual invocation release, total canonical drain and guest return now
+check, including retained stored weak handles whose observations expire. Next
+match final cached counts to actual roots, recover both-target Ownership, then
+prove history/scheduler/other control preservation from valid source control.

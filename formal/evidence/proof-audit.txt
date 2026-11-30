@@ -1557,6 +1557,36 @@
  Quot.sound]
 'PerlLocal.MultiTargetSingletonProgramCorrespondence.actual_public_last_pop_enters_through_the_reference_dispatcher' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MultiTargetSingletonRetirement.actual_default_finish_releases_the_final_invocation_scalar' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonRetirement.actual_invocation_release_preserves_scalar_coherence_and_erases_its_count' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonRetirement.invocation_prefix_has_the_original_source_holder_delta' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonRetirement.original_plain_canonical_payloads_survive_both_scalar_detachments' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonRetirement.original_ownership_supplies_total_canonical_drain_after_invocation' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonRetirement.actual_entry_keeps_every_canonical_and_liveness_field' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonRetirement.actual_finish_uses_the_actual_invocation_and_canonical_plan' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonRetirement.actual_guest_return_consumes_control_and_records_the_real_ticket' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonRetirement.actual_cleared_tick_executes_its_finish_once' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonRetirement.original_public_source_runs_through_actual_finish_and_guest_return' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonRetirement.actual_retirement_has_no_callback_and_an_expired_argument_observer' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonRetirement.actual_last_payload_owner_is_gone_after_retirement' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonRetirement.every_other_original_scalar_keeps_its_payload_through_both_detachments' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonRetirement.every_retained_original_scalar_keeps_its_stored_payload_after_retirement' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingletonRetirement.retained_weak_handle_and_expired_visible_value_are_distinct' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.NegativeLocalRetentionExamples.actual_initial_heap_and_observer_are_admitted' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.NegativeLocalRetentionExamples.admitted_body_step_derives_validity' depends on axioms: [propext, Quot.sound]
