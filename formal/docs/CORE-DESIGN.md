@@ -607,3 +607,13 @@ current structure, saved scalar identity and referent ownership; a single stale
 array snapshot cannot stand for all three. The next async gate tests a real
 finalizer waiting for a peer, since quiescent-only switching cannot establish
 that progress property. See WORKPLAN for the capsule/shared-heap contract.
+
+The callback's own suspension no longer requires freezing the worker pool in
+the admitted rendezvous model. Its control capsule holds only task-owned
+execution/argument roots, while the heap and target episode guard stay shared.
+A peer acknowledges only after an actual allowed shared-scalar write. Owner
+focus then supplies the original local/readonly argument and the peer's current
+payload to the saved next instruction. Generic full-boundary preservation and
+an actual last-owner-to-return schedule check this separation. It is one target
+with no peer-triggered death, not yet a protocol for overlapping finalizers or
+native weak upgrades. ASYNC-FINALIZERS specifies the next native evidence gate.

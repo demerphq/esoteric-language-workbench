@@ -2023,6 +2023,50 @@
 'PerlLocal.TargetTopology.release_keeps_parent_bit' depends on axioms: [propext]
 'PerlLocal.TargetTopology.successful_step_parent_transition' depends on axioms: [propext]
 'PerlLocal.TargetTopology.successful_step_preserves_identity_and_other_registry_bits' depends on axioms: [propext]
+'PerlLocal.TaskFinalizerCapsule.packing_and_owner_focus_recover_the_actual_cursor' does not depend on any axioms
+'PerlLocal.TaskFinalizerCapsule.packing_recovers_each_native_continuation_root_once' does not depend on any axioms
+'PerlLocal.TaskFinalizerCapsule.packed_inventory_is_the_actual_native_inventory' does not depend on any axioms
+'PerlLocal.TaskFinalizerCapsule.focusing_uses_the_current_shared_heap_and_frontier' does not depend on any axioms
+'PerlLocal.TaskFinalizerCapsule.peer_selection_does_not_change_the_focused_owner_or_roots' does not depend on any axioms
+'PerlLocal.TaskFinalizerCapsule.focused_inventory_is_the_packed_current_inventory' does not depend on any axioms
+'PerlLocal.TaskFinalizerCapsule.packing_an_owner_aligned_cursor_preserves_its_full_boundary' depends on axioms: [propext]
+'PerlLocal.TaskFinalizerCapsule.equal_retained_multiplicities_preserve_the_full_callback_boundary' depends on axioms: [propext]
+'PerlLocal.TaskFinalizerPeerWrite.actual_guarded_plain_publication_preserves_full_callback_boundary' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.TaskFinalizerPeerWrite.successful_peer_publication_preserves_the_focused_full_boundary' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.TaskFinalizerPeerWrite.an_actual_readonly_cell_cannot_be_published_by_the_peer' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.TaskFinalizerRendezvous.waiting_for_a_peer_blocks_owner_instruction_and_guest_return' depends on axioms: [propext]
+'PerlLocal.TaskFinalizerRendezvous.an_answered_request_cannot_receive_another_reply' depends on axioms: [propext]
+'PerlLocal.TaskFinalizerRendezvous.running_owner_cannot_consume_a_second_resume' depends on axioms: [propext]
+'PerlLocal.TaskFinalizerRendezvousExamples.actual_source_prefix_has_publication_support' depends on axioms: [propext]
+'PerlLocal.TaskFinalizerRendezvousExamples.actual_source_prefix_derives_full_pool_readiness' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.TaskFinalizerRendezvousExamples.actual_final_release_publishes_the_real_owner_callback' depends on axioms: [propext]
+'PerlLocal.TaskFinalizerRendezvousExamples.actual_entry_derives_the_full_capsule_boundary' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.TaskFinalizerRendezvousExamples.the_rendezvous_uses_only_actual_successful_transitions' depends on axioms: [propext]
+'PerlLocal.TaskFinalizerRendezvousExamples.the_entire_peer_dependent_trace_derives_full_boundaries' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.TaskFinalizerRendezvousExamples.suspended_owner_keeps_its_local_argument_and_actual_episode' depends on axioms: [propext]
+'PerlLocal.TaskFinalizerRendezvousExamples.peer_changes_the_current_shared_scalar_without_consuming_owner_control' depends on axioms: [propext]
+'PerlLocal.TaskFinalizerRendezvousExamples.resumed_owner_uses_current_heap_with_original_local_argument_and_pc' depends on axioms: [propext]
+'PerlLocal.TaskFinalizerRendezvousExamples.actual_completion_retires_once_and_preserves_both_live_local_views' depends on axioms: [propext]
+'PerlLocal.TaskFinalizerRendezvousExamples.request_reply_resume_and_native_instructions_are_not_replayed' depends on axioms: [propext]
+'PerlLocal.TaskFinalizerRendezvousExamples.owner_guest_return_waits_for_the_real_native_callback_return' depends on axioms: [propext]
+'PerlLocal.TaskFinalizerRendezvousExamples.the_whole_authoritative_schedule_returns_the_actual_completed_boundary' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.TaskFinalizerRendezvousLaws.associated_capsule_names_the_actual_active_episode' depends on axioms: [propext]
+'PerlLocal.TaskFinalizerRendezvousLaws.successful_request_preserves_full_boundary_and_parks_the_actual_position' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.TaskFinalizerRendezvousLaws.successful_peer_reply_preserves_full_boundary_and_saved_cursor' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.TaskFinalizerRendezvousLaws.successful_acknowledged_resume_preserves_full_boundary_and_current_heap' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.TaskFinalizerRendezvousLaws.an_ongoing_full_boundary_has_the_actual_episode_association' depends on axioms: [propext]
+'PerlLocal.TaskFinalizerRendezvousLaws.actual_default_owner_tick_preserves_full_boundary_and_advances_once' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.TaskStructuralCleanup.the_other_context_is_unselected' depends on axioms: [propext]
 'PerlLocal.TaskStructuralCleanup.ambient_and_selected_roots_have_the_exact_global_multiplicity' depends on axioms: [propext,
  Quot.sound]

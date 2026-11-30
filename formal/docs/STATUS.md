@@ -11,9 +11,9 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 1883 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 1916 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 457 build jobs,
+are used. `make formal-test formal-oracle formal-review` passes: 467 build jobs,
 69 live mainline Perl 5.44.0 probes and fifty-three executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
@@ -592,3 +592,20 @@ later clear and access removal. The next gate is a real suspended finalizer
 that needs a peer to run and reply before it can finish. Astra accepted162 and
 recommended this priority over generalized multi-target159 machinery. It tests
 the current quiescent-only scheduler restriction directly. See WORKPLAN.
+
+The peer-dependent finalizer seam now checks: one current shared heap plus a
+runtime-free task-owned capsule; actual owner/peer local entries and last-owner
+callback dispatch; actual request, peer view lookup/plain write, reply, resume
+and native return. Generic laws preserve full native boundaries, and the whole
+six-action trace derives from its initial heap. Early/duplicate resume/reply,
+redispatch/start and owner continuation-return controls check.1916 declarations
+pass the strict audit with467 build jobs,69 live probes and53 unchanged oracle
+comparisons. The async witness is not a Perl oracle comparison. The next gate
+is the std-only two-worker Rust rendezvous, with no lock across suspension.
+See ASYNC-FINALIZERS for the exact capsule roots, phase-provenance boundary and
+remaining parallel/callback/provider obligations.
+Astra-high accepted the bounded capsule/rendezvous seam. Her next transport gate
+is a delayed first-request acknowledgment during a second request at the same
+ticket/PC; match explicit request identities or isolate reply channels. The
+current Lean reply consumes the current phase and guestReturn is an inspection.
+The final1916th theorem composes the whole authoritative actual schedule.

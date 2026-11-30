@@ -68,7 +68,7 @@ is generated from the Perl outputs.
 `make formal-test formal-oracle formal-review` runs the Lean build, all-theorem
 axiom audit, independent observation checks and an offline review document.
 Open `build/perl-local-async.html` for the combined readable view. The audit
-covers 1883 named theorems and accepts only Lean's standard `propext` and
+covers 1916 named theorems and accepts only Lean's standard `propext` and
 `Quot.sound` dependencies; no custom axioms or admitted proofs are used.
 
 Effectful callbacks retain their in-flight state across suspension. For every
@@ -223,3 +223,10 @@ The162 negative threshold matrix now also compares all30 cases. A peer-dependent
 suspended finalizer is the next async integration gate.
 `docs/WORKPLAN.md` tracks completion criteria across the remaining coverage,
 callback, storage and parallel-execution work.
+
+A real last-owner finalizer now waits for a peer task to read its own local,
+write a shared scalar and reply. The runtime-free owner capsule resumes on the
+current heap at its saved PC, preserves its local/readonly argument and then
+retires the weak target once. Full boundaries derive from the initial heap;
+this proposed async witness has no ordinary-Perl oracle. Read
+`docs/ASYNC-FINALIZERS.md` for the checked slice and native experiment still due.

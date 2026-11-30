@@ -157,3 +157,8 @@ import PerlLocal.StructuralArrayQueueExamples
 import PerlLocal.StructuralArrayLifetimeExamples
 import PerlLocal.StructuralArrayWeakExamples
 import PerlLocal.NegativeRestorationThresholdExamples
+import PerlLocal.TaskFinalizerCapsule
+import PerlLocal.TaskFinalizerPeerWrite
+import PerlLocal.TaskFinalizerRendezvous
+import PerlLocal.TaskFinalizerRendezvousLaws
+import PerlLocal.TaskFinalizerRendezvousExamples

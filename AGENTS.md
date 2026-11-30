@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 1883 named theorems, 457 build jobs, 69 live Perl
+Latest strict checkpoint: 1916 named theorems, 467 build jobs, 69 live Perl
 probes, 53 executable comparisons. Astra-high accepted162 and164. See STATUS
 and WORKPLAN for verification and remaining gates. Keep historical milestones
 in Git and the development chapters; this is the current implementation handoff.
@@ -224,8 +224,9 @@ Shared reads may change. Guest publication, quiescent switches and finite
 admitted programs compose with total cleanup. The ten-action SV1 witness derives
 its endpoint from initial ReadyPool only. No implicit view admission or default
 cross-task semantics follow. Plain-write lemmas do not bypass actual guards.
-The single active ticket/argument record currently prevents peer execution
-while a finalizer is suspended; runtime task-count generality did not fix this.
+SV1's ordinary selection API remains guest-quiescent. A separate capsule/
+request-reply adapter now admits guarded plain peer work during a finalizer;
+runtime task-count generality alone did not establish this behavior.
 
 StructuralArrayLengthStaging adds nonowning metadata derived at publication
 from physical removed positions, before filtering holes. Prefix length commits
@@ -274,7 +275,7 @@ expanded active-ticket/objectweaklive/cellalreadyundef state, later live scalar/
 dead referent, exactly one event and second-write validity/no redispatch.
 Irreducible closed snapshots improve elaboration without proof escapes.
 
-Next implement the peer-dependent suspended-finalizer gate in WORKPLAN, before
+Current capsule adapter implements the peer-dependent gate below, before
 multi-object widening. Use one shared heap/frontier, runtime-free task-owned
 callback capsules and an authoritative target episode guard/history. Prove a
 bidirectional one-active-target/ticket/owner-capsule association and consuming
@@ -290,3 +291,22 @@ synchronous to callback result while allowing the pool to progress. Prove the
 trace before a std-only two-worker rendezvous experiment with no lock/borrow
 held across suspension. Second targets, cancellation, resurrection races,
 fairness, full source providers and native atomic weak upgrade remain separate.
+
+TaskFinalizerCapsule/PeerWrite/Rendezvous/Laws/Examples now implement that checked
+one-target seam. Exact native inventory/owner round trip, current-heap focus and
+full FWF peer plain write are generic. Request/reply/resume modes and guards
+block early or duplicate advancement; native default ticks preserve FWF and
+advance once. Actual local entries and last release derive a full six-action
+schedule from initial ReadyPool. Both local views/readonly argument survive,
+peer write is current, weak target stays live while parked and retires once.
+Boundary is native FWF, not provenance for arbitrary handwritten Pool modes.
+Actual source entry and state-threaded run supply provenance in the witness.
+No new Perl async oracle. ASYNC-FINALIZERS is the review chapter. Next implement
+the std-only two-worker channel/rendezvous experiment; then review the next
+provider/graph/parallel protocol gate with Astra. No general callback/second
+active target/cancellation/weak-upgrade race support is claimed.
+Astra accepted the seam. Native transport must additionally reject a delayed
+reply for request1 during request2 at the same ticket/PC; explicit request IDs
+or per-request channels are required. Current Lean reply directly consumes the
+waiting phase, without an external message ID. guestReturn is a gated runtime
+inspection, not a general guest-step implementation. Keep these limits explicit.

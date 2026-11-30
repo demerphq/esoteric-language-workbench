@@ -236,3 +236,11 @@ exception labels share a restoration tail and END projects separate terminal
 states. No general source exception/END interpreter or multi-target heap is
 implied. Astra accepted this boundary. The strict checkpoint has1883 audited
 declarations,457 build jobs,69 live mainline probes and53 model comparisons.
+
+The async finalizer rendezvous is an independently designed execution policy,
+not a Perl observation. Its actual source heap/local entries/release derive
+from the existing admitted two-task model. Generic native boundary and point
+write laws establish the capsule/request/reply/resume construction. There are
+no new oracle records or outputs inferred from Lean. All1916 declarations pass
+the strict axiom audit;467 build jobs,69 live probes and53 comparisons pass.
+No native worker experiment is claimed by this proof checkpoint.
