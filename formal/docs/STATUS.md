@@ -11,9 +11,9 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 1984 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 1999 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 499 build jobs,
+are used. `make formal-test formal-oracle formal-review` passes: 503 build jobs,
 69 live mainline Perl 5.44.0 probes and fifty-three executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
@@ -681,3 +681,10 @@ accepted this protocol boundary. Strict1955 declarations/485 jobs/69 live/
 then full global ownership/domain/bijection, overlap and singleton projection.
 Canonical plain admission and actual surviving rescue owners remain explicit
 invariant obligations; the retirement helper alone does not prove them.
+
+The initial singleton representation bridge now checks actual counter/arena/
+plain-child release, strong allocation, registration and observe equations,
+including the admitted failure cases. Entry labels agree on all canonical
+payloads; a live-weak control distinguishes generic display from text-only
+labels and also checks actual public pop removes the old structural holder.
+Whole entry/dispatch/drop and clear/finish correspondence remain open.

@@ -290,3 +290,10 @@ Lean executions, not Perl observations. The full strict run passes1984 named
 declarations/499 jobs/69 live probes/53 unchanged sequential comparisons. The
 23-state ledger is execution-specific; its root inventories are proof projections,
 not operational ownership scans. No new native or async Perl evidence is claimed.
+
+The first singleton representation bridge is authored model-to-model proof,
+with no new Perl observations. Full strict validation passes1999 declarations,
+503 build jobs,69 live probes and53 sequential comparisons. The weak-head
+regression includes a low-level raw-detach event differential, whose retained
+outer position is not a valid completed source state, and an actual public-pop
+control that removes that holder and checks zero roots/absent scalar afterward.

@@ -190,3 +190,9 @@ correspondence (not merely the existing exact kernel adapter), then generic
 command preservation/totality and native overlap. Keep graph/callback/source
 provider, cancellation and weak-upgrade gates separate. The consolidated current
 protocol and limitations are in ASYNC-FINALIZERS.
+
+The singleton bridge now has generic counter/arena/plain-release, allocation,
+registration and observe equations, plus the live-weak entry-label regression.
+Next connect whole actual entry/drop and clear/finish. Terminal cursor versus
+consumed task slot/recorded return requires an explicit relation. No native
+widening or generic new-runtime command-preservation claim follows yet.

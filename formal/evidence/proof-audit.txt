@@ -1442,6 +1442,26 @@
  Quot.sound]
 'PerlLocal.MultiTargetPeerOperationLaws.an_installed_child_returns_to_the_matched_original_peer_request' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MultiTargetSingleton.owner_projection_preserves_the_actual_first_count' does not depend on any axioms
+'PerlLocal.MultiTargetSingleton.owner_acquire_commutes_with_singleton_projection' does not depend on any axioms
+'PerlLocal.MultiTargetSingleton.compact_keeps_the_first_subtree' depends on axioms: [propext]
+'PerlLocal.MultiTargetSingleton.owner_release_commutes_with_singleton_projection' depends on axioms: [propext]
+'PerlLocal.MultiTargetSingleton.projected_task_roots_keep_every_actual_outer_holder' does not depend on any axioms
+'PerlLocal.MultiTargetSingleton.projected_runtime_keeps_current_scalar_storage_and_observer' depends on axioms: [propext]
+'PerlLocal.MultiTargetSingleton.scalar_detach_commutes_including_failures' depends on axioms: [propext]
+'PerlLocal.MultiTargetSingleton.plain_child_release_commutes_including_failures' depends on axioms: [propext]
+'PerlLocal.MultiTargetSingleton.changing_only_the_capsule_preserves_projected_memory' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingleton.callback_registration_commutes' depends on axioms: [propext, Quot.sound]
+'PerlLocal.MultiTargetSingleton.entry_observation_agrees_for_every_canonical_payload' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingleton.updating_capsule_and_nonowning_observer_preserves_projected_memory' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingleton.callback_observe_commutes_including_missing_argument_failure' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetSingleton.fresh_first_target_commutes_including_dead_target_failure' depends on axioms: [propext]
+'PerlLocal.MultiTargetSingletonExamples.live_weak_head_uses_the_same_text_label_entry_event_in_both_representations' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.NegativeLocalRetentionExamples.actual_initial_heap_and_observer_are_admitted' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.NegativeLocalRetentionExamples.admitted_body_step_derives_validity' depends on axioms: [propext, Quot.sound]

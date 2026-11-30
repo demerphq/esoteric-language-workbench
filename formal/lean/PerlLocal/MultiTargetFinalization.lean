@@ -146,8 +146,8 @@ def beginEpisode (cfg : Config) (target : Target) (site : ReturnSite) (before : 
   if (before.rows target).active.isSome || (before.tasks before.selected).callback.isSome then none else
     let argument := before.cells.length
     let allocated ← fresh cfg (.strong (cfg.handles target)) before
-    let observed := ((before.rows target).canonical.bind (fun cells => cells.head?.bind (CellOwners.lookup before.cells))).map
-      (fun value => WeakSlots.observe (weakAlive cfg before) value) |>.getD .undef
+    let observed := (((before.rows target).canonical.bind (fun cells => cells.head?.bind (CellOwners.lookup before.cells))).bind
+      (fun value => match value with | .text text => some text | _ => none)).map WeakSlots.Observed.text |>.getD .undef
     let ticket := entryTicket before
     let cap := entryCapsule target site before
     let after := setTask (setRow allocated target { before.rows target with active := some ticket }) before.selected

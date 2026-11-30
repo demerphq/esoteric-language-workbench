@@ -178,3 +178,5 @@ import PerlLocal.MultiTargetOverlapExamples
 import PerlLocal.MultiTargetOverlapLedger
 import PerlLocal.MultiTargetProgram
 import PerlLocal.MultiTargetHandoffRegression
+import PerlLocal.MultiTargetSingleton
+import PerlLocal.MultiTargetSingletonExamples

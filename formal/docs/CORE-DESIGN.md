@@ -679,3 +679,11 @@ now waits for the selected peer to be idle. This design result supports the
 feasibility argument, while generic preservation, singleton representation
 correspondence, arbitrary callbacks/graphs and native parallel refinement remain
 open. See ASYNC-FINALIZERS for exact scope and the regression.
+
+The first singleton projection equations compare real counter and arena
+operations, registration and argument observation with the reference runtime,
+including failures. Flattening retained outer contexts into proof-only scalar
+holdings avoids inventing private views or child-object frame owners. Entry
+observation review found and corrected a live-weak-head discrepancy in the new
+fixed callback tape. Whole entry/drop and clear/finish correspondence remain
+open; this is an initial representation bridge, not a full refinement claim.

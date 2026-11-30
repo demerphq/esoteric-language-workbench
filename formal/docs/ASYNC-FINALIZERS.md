@@ -322,3 +322,34 @@ Keep the default/no-private/plain observed-head restriction explicit. This is
 separate from the already exact ReferentDispatchSingleton adapter. Generic
 new-runtime preservation and totality remain necessary after the representation
 bridge; endpoint certificates for 23 states cannot replace them.
+
+## Singleton representation bridge: first checked operations
+
+`MultiTargetSingleton` projects the actual first-target radix subtree, preserving
+lookup, acquisition and the complete release result, including underflow. It
+maps the one actual scalar arena/holder table and current event stream directly.
+Outer contexts become proof-only captured scalar holdings in the reference
+runtime. Their multiplicity is retained; this does not equate guest capture-slot
+APIs or turn outer-object frames into native child-object ownership.
+
+Generic equations now compare scalar detachment and plain canonical retirement,
+including unsupported failures, actual strong argument allocation including a
+dead-target refusal, callback registration and the observe instruction. Observe
+compares failure when the actual argument is absent as well as success. The
+projection retains the task's durable nonowning observer after capsule return.
+The intended full singleton relation additionally excludes the second object,
+other capsules and private retirement, and focuses the selected owner.
+
+This work exposed an entry-event discrepancy: generic weak-value display in the
+new runtime reported a live weak object, while the old fixed-tape entry records
+only a text label and otherwise undef. Entry now uses that same text-only rule.
+A generic observation equation covers every canonical payload, and an actual
+last-owner live-weak-head regression distinguishes this from the former rule.
+Its second target is absent. This is model-to-model evidence, not a new claim
+about Perl's arbitrary destructor output.
+
+The bridge is partial: whole callback entry/drop, default clear and finish step
+correspondence still need proofs. Finish must relate a terminal old cursor to
+the consumed new capsule and recorded return, preserving the actual observer.
+Do not infer generic new-runtime ownership preservation or full backend
+refinement from these component equations.
