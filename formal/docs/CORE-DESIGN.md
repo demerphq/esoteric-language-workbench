@@ -902,3 +902,9 @@ weak/plain payload disappears without any object-owner change. A strong payload
 decrements only its full-handle target; a remaining owner keeps that target live.
 Both real public paths preserve full Valid, as does every same-waiting-target
 pop. The remaining nonempty-cell entry path creates a new distinct-target child.
+
+Real distinct-target child entry now derives the actual public pop, saved peer
+return and complete current Ownership. The outgoing payload is replaced by one
+new strong invocation payload with two scalar holders, preserving referent-owner
+totals. Fresh control uses the current frontier and retains the exact parked
+owner. Full entry guard/domain/ticket closure remains separate from Ownership.

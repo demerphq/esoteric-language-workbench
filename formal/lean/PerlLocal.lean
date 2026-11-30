@@ -232,3 +232,5 @@ import PerlLocal.MultiTargetPeerPopHole
 import PerlLocal.MultiTargetPeerPopOwnerKept
 import PerlLocal.MultiTargetPeerPopWaitingValid
 import PerlLocal.MultiTargetPeerPopPlain
+import PerlLocal.MultiTargetPeerChildEntry
+import PerlLocal.MultiTargetFreshEntryOwnership

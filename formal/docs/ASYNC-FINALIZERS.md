@@ -965,3 +965,21 @@ holds with the scalar absent and BOTH target rows and the whole object-owner
 table unchanged. Astra-high accepted. Only genuine distinct-target last-holder /
 last-payload-owner child entry remains for admitted nonempty-cell pop; empty
 views and schedule admission retain their explicit boundaries.
+
+`MultiTargetPeerChildEntry` now connects the genuine distinct-target last-scalar
+holder / last-strong-owner source to the actual public pop. Inactivity follows
+from original guard/slot facts; source liveness and scalar coherence authorize
+the actual entry. The fresh capsule uses the saved .peer request return site
+and its two invocation/argument holders occupy the original arena frontier.
+The peer retains awaitingChild, while the exact old owner and its current
+waiting-request match survive. The ticket frontier advances once.
+
+`MultiTargetFreshEntryOwnership` generalizes canonical/live-field and exact
+root-addition laws to arbitrary targets and return sites. Removing the outgoing
+strong payload and appending the new invocation replaces one payload owner,
+not two. Actual root debt, scalar cache decrement, fresh two-holder publication
+and full-handle owner replacement derive complete both-target Ownership from
+the ORIGINAL needsPop source. Astra-high accepted. Full entry Valid is still
+next: protect the parked readonly invocation through tombstone/append, recover
+all guards/domain/peer/scheduler facts, and prove fresh ticket publication from
+original bounded history. Only then apply callback execution and schedule folds.

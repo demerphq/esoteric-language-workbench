@@ -851,3 +851,8 @@ Final scalar nonlast-target and plain/raw-weak peer pops now derive actual
 public execution and full Valid. The waiting-target discriminator is complete.
 Next genuine distinct-target last-holder/last-owner child entry, then general
 peerPop schedule composition and native two-worker overlap.
+
+Genuine distinct-target last-owner peer pop now derives actual fresh child entry
+and complete all-cell/both-target Ownership, exact parked owner/request and saved
+peer return. Next all remaining entry Valid fields, then child callback/return
+composition, general peerPop schedule admission and native overlap.

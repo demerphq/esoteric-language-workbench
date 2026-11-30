@@ -372,3 +372,10 @@ Only distinct-target scalar1/targetowner1 child entry remains for admitted
 nonempty-cell pop. Expose actual fresh ticket, readonly invocation, peer return
 site and awaitingChild work together with the retained original owner/request;
 then apply existing callback/return results and include peerPop in the fold.
+
+Actual genuine child entry and full Ownership now check. Next preserve the old
+strong readonly invocation through actual tombstone/append and recover complete
+entry guards/domain/peer/scheduler validity. Fresh child ticket uniqueness must
+follow from original bounded history and publication, not ticket freshness alone.
+Then run the already proved current callbacks through peer return and include
+peerPop in the interrupted schedule fold before native overlap/final review.

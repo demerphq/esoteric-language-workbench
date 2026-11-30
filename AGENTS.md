@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 2367 named declarations, 607 build jobs, 69 live Perl
+Latest strict checkpoint: 2375 named declarations, 611 build jobs, 69 live Perl
 probes and 53 executable comparisons. Complete axiom audit and live oracle pass.
 See ASYNC-FINALIZERS for the readable current construction and its limits.
 
@@ -374,8 +374,15 @@ pop fullValid, exactowner/matching andno newfrontier/DD/events. Plain derives
 finalrawweak/undef/text scalar pop completeValid, no valuecopy/upgrade,
 WHOLEowner table andBOTHrows unchanged; actualstoredvaluekernel.
 
-NEXT: genuine distincttarget scalar1/targetowner1 child entry, fresh ticket/
-readonly invocation/peer return/AwaitChild plus exactoldowner/request. Then
+PeerChildEntry derives realpublicSome+actualfreshchild atCURRENTfrontier,
+2holders/Strongscalar, savedpeer site/AwaitChild andexactoldowner/matching.
+FreshEntryOwnership generalizes anytarget/site canonical/live/root+2 laws and
+derives WHOLEboth-target/allcell Ownership fromsourceactualroot/payloaddeltas.
+NOTyetall7Valid. No oldguestavailability assumption used forwaitingowner.
+
+NEXT: complete freshchild entry guards/domain/peer/scheduler/ticketpublication
+fromoriginalhistory, protecting oldStrongreadonlyinvocation throughtombstone+
+append. Then currentchildcallbacks/peerreturn and
 general admittedpeerPop schedulecomposition, nativeoverlap andframework review.
 child entry and no-child routes (including outgoingwaitingownertarget guarded
 suppression). Then include admittedpeerPop in schedulefold; then nativeoverlap.

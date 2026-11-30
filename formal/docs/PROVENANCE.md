@@ -511,3 +511,9 @@ plain/raw-weak scalar release passes 2367 audits/607 jobs/69 probes/53
 comparisons. Astra-high accepted. Raw weak release does not use value-copy or
 upgrade semantics. Genuine distinct-target child entry remains open. No new
 oracle/native evidence is added.
+
+Actual distinct-target peer child entry and generic fresh-entry Ownership pass
+2375 declaration audits/611 build jobs/69 live probes/53 comparisons. Astra-high
+accepted. Exact old owner/request and saved peer-return site are retained, with
+two holders but one payload owner at the original arena frontier. Full entry
+Valid remains open. No new oracle/native evidence is added.

@@ -1604,6 +1604,14 @@
  Quot.sound]
 'PerlLocal.MultiTargetFinishSource.ready_current_finish_has_three_exhaustive_ownership_cases' depends on axioms: [propext,
  Quot.sound]
+'PerlLocal.MultiTargetFreshEntryOwnership.actual_entry_preserves_every_canonical_and_live_field_for_any_return_site' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFreshEntryOwnership.actual_entry_adds_exactly_two_current_invocation_roots_for_any_return_site' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFreshEntryOwnership.actual_peer_child_entry_replaces_the_outgoing_payload_without_changing_payload_owner_totals' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetFreshEntryOwnership.original_needs_pop_ownership_derives_complete_actual_fresh_child_ownership' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.MultiTargetGuestControl.actual_entry_records_one_new_ticket_and_keeps_request_metadata' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetGuestControl.actual_plain_cleanup_keeps_the_allocated_arena_length' depends on axioms: [propext,
@@ -1734,6 +1742,14 @@
 'PerlLocal.MultiTargetOverlapLedger.actual_ticket_history_is_unique_and_below_the_current_shared_frontier' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetOverlapLedger.every_actual_overlap_checkpoint_has_the_full_bounded_global_invariant' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerChildEntry.idle_live_target_entry_is_total_for_the_actual_supplied_return_site' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerChildEntry.actual_peer_last_holder_and_last_owner_release_enters_its_supplied_child' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerChildEntry.actual_peer_child_release_input_has_a_coherent_arena_at_the_original_frontier' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.MultiTargetPeerChildEntry.current_distinct_target_last_owner_peer_pop_is_actual_fresh_child_entry' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.MultiTargetPeerOperation.an_already_busy_peer_cannot_publish_a_view_pop_or_pending_work_change' depends on axioms: [propext]
 'PerlLocal.MultiTargetPeerOperation.failure_after_preparing_the_actual_pop_keeps_the_entire_prepop_source' depends on axioms: [propext]
