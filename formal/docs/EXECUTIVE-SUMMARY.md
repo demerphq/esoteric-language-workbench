@@ -1,108 +1,118 @@
 ::: {.executive-page}
-# Perl with efficient async `local`
+# The runtime model for async-friendly Perl
 
-**Executive summary — reviewed design framework**
+**Executive summary — proposed architecture and checked scope**
 
-**Conclusion.** Perl's `local` is not inherently incompatible with asynchronous
-execution. The study establishes a concrete design and checked implementations
-for important cases, including nested aggregate elements, aliases, deterministic
-destruction and overlapping finalizers. It provides a foundation for a new Perl
-core; it does not yet prove complete language compatibility or scalable native
-parallel memory safety.
+**Proposal.** Use one current shared heap, with a retained binding/shape view
+and resumable VM state for each task. Implement `local` by changing the task's
+selection of a binding, while preserving the identities of the actual scalars
+and objects. Do not reinstall every localized binding into global storage when
+switching tasks.
 
-## The central design choice
+## What the runtime stores
 
-Keep each task's binding and container views, cleanup frames and execution
-position across suspension. Keep scalar identities, object lifetimes and shared
-mutations in the current shared runtime. Switching selects the retained task
-context instead of reinstalling all its localized bindings into global slots.
+1. **Shared heap:** stable scalar-cell IDs and object IDs. A scalar cell holds
+   its current value, which may reference an aggregate object. The runtime also
+   maintains logical ownership counts and object liveness. String bytes and
+   unchanged map structure may share copy-on-write backing.
+2. **Per-task views:** persistent maps that select a scalar-cell ID for each
+   admitted place. A place is a package slot or a pair such as **(hash object
+   ID, key)**. Arrays also need a task's current shape and saved signed selectors.
+   Tasks retain view roots, VM instruction/call state, cleanup frames and all
+   references needed by suspended execution. Unchanged map paths are shared.
+3. **Two access routes:** an admitted dynamic slot or aggregate-element lookup
+   consults the current task's view, then accesses its selected shared cell.
+   Ordinary lexical slots need no view-map lookup. An already captured scalar
+   reference addresses its cell directly. Two aliases to the same hash use the
+   same object ID and key; an ancestor's later rebinding
+   cannot redirect a captured restoration target.
 
-This separates **which binding a task sees** from **which scalar an alias
-identifies**. A localized hash element can temporarily change from an array
-reference to a hash reference, then restore its saved binding. Changes made
-through an alias to the original scalar remain visible. Array restoration also
-retains the actual container and saved selector and respects current shape.
-A private package namespace alone cannot provide these semantics.
+Ordinary assignment changes the selected scalar's contents, so aliases to that
+cell see the change. Localization instead changes which cell the place selects.
+These are distinct VM operations.
 
-Persistent views share unchanged structure. Immutable string backing can also
-be shared until mutation. This avoids wholesale heap copying on suspension and
-ordinary string assignment, while preserving separate logical scalar identities.
+## How `local` works: a concrete example
 
-## Lifetime and cleanup are part of execution
+For `my %foo = (bar => [1,2,3]);`, let hash object **H**, key **bar**, select
+cell **C1** holding the array reference. Tasks A and B have been admitted to
+views selecting that cell.
 
-The model explicitly distinguishes scalar holders, strong references to objects,
-weak observers and physical shared backing. Multiple aliases to one scalar do
-not create multiple copies of its stored object reference. Independent copied
-strong values do create additional owners.
-
-Cleanup restores the saved binding before releasing the actual value displaced
-at scope exit. A suspended destructor retains its arguments, execution position
-and return authority. It resumes against the current heap, preserving changes
-made by its peer. Active finalizer guards prevent duplicate automatic dispatch
-and keep weak-reference lifetime consistent with admitted destruction semantics.
-
-## What this enables
-
-The architecture supports movable continuations and worker-pool scheduling
-without requiring legacy Perl thread cloning. It provides foundations for
-Elixir-style messaging, provided mutable ownership transfer and synchronized
-sharing receive explicit contracts. Fork inheritance and external resources
-remain separate policy decisions.
+1. **Enter:** A executes `local $foo{bar} = { a => "b" }`. Allocate cell **C2**
+   containing the hash reference. Save the captured place and its previous
+   binding state in A's cleanup frame; change only A's selection of H/bar to C2.
+2. **Access:** A's element lookup now selects C2. B still selects C1. A scalar
+   reference captured before localization still addresses C1 directly; writes
+   through it remain in the current heap even while A sees C2.
+3. **Suspend:** retain A's view roots, cleanup stack and VM position. Select B's
+   task descriptor. No heap snapshot or walk over A's localized places is needed.
+4. **Resume:** select A's retained descriptor against the CURRENT heap. Peer
+   writes and allocations survive; A's H/bar selection still identifies C2.
+5. **Leave:** restore H/bar's saved binding state in A's current view. Here it
+   selects C1 again, with writes to C1 intact. Drop A's holder on C2; an escaped
+   scalar reference can keep C2 alive. In general, release the actual displaced
+   cell, which may differ from the original temporary. Restore only this place,
+   preserving unrelated edits; previous absence restores absence. Arrays use
+   their captured identity and saved selector against current shape.
 :::
 
 ::: {.executive-page}
-# Evidence, limits and implementation direction
+# Lifetime, evidence and implementation boundaries
 
-## What has been checked
+## Destruction belongs in the resumable VM
 
-- **Formal verification:** 2,394 audited Lean declarations; all accepted proofs
-  use only the stated standard axiom budget. The strict build passes.
-- **Language observations:** 69 independently run ordinary Perl 5.44.0 probes,
-  with 53 executable model comparisons. The study uses public contracts and
-  authored programs, without studying interpreter C or XS internals.
-- **Composed async execution:** in the bounded two-task, two-target kernel,
-  successful callback, request, peer-pop, reply and resume operations preserve
-  all seven ownership, control and publication invariants. Every successful
-  prefix of the supported schedules preserves them too.
-- **Native evidence:** five Rust tests exercise two real workers sharing one
-  current VM. The suspended owner A retains its local binding and callback ticket while
-  the peer's finalizer B enters and finishes; A then resumes on another worker and reads the peer's
-  shared update through its own selected view.
+Count logical scalar holders separately from strong object owners and physical
+backing references. Several aliases to one scalar share its single stored object
+reference; independent copied strong values add owners. Cleanup releases actual
+current values in the required order. If release starts a destructor, retain its
+arguments, instruction position and exact caller while it waits. Resume on the
+current heap; consume its callback authority once on return.
 
-Two deliberate guard mutations fail for different reasons: a matching acknowledgment
-must not resume A while B still owns runnable execution; an obsolete acknowledgment must
-not satisfy a later request at the same callback ticket and instruction position.
-The tests also check actual copy-on-write byte mutation and rejection before
-an invalid guest pop changes selection or a view.
+An active finalizer guard prevents duplicate automatic dispatch and preserves
+admitted weak-reference lifetime until retirement. A surviving scalar alias or
+another strong owner can keep the object alive. Native backing refcounts alone
+cannot implement this language-level lifetime contract.
 
-## Performance conclusion
+## What the evidence establishes
 
-Retained context selection has constant selector work in the stated model;
-it does not require scanning every differing localized binding. Reinstalling N differing bindings instead requires at least N corresponding
-writes; no matching upper bound is claimed.
+The study has **2,394 audited Lean declarations, 69 ordinary Perl 5.44.0 probes
+and 53 executable model comparisons**. In the bounded two-task, two-target
+finalizer kernel, successful callback, request, peer-pop, reply and resume steps
+compose safely through every successful supported schedule prefix. Its callback
+bodies and child graphs remain restricted.
 
-This does **not** make every operation constant time. View updates have key-path
-costs; task admission, allocation, cleanup and reclamation have their own work.
-Equal restored bindings can still retain private backing trees. The native
-experiment serializes VM transitions with a mutex: it demonstrates migration
-and overlapping lifetimes, not throughput or fine-grained parallel collection.
+**Five native Rust tests** exercise two real workers over one current VM. The
+suspended owner A retains its private local and original ticket while the peer's
+finalizer B runs. A resumes on another worker and resolves both its local and
+the peer's shared write through its own view. Two deliberate mutations separately
+show why a busy peer and an obsolete acknowledgment must prevent resumption.
+Actual copy-on-write byte mutation and selected-task preflight are also checked.
 
-## Remaining implementation gates
+## Performance and threads
 
-1. **Complete language coverage:** refine remaining providers and alias cases,
-   source evaluation and parsing, magic/ties, and difficult array behavior.
-   Visible tied callbacks and external environment observers need explicit
-   virtualization or sharing; switching must never replay their side effects.
-2. **General lifetime behavior:** extend beyond restricted callback bodies and
-   child graphs to arbitrary destructors, strong aggregate graphs, resurrection,
-   cycles and the full interaction of exceptions and async cancellation.
-3. **Production concurrency:** refine native synchronization, atomic weak upgrade,
-   generation reuse, counter limits and scalable reclamation; specify actor
-   transfer, spawn/fork inheritance and abandoned generators.
+Selecting already retained task descriptors has constant selector work in the
+stated model. Reinstalling N differing bindings requires at least N writes.
+Map updates have key-path costs; task admission, allocation, cleanup and
+reclamation remain separate work. Equal bindings can retain private backing
+trees, so memory retention also needs engineering.
 
-**Recommended next phase.** Use this framework as the specification for a bounded
-Rust prototype when ruperl development resumes. Build task views, ownership and
-resumable VM control together, and expand compatibility against the recorded
-observations. The design-framework phase is complete and Astra-reviewed;
-production ruperl development remains paused.
+Task identity is independent of worker identity, supporting movable continuations
+and worker pools without legacy Perl thread cloning. The native experiment
+serializes VM transitions with a mutex; it establishes migration and overlapping
+lifetimes, not scalable parallel memory safety or throughput. Actor messaging
+needs explicit mutable ownership-transfer or synchronized-sharing rules.
+
+## Remaining gates and next phase
+
+- **Language coverage:** complete source/provider and alias refinements, including
+  magic/ties and difficult array cases. Visible tied callbacks and external
+  environment observers require explicit virtualization or sharing; switching
+  must never replay their effects. Task admission and structural-sharing policy
+  are proposed async semantics, not facts inferred from sequential Perl.
+- **General lifetime and concurrency:** extend arbitrary destructor/strong-graph,
+  resurrection, cycle and cancellation behavior; refine atomic weak upgrade,
+  generation reuse, counter limits and scalable reclamation. Define spawn/fork,
+  actor transfer and abandoned-generator policies.
+
+The framework supports a bounded Rust prototype of this model. Full Perl
+compatibility remains unproved, and production ruperl development remains paused.
 :::
