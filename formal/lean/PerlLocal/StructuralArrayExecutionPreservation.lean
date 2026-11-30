@@ -38,41 +38,10 @@ theorem actual_default_callback_tick_preserves_storage_roles_and_selected_task {
     (completed : tick cfg.child cursor = some after) :
     after.runtime.memory.cells.length = cursor.runtime.memory.cells.length ∧
       (∀ cell, cell ∈ MixedLifetime.childCells after.runtime.memory → cell ∈ MixedLifetime.childCells cursor.runtime.memory) ∧
-      after.runtime.memory.selected = cursor.runtime.memory.selected := by
-  have code := valid.code.trans defaultCode
-  unfold tick at completed
-  split at completed
-  · cases completed
-  · simp only [Bind.bind,Option.bind_eq_some_iff] at completed
-    obtain ⟨ticket,active,completed⟩ := completed
-    split at completed
-    · simp only [Option.bind_eq_some_iff] at completed
-      obtain ⟨instruction,loaded,runtime,executed,same⟩ := completed
-      cases same
-      have activeFlag : cursor.runtime.active.isSome = true := by rw [active]; rfl
-      cases finished : instruction.isFinish with
-      | false =>
-          rcases StructuralArrayCallbackPhase.default_code_selects_only_admitted_body_instructions
-            _ _ instruction code loaded finished with observing | clearing
-          · subst instruction
-            simp only [execute,MixedLifetimeFinalization.observeArgument,Bind.bind,Option.bind_eq_some_iff] at executed
-            obtain ⟨cell,_argument,value,_loaded,sameRuntime⟩ := executed
-            cases sameRuntime
-            exact ⟨rfl,(fun _ member => member),rfl⟩
-          · subst instruction
-            have cleared := active_argument_clear_preserves_context_and_arena_length cfg.child _ cursor.runtime runtime activeFlag executed
-            refine ⟨cleared.2,?_,cleared.1.selected⟩
-            intro cell member
-            rw [unchanged_context_keeps_the_exact_child_inventory cursor.runtime runtime cleared.1] at member
-            exact member
-      | true =>
-          cases instruction <;> first | cases finished | skip
-          have alignment := valid.boundary.alignment
-          simp only [Aligned,active] at alignment
-          have continuation : ticket.continuation = none := alignment.2.2.2.2.1.trans valid.noPrivate
-          exact no_private_unwinding_return_preserves_storage_roles_and_selected_task
-            cfg.child cursor.runtime runtime ticket active continuation executed
-    · cases completed
+      after.runtime.memory.selected = cursor.runtime.memory.selected :=
+  FramedDefaultCallback.actual_default_tick_preserves_storage_roles_and_selected_task
+    cfg.child (retained ++ context.roots) cursor after valid.boundary
+    (valid.code.trans defaultCode) valid.noPrivate completed
 
 theorem actual_default_callback_tick_preserves_arena_length_and_reduces_child_roles {retained : List Nat}
     (cfg : StructuralArrayLifetime.Config) (context : StructuralArrayLifetime.Context)

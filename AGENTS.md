@@ -209,7 +209,7 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 1848 named theorems, 438 build jobs, 69 live Perl
+Latest strict checkpoint: 1854 named theorems, 441 build jobs, 69 live Perl
 probes, 51 executable model comparisons. Astra accepted guest publication and
 program composition. See STATUS/WORKPLAN for current verification and gates.
 
@@ -278,8 +278,18 @@ inner underflow, older actual saved-cell restoration and post-access retention;
 all endpoints derive from initial heap. current/bodyPublication getters are
 proof helpers with explicit outerSome premise, not fallback-view admission.
 END is retained-state projection, not END interpreter/global teardown. Next
-compose162 thresholds and164 post-exit scalar writes; extract native callback
-completion helpers if needed rather than fabricate an outer A after forgetting.
+compose162 thresholds and164 post-exit scalar writes. FramedDefaultCallback now
+provides native FWF arbitrary-retained-root preservation/footprint and total
+three actual ticks from fresh unpaused PC0/nonemptyarg/defaultcode/noPrivate.
+StructuralCallbackPhase/default footprints/cleanup progress delegate to core;
+fresh structural helper supplies its own fourth handoff. No VM algorithm or
+arbitrary-code/paused-cursor termination claim changed. Use native core after
+outer=None; do not fabricate A. Observer is lookup authority, not owner. Publish
+undef into actual writable observed cell BEFORE dispatching old payload debt;
+keep carrier counts unchanged. Check same scalar nowundef while actualticket
+active/objectweaklive, then scalarweaklive/objectweakdead exactlyonce after
+finish. No independent copied value should rescue the old payload. Preserve
+guarded readonly/plain-child domains. No-write retains1/1 throughEND.
 General callback
 element access remains open. No stale owning A view, fake hole
 holders or duplicate-ID position inference. Object-A association lifetime and

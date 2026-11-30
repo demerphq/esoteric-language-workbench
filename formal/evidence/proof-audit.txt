@@ -532,6 +532,16 @@
 'PerlLocal.Examples.cancellation_unwinds_only_delivered_task' depends on axioms: [propext]
 'PerlLocal.Examples.naive_global_slot_selects_wrong_value_for_first_task' does not depend on any axioms
 'PerlLocal.Examples.binding_isolation_does_not_imply_shared_reference_value_isolation' does not depend on any axioms
+'PerlLocal.FramedDefaultCallback.default_code_selects_only_admitted_body_instructions' depends on axioms: [propext]
+'PerlLocal.FramedDefaultCallback.retained_nonempty_argument_observation_is_total' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.FramedDefaultCallback.available_instruction_tick_is_total' depends on axioms: [propext, Quot.sound]
+'PerlLocal.FramedDefaultCallback.actual_default_tick_preserves_the_native_framed_boundary' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.FramedDefaultCallback.fresh_default_native_callback_returns_in_three_actual_ticks' depends on axioms: [propext,
+ Quot.sound]
+'PerlLocal.FramedDefaultCallback.actual_default_tick_preserves_storage_roles_and_selected_task' depends on axioms: [propext,
+ Quot.sound]
 'PerlLocal.FramedFinalizationBody.raw_actual_framed_argument_clear_preserves_ownership_domain_and_context' depends on axioms: [propext,
  Quot.sound]
 'PerlLocal.FramedFinalizationBody.raw_actual_framed_argument_clear_preserves_the_running_phase' depends on axioms: [propext,

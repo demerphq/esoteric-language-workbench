@@ -149,6 +149,7 @@ import PerlLocal.StructuralArrayIndependentLengthExamples
 import PerlLocal.NegativeLocalRetention
 import PerlLocal.NegativeLocalRetentionLaws
 import PerlLocal.NegativeLocalRetentionExamples
+import PerlLocal.FramedDefaultCallback
 import PerlLocal.StructuralArrayQueueExamples
 import PerlLocal.StructuralArrayLifetimeExamples
 import PerlLocal.StructuralArrayWeakExamples

@@ -675,3 +675,13 @@ the examples discharge it at their real publications, without assuming endpoint
 validity. The END line projects the retained state, not an END interpreter or
 global-destruction schedule. Probes162/164 still need their separate comparisons,
 including writes through the retained scalar after lexical exit.
+
+Native default callback progress is now factored independently of an outer
+ARRAY. `FramedDefaultCallback` uses the actual cursor, arbitrary real retained
+roots, exact observe/clear/finish code and fresh unpaused PC0 entry. It proves
+three actual ticks, full framed preservation and arena/role/task footprints.
+The structural adapter reuses those ticks and supplies its own fourth handoff;
+its public proof helpers remain compatibility wrappers. No VM algorithm changed,
+and arbitrary paused cursors or general guest destructors gain no termination
+claim. This permits the forthcoming retained-scalar write to run the same
+finalizer after the access context is absent, without inventing another A.

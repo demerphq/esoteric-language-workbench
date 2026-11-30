@@ -1,4 +1,5 @@
 import PerlLocal.StructuralArrayLifetimeLaws
+import PerlLocal.FramedDefaultCallback
 
 /-! The existing callback phase contract retains the actual structural queue
 roots. This chapter handles successful default body/finish schedules without
@@ -54,13 +55,8 @@ theorem default_code_selects_only_admitted_body_instructions
     (code : List Instruction) (index : Nat) (instruction : Instruction)
     (defaultCode : code = [.observe,.clear,.finish])
     (loaded : ArrayLocal.getAt code index = some instruction) (nonreturn : instruction.isFinish = false) :
-    instruction = .observe ∨ instruction = .clear := by
-  rw [defaultCode] at loaded
-  rcases index with _ | (_ | (_ | next))
-  · cases loaded; exact Or.inl rfl
-  · cases loaded; exact Or.inr rfl
-  · cases loaded; cases nonreturn
-  · cases loaded
+    instruction = .observe ∨ instruction = .clear :=
+  FramedDefaultCallback.default_code_selects_only_admitted_body_instructions code index instruction defaultCode loaded nonreturn
 
 theorem default_callback_body_preserves_the_framed_boundary {retained : List Nat}
     (cfg : StructuralArrayLifetime.Config) (context : StructuralArrayLifetime.Context)
@@ -76,25 +72,9 @@ theorem actual_default_tick_preserves_boundary_code_and_no_private_retirement {r
     (cursor after : Cursor size) (valid : Boundary cfg context cursor retained)
     (code : cursor.code = [.observe,.clear,.finish]) (waiting : cursor.runtime.waiting = none)
     (completed : tick cfg.child cursor = some after) :
-    Boundary cfg context after retained ∧ after.code = [.observe,.clear,.finish] ∧ after.runtime.waiting = none := by
-  have sameCode := (completed_tick_advances_exactly_once cfg.child cursor after completed).2.1
-  cases finished : after.done with
-  | false =>
-      have admitted : ∀ instruction, ArrayLocal.getAt cursor.code cursor.next = some instruction →
-          instruction.isFinish = false → instruction = .observe ∨ instruction = .clear := by
-        intro instruction loaded nonreturn
-        exact default_code_selects_only_admitted_body_instructions _ _ instruction code loaded nonreturn
-      have post := actual_observe_or_clear_tick_preserves_boundary_and_context
-        cfg context cursor after valid finished admitted completed
-      exact ⟨post.1,sameCode.trans code,post.2.waiting.trans waiting⟩
-  | true =>
-      have post := FramedFinalizationHandoff.actual_no_private_finish_tick_preserves_the_framed_boundary
-        cfg.child (retained ++ context.roots) cursor after valid finished waiting completed
-      have ended : after.runtime.active = none := by
-        simpa only [finished,↓reduceIte] using post.phase
-      have alignment := post.alignment
-      simp only [Aligned,ended] at alignment
-      exact ⟨post,sameCode.trans code,alignment.2.2.2⟩
+    Boundary cfg context after retained ∧ after.code = [.observe,.clear,.finish] ∧ after.runtime.waiting = none :=
+  FramedDefaultCallback.actual_default_tick_preserves_the_native_framed_boundary
+    cfg.child (retained ++ context.roots) cursor after valid code waiting completed
 
 theorem every_successful_default_callback_schedule_preserves_the_framed_boundary {retained : List Nat}
     (cfg : StructuralArrayLifetime.Config) (context : StructuralArrayLifetime.Context)

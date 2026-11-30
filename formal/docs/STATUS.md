@@ -11,9 +11,9 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 1848 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 1854 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 438 build jobs,
+are used. `make formal-test formal-oracle formal-review` passes: 441 build jobs,
 69 live mainline Perl 5.44.0 probes and fifty-one executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
 
@@ -77,6 +77,11 @@ with retained scalar/referent survival after forgetting the empty access context
 The END observation is a retained-state projection. Probes162/164 and post-exit
 scalar writes still require their own composition; no global destruction or
 default language-policy choice is claimed.
+The finite default callback proof now uses native runtime/root arguments only:
+three actual ticks plus the structural adapter's separate fourth handoff.
+Existing structural APIs delegate to that core. Post-exit scalar writes can
+therefore use real carrier roots without a fabricated array context; their
+publication and end-to-end comparison remain next work.
 
 An independent single-worker Rust experiment now checks ordinary retained
 binding views against a map/stack reference over 6,000 operations, plus four
