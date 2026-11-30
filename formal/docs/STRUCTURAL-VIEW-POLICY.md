@@ -96,3 +96,37 @@ callbacks, multiple simultaneously active object finalizers and mutable graph
 message transfer remain outside that scope. The result is a design-policy
 witness and refinement target, not a threaded interpreter or a general
 multi-task structural semantics.
+
+## Checked SV1 execution
+
+`TaskStructuralViews`, `TaskStructuralViewLaws` and
+`TaskStructuralViewExamples` now execute this witness with an actual two-task
+runtime. Focusing passes the current shared runtime to the existing structural
+operations; committing retains their entire returned runtime and changes only
+the input-selected context. Generic laws preserve every unselected context and
+all runtime fields on a pure selector switch. Text allocation and plain scalar
+write publication preserve ownership counted from both actual context root
+inventories. Peer and selected roots may contain the same scalar identity.
+
+The execution follows the table above. Task 1 writes `B+` through its current
+position; task 0 reads that value through its actual saved restoration cell.
+The moved temporary survives restoration. The peer's remaining holder prevents
+early child destruction; its later pop enters a real callback whose ticket,
+cursor and selected runtime all identify task 1. The actual callback prefix
+drives to the same completed state as the combined pop-and-drain operation.
+Stored weak observers distinguish scalar detachment, live object finalization
+and final retirement. A separate unlocalized control demonstrates private
+structure with shared scalar writes.
+
+Sixteen concrete checkpoints have exact all-cell holder counts, scalar
+occupancy and object ownership. These are execution certificates, not a general
+pool cleanup invariant. Bootstrap admits two externally retained A views;
+reference-driven admission and A's own lifetime are not implemented here.
+The selector guard checks the current release queue; empty peer queues follow
+from this reachable execution protocol, not from arbitrary pool construction.
+Functional context maps and list shapes carry no native access-time bound.
+
+Next lift the existing focused cleanup invariant over a fixed proof-only
+prefix of actual peer-root occurrences. Keep the single-task specialization,
+avoid a second mutable ownership ledger, and prove the releasing task remains
+selected through the bounded drain before recomposing a general pool boundary.

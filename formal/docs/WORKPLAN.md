@@ -119,7 +119,9 @@ suffix law, not whole passive-body equivalence to atomic cleanup.
    Nine admitted guest commands now publish Ready, and finite dynamically
    admitted programs compose with total cleanup. The151 local/shift/leave/pop
    program derives its final oracle-compared state from an admitted initial heap.
-   Next study versioned two-task structural visibility (SV1), then widen
+   SV1 now checks an actual two-task shared-runtime execution, including shared
+   saved-cell writes and last-releaser attribution. Next lift focused cleanup
+   over actual ambient peer-root occurrences and generic task count, then widen
    object-valued children/parent teardown and peer policies.153's
    negative retention and159's callback-visible outer lengths remain explicit
    open fidelity boundaries.

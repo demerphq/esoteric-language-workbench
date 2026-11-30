@@ -489,11 +489,11 @@ theorem leaving_an_argument_local_preserves_active_ownership (cfg : Config)
     (active : runtime.active.isSome = true) (completed : leaveArgument cfg runtime = some after) : Ownership cfg after :=
   framed_leaving_an_argument_local_preserves_active_ownership cfg [] runtime after valid active completed
 
-theorem replacing_an_actual_plain_payload_with_text_preserves_ownership (cfg : Config)
+theorem framed_replacing_an_actual_plain_payload_with_text_preserves_ownership (cfg : Config) (retained : List Nat)
     (runtime : Runtime size) (cell : Nat) (old : WeakSlots.Value) (text : String)
-    (valid : Ownership cfg runtime) (loaded : CellOwners.lookup runtime.memory.cells cell = some old)
+    (valid : FramedOwnership cfg retained runtime) (loaded : CellOwners.lookup runtime.memory.cells cell = some old)
     (plain : noStrongPayload (some old) = true) :
-    Ownership cfg { runtime with memory := { runtime.memory with cells := runtime.memory.cells.set cell (some (.text text)) } } := by
+    FramedOwnership cfg retained { runtime with memory := { runtime.memory with cells := runtime.memory.cells.set cell (some (.text text)) } } := by
   let memory : State size := { runtime.memory with cells := runtime.memory.cells.set cell (some (.text text)) }
   have noOwner : WeakSlots.owns cfg.target old = 0 := by
     cases old <;> first | rfl | cases plain
@@ -517,6 +517,13 @@ theorem replacing_an_actual_plain_payload_with_text_preserves_ownership (cfg : C
     rw [sameOwners]; exact valid.objects
   · change runtime.memory.registry cfg.target = decide (0 < MixedLifetime.owners cfg memory ∨ runtime.active.isSome = true)
     rw [sameOwners]; exact valid.live
+
+theorem replacing_an_actual_plain_payload_with_text_preserves_ownership (cfg : Config)
+    (runtime : Runtime size) (cell : Nat) (old : WeakSlots.Value) (text : String)
+    (valid : Ownership cfg runtime) (loaded : CellOwners.lookup runtime.memory.cells cell = some old)
+    (plain : noStrongPayload (some old) = true) :
+    Ownership cfg { runtime with memory := { runtime.memory with cells := runtime.memory.cells.set cell (some (.text text)) } } :=
+  framed_replacing_an_actual_plain_payload_with_text_preserves_ownership cfg [] runtime cell old text valid loaded plain
 
 theorem actual_referent_text_mutation_preserves_exact_ownership (cfg : Config)
     (runtime after : Runtime size) (index : Nat) (text : String) (valid : Ownership cfg runtime)

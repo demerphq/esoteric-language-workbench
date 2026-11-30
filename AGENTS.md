@@ -209,20 +209,21 @@ restoration can retain one private node tree per task despite equal scalar
 bindings and empty frames. Second sweep stabilizes; retirement reclaims all.
 No parallel, guest-destruction or Lean backend-refinement claim follows.
 
-Latest strict checkpoint: 1718 named theorems, 379 build jobs, 64 live Perl
+Latest strict checkpoint: 1741 named theorems, 385 build jobs, 64 live Perl
 probes, 48 executable model comparisons. Astra accepted guest publication and
 program composition. See STATUS/WORKPLAN for current verification and gates.
 
-Next architecture experiment: version the explicitly admitted structural-view
-policy. Two tasks retain their own current A sequences with shared scalar IDs.
-Check peer structural edits during suspended local, shared saved-cell writes,
-moved temporary survival, real final child release and a no-local visibility
-control. No implicit view creation from reading a reference and no default
-language-policy decision. Use one current shared runtime; never execute a peer
-against a cloned heap and later commit stale memory. The next generic framing
-law must isolate selected structure while total holder occurrences include both
-actual contexts and each occupied scalar payload contributes once. Object-A
-association lifetime and native parallel publication still need separate work.
+SV1 now checks two admitted A views over one current shared runtime. Actual
+peer writes reach saved cells, moved temporaries survive, and the real last
+release enters a task-1 callback before retiring its stored weak identities.
+Sixteen concrete checkpoints have exact ownership. Generic context framing,
+switching and text allocation/plain write laws are separate from these concrete
+certificates. No implicit view admission or default language policy follows.
+Next lift focused cleanup over generic task count and a fixed proof-only prefix
+of actual peer-root occurrences. Reuse existing machinery and retain empty-peer
+single-task wrappers. Root lists may overlap; count occurrences, not sets.
+Preserve selected task identity through drain and peer layout under shared heap
+updates. Object-A association lifetime and parallel publication remain separate.
 Structural State/Execution operations now accept a runtime task count with
 default one; existing full readiness/drain proofs remain one-task statements.
 SV1 uses real Runtime 2 ticket/caller identity. Switch only at guest-quiescent

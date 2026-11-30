@@ -11,11 +11,20 @@ and aliases. A package-stash-only construction does not answer it.
 
 ## Verified checkpoint
 
-Lean 4.36.0 checks 1718 named theorems. The actual all-theorem axiom report
+Lean 4.36.0 checks 1741 named theorems. The actual all-theorem axiom report
 accepts only standard `propext`/`Quot.sound`; no custom axioms or admitted proofs
-are used. `make formal-test formal-oracle formal-review` passes: 379 build jobs,
+are used. `make formal-test formal-oracle formal-review` passes: 385 build jobs,
 64 live mainline Perl 5.44.0 probes and forty-eight executable model comparisons.
 The combined offline review is `build/perl-local-async.html`.
+
+SV1 now has a checked two-task execution on one current shared runtime:
+private structural views, shared saved-cell mutation, moved temporary survival
+and actual last-releaser callback attribution. Sixteen concrete checkpoints
+have exact ownership; generic laws cover context framing, pure switching and
+text allocation/plain writes. This is a proposed visibility policy, not a
+default language decision or a general pool cleanup theorem. See
+STRUCTURAL-VIEW-POLICY. Next generalize focused cleanup over actual ambient
+peer-root occurrences, retaining the existing single-task specialization.
 
 An independent single-worker Rust experiment now checks ordinary retained
 binding views against a map/stack reference over 6,000 operations, plus four

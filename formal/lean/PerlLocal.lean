@@ -127,6 +127,9 @@ import PerlLocal.StructuralArrayExecutionPreservation
 import PerlLocal.StructuralArrayCleanupTotality
 import PerlLocal.StructuralArrayGuestPublication
 import PerlLocal.StructuralArrayGuestExamples
+import PerlLocal.TaskStructuralViews
+import PerlLocal.TaskStructuralViewLaws
+import PerlLocal.TaskStructuralViewExamples
 import PerlLocal.StructuralArrayQueueExamples
 import PerlLocal.StructuralArrayLifetimeExamples
 import PerlLocal.StructuralArrayWeakExamples

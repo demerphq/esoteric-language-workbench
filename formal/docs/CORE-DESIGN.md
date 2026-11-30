@@ -537,5 +537,12 @@ driver under one full Ready/Running invariant. The nine-command subset derives
 its endpoint state from the initial language heap, including the151 shifted
 temporary case. Cleanup progress uses a finite default callback, so it does
 not imply that arbitrary Perl destructors terminate. This supplies a concrete
-core boundary for safe publication, suspension and finalization; the next SV1
-experiment must account for both admitted task views over one current heap.
+core boundary for safe publication, suspension and finalization; the SV1
+experiment now accounts for both admitted task views over one current heap in
+a concrete two-task execution. Shared scalar mutation reaches a suspended saved
+cell without replacing either task's structure. The real final-releaser ticket
+identifies task 1. Next generalize focused cleanup over an ambient peer-root
+prefix and preserve the selected task through draining. Concrete checkpoint
+certificates do not establish this universal pool boundary. SV1 remains a
+proposed structural visibility policy; source admission, A lifetime and native
+parallel synchronization need their own contracts.
